@@ -6244,12 +6244,12 @@ function initHomeLauncher() {
             "245, 247, 255"  // 纯净星芒
         ]
         : [
-            "212, 148, 22",  // 香槟金辉
-            "232, 124, 28",  // 暖阳琥珀
-            "226, 68, 122",  // 晨曦蔷薇
-            "138, 76, 232",  // 柔和紫晶
-            "14, 132, 224",  // 蔚蓝星芒
-            "16, 162, 128"   // 极光翠青
+            "192, 114, 6",   // 鎏金琥珀
+            "214, 82, 18",   // 炽阳丹橙
+            "202, 34, 96",   // 绯红宝石
+            "112, 46, 212",  // 皇家紫晶
+            "12, 108, 212",  // 蔚蓝星芒
+            "6, 138, 108"    // 翡翠翠青
         ];
     const driftX = 0.92;
     const driftY = 0.39;
@@ -6334,7 +6334,7 @@ function initHomeLauncher() {
                 ((y + endY) / 2 - height / 2) / (contentHeight / 2 + 20)
             );
             const centerFade = 0.35 + 0.65 * Math.min(1, Math.max(0, titleDistance - 0.4));
-            const alpha = Math.sin(progress * Math.PI) * centerFade * (dark ? 0.92 : 0.88);
+            const alpha = Math.sin(progress * Math.PI) * centerFade * (dark ? 0.92 : 0.9);
             if (dark) {
                 const gradient = ctx.createLinearGradient(endX, endY, x, y);
                 gradient.addColorStop(0, `rgba(${meteor.rgb}, 0)`);
@@ -6352,21 +6352,9 @@ function initHomeLauncher() {
                 ctx.fillStyle = `rgba(${meteor.rgb}, ${alpha})`;
                 ctx.fill();
             } else {
-                const glowGradient = ctx.createLinearGradient(endX, endY, x, y);
-                glowGradient.addColorStop(0, `rgba(${meteor.tailRgb}, 0)`);
-                glowGradient.addColorStop(0.55, `rgba(${meteor.tailRgb}, ${alpha * 0.14})`);
-                glowGradient.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.34})`);
-                ctx.beginPath();
-                ctx.moveTo(endX, endY);
-                ctx.lineTo(x, y);
-                ctx.lineCap = "round";
-                ctx.strokeStyle = glowGradient;
-                ctx.lineWidth = meteor.size * 3.8;
-                ctx.stroke();
-
                 const gradient = ctx.createLinearGradient(endX, endY, x, y);
                 gradient.addColorStop(0, `rgba(${meteor.tailRgb}, 0)`);
-                gradient.addColorStop(0.48, `rgba(${meteor.tailRgb}, ${alpha * 0.36})`);
+                gradient.addColorStop(0.45, `rgba(${meteor.tailRgb}, ${alpha * 0.38})`);
                 gradient.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.95})`);
                 ctx.beginPath();
                 ctx.moveTo(endX, endY);
@@ -6377,18 +6365,8 @@ function initHomeLauncher() {
                 ctx.stroke();
 
                 ctx.beginPath();
-                ctx.arc(x, y, meteor.size * 2.5, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${meteor.rgb}, ${alpha * 0.24})`;
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.arc(x, y, meteor.size * 1.15, 0, Math.PI * 2);
+                ctx.arc(x, y, meteor.size * 1.08, 0, Math.PI * 2);
                 ctx.fillStyle = `rgba(${meteor.rgb}, ${alpha})`;
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.arc(x, y, meteor.size * 0.55, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 0.96)})`;
                 ctx.fill();
             }
         }
@@ -6403,23 +6381,13 @@ function initHomeLauncher() {
             const travel = elapsed * particle.velocity;
             const x = (particle.x + travel * driftX) % (width + 12) - 6;
             const y = (particle.y + travel * driftY) % (height + 12) - 6;
-            const alpha = particle.alpha * fade * (dark ? 0.86 : 0.76);
-            if (!dark && particle.depth === 2) {
-                ctx.beginPath();
-                ctx.arc(x, y, particle.size * 2.3, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${particle.rgb}, ${alpha * 0.22})`;
-                ctx.fill();
-            }
+            const alpha = dark
+                ? particle.alpha * fade * 0.86
+                : Math.min(0.75, (particle.alpha + 0.08) * fade * 0.92);
             ctx.beginPath();
             ctx.arc(x, y, particle.size, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(${particle.rgb}, ${alpha})`;
             ctx.fill();
-            if (!dark && particle.depth === 2) {
-                ctx.beginPath();
-                ctx.arc(x, y, particle.size * 0.48, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.95, alpha * 0.9)})`;
-                ctx.fill();
-            }
         }
         drawMeteors(elapsed);
         frame = requestAnimationFrame(animate);

@@ -6885,9 +6885,10 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    --launch-glow: rgba(168, 156, 206, 0.28);
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(29, 29, 31, 0.1);
+    box-shadow: 0 6px 20px rgba(29, 29, 31, 0.08);
+    --launch-glow: rgba(154, 134, 212, 0.32);
 }
 
 .home-launcher-monogram::before {
@@ -6902,6 +6903,7 @@ button {
 [data-theme="dark"] .home-launcher-monogram {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: none;
     --launch-glow: rgba(152, 178, 255, 0.52);
 }
 
