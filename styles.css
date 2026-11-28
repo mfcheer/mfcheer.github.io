@@ -6834,7 +6834,11 @@ button {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: #fbfbfd;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 54%),
+        radial-gradient(circle at 16% 18%, rgba(92, 162, 255, 0.18) 0%, transparent 52%),
+        radial-gradient(circle at 84% 78%, rgba(152, 118, 255, 0.16) 0%, transparent 54%),
+        linear-gradient(155deg, #f8faff 0%, #f3f6fd 52%, #f6f3ff 100%);
     color: #1d1d1f;
     transition: opacity 300ms ease-out;
     user-select: none;
@@ -6881,9 +6885,9 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.03);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    --launch-glow: rgba(119, 110, 226, 0.23);
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(110, 140, 255, 0.22);
+    --launch-glow: rgba(98, 132, 255, 0.36);
 }
 
 .home-launcher-monogram::before {
