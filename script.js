@@ -1747,7 +1747,7 @@ async function loadBarcaSchedule() {
 loadBarcaSchedule();
 
 // Moments (说说) — 静态数据驱动（由 GitHub Actions 自动从 Issues 同步至 data/moments.json）
-const MOMENTS_STATIC_URL = '/data/moments.json?v=1.3.16';
+const MOMENTS_STATIC_URL = '/data/moments.json?v=1.3.17';
 const MOMENTS_API_URL =
     'https://api.github.com/repos/mfcheer/mfcheer.github.io/issues?state=open&per_page=30&sort=created&direction=desc&labels=moment';
 const MOMENTS_CACHE_KEY = 'momentsData_v2';
@@ -1782,7 +1782,7 @@ function parseMomentContent(raw, fallbackTitle = '') {
     const seenSrcs = new Set();
     const addImage = (src, alt = '') => {
         const trimmedSrc = (src || '').trim();
-        if (!trimmedSrc || !/^https?:\/\//i.test(trimmedSrc)) return;
+        if (!trimmedSrc || !(/^https?:\/\//i.test(trimmedSrc) || /^assets\//i.test(trimmedSrc))) return;
         if (!seenSrcs.has(trimmedSrc)) {
             seenSrcs.add(trimmedSrc);
             images.push({
@@ -1792,10 +1792,10 @@ function parseMomentContent(raw, fallbackTitle = '') {
         }
     };
 
-    // 1. 匹配 HTML img 标签
+    // 1. 匹配 HTML img 标签（兼容远程 URL 与仓库相对路径）
     clean = clean.replace(/<img\b([^>]*?)\/?>/gi, (_, attrs) => {
-        const srcMatch = attrs.match(/src=["'](https?:\/\/[^"'\s]+)["']/i);
-        const altMatch = attrs.match(/alt=["']([^"'*]*)["']/i);
+        const srcMatch = attrs.match(/src=["']([^"'\s]+)["']/i);
+        const altMatch = attrs.match(/alt=["']([^"']*)["']/i);
         if (srcMatch) {
             addImage(srcMatch[1], altMatch ? altMatch[1] : '');
             return '';
@@ -1804,7 +1804,7 @@ function parseMomentContent(raw, fallbackTitle = '') {
     });
 
     // 2. 匹配 Markdown 图片语法: ![alt](url)
-    clean = clean.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s\)]+)\)/gi, (_, alt, src) => {
+    clean = clean.replace(/!\[([^\]]*)\]\(((?:https?:\/\/|assets\/)[^\s\)]+)\)/gi, (_, alt, src) => {
         addImage(src, alt);
         return '';
     });
@@ -1818,11 +1818,11 @@ function parseMomentContent(raw, fallbackTitle = '') {
     // 4. 清理多余空行与首尾空白
     clean = clean.replace(/\n{3,}/g, '\n\n').trim();
 
-    // 5. 若正文完全为图片，且有自定义标题（非系统模板标题），可用标题作为说说文本兜底
-    if (!clean && (!images.length || (fallbackTitle && fallbackTitle !== '✨ 说说'))) {
-        if (fallbackTitle && fallbackTitle !== '✨ 说说') {
-            clean = fallbackTitle.trim();
-        }
+    // 5. 纯图说说不展示标题；仅在既无正文又无配图时，才用非系统默认标题兜底
+    const trimmedFallback = (fallbackTitle || '').trim();
+    const isSystemTitle = !trimmedFallback || /^✨\s*说说(?:\s*·.*)?$/.test(trimmedFallback);
+    if (!clean && !images.length && !isSystemTitle) {
+        clean = trimmedFallback;
     }
 
     return { text: clean, images, location };
@@ -1855,6 +1855,10 @@ function normalizeMomentItem(it) {
             src
         };
     }).filter(Boolean);
+
+    if (images.length && /^✨\s*说说(?:\s*·.*)?$/.test(text.trim())) {
+        text = '';
+    }
 
     return {
         ...it,
@@ -2620,7 +2624,10 @@ async function loadMoments() {
                         return Boolean(isOwner);
                     })
                     .map((it) => {
-                        const rawContent = ((it.body || '').trim() || (it.title || '')).trim();
+                        const rawBody = (it.body || '').trim();
+                        const rawTitle = (it.title || '').trim();
+                        const isSystemTitle = !rawTitle || /^✨\s*说说(?:\s*·.*)?$/.test(rawTitle);
+                        const rawContent = rawBody || (isSystemTitle ? '' : rawTitle);
                         const { text, images, location } = parseMomentContent(rawContent, it.title);
                         return {
                             issueNumber: it.number,

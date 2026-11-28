@@ -68,6 +68,65 @@ test('说说支持定位解析与剥离（HTML 注释与 Issue 模板格式）',
     assert.equal(res3.location, '');
 });
 
+test('纯图说说不展示 Issue 标题（含系统带时间戳标题与自定义标题）', async () => {
+    const { parseMomentContent } = await import('../scripts/sync-moments.mjs');
+
+    // 1. 网页发布纯图说说：标题为「✨ 说说 · YYYY/MM/DD HH:mm」，正文仅含相对路径图片
+    const webPureImg = parseMomentContent(
+        '<img src="assets/moments/m-1795857138551-o4qizf.jpg" alt="Image">',
+        '✨ 说说 · 2026/11/28 17:12'
+    );
+    assert.equal(webPureImg.text, '');
+    assert.equal(webPureImg.images.length, 1);
+    assert.equal(webPureImg.images[0].src, 'assets/moments/m-1795857138551-o4qizf.jpg');
+
+    // 2. 纯图说说即使带有自定义 Issue 标题或带定位，也不展示标题
+    const customTitlePureImg = parseMomentContent(
+        '![photo](https://example.com/a.jpg)\n\n<!-- location: 北京 · 朝阳区 -->',
+        '周末随拍'
+    );
+    assert.equal(customTitlePureImg.text, '');
+    assert.equal(customTitlePureImg.images.length, 1);
+    assert.equal(customTitlePureImg.location, '北京 · 朝阳区');
+
+    // 3. 无图且正文为空时，仅非系统默认标题兜底，系统标题不兜底
+    const noImgCustom = parseMomentContent('<!-- location: 阿那亚 -->', '海边吹风');
+    assert.equal(noImgCustom.text, '海边吹风');
+    const noImgSystem = parseMomentContent('<!-- location: 阿那亚 -->', '✨ 说说 · 2026/11/28 17:12');
+    assert.equal(noImgSystem.text, '');
+
+    // 4. 前端 script.js 同步具备相同纯图不兜底标题规则，且旧缓存兜底清理
+    const js = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+    const fnStart = js.indexOf('function parseMomentContent(');
+    const fnEnd = js.indexOf('function formatMomentDate(');
+    assert.ok(fnStart > -1 && fnEnd > fnStart, 'script.js 应包含 parseMomentContent 与 normalizeMomentItem');
+    const helperCode = js.slice(fnStart, fnEnd);
+    const { parseMomentContent: feParse, normalizeMomentItem: feNormalize } = new Function(
+        helperCode + '; return { parseMomentContent, normalizeMomentItem };'
+    )();
+    const fePureImg = feParse(
+        '<img src="assets/moments/m-1795857138551-o4qizf.jpg" alt="Image">',
+        '✨ 说说 · 2026/11/28 17:12'
+    );
+    assert.equal(fePureImg.text, '');
+    assert.equal(fePureImg.images.length, 1);
+
+    const normalizedCached = feNormalize({
+        issueNumber: 99,
+        text: '✨ 说说 · 2026/11/28 17:12',
+        images: [{ src: 'assets/moments/m-1795857138551-o4qizf.jpg', alt: 'Image' }]
+    });
+    assert.equal(normalizedCached.text, '');
+
+    // 5. data/moments.json 中纯图说说不再残留「✨ 说说」默认标题
+    const momentsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/moments.json'), 'utf8'));
+    for (const item of momentsData) {
+        if (item.images && item.images.length) {
+            assert.ok(!/^✨\s*说说(?:\s*·.*)?$/.test((item.text || '').trim()), '说说 #' + item.issueNumber + ' 不应残留默认标题');
+        }
+    }
+});
+
 test('说说前端定位样式与选择器交互代码就绪', () => {
     const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
     assert.ok(css.includes('.moment-location'), '必须包含 .moment-location 地理位置样式');
