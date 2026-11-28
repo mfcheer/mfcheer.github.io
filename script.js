@@ -6234,7 +6234,23 @@ function initHomeLauncher() {
 
     const content = overlay.querySelector(".home-launcher-content");
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    const palette = dark ? ["187, 224, 255", "212, 195, 255"] : ["42, 136, 245", "114, 92, 238", "56, 178, 232"];
+    const palette = dark
+        ? [
+            "250, 232, 195", // 香槟暖金
+            "248, 205, 215", // 晨曦淡粉
+            "215, 200, 245", // 丁香淡紫
+            "180, 218, 250", // 淡冰蓝
+            "195, 235, 220", // 薄荷淡青
+            "245, 247, 255"  // 纯净星芒
+        ]
+        : [
+            "212, 148, 22",  // 香槟金辉
+            "232, 124, 28",  // 暖阳琥珀
+            "226, 68, 122",  // 晨曦蔷薇
+            "138, 76, 232",  // 柔和紫晶
+            "14, 132, 224",  // 蔚蓝星芒
+            "16, 162, 128"   // 极光翠青
+        ];
     const driftX = 0.92;
     const driftY = 0.39;
     const playMs = 2700;
@@ -6387,7 +6403,7 @@ function initHomeLauncher() {
             const travel = elapsed * particle.velocity;
             const x = (particle.x + travel * driftX) % (width + 12) - 6;
             const y = (particle.y + travel * driftY) % (height + 12) - 6;
-            const alpha = particle.alpha * fade * (dark ? 0.86 : 0.82);
+            const alpha = particle.alpha * fade * (dark ? 0.86 : 0.76);
             if (!dark && particle.depth === 2) {
                 ctx.beginPath();
                 ctx.arc(x, y, particle.size * 2.3, 0, Math.PI * 2);
