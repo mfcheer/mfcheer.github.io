@@ -6873,7 +6873,7 @@ button {
 }
 
 [data-theme="dark"] .home-launcher-overlay {
-    background: #090d18;
+    background: #101011;
     color: #ffffff;
 }
 
@@ -6930,7 +6930,7 @@ button {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: none;
-    --launch-glow: rgba(152, 178, 255, 0.52);
+    --launch-glow: rgba(246, 228, 204, 0.34);
 }
 
 .home-launcher-monogram img {
