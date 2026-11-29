@@ -49,7 +49,7 @@ test('script.js 包含文章在线编辑模块与 GitHub Contents 提交闭环',
     assert.ok(js.includes('decodeBase64Utf8'), 'script.js 必须具备 UTF-8 严格解码函数');
     assert.ok(js.includes('encodeUtf8Base64'), 'script.js 必须具备 UTF-8 严格编码函数');
     assert.ok(js.includes('applyOptimisticPostUpdate'), 'script.js 必须具备文章原地乐观更新 applyOptimisticPostUpdate');
-    assert.ok(js.includes('mfcheer_open_post_editor'), 'script.js 必须支持 OAuth 登录后回跳并自动打开编辑器');
+    assert.ok(js.includes('openSiteAuthModal("post")'), '文章编辑发起的登录必须保留编辑意图');
 });
 
 test("styles.css 与 script.js 具备深色模式自适应与源码拉取双轨容灾保护", () => {

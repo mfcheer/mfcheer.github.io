@@ -581,6 +581,11 @@
 
     async function renderGalleryUploadModal() {
         if (galleryUploadBusy) return;
+        if (!isSiteOwner()) {
+            closeGalleryUploadModal();
+            openSiteAuthModal("gallery");
+            return;
+        }
         galleryDraft.open = true;
         await galleryDraft.ready;
         galleryUploadFiles = galleryDraft.files;
@@ -594,46 +599,6 @@
         document.body.classList.add('lightbox-open');
         const card = document.getElementById('galleryUploadCard');
         const auth = typeof getMomentAuth === 'function' ? getMomentAuth() : null;
-
-        // 未认证视图：引导授权（记录回跳意图，授权成功后由首页 checkOAuthCallback 送回本页）
-        if (!auth || !auth.token) {
-            card.innerHTML = `
-                <div class="moment-modal-header">
-                    <div class="moment-user-info"><span class="moment-user-name">上传照片到相册</span></div>
-                    <button class="moment-modal-close" type="button" aria-label="关闭">&times;</button>
-                </div>
-                <div class="moment-modal-body">
-                    <p style="margin:0 0 14px;font-size:14px;opacity:.75;line-height:1.7;">发布需要验证博主身份（@mfcheer）。使用 GitHub 授权登录后即可在本页完成选图与上传，无需跳转 GitHub 网站。</p>
-                    <div class="moment-modal-status" id="galleryAuthStatus" style="display:none;"></div>
-                    <div class="moment-modal-btns" style="justify-content:center;gap:10px;">
-                        <button type="button" class="moment-btn moment-btn-primary" id="galleryOauthBtn">GitHub 授权登录</button>
-                    </div>
-                    <p style="margin:14px 0 0;text-align:center;font-size:12.5px;opacity:.6;">
-                        授权不可用时也可 <a href="https://github.com/mfcheer/mfcheer.github.io/issues/new?template=gallery.yml&labels=gallery" target="_blank" rel="noreferrer">前往 GitHub 提交相册 Issue ↗</a>
-                    </p>
-                </div>
-            `;
-            card.querySelector('.moment-modal-close').addEventListener('click', closeGalleryUploadModal);
-            card.querySelector('#galleryOauthBtn').addEventListener('click', () => {
-                sessionStorage.setItem('mfcheer_post_auth_return', '/gallery/');
-                const config = getOAuthConfig();
-                if (!config.clientId || config.clientId.includes('XXXX')) {
-                    const inputId = prompt('【初次使用 GitHub 授权登录】\n请填入你的 GitHub OAuth App Client ID（只需填一次，保存在当前设备）：');
-                    if (!inputId || !inputId.trim()) { sessionStorage.removeItem('mfcheer_post_auth_return'); return; }
-                    localStorage.setItem('mfcheer_github_oauth_client_id', inputId.trim());
-                    config.clientId = inputId.trim();
-                }
-                if (!config.proxy) {
-                    const proxy = prompt('【需要 OAuth 代理服务】\n请填入你的 OAuth Gatekeeper/Proxy 代理地址（用于安全换取 Token）：');
-                    if (!proxy || !proxy.trim()) { sessionStorage.removeItem('mfcheer_post_auth_return'); return; }
-                    localStorage.setItem('mfcheer_github_oauth_proxy', proxy.trim());
-                    config.proxy = proxy.trim();
-                }
-                const redirectUri = window.location.origin + '/';
-                window.location.href = `https://github.com/login/oauth/authorize?client_id=${encodeURIComponent(config.clientId)}&scope=public_repo&redirect_uri=${encodeURIComponent(redirectUri)}`;
-            });
-            return;
-        }
 
         // 已认证视图：相册选择 + 简介 + 多图上传
         const user = auth.user || { login: 'mfcheer', avatar_url: 'avatar.jpg' };
@@ -735,10 +700,7 @@
 
         submitBtn.addEventListener('click', () => {
             if (submitBtn.dataset.reauth === 'true') {
-                sessionStorage.setItem("mfcheer_oauth_return", window.location.pathname + window.location.search);
-                sessionStorage.setItem("mfcheer_reauth_draft", "gallery");
-                if (typeof triggerOAuthLogin === "function") triggerOAuthLogin();
-                else window.location.href = `https://github.com/login/oauth/authorize?client_id=${typeof GITHUB_OAUTH_CLIENT_ID !== "undefined" ? GITHUB_OAUTH_CLIENT_ID : "Ov23likP1d4vGjE45QfK"}&scope=repo`;
+                startSiteOAuth("gallery");
                 return;
             }
             submitGalleryUpload(card, statusEl, submitBtn);
@@ -1066,11 +1028,4 @@
 
     loadGallery();
 
-    if (sessionStorage.getItem("mfcheer_reauth_open_gallery") === "1") {
-        sessionStorage.removeItem("mfcheer_reauth_open_gallery");
-        renderGalleryUploadModal();
-        if (typeof showMomentToast === "function") {
-            showMomentToast("🎉 登录成功！已开启相册上传。");
-        }
-    }
 })();

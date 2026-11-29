@@ -1634,6 +1634,13 @@ html[data-theme="dark"] .media-stars {
     color: var(--muted);
 }
 
+.footer-coordinates {
+    display: inline-block;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
 .back-to-top {
     color: var(--muted);
     text-decoration: none;
@@ -3448,6 +3455,25 @@ section[id] {
 
 .moment-modal-backdrop.is-open .moment-modal-card {
     transform: scale(1) translateY(0);
+}
+
+.site-auth-dialog {
+    width: calc(100% - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    color: var(--text);
+    background: var(--card-bg);
+    transform: none;
+    overflow: auto;
+}
+
+.site-auth-dialog:not([open]) {
+    display: none;
+}
+
+.site-auth-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
 }
 
 .moment-modal-header {
