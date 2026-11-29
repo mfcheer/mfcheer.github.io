@@ -20,7 +20,7 @@ test('data/diary.json 存在且数据结构规范', () => {
     assert.ok(entry.date && /^\d{4}-\d{2}-\d{2}$/.test(entry.date), `日期格式必须符合 YYYY-MM-DD: ${entry.date}`);
     assert.ok(entry.dayOfWeek, '必须包含星期属性');
     assert.ok(entry.mood && entry.mood.label && entry.mood.emoji && typeof entry.mood.score === 'number', '情绪结构必须完整');
-    assert.ok(entry.stats && typeof entry.stats.commits === 'number', '统计必须包含 commits 计数');
+    assert.ok(entry.stats && typeof entry.stats.moments === 'number', '统计必须包含说说计数');
     assert.ok(typeof entry.content === 'string', '正文必须为字符串');
     assert.ok(typeof entry.footnote === 'string', '注脚必须为字符串');
 
@@ -117,7 +117,7 @@ test('素材采集按近 24 小时时间窗口筛选，并提供多模态视觉�
   assert.ok(sample.window && sample.window.description.includes('24 小时'));
   assert.ok(sample.mediaHints.every((item) => item.verified === false));
   assert.ok(sample.photos.every((item) => item.dateMeaning.includes('非拍摄时间') && item.visionHint));
-  assert.ok(sample.git.commits.every((item) => !item.subject.startsWith('build:')));
+  assert.equal(Object.hasOwn(sample, 'git'), false);
   assert.throws(() => collect('2026-02-30'), /无效日期/);
 });
 
@@ -135,7 +135,8 @@ test('成稿覆盖保留其他日期，非法批次和损坏旧文件均不写�
   const futureDateStr = futureDate.toISOString().slice(0, 10);
   try {
     fs.writeFileSync(targetPath, JSON.stringify(originals));
-    const entries = { ...originals[0], punchline: '覆盖后的具体发现' };
+    const { commits, ...stats } = originals[0].stats;
+    const entries = { ...originals[0], stats, punchline: '覆盖后的具体发现' };
     const updated = run({ entries, targetPath, allowHistory: true, now });
     assert.equal(updated.length, originals.length);
     assert.equal(updated[0].punchline, entries.punchline);
@@ -145,7 +146,8 @@ test('成稿覆盖保留其他日期，非法批次和损坏旧文件均不写�
       [entries, { ...originals[1], content: '过短' }],
       [entries, entries],
       [{ ...entries, date: futureDateStr }],
-      [{ ...entries, sources: [] }]
+      [{ ...entries, sources: [] }],
+      [{ ...entries, stats: { ...entries.stats, commits: 1 } }]
     ]) {
       assert.throws(() => run({ entries: invalid, targetPath, allowHistory: true, now }));
       assert.equal(fs.readFileSync(targetPath, 'utf8'), before);
@@ -166,7 +168,10 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   const entries = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/diary.json'), 'utf8'));
   for (const entry of entries) {
     validateEntry(entry);
-    assert.equal(entry.promptVersion, PROMPT_VERSION);
+    assert.ok([PROMPT_VERSION, '2026-11-17'].includes(entry.promptVersion));
+    if (entry.promptVersion === PROMPT_VERSION) {
+      assert.equal(Object.hasOwn(entry.stats, 'commits'), false);
+    }
     assert.ok(!entry.punchline.trim().endsWith('。'), `${entry.date} punchline 末尾不得以句号结束`);
     assert.ok(!entry.content.trim().endsWith('。'), `${entry.date} content 末尾不得以句号结束`);
   }

@@ -1,12 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIARY_PATH = path.join(ROOT_DIR, 'data/diary.json');
-export const PROMPT_VERSION = '2026-11-17';
+export const PROMPT_VERSION = '2026-11-29';
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT_DIR, file), 'utf8'));
 
 function assertDate(date) {
@@ -37,20 +36,6 @@ export function getTimeWindow24h(dateStr, targetHour = 22) {
     startBJ: new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium' }).format(startTime),
     endBJ: new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium' }).format(endTime)
   };
-}
-
-export function getTodayGitStats(dateStr, windowOptions = null) {
-  assertDate(dateStr);
-  const win = windowOptions || getTimeWindow24h(dateStr);
-  const log = execFileSync('git', ['log', '--no-merges',
-    `--since=${win.startTime.toISOString()}`, `--before=${win.endTime.toISOString()}`,
-    '--format=%H%x09%s'], { cwd: ROOT_DIR, encoding: 'utf8' });
-  const commits = log.trim().split('\n').filter(Boolean).map((line) => {
-    const [hash, ...subject] = line.split('\t');
-    return { hash, subject: subject.join('\t') };
-  }).filter(({ subject }) => !/^(build\b|chore\((moments|gallery)\):.*自动同步)/i.test(subject) &&
-    !/^[^:]*\(diary\):/.test(subject));
-  return { count: commits.length, commits };
 }
 
 function parseToTimestamp(dateStr) {
@@ -146,7 +131,6 @@ export function collect(dateStr, options = {}) {
     },
     promptFile: 'docs/ai-diary.md',
     promptVersion: PROMPT_VERSION,
-    git: getTodayGitStats(dateStr, win),
     moments: getTodayMoments(dateStr, win),
     photos: getTodayGalleryPhotos(dateStr, win),
     mediaHints: getTodayMediaItems(dateStr, win),
@@ -178,7 +162,7 @@ export function validateEntry(entry) {
   }
   if ([...entry.punchline].length > 60 || !entry.mood?.label || [...entry.mood.label].length > 12 ||
       !entry.mood.emoji || entry.mood.score !== 50) throw new Error(`${entry.date} 标题或心绪格式不符`);
-  for (const key of ['commits', 'moments', 'photos', 'media']) {
+  for (const key of ['moments', 'photos', 'media']) {
     if (!Number.isInteger(entry.stats?.[key]) || entry.stats[key] < 0) throw new Error(`${entry.date} 统计格式错误`);
   }
   if (typeof entry.stats.focus !== 'string' || !Number.isFinite(Date.parse(entry.generatedAt)) ||
@@ -209,6 +193,7 @@ export function run({ entries, targetPath = DIARY_PATH, allowHistory = false, no
       entry.content = entry.content.trim().replace(/。+$/u, '');
     }
     validateEntry(entry);
+    if (Object.hasOwn(entry.stats, 'commits')) throw new Error('新成稿不得包含 Git 提交统计');
     if (entry.date > today || (!allowHistory && entry.date !== today)) throw new Error('历史重写须显式传入 --allow-history；不允许未来日记');
     if (seen.has(entry.date)) throw new Error(`批次日期重复：${entry.date}`);
     seen.add(entry.date);
