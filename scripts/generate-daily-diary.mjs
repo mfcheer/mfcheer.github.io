@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIARY_PATH = path.join(ROOT_DIR, 'data/diary.json');
-export const PROMPT_VERSION = '2026-11-29';
+export const PROMPT_VERSION = '2026-11-30';
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT_DIR, file), 'utf8'));
 
 function assertDate(date) {

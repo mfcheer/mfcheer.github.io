@@ -168,8 +168,8 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   const entries = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/diary.json'), 'utf8'));
   for (const entry of entries) {
     validateEntry(entry);
-    assert.ok([PROMPT_VERSION, '2026-11-17'].includes(entry.promptVersion));
-    if (entry.promptVersion === PROMPT_VERSION) {
+    assert.ok([PROMPT_VERSION, '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
+    if (entry.promptVersion !== '2026-11-17') {
       assert.equal(Object.hasOwn(entry.stats, 'commits'), false);
     }
     assert.ok(!entry.punchline.trim().endsWith('。'), `${entry.date} punchline 末尾不得以句号结束`);
