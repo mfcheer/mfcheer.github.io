@@ -4563,6 +4563,7 @@ section[id] {
 .content-delete:disabled { cursor: wait; opacity: .5; }
 .content-delete[hidden] { display: none; }
 
+.moment-edit,
 .moment-delete {
     margin-left: 6px;
     flex-shrink: 0;
@@ -4570,6 +4571,17 @@ section[id] {
     border-radius: 4px;
     color: var(--muted);
     opacity: 0.65;
+}
+.moment-edit {
+    margin-left: 0;
+}
+.moment-edit:hover,
+.moment-edit:focus-visible {
+    color: var(--text);
+    opacity: 1;
+}
+.moment-edit + .moment-delete {
+    margin-left: 0;
 }
 .moment-delete:hover {
     color: #cf222e;

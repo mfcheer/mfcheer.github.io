@@ -1747,6 +1747,7 @@ const MOMENTS_API_URL =
 const MOMENTS_CACHE_KEY = 'momentsData_v2';
 const MOMENTS_TIME_KEY = 'momentsTime_v2';
 const MOMENTS_TTL = 60 * 1000; // 本地缓存 1 分钟，配合 Service Worker Stale-While-Revalidate 实现 0ms 秒开
+const MOMENT_TEXT_EDITS_KEY = 'mfcheer_moment_text_edits';
 
 /**
  * 解析说说内容：
@@ -1754,21 +1755,25 @@ const MOMENTS_TTL = 60 * 1000; // 本地缓存 1 分钟，配合 Service Worker 
  * 2. 提取并分离图片（支持 HTML <img> 标签、Markdown ![](url) 语法、独立附件链接）
  * 3. 返回纯文本内容 text 与图片附件数组 images [{ src, alt }]
  */
-function parseMomentContent(raw, fallbackTitle = '') {
+function parseMomentContent(raw, fallbackTitle = '', preserved = []) {
     if (!raw) return { text: '', images: [], location: '' };
     let clean = raw.replace(/^#{1,4}\s*想说的话\s*[\r\n]*/gm, '').trim();
+    const keep = fragment => {
+        preserved.push(fragment);
+        return '';
+    };
 
     // 提取并剥离定位信息（支持 HTML 注释 <!-- location: ... --> 与模板标题 ### 所在地点）
     let location = '';
     const locCommentMatch = clean.match(/<!--\s*location:\s*(.+?)\s*-->/i);
     if (locCommentMatch) {
         location = locCommentMatch[1].trim();
-        clean = clean.replace(/<!--\s*location:\s*(.+?)\s*-->/gi, '');
+        clean = clean.replace(/<!--\s*location:\s*(.+?)\s*-->/gi, keep);
     } else {
         const locHeaderMatch = clean.match(/^#{1,4}\s*所在地点[^\r\n]*[\r\n]+([^\r\n#]+)/m);
         if (locHeaderMatch) {
             location = locHeaderMatch[1].trim();
-            clean = clean.replace(/^#{1,4}\s*所在地点[^\r\n]*[\r\n]+([^\r\n#]+)[\r\n]*/m, '');
+            clean = clean.replace(/^#{1,4}\s*所在地点[^\r\n]*[\r\n]+([^\r\n#]+)[\r\n]*/m, keep);
         }
     }
 
@@ -1787,26 +1792,23 @@ function parseMomentContent(raw, fallbackTitle = '') {
     };
 
     // 1. 匹配 HTML img 标签（兼容远程 URL 与仓库相对路径）
-    clean = clean.replace(/<img\b([^>]*?)\/?>/gi, (_, attrs) => {
+    clean = clean.replace(/<img\b([^>]*?)\/?>/gi, (fragment, attrs) => {
         const srcMatch = attrs.match(/src=["']([^"'\s]+)["']/i);
         const altMatch = attrs.match(/alt=["']([^"']*)["']/i);
-        if (srcMatch) {
-            addImage(srcMatch[1], altMatch ? altMatch[1] : '');
-            return '';
-        }
-        return '';
+        if (srcMatch) addImage(srcMatch[1], altMatch ? altMatch[1] : '');
+        return keep(fragment);
     });
 
     // 2. 匹配 Markdown 图片语法: ![alt](url)
-    clean = clean.replace(/!\[([^\]]*)\]\(((?:https?:\/\/|assets\/)[^\s\)]+)\)/gi, (_, alt, src) => {
+    clean = clean.replace(/!\[([^\]]*)\]\(((?:https?:\/\/|assets\/)[^\s\)]+)\)/gi, (fragment, alt, src) => {
         addImage(src, alt);
-        return '';
+        return keep(fragment);
     });
 
     // 3. 匹配单独成行的 GitHub 附件链接
-    clean = clean.replace(/^(https?:\/\/(?:github\.com\/user-attachments\/assets\/|user-images\.githubusercontent\.com\/)[^\s]+)$/gmi, (_, src) => {
+    clean = clean.replace(/^(https?:\/\/(?:github\.com\/user-attachments\/assets\/|user-images\.githubusercontent\.com\/)[^\s]+)$/gmi, (fragment, src) => {
         addImage(src, '');
-        return '';
+        return keep(fragment);
     });
 
     // 4. 清理多余空行与首尾空白
@@ -2372,13 +2374,27 @@ function renderMomentsState(state = 'ok') {
         meta.append(date);
         head.append(meta);
         if (isSiteOwner() && Number.isInteger(m.issueNumber)) {
+            const edit = document.createElement('button');
+            edit.type = 'button';
+            edit.className = 'content-delete moment-edit';
+            edit.textContent = '编辑';
+            edit.setAttribute('aria-label', `编辑 ${m.date} 的说说`);
+            edit.onclick = () => openMomentTextEditor(m.issueNumber, edit, updated => {
+                if (!item.isConnected) {
+                    renderMomentsState();
+                    return;
+                }
+                const replacement = buildMomentItem(updated, itemIndex);
+                item.replaceWith(replacement);
+                return replacement.querySelector('.moment-edit');
+            });
             const remove = document.createElement('button');
             remove.type = 'button';
             remove.className = 'content-delete moment-delete';
             remove.textContent = '删除';
             remove.setAttribute('aria-label', `删除 ${m.date} 的说说`);
             remove.onclick = () => deleteSiteContent({ kind: 'moment', issueNumber: m.issueNumber }, remove);
-            head.append(remove);
+            head.append(edit, remove);
         }
 
         item.append(head);
@@ -2569,8 +2585,35 @@ function writeMomentsCache(list) {
     }
 }
 
+// 发布静态快照期间，已保存的文字继续在当前浏览器展示。
+let momentTextEdits = readMomentTextEdits();
+
+function readMomentTextEdits() {
+    try { return JSON.parse(localStorage.getItem(MOMENT_TEXT_EDITS_KEY) || '{}') || {}; }
+    catch { return {}; }
+}
+
+function applyMomentTextEdits(list) {
+    const edits = { ...momentTextEdits, ...readMomentTextEdits() };
+    return list.map(item => {
+        const edit = edits[item.issueNumber];
+        if (!edit || Date.now() >= edit.expiresAt || item.issueUpdatedAt > edit.issueUpdatedAt) return item;
+        return { ...item, text: edit.text, issueUpdatedAt: edit.issueUpdatedAt };
+    });
+}
+
+function rememberMomentTextEdit(issueNumber, text, issueUpdatedAt) {
+    momentTextEdits = { ...momentTextEdits, ...readMomentTextEdits() };
+    for (const number of Object.keys(momentTextEdits)) {
+        if (Date.now() >= momentTextEdits[number].expiresAt) delete momentTextEdits[number];
+    }
+    momentTextEdits[issueNumber] = { text, issueUpdatedAt, expiresAt: Date.now() + 15 * 60 * 1000 };
+    try { localStorage.setItem(MOMENT_TEXT_EDITS_KEY, JSON.stringify(momentTextEdits)); } catch {}
+}
+
 async function loadMoments() {
-    const cached = readMomentsCache();
+    const snapshot = readMomentsCache();
+    const cached = snapshot && applyMomentTextEdits(snapshot);
     const lastTime = Number(localStorage.getItem(MOMENTS_TIME_KEY) || 0);
     const isFresh = cached && Date.now() - lastTime < MOMENTS_TTL;
 
@@ -2590,7 +2633,7 @@ async function loadMoments() {
         if (res.ok) {
             const list = await res.json();
             if (Array.isArray(list)) {
-                momentsAll = list.map(normalizeMomentItem).filter(Boolean);
+                momentsAll = applyMomentTextEdits(list.map(normalizeMomentItem).filter(Boolean));
                 renderMomentsState();
                 writeMomentsCache(momentsAll);
                 return;
@@ -2638,9 +2681,9 @@ async function loadMoments() {
                         };
                     })
                     .filter((m) => m.text || (m.images && m.images.length));
-                momentsAll = list;
+                momentsAll = applyMomentTextEdits(list);
                 renderMomentsState();
-                writeMomentsCache(list);
+                writeMomentsCache(momentsAll);
                 return;
             }
         } catch (e) {
@@ -2876,6 +2919,175 @@ function initFooterAuthGesture() {
             openSiteAuthModal();
         }
     });
+}
+
+async function requestMomentEdit(url, token, body) {
+    const options = {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(15000),
+        headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+        }
+    };
+    if (body !== undefined) {
+        options.method = 'PATCH';
+        options.body = JSON.stringify({ body });
+    }
+    const res = await fetch(url, options);
+    if (res.status === 401) {
+        if (getMomentAuth()?.token === token) clearMomentAuth();
+        throw new Error('登录已过期。请在另一个标签页重新登录，再回到这里重试。');
+    }
+    if (res.status === 404 || res.status === 410) throw new Error('这条说说已不可用');
+    if (res.status === 403) throw new Error('没有编辑权限或请求受限，请稍后重试');
+    if (!res.ok) throw new Error(`说说请求失败（${res.status}），请重试`);
+    return res.json();
+}
+
+function validateMomentEditIssue(issue, number) {
+    if (issue.number !== number || issue.state !== 'open' || issue.pull_request ||
+        issue.user?.login?.toLowerCase() !== 'mfcheer' || !issue.labels?.some(label => label.name === 'moment')) {
+        throw new Error('这条说说已不可编辑，请刷新页面');
+    }
+    return issue;
+}
+
+function readEditableMoment(issue, preserved) {
+    const title = issue.title?.trim() || '';
+    const fallback = /^✨\s*说说(?:\s*·.*)?$/.test(title) ? '' : title;
+    return parseMomentContent(issue.body?.trim() || fallback, issue.title, preserved);
+}
+
+function buildMomentEditBody(input, issue) {
+    const preserved = [];
+    const original = readEditableMoment(issue, preserved);
+    const additions = [];
+    const { text } = parseMomentContent(input, '', additions);
+    if (additions.length) throw new Error('这里只能编辑文字，配图和地点会随原说说保留');
+    if (!text && !original.images.length) throw new Error('请输入说说正文');
+    const body = [input.trim(), ...preserved].filter(Boolean).join('\n\n');
+    const edited = parseMomentContent(body, issue.title);
+    if (edited.text !== text || edited.location !== original.location ||
+        JSON.stringify(edited.images) !== JSON.stringify(original.images)) {
+        throw new Error('这段文字会影响原有配图或地点，请调整后重试');
+    }
+    return body;
+}
+
+function openMomentTextEditor(number, trigger, replaceCard) {
+    if (!isSiteOwner() || siteDeleteBusy || number < 1 || document.getElementById('momentTextEditor')) return;
+    const issueUrl = `https://api.github.com/repos/mfcheer/mfcheer.github.io/issues/${number}`;
+    const dialog = document.createElement('dialog');
+    dialog.id = 'momentTextEditor';
+    dialog.className = 'moment-modal-card site-auth-dialog';
+    dialog.setAttribute('aria-labelledby', 'momentTextEditorTitle');
+    dialog.innerHTML = `
+        <div class="moment-modal-header">
+            <h3 class="moment-modal-title" id="momentTextEditorTitle">编辑说说</h3>
+        </div>
+        <form class="moment-modal-body">
+            <textarea class="moment-textarea" rows="6" aria-label="说说正文"></textarea>
+            <p class="moment-modal-status" role="status"></p>
+            <div class="moment-modal-btns">
+                <button type="button" class="moment-btn moment-btn-cancel">取消</button>
+                <button type="submit" class="moment-btn moment-btn-primary">保存</button>
+            </div>
+        </form>`;
+    const form = dialog.querySelector('form');
+    const input = dialog.querySelector('textarea');
+    const status = dialog.querySelector('[role="status"]');
+    const cancel = dialog.querySelector('[type="button"]');
+    const submit = dialog.querySelector('[type="submit"]');
+    const editor = { open: true, busy: false, textSaved: true };
+    let original;
+    let originalText = '';
+    let verifiedToken;
+    let focusTarget = trigger;
+
+    const setStatus = (message, type) => {
+        status.textContent = message;
+        status.className = `moment-modal-status${type ? ` is-${type}` : ''}`;
+        status.hidden = !message;
+    };
+    const getToken = async () => {
+        const token = getMomentAuth()?.token;
+        if (!isSiteOwner() || !token) throw new Error('请在另一个标签页登录博主账号后重试');
+        if (verifiedToken !== token) {
+            const user = await requestMomentEdit('https://api.github.com/user', token);
+            if (user.login?.toLowerCase() !== 'mfcheer') throw new Error('只有博主本人可以编辑');
+            verifiedToken = token;
+        }
+        return token;
+    };
+    const readIssue = async token => validateMomentEditIssue(await requestMomentEdit(issueUrl, token), number);
+    const load = async () => {
+        setEditorBusy(editor, dialog, true);
+        setStatus('正在加载正文…', 'loading');
+        try {
+            original = await readIssue(await getToken());
+            originalText = readEditableMoment(original).text;
+            input.value = originalText;
+            submit.textContent = '保存';
+            setStatus('');
+        } catch (error) {
+            setStatus(error.message || '加载失败，请重试', 'error');
+            submit.textContent = '重新加载';
+        } finally {
+            setEditorBusy(editor, dialog, false);
+            input.disabled = !original;
+            (original ? input : submit).focus();
+        }
+    };
+    input.addEventListener('input', () => {
+        editor.textSaved = input.value === originalText;
+    });
+    cancel.onclick = () => dialog.close();
+    dialog.addEventListener('cancel', event => {
+        if (editor.busy) event.preventDefault();
+    });
+    dialog.addEventListener('close', () => {
+        siteEditors.delete(editor);
+        dialog.remove();
+        if (focusTarget.isConnected) focusTarget.focus({ preventScroll: true });
+        applySiteUpdate();
+    }, { once: true });
+    form.onsubmit = async event => {
+        event.preventDefault();
+        if (editor.busy) return;
+        if (!original) { await load(); return; }
+        if (input.value.trim() === originalText) { dialog.close(); return; }
+        setEditorBusy(editor, dialog, true);
+        setStatus('正在保存…', 'loading');
+        try {
+            const body = buildMomentEditBody(input.value, original);
+            const token = await getToken();
+            const latest = await readIssue(token);
+            // 请求超时后也可能已写入。重试时读取已保存的结果即可。
+            if (latest.body !== body &&
+                (latest.body !== original.body || latest.title !== original.title || latest.updated_at !== original.updated_at)) {
+                throw new Error('这条说说已有新版。当前输入已保留，请复制需要的文字，关闭后重新打开编辑查看新版。');
+            }
+            const saved = latest.body === body ? latest : await requestMomentEdit(issueUrl, token, body);
+            rememberMomentTextEdit(number, readEditableMoment(saved).text, saved.updated_at);
+            momentsAll = applyMomentTextEdits(momentsAll);
+            writeMomentsCache(momentsAll);
+            const updated = momentsAll.find(item => item.issueNumber === number);
+            if (updated) focusTarget = replaceCard(updated) || trigger;
+            dialog.close();
+            showMomentToast('正文已保存，其他访客将在网站同步后看到更新');
+        } catch (error) {
+            setStatus(error.message || '保存失败，请重试', 'error');
+        } finally {
+            setEditorBusy(editor, dialog, false);
+            if (dialog.open) input.focus();
+        }
+    };
+    document.body.append(dialog);
+    dialog.showModal();
+    siteEditors.add(editor);
+    load();
 }
 
 function createMomentModal() {
