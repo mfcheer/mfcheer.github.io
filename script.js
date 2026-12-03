@@ -6207,9 +6207,24 @@ function initHomeLauncher() {
 
     const content = overlay.querySelector(".home-launcher-content");
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    const colors = dark
-        ? { stars: ["198, 182, 156", "221, 215, 204", "241, 215, 165"], head: "255, 243, 220", trail: "215, 174, 120", glint: "255, 252, 244" }
-        : { stars: ["112, 135, 161", "145, 140, 170", "194, 150, 121"], head: "83, 101, 131", trail: "155, 159, 200", glint: "255, 255, 255" };
+    const palette = dark
+        ? [
+            "250, 232, 195", // 香槟暖金
+            "248, 214, 222", // 玫瑰淡粉
+            "222, 207, 228", // 低饱和淡紫
+            "247, 218, 193", // 柔和杏色
+            "221, 229, 222", // 银灰淡绿
+            "246, 245, 242"  // 暖白星芒
+        ]
+        : [
+            "192, 114, 6",   // 鎏金琥珀
+            "214, 82, 18",   // 炽阳丹橙
+            "202, 34, 96",   // 绯红宝石
+            "112, 46, 212",  // 皇家紫晶
+            "12, 108, 212",  // 蔚蓝星芒
+            "6, 138, 108"    // 翡翠翠青
+        ];
+    const glint = dark ? "255, 252, 244" : "255, 255, 255";
     const driftX = 0.92;
     const driftY = 0.39;
     const playMs = 2700;
@@ -6254,7 +6269,9 @@ function initHomeLauncher() {
                 dy,
                 speed,
                 tail: (125 + Math.random() * 62) * tailScale,
-                size: 0.9 + Math.random() * 0.6
+                size: 0.9 + Math.random() * 0.6,
+                rgb: palette[index % palette.length],
+                tailRgb: dark ? palette[index % palette.length] : palette[(index + 1) % palette.length]
             };
         });
     }
@@ -6271,20 +6288,18 @@ function initHomeLauncher() {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const mobile = width < 600;
-        const density = mobile ? 4200 : 5300;
-        const minimum = mobile ? 72 : 110;
-        const maximum = mobile ? 112 : 224;
-        const count = Math.round(Math.min(maximum, Math.max(minimum, width * height / density)));
+        const area = width * height / (mobile ? 3000 : 2800);
+        const count = Math.round(Math.min(mobile ? 240 : 420, Math.max(mobile ? 180 : 280, area)) * 0.8);
         particles = Array.from({ length: count }, (_, index) => {
             const depth = Math.random() < 0.3 ? 0 : Math.random() < 0.72 ? 1 : 2;
             return {
                 depth,
                 x: Math.random() * (width + 12),
                 y: Math.random() * (height + 12),
-                size: 0.45 + depth * 0.26 + Math.random() * 0.24,
-                alpha: 0.22 + depth * 0.09 + Math.random() * 0.10,
-                rgb: colors.stars[index % colors.stars.length],
-                velocity: 0.01 + depth * 0.008 + Math.random() * 0.01
+                size: [0.6, 1.15, 1.84][depth] + Math.random() * [0.4, 0.575, 0.805][depth],
+                alpha: 0.29 + depth * 0.16 + Math.random() * 0.16,
+                rgb: palette[index % palette.length],
+                velocity: 0.025 + depth * 0.026 + Math.random() * 0.024
             };
         });
         meteors = createMeteors();
@@ -6320,10 +6335,10 @@ function initHomeLauncher() {
             const shoulderX = frontX - meteor.dx * Math.min(tail * 0.18, 6);
             const shoulderY = frontY - meteor.dy * Math.min(tail * 0.18, 6);
             const gradient = ctx.createLinearGradient(endX, endY, frontX, frontY);
-            gradient.addColorStop(0, `rgba(${colors.trail}, 0)`);
-            gradient.addColorStop(0.66, `rgba(${colors.trail}, ${alpha * 0.42})`);
-            gradient.addColorStop(0.93, `rgba(${colors.head}, ${alpha * 0.82})`);
-            gradient.addColorStop(1, `rgba(${colors.head}, ${headAlpha * 0.82})`);
+            gradient.addColorStop(0, `rgba(${meteor.tailRgb}, 0)`);
+            gradient.addColorStop(0.66, `rgba(${meteor.tailRgb}, ${alpha * 0.42})`);
+            gradient.addColorStop(0.93, `rgba(${meteor.rgb}, ${alpha * 0.82})`);
+            gradient.addColorStop(1, `rgba(${meteor.rgb}, ${headAlpha * 0.82})`);
 
             ctx.beginPath();
             ctx.moveTo(endX, endY);
@@ -6334,12 +6349,12 @@ function initHomeLauncher() {
 
             ctx.beginPath();
             ctx.ellipse(x, y, meteor.size * 1.75, meteor.size * 0.78, Math.atan2(meteor.dy, meteor.dx), 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${colors.head}, ${headAlpha})`;
+            ctx.fillStyle = `rgba(${meteor.rgb}, ${headAlpha})`;
             ctx.fill();
 
             ctx.beginPath();
             ctx.arc(x + meteor.dx * 0.45, y + meteor.dy * 0.45, meteor.size * 0.42, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${colors.glint}, ${headAlpha * 0.9})`;
+            ctx.fillStyle = `rgba(${glint}, ${headAlpha * 0.9})`;
             ctx.fill();
         }
     }
@@ -6353,7 +6368,9 @@ function initHomeLauncher() {
             const travel = elapsed * particle.velocity;
             const x = (particle.x + travel * driftX) % (width + 12) - 6;
             const y = (particle.y + travel * driftY) % (height + 12) - 6;
-            const alpha = particle.alpha * fade;
+            const alpha = dark
+                ? particle.alpha * fade * 0.86
+                : Math.min(0.75, (particle.alpha + 0.08) * fade * 0.92);
             ctx.beginPath();
             ctx.arc(x, y, particle.size, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(${particle.rgb}, ${alpha})`;
