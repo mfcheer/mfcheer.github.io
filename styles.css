@@ -5837,6 +5837,7 @@ html[data-theme="dark"] .diary-punchline-wrap {
     line-height: 1.85;
     color: var(--text-primary);
     text-align: justify;
+    white-space: pre-line;
     letter-spacing: 0.015em;
     background-image: linear-gradient(to bottom, transparent calc(1.85em - 1px), rgba(0, 0, 0, 0.032) calc(1.85em - 1px), rgba(0, 0, 0, 0.032) 1.85em);
     background-size: 100% 1.85em;
