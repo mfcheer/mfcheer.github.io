@@ -23,10 +23,6 @@ test('data/diary.json 存在且数据结构规范', () => {
     assert.ok(entry.stats && typeof entry.stats.moments === 'number', '统计必须包含说说计数');
     assert.ok(typeof entry.content === 'string', '正文必须为字符串');
     assert.ok(typeof entry.footnote === 'string', '注脚必须为字符串');
-
-    // 字数控制：严格处于 150 ~ 280 字区间，避免过长发散或过短空洞
-    const len = entry.content.trim().length;
-    assert.ok(len >= 150 && len <= 280, `字数必须处于 150~280 范围内，当前字数: ${len}`);
   }
 });
 
@@ -143,7 +139,7 @@ test('成稿覆盖保留其他日期，非法批次和损坏旧文件均不写�
     assert.deepEqual(updated.slice(1), originals.slice(1));
     const before = fs.readFileSync(targetPath, 'utf8');
     for (const invalid of [
-      [entries, { ...originals[1], content: '过短' }],
+      [entries, { ...originals[1], content: '  ' }],
       [entries, entries],
       [{ ...entries, date: futureDateStr }],
       [{ ...entries, sources: [] }],
@@ -168,7 +164,7 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   const entries = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/diary.json'), 'utf8'));
   for (const entry of entries) {
     validateEntry(entry);
-    assert.ok([PROMPT_VERSION, '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
+    assert.ok([PROMPT_VERSION, '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
     if (entry.promptVersion !== '2026-11-17') {
       assert.equal(Object.hasOwn(entry.stats, 'commits'), false);
     }
@@ -178,6 +174,10 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   // 校验带句号时会被严格拦截
   assert.throws(() => validateEntry({ ...entries[0], punchline: entries[0].punchline + '。' }), /句号/);
   assert.throws(() => validateEntry({ ...entries[0], content: entries[0].content + '。' }), /句号/);
+  const shortEntry = { ...entries[0], promptVersion: PROMPT_VERSION, content: '他晒的可乐是无糖的' };
+  assert.equal(validateEntry(shortEntry), shortEntry);
+  assert.throws(() => validateEntry({ ...shortEntry, content: '字'.repeat(251) }), /最多 250 字/);
+  assert.throws(() => validateEntry({ ...shortEntry, content: '一\n\n二\n\n三\n\n四' }), /最多 250 字、3 段/);
 
   const dates = entries.map((entry) => entry.date);
   assert.equal(new Set(dates).size, dates.length);

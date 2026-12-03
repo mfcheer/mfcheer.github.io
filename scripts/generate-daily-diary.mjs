@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIARY_PATH = path.join(ROOT_DIR, 'data/diary.json');
-export const PROMPT_VERSION = '2026-11-30';
+export const PROMPT_VERSION = '2026-12-03';
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT_DIR, file), 'utf8'));
 
 function assertDate(date) {
@@ -157,8 +157,8 @@ export function validateEntry(entry) {
   }
   const length = [...entry.content.replace(/\s/gu, '')].length;
   const paragraphs = entry.content.trim().split(/\n\s*\n/);
-  if (length < 180 || length > 250 || paragraphs.length < 2 || paragraphs.length > 3) {
-    throw new Error(`${entry.date} 正文须为 180～250 字、2～3 段（当前 ${length} 字、${paragraphs.length} 段）`);
+  if (length > 250 || paragraphs.length > 3) {
+    throw new Error(`${entry.date} 正文最多 250 字、3 段（当前 ${length} 字、${paragraphs.length} 段）`);
   }
   if ([...entry.punchline].length > 60 || !entry.mood?.label || [...entry.mood.label].length > 12 ||
       !entry.mood.emoji || entry.mood.score !== 50) throw new Error(`${entry.date} 标题或心绪格式不符`);
