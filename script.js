@@ -6228,18 +6228,32 @@ function initHomeLauncher() {
             [cells[index], cells[swap]] = [cells[swap], cells[index]];
         }
 
-        const tailScale = portrait ? 0.68 : 1;
+        const tailScale = portrait ? 0.8 : 1;
         return cells.map((cell, index) => {
             const angle = 0.32 + Math.random() * 0.16;
+            const dx = Math.cos(angle);
+            const dy = Math.sin(angle);
+            const duration = 550 + Math.random() * 160;
+            const speed = Math.min(
+                (portrait ? 0.31 : 0.42) + Math.random() * 0.10,
+                width * 0.74 / (dx * duration),
+                height * 0.74 / (dy * duration)
+            );
+            // Keep the longer flight visible even when a meteor is assigned to an edge cell.
+            const halfFlight = speed * duration / 2;
+            const marginX = dx * halfFlight;
+            const marginY = dy * halfFlight;
+            const x = (cell % columns + 0.3 + Math.random() * 0.4) * width / columns;
+            const y = (Math.floor(cell / columns) + 0.3 + Math.random() * 0.4) * height / rows;
             return {
-                x: (cell % columns + 0.3 + Math.random() * 0.4) * width / columns,
-                y: (Math.floor(cell / columns) + 0.3 + Math.random() * 0.4) * height / rows,
+                x: Math.max(marginX, Math.min(width - marginX, x)),
+                y: Math.max(marginY, Math.min(height - marginY, y)),
                 start: 100 + index * 1680 / (cells.length - 1) + Math.random() * 140,
-                duration: 550 + Math.random() * 160,
-                dx: Math.cos(angle),
-                dy: Math.sin(angle),
-                speed: (portrait ? 0.17 : 0.24) + Math.random() * 0.08,
-                tail: (74 + Math.random() * 50) * tailScale,
+                duration,
+                dx,
+                dy,
+                speed,
+                tail: (125 + Math.random() * 62) * tailScale,
                 size: 0.9 + Math.random() * 0.6
             };
         });
@@ -6257,7 +6271,10 @@ function initHomeLauncher() {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const mobile = width < 600;
-        const count = Math.round(Math.min(mobile ? 64 : 128, Math.max(32, width * height / 9200)));
+        const density = mobile ? 4200 : 5300;
+        const minimum = mobile ? 72 : 110;
+        const maximum = mobile ? 112 : 224;
+        const count = Math.round(Math.min(maximum, Math.max(minimum, width * height / density)));
         particles = Array.from({ length: count }, (_, index) => {
             const depth = Math.random() < 0.3 ? 0 : Math.random() < 0.72 ? 1 : 2;
             return {
@@ -6265,7 +6282,7 @@ function initHomeLauncher() {
                 x: Math.random() * (width + 12),
                 y: Math.random() * (height + 12),
                 size: 0.45 + depth * 0.26 + Math.random() * 0.24,
-                alpha: 0.20 + depth * 0.08 + Math.random() * 0.10,
+                alpha: 0.22 + depth * 0.09 + Math.random() * 0.10,
                 rgb: colors.stars[index % colors.stars.length],
                 velocity: 0.01 + depth * 0.008 + Math.random() * 0.01
             };
