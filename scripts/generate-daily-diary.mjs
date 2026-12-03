@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIARY_PATH = path.join(ROOT_DIR, 'data/diary.json');
-export const PROMPT_VERSION = '2026-12-04';
+export const PROMPT_VERSION = '2026-12-04.1';
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT_DIR, file), 'utf8'));
 
 function assertDate(date) {
@@ -160,8 +160,8 @@ export function validateEntry(entry) {
   }
   const length = [...entry.content.replace(/\s/gu, '')].length;
   const paragraphs = entry.content.trim().split(/\n\s*\n/);
-  if (length > 250 || paragraphs.length > 3) {
-    throw new Error(`${entry.date} 正文最多 250 字、3 段（当前 ${length} 字、${paragraphs.length} 段）`);
+  if (length > 320 || paragraphs.length > 3) {
+    throw new Error(`${entry.date} 正文最多 320 字、3 段（当前 ${length} 字、${paragraphs.length} 段）`);
   }
   if ([...entry.punchline].length > 60) throw new Error(`${entry.date} 总结短句(punchline)最多 60 字`);
   if (entry.mood !== undefined) {

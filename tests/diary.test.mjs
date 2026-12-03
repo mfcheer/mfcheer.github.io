@@ -174,11 +174,11 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   const entries = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/diary.json'), 'utf8'));
   for (const entry of entries) {
     validateEntry(entry);
-    assert.ok([PROMPT_VERSION, '2026-12-03.4', '2026-12-03.3', '2026-12-03.2', '2026-12-03.1', '2026-12-03', '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
+    assert.ok([PROMPT_VERSION, '2026-12-04', '2026-12-03.4', '2026-12-03.3', '2026-12-03.2', '2026-12-03.1', '2026-12-03', '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
     if (entry.promptVersion !== '2026-11-17') {
       assert.equal(Object.hasOwn(entry.stats, 'commits'), false);
     }
-    if (entry.promptVersion === PROMPT_VERSION) {
+    if ([PROMPT_VERSION, '2026-12-04', '2026-12-03.4'].includes(entry.promptVersion)) {
       assert.equal(Object.hasOwn(entry, 'mood'), false, `${entry.date} 新版成稿不应包含冗余 mood 占位字段`);
       assert.equal(Object.hasOwn(entry, 'note'), false, `${entry.date} 新版成稿不应包含冗余 note 占位字段`);
       assert.notEqual(entry.weather, '未核实', `${entry.date} 新版成稿不应写入「未核实」占位天气`);
@@ -201,8 +201,9 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
     sources: entries[0].sources
   };
   assert.equal(validateEntry(shortEntry), shortEntry);
-  assert.throws(() => validateEntry({ ...shortEntry, content: '字'.repeat(251) }), /最多 250 字/);
-  assert.throws(() => validateEntry({ ...shortEntry, content: '一\n\n二\n\n三\n\n四' }), /最多 250 字、3 段/);
+  assert.equal(validateEntry({ ...shortEntry, content: '字'.repeat(320) }).content.length, 320);
+  assert.throws(() => validateEntry({ ...shortEntry, content: '字'.repeat(321) }), /最多 320 字/);
+  assert.throws(() => validateEntry({ ...shortEntry, content: '一\n\n二\n\n三\n\n四' }), /最多 320 字、3 段/);
 
   const dates = entries.map((entry) => entry.date);
   assert.equal(new Set(dates).size, dates.length);
