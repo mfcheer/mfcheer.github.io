@@ -6207,23 +6207,9 @@ function initHomeLauncher() {
 
     const content = overlay.querySelector(".home-launcher-content");
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    const palette = dark
-        ? [
-            "250, 232, 195", // 香槟暖金
-            "248, 214, 222", // 玫瑰淡粉
-            "222, 207, 228", // 低饱和淡紫
-            "247, 218, 193", // 柔和杏色
-            "221, 229, 222", // 银灰淡绿
-            "246, 245, 242"  // 暖白星芒
-        ]
-        : [
-            "192, 114, 6",   // 鎏金琥珀
-            "214, 82, 18",   // 炽阳丹橙
-            "202, 34, 96",   // 绯红宝石
-            "112, 46, 212",  // 皇家紫晶
-            "12, 108, 212",  // 蔚蓝星芒
-            "6, 138, 108"    // 翡翠翠青
-        ];
+    const colors = dark
+        ? { stars: ["198, 182, 156", "221, 215, 204", "241, 215, 165"], head: "255, 243, 220", trail: "215, 174, 120", glint: "255, 252, 244" }
+        : { stars: ["112, 135, 161", "145, 140, 170", "194, 150, 121"], head: "83, 101, 131", trail: "155, 159, 200", glint: "255, 255, 255" };
     const driftX = 0.92;
     const driftY = 0.39;
     const playMs = 2700;
@@ -6254,9 +6240,7 @@ function initHomeLauncher() {
                 dy: Math.sin(angle),
                 speed: (portrait ? 0.17 : 0.24) + Math.random() * 0.08,
                 tail: (74 + Math.random() * 50) * tailScale,
-                size: 0.9 + Math.random() * 0.6,
-                rgb: palette[index % palette.length],
-                tailRgb: palette[(index + 1) % palette.length]
+                size: 0.9 + Math.random() * 0.6
             };
         });
     }
@@ -6273,18 +6257,17 @@ function initHomeLauncher() {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const mobile = width < 600;
-        const area = width * height / (mobile ? 3000 : 2800);
-        const count = Math.round(Math.min(mobile ? 240 : 420, Math.max(mobile ? 180 : 280, area)) * 0.8);
+        const count = Math.round(Math.min(mobile ? 64 : 128, Math.max(32, width * height / 9200)));
         particles = Array.from({ length: count }, (_, index) => {
             const depth = Math.random() < 0.3 ? 0 : Math.random() < 0.72 ? 1 : 2;
             return {
                 depth,
                 x: Math.random() * (width + 12),
                 y: Math.random() * (height + 12),
-                size: [0.6, 1.15, 1.84][depth] + Math.random() * [0.4, 0.575, 0.805][depth],
-                alpha: 0.29 + depth * 0.16 + Math.random() * 0.16,
-                rgb: palette[index % palette.length],
-                velocity: 0.025 + depth * 0.026 + Math.random() * 0.024
+                size: 0.45 + depth * 0.26 + Math.random() * 0.24,
+                alpha: 0.20 + depth * 0.08 + Math.random() * 0.10,
+                rgb: colors.stars[index % colors.stars.length],
+                velocity: 0.01 + depth * 0.008 + Math.random() * 0.01
             };
         });
         meteors = createMeteors();
@@ -6299,49 +6282,48 @@ function initHomeLauncher() {
             const travel = (age - meteor.duration / 2) * meteor.speed;
             const x = meteor.x + travel * meteor.dx;
             const y = meteor.y + travel * meteor.dy;
-            const tail = Math.min(meteor.tail, age * meteor.speed);
-            const endX = x - meteor.dx * tail;
-            const endY = y - meteor.dy * tail;
+            // The head flies on while the last stretch of trail fades in place.
+            const trailAge = Math.min(age, meteor.duration * 0.76);
+            const trailOffset = (age - trailAge) * meteor.speed;
+            const frontX = x - meteor.dx * trailOffset;
+            const frontY = y - meteor.dy * trailOffset;
+            const tail = Math.min(meteor.tail, trailAge * meteor.speed);
+            const endX = frontX - meteor.dx * tail;
+            const endY = frontY - meteor.dy * tail;
             const titleDistance = Math.hypot(
-                ((x + endX) / 2 - width / 2) / (contentWidth / 2 + tail / 2),
-                ((y + endY) / 2 - height / 2) / (contentHeight / 2 + 20)
+                ((frontX + endX) / 2 - width / 2) / (contentWidth / 2 + tail / 2),
+                ((frontY + endY) / 2 - height / 2) / (contentHeight / 2 + 20)
             );
             const centerFade = 0.35 + 0.65 * Math.min(1, Math.max(0, titleDistance - 0.4));
-            const alpha = Math.sin(progress * Math.PI) * centerFade * (dark ? 0.92 : 0.9);
-            if (dark) {
-                const gradient = ctx.createLinearGradient(endX, endY, x, y);
-                gradient.addColorStop(0, `rgba(${meteor.rgb}, 0)`);
-                gradient.addColorStop(0.55, `rgba(${meteor.rgb}, ${alpha * 0.23})`);
-                gradient.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.9})`);
-                ctx.beginPath();
-                ctx.moveTo(endX, endY);
-                ctx.lineTo(x, y);
-                ctx.strokeStyle = gradient;
-                ctx.lineWidth = meteor.size * 1.35;
-                ctx.stroke();
+            const alpha = Math.sin(progress * Math.PI) * centerFade;
+            const headAlpha = alpha * (1 - Math.min(1, Math.max(0, (progress - 0.70) / 0.22)));
+            const halfWidth = meteor.size * 1.25;
+            const normalX = -meteor.dy * halfWidth;
+            const normalY = meteor.dx * halfWidth;
+            const shoulderX = frontX - meteor.dx * Math.min(tail * 0.18, 6);
+            const shoulderY = frontY - meteor.dy * Math.min(tail * 0.18, 6);
+            const gradient = ctx.createLinearGradient(endX, endY, frontX, frontY);
+            gradient.addColorStop(0, `rgba(${colors.trail}, 0)`);
+            gradient.addColorStop(0.66, `rgba(${colors.trail}, ${alpha * 0.42})`);
+            gradient.addColorStop(0.93, `rgba(${colors.head}, ${alpha * 0.82})`);
+            gradient.addColorStop(1, `rgba(${colors.head}, ${headAlpha * 0.82})`);
 
-                ctx.beginPath();
-                ctx.arc(x, y, meteor.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${meteor.rgb}, ${alpha})`;
-                ctx.fill();
-            } else {
-                const gradient = ctx.createLinearGradient(endX, endY, x, y);
-                gradient.addColorStop(0, `rgba(${meteor.tailRgb}, 0)`);
-                gradient.addColorStop(0.45, `rgba(${meteor.tailRgb}, ${alpha * 0.38})`);
-                gradient.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.95})`);
-                ctx.beginPath();
-                ctx.moveTo(endX, endY);
-                ctx.lineTo(x, y);
-                ctx.lineCap = "round";
-                ctx.strokeStyle = gradient;
-                ctx.lineWidth = meteor.size * 1.45;
-                ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(endX, endY);
+            ctx.quadraticCurveTo(shoulderX + normalX, shoulderY + normalY, frontX, frontY);
+            ctx.quadraticCurveTo(shoulderX - normalX, shoulderY - normalY, endX, endY);
+            ctx.fillStyle = gradient;
+            ctx.fill();
 
-                ctx.beginPath();
-                ctx.arc(x, y, meteor.size * 1.08, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${meteor.rgb}, ${alpha})`;
-                ctx.fill();
-            }
+            ctx.beginPath();
+            ctx.ellipse(x, y, meteor.size * 1.75, meteor.size * 0.78, Math.atan2(meteor.dy, meteor.dx), 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${colors.head}, ${headAlpha})`;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(x + meteor.dx * 0.45, y + meteor.dy * 0.45, meteor.size * 0.42, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${colors.glint}, ${headAlpha * 0.9})`;
+            ctx.fill();
         }
     }
 
@@ -6354,9 +6336,7 @@ function initHomeLauncher() {
             const travel = elapsed * particle.velocity;
             const x = (particle.x + travel * driftX) % (width + 12) - 6;
             const y = (particle.y + travel * driftY) % (height + 12) - 6;
-            const alpha = dark
-                ? particle.alpha * fade * 0.86
-                : Math.min(0.75, (particle.alpha + 0.08) * fade * 0.92);
+            const alpha = particle.alpha * fade;
             ctx.beginPath();
             ctx.arc(x, y, particle.size, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(${particle.rgb}, ${alpha})`;
