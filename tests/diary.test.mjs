@@ -19,7 +19,9 @@ test('data/diary.json 存在且数据结构规范', () => {
   for (const entry of content) {
     assert.ok(entry.date && /^\d{4}-\d{2}-\d{2}$/.test(entry.date), `日期格式必须符合 YYYY-MM-DD: ${entry.date}`);
     assert.ok(entry.dayOfWeek, '必须包含星期属性');
-    assert.ok(entry.mood && entry.mood.label && entry.mood.emoji && typeof entry.mood.score === 'number', '情绪结构必须完整');
+    if (entry.mood !== undefined) {
+      assert.ok(entry.mood.label && entry.mood.emoji && (entry.mood.score === undefined || typeof entry.mood.score === 'number'), '存在心绪字段时结构必须完整');
+    }
     assert.ok(entry.stats && typeof entry.stats.moments === 'number', '统计必须包含说说计数');
     assert.ok(typeof entry.content === 'string', '正文必须为字符串');
     assert.ok(typeof entry.footnote === 'string', '注脚必须为字符串');
@@ -172,9 +174,14 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   const entries = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/diary.json'), 'utf8'));
   for (const entry of entries) {
     validateEntry(entry);
-    assert.ok([PROMPT_VERSION, '2026-12-03.2', '2026-12-03.1', '2026-12-03', '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
+    assert.ok([PROMPT_VERSION, '2026-12-03.3', '2026-12-03.2', '2026-12-03.1', '2026-12-03', '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
     if (entry.promptVersion !== '2026-11-17') {
       assert.equal(Object.hasOwn(entry.stats, 'commits'), false);
+    }
+    if (entry.promptVersion === PROMPT_VERSION) {
+      assert.equal(Object.hasOwn(entry, 'mood'), false, `${entry.date} 新版成稿不应包含冗余 mood 占位字段`);
+      assert.equal(Object.hasOwn(entry, 'note'), false, `${entry.date} 新版成稿不应包含冗余 note 占位字段`);
+      assert.notEqual(entry.weather, '未核实', `${entry.date} 新版成稿不应写入「未核实」占位天气`);
     }
     assert.ok(!entry.punchline.trim().endsWith('。'), `${entry.date} punchline 末尾不得以句号结束`);
     assert.ok(!entry.content.trim().endsWith('。'), `${entry.date} content 末尾不得以句号结束`);
@@ -182,7 +189,17 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   // 校验带句号时会被严格拦截
   assert.throws(() => validateEntry({ ...entries[0], punchline: entries[0].punchline + '。' }), /句号/);
   assert.throws(() => validateEntry({ ...entries[0], content: entries[0].content + '。' }), /句号/);
-  const shortEntry = { ...entries[0], promptVersion: PROMPT_VERSION, content: '他晒的可乐是无糖的' };
+  const shortEntry = {
+    date: entries[0].date,
+    dayOfWeek: entries[0].dayOfWeek,
+    stats: { moments: 1, photos: 0, media: 0 },
+    punchline: '只保留必要字段的精简短记',
+    content: '他晒的可乐是无糖的',
+    footnote: '无糖可乐',
+    generatedAt: entries[0].generatedAt,
+    promptVersion: PROMPT_VERSION,
+    sources: entries[0].sources
+  };
   assert.equal(validateEntry(shortEntry), shortEntry);
   assert.throws(() => validateEntry({ ...shortEntry, content: '字'.repeat(251) }), /最多 250 字/);
   assert.throws(() => validateEntry({ ...shortEntry, content: '一\n\n二\n\n三\n\n四' }), /最多 250 字、3 段/);

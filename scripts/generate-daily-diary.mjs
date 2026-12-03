@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIARY_PATH = path.join(ROOT_DIR, 'data/diary.json');
-export const PROMPT_VERSION = '2026-12-03.3';
+export const PROMPT_VERSION = '2026-12-03.4';
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT_DIR, file), 'utf8'));
 
 function assertDate(date) {
@@ -146,9 +146,14 @@ export function collect(dateStr, options = {}) {
 export function validateEntry(entry) {
   if (!entry || typeof entry !== 'object') throw new Error('日记必须为对象');
   assertDate(entry.date);
-  const required = ['dayOfWeek', 'weather', 'punchline', 'content', 'note', 'footnote'];
+  const required = ['dayOfWeek', 'punchline', 'content', 'footnote'];
   for (const key of required) {
     if (typeof entry[key] !== 'string' || !entry[key].trim()) throw new Error(`${entry.date} 缺少 ${key}`);
+  }
+  for (const key of ['weather', 'note']) {
+    if (entry[key] !== undefined && (typeof entry[key] !== 'string' || !entry[key].trim())) {
+      throw new Error(`${entry.date} 可选字段 ${key} 格式错误`);
+    }
   }
   if (entry.punchline.trim().endsWith('。') || entry.content.trim().endsWith('。')) {
     throw new Error(`${entry.date} 总结短句(punchline)与正文末尾不得以句号结束`);
@@ -158,13 +163,22 @@ export function validateEntry(entry) {
   if (length > 250 || paragraphs.length > 3) {
     throw new Error(`${entry.date} 正文最多 250 字、3 段（当前 ${length} 字、${paragraphs.length} 段）`);
   }
-  if ([...entry.punchline].length > 60 || !entry.mood?.label || [...entry.mood.label].length > 12 ||
-      !entry.mood.emoji || entry.mood.score !== 50) throw new Error(`${entry.date} 标题或心绪格式不符`);
+  if ([...entry.punchline].length > 60) throw new Error(`${entry.date} 总结短句(punchline)最多 60 字`);
+  if (entry.mood !== undefined) {
+    if (!entry.mood?.label || [...entry.mood.label].length > 12 || !entry.mood.emoji ||
+        (entry.mood.score !== undefined && entry.mood.score !== 50)) {
+      throw new Error(`${entry.date} 心绪格式不符`);
+    }
+  }
   for (const key of ['moments', 'photos', 'media']) {
     if (!Number.isInteger(entry.stats?.[key]) || entry.stats[key] < 0) throw new Error(`${entry.date} 统计格式错误`);
   }
-  if (typeof entry.stats.focus !== 'string' || !Number.isFinite(Date.parse(entry.generatedAt)) ||
-      !entry.promptVersion) throw new Error(`${entry.date} 缺少生成时间或规则版本`);
+  if (entry.stats.focus !== undefined && typeof entry.stats.focus !== 'string') {
+    throw new Error(`${entry.date} focus 格式错误`);
+  }
+  if (!Number.isFinite(Date.parse(entry.generatedAt)) || !entry.promptVersion) {
+    throw new Error(`${entry.date} 缺少生成时间或规则版本`);
+  }
   if (!Array.isArray(entry.sources) || !entry.sources.some((s) => s.status === 'read')) {
     throw new Error(`${entry.date} 须有实际读取的来源`);
   }
