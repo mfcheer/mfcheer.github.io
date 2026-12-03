@@ -6224,7 +6224,6 @@ function initHomeLauncher() {
             "12, 108, 212",  // 蔚蓝星芒
             "6, 138, 108"    // 翡翠翠青
         ];
-    const glint = dark ? "255, 252, 244" : "255, 255, 255";
     const driftX = 0.92;
     const driftY = 0.39;
     const playMs = 2700;
@@ -6243,35 +6242,21 @@ function initHomeLauncher() {
             [cells[index], cells[swap]] = [cells[swap], cells[index]];
         }
 
-        const tailScale = portrait ? 0.8 : 1;
+        const tailScale = portrait ? 0.68 : 1;
         return cells.map((cell, index) => {
             const angle = 0.32 + Math.random() * 0.16;
-            const dx = Math.cos(angle);
-            const dy = Math.sin(angle);
-            const duration = 550 + Math.random() * 160;
-            const speed = Math.min(
-                (portrait ? 0.31 : 0.42) + Math.random() * 0.10,
-                width * 0.74 / (dx * duration),
-                height * 0.74 / (dy * duration)
-            );
-            // Keep the longer flight visible even when a meteor is assigned to an edge cell.
-            const halfFlight = speed * duration / 2;
-            const marginX = dx * halfFlight;
-            const marginY = dy * halfFlight;
-            const x = (cell % columns + 0.3 + Math.random() * 0.4) * width / columns;
-            const y = (Math.floor(cell / columns) + 0.3 + Math.random() * 0.4) * height / rows;
             return {
-                x: Math.max(marginX, Math.min(width - marginX, x)),
-                y: Math.max(marginY, Math.min(height - marginY, y)),
+                x: (cell % columns + 0.3 + Math.random() * 0.4) * width / columns,
+                y: (Math.floor(cell / columns) + 0.3 + Math.random() * 0.4) * height / rows,
                 start: 100 + index * 1680 / (cells.length - 1) + Math.random() * 140,
-                duration,
-                dx,
-                dy,
-                speed,
-                tail: (125 + Math.random() * 62) * tailScale,
+                duration: 550 + Math.random() * 160,
+                dx: Math.cos(angle),
+                dy: Math.sin(angle),
+                speed: (portrait ? 0.17 : 0.24) + Math.random() * 0.08,
+                tail: (74 + Math.random() * 50) * tailScale,
                 size: 0.9 + Math.random() * 0.6,
                 rgb: palette[index % palette.length],
-                tailRgb: dark ? palette[index % palette.length] : palette[(index + 1) % palette.length]
+                tailRgb: palette[(index + 1) % palette.length]
             };
         });
     }
@@ -6314,48 +6299,49 @@ function initHomeLauncher() {
             const travel = (age - meteor.duration / 2) * meteor.speed;
             const x = meteor.x + travel * meteor.dx;
             const y = meteor.y + travel * meteor.dy;
-            // The head flies on while the last stretch of trail fades in place.
-            const trailAge = Math.min(age, meteor.duration * 0.76);
-            const trailOffset = (age - trailAge) * meteor.speed;
-            const frontX = x - meteor.dx * trailOffset;
-            const frontY = y - meteor.dy * trailOffset;
-            const tail = Math.min(meteor.tail, trailAge * meteor.speed);
-            const endX = frontX - meteor.dx * tail;
-            const endY = frontY - meteor.dy * tail;
+            const tail = Math.min(meteor.tail, age * meteor.speed);
+            const endX = x - meteor.dx * tail;
+            const endY = y - meteor.dy * tail;
             const titleDistance = Math.hypot(
-                ((frontX + endX) / 2 - width / 2) / (contentWidth / 2 + tail / 2),
-                ((frontY + endY) / 2 - height / 2) / (contentHeight / 2 + 20)
+                ((x + endX) / 2 - width / 2) / (contentWidth / 2 + tail / 2),
+                ((y + endY) / 2 - height / 2) / (contentHeight / 2 + 20)
             );
             const centerFade = 0.35 + 0.65 * Math.min(1, Math.max(0, titleDistance - 0.4));
-            const alpha = Math.sin(progress * Math.PI) * centerFade;
-            const headAlpha = alpha * (1 - Math.min(1, Math.max(0, (progress - 0.70) / 0.22)));
-            const halfWidth = meteor.size * 1.25;
-            const normalX = -meteor.dy * halfWidth;
-            const normalY = meteor.dx * halfWidth;
-            const shoulderX = frontX - meteor.dx * Math.min(tail * 0.18, 6);
-            const shoulderY = frontY - meteor.dy * Math.min(tail * 0.18, 6);
-            const gradient = ctx.createLinearGradient(endX, endY, frontX, frontY);
-            gradient.addColorStop(0, `rgba(${meteor.tailRgb}, 0)`);
-            gradient.addColorStop(0.66, `rgba(${meteor.tailRgb}, ${alpha * 0.42})`);
-            gradient.addColorStop(0.93, `rgba(${meteor.rgb}, ${alpha * 0.82})`);
-            gradient.addColorStop(1, `rgba(${meteor.rgb}, ${headAlpha * 0.82})`);
+            const alpha = Math.sin(progress * Math.PI) * centerFade * (dark ? 0.92 : 0.9);
+            if (dark) {
+                const gradient = ctx.createLinearGradient(endX, endY, x, y);
+                gradient.addColorStop(0, `rgba(${meteor.rgb}, 0)`);
+                gradient.addColorStop(0.55, `rgba(${meteor.rgb}, ${alpha * 0.23})`);
+                gradient.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.9})`);
+                ctx.beginPath();
+                ctx.moveTo(endX, endY);
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = meteor.size * 1.35;
+                ctx.stroke();
 
-            ctx.beginPath();
-            ctx.moveTo(endX, endY);
-            ctx.quadraticCurveTo(shoulderX + normalX, shoulderY + normalY, frontX, frontY);
-            ctx.quadraticCurveTo(shoulderX - normalX, shoulderY - normalY, endX, endY);
-            ctx.fillStyle = gradient;
-            ctx.fill();
+                ctx.beginPath();
+                ctx.arc(x, y, meteor.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${meteor.rgb}, ${alpha})`;
+                ctx.fill();
+            } else {
+                const gradient = ctx.createLinearGradient(endX, endY, x, y);
+                gradient.addColorStop(0, `rgba(${meteor.tailRgb}, 0)`);
+                gradient.addColorStop(0.45, `rgba(${meteor.tailRgb}, ${alpha * 0.38})`);
+                gradient.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.95})`);
+                ctx.beginPath();
+                ctx.moveTo(endX, endY);
+                ctx.lineTo(x, y);
+                ctx.lineCap = "round";
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = meteor.size * 1.45;
+                ctx.stroke();
 
-            ctx.beginPath();
-            ctx.ellipse(x, y, meteor.size * 1.75, meteor.size * 0.78, Math.atan2(meteor.dy, meteor.dx), 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${meteor.rgb}, ${headAlpha})`;
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.arc(x + meteor.dx * 0.45, y + meteor.dy * 0.45, meteor.size * 0.42, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${glint}, ${headAlpha * 0.9})`;
-            ctx.fill();
+                ctx.beginPath();
+                ctx.arc(x, y, meteor.size * 1.08, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${meteor.rgb}, ${alpha})`;
+                ctx.fill();
+            }
         }
     }
 
