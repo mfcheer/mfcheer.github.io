@@ -117,6 +117,14 @@ test('素材采集按近 24 小时时间窗口筛选，并提供多模态视觉�
   assert.throws(() => collect('2026-02-30'), /无效日期/);
 });
 
+test('文章采集按索引里的北京时间时分归入对应日记窗口', async () => {
+  const { collect } = await import('../scripts/generate-daily-diary.mjs');
+  const url = '/blog/silicon-valley-tiger-kunlun/';
+  assert.equal(collect('2026-11-12').posts.find(post => post.url === url)?.dateText, '2026/11/12 20:45');
+  assert.ok(!collect('2026-11-12', { targetHour: 20 }).posts.some(post => post.url === url));
+  assert.ok(collect('2026-11-13', { targetHour: 20 }).posts.some(post => post.url === url));
+});
+
 test('成稿覆盖保留其他日期，非法批次和损坏旧文件均不写入', async () => {
   const { run } = await import('../scripts/generate-daily-diary.mjs');
   const os = await import('node:os');
@@ -164,7 +172,7 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   const entries = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/diary.json'), 'utf8'));
   for (const entry of entries) {
     validateEntry(entry);
-    assert.ok([PROMPT_VERSION, '2026-12-03', '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
+    assert.ok([PROMPT_VERSION, '2026-12-03.1', '2026-12-03', '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
     if (entry.promptVersion !== '2026-11-17') {
       assert.equal(Object.hasOwn(entry.stats, 'commits'), false);
     }

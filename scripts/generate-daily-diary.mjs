@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIARY_PATH = path.join(ROOT_DIR, 'data/diary.json');
-export const PROMPT_VERSION = '2026-12-03.1';
+export const PROMPT_VERSION = '2026-12-03.2';
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT_DIR, file), 'utf8'));
 
 function assertDate(date) {
@@ -135,9 +135,7 @@ export function collect(dateStr, options = {}) {
     photos: getTodayGalleryPhotos(dateStr, win),
     mediaHints: getTodayMediaItems(dateStr, win),
     posts: readJson('data/blog-index.json').posts.filter((p) => {
-      if (!p.dateText) return false;
-      const parsed = new Date(p.dateText.replace(/\//g, '-') + 'T00:00:00+08:00');
-      const ts = parsed.getTime();
+      const ts = parseToTimestamp(p.dateText);
       return Number.isFinite(ts) && ts >= win.startTime.getTime() && ts <= win.endTime.getTime() &&
         !p.tags?.includes('历史文章');
     }),
