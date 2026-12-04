@@ -1,6 +1,27 @@
 {
   "movies": [
     {
+      "title": "百年孤独 第一季",
+      "link": "https://movie.douban.com/subject/30482958/",
+      "cover": "assets/covers/30482958.jpg",
+      "rating": 4,
+      "date": "2026-12-04"
+    },
+    {
+      "title": "七王国的骑士 第一季",
+      "link": "https://movie.douban.com/subject/35341071/",
+      "cover": "assets/covers/35341071.jpg",
+      "rating": 4,
+      "date": "2026-12-04"
+    },
+    {
+      "title": "末日地堡 第三季",
+      "link": "https://movie.douban.com/subject/36857449/",
+      "cover": "assets/covers/36857449.jpg",
+      "rating": 4,
+      "date": "2026-12-04"
+    },
+    {
       "title": "末日地堡 第二季",
       "link": "https://movie.douban.com/subject/36444323/",
       "cover": "assets/covers/36444323.jpg",
@@ -13,27 +34,6 @@
       "cover": "assets/covers/35468745.jpg",
       "rating": 4,
       "date": "2026-11-26"
-    },
-    {
-      "title": "指环王3：王者无敌",
-      "link": "https://movie.douban.com/subject/1291552/",
-      "cover": "assets/covers/1291552.jpg",
-      "rating": 4,
-      "date": "2026-11-16"
-    },
-    {
-      "title": "指环王2：双塔奇兵",
-      "link": "https://movie.douban.com/subject/1291572/",
-      "cover": "assets/covers/1291572.jpg",
-      "rating": 4,
-      "date": "2026-11-14"
-    },
-    {
-      "title": "霍比特人1：意外之旅",
-      "link": "https://movie.douban.com/subject/1966182/",
-      "cover": "assets/covers/1966182.jpg",
-      "rating": 4,
-      "date": "2026-11-11"
     }
   ],
   "books": [
