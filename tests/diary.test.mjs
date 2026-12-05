@@ -172,13 +172,19 @@ test('成稿覆盖保留其他日期，非法批次和损坏旧文件均不写�
 test('全部手账符合新规则的字数、来源、版本及日期唯一降序要求，且末尾均无句号', async () => {
   const { validateEntry, PROMPT_VERSION } = await import('../scripts/generate-daily-diary.mjs');
   const entries = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/diary.json'), 'utf8'));
+  // 版本号只校验格式与范围（历史最早版本 ~ 当前版本），不再维护逐项白名单：
+  // 每改一次规则都要往白名单里补一个旧版本号，既繁琐又容易漏。
+  const EARLIEST_PROMPT_VERSION = '2026-11-17';
+  const MODERN_FIELDS_SINCE = '2026-12-04';
   for (const entry of entries) {
     validateEntry(entry);
-    assert.ok([PROMPT_VERSION, '2026-12-04.1', '2026-12-04', '2026-12-03.4', '2026-12-03.3', '2026-12-03.2', '2026-12-03.1', '2026-12-03', '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
-    if (entry.promptVersion !== '2026-11-17') {
+    assert.match(entry.promptVersion, /^\d{4}-\d{2}-\d{2}(?:\.\d+)?$/, `${entry.date} 规则版本号格式错误`);
+    assert.ok(entry.promptVersion >= EARLIEST_PROMPT_VERSION, `${entry.date} 规则版本早于可追溯范围`);
+    assert.ok(entry.promptVersion <= PROMPT_VERSION, `${entry.date} 规则版本晚于当前版本 ${PROMPT_VERSION}`);
+    if (entry.promptVersion !== EARLIEST_PROMPT_VERSION) {
       assert.equal(Object.hasOwn(entry.stats, 'commits'), false);
     }
-    if ([PROMPT_VERSION, '2026-12-04.1', '2026-12-04', '2026-12-03.4'].includes(entry.promptVersion)) {
+    if (entry.promptVersion >= MODERN_FIELDS_SINCE) {
       assert.equal(Object.hasOwn(entry, 'mood'), false, `${entry.date} 新版成稿不应包含冗余 mood 占位字段`);
       assert.equal(Object.hasOwn(entry, 'note'), false, `${entry.date} 新版成稿不应包含冗余 note 占位字段`);
       assert.notEqual(entry.weather, '未核实', `${entry.date} 新版成稿不应写入「未核实」占位天气`);
@@ -204,8 +210,47 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   assert.equal(validateEntry({ ...shortEntry, content: '字'.repeat(320) }).content.length, 320);
   assert.throws(() => validateEntry({ ...shortEntry, content: '字'.repeat(321) }), /最多 320 字/);
   assert.throws(() => validateEntry({ ...shortEntry, content: '一\n\n二\n\n三\n\n四' }), /最多 320 字、3 段/);
+  assert.doesNotThrow(() => validateEntry({ ...shortEntry, content: '第一行\n第二行' }), '单换行不分段，应视作 1 段');
 
   const dates = entries.map((entry) => entry.date);
   assert.equal(new Set(dates).size, dates.length);
   assert.deepEqual(dates, [...dates].sort().reverse());
+});
+
+test('写作规则文档的版本号必须与脚本 PROMPT_VERSION 一致', async () => {
+  const { PROMPT_VERSION } = await import('../scripts/generate-daily-diary.mjs');
+  const doc = fs.readFileSync(path.join(ROOT_DIR, 'docs', 'ai-diary.md'), 'utf8');
+  const match = doc.match(/规则版本：(\d{4}-\d{2}-\d{2}(?:\.\d+)?)/);
+  assert.ok(match, 'docs/ai-diary.md 首段必须写明「规则版本：YYYY-MM-DD」');
+  assert.equal(match[1], PROMPT_VERSION, '规则文档与脚本版本号不一致：改规则时两处要一起改');
+});
+
+test('结尾句号等违规直接报错并保留原文件，脚本不再静默改写正文', async () => {
+  const mod = await import('../scripts/generate-daily-diary.mjs');
+  const os = await import('node:os');
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'diary-reject-'));
+  const targetPath = path.join(directory, 'diary.json');
+  const originals = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'diary.json'), 'utf8'));
+  fs.writeFileSync(targetPath, JSON.stringify(originals));
+  const before = fs.readFileSync(targetPath, 'utf8');
+  const latest = originals[0];
+  const now = new Date(`${latest.date}T12:00:00+08:00`);
+  const base = { ...latest, promptVersion: mod.PROMPT_VERSION };
+  try {
+    assert.throws(
+      () => mod.run({ entries: { ...base, content: '他今天只留了一句话。' }, targetPath, allowHistory: true, now }),
+      /句号/,
+      '正文结尾的句号必须报错，而不是被脚本悄悄删除'
+    );
+    assert.throws(
+      () => mod.run({ entries: { ...base, punchline: '一句带句号的总结。' }, targetPath, allowHistory: true, now }),
+      /句号/
+    );
+    assert.equal(fs.readFileSync(targetPath, 'utf8'), before, '校验失败时不得改写文件');
+    // 段间必须空行：单换行只算一段，四段空行分隔会被拒绝
+    assert.doesNotThrow(() => mod.validateEntry({ ...base, content: '第一行\n第二行' }));
+    assert.throws(() => mod.validateEntry({ ...base, content: '一\n\n二\n\n三\n\n四' }), /空行/);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
 });

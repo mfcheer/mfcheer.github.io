@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIARY_PATH = path.join(ROOT_DIR, 'data/diary.json');
-export const PROMPT_VERSION = '2026-12-05';
+export const PROMPT_VERSION = '2026-12-05.1';
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT_DIR, file), 'utf8'));
 
 function assertDate(date) {
@@ -156,12 +156,12 @@ export function validateEntry(entry) {
     }
   }
   if (entry.punchline.trim().endsWith('。') || entry.content.trim().endsWith('。')) {
-    throw new Error(`${entry.date} 总结短句(punchline)与正文末尾不得以句号结束`);
+    throw new Error(`${entry.date} 总结短句(punchline)与正文末尾不得以句号结束（脚本不会自动删除，请自己改掉后重新提交）`);
   }
   const length = [...entry.content.replace(/\s/gu, '')].length;
   const paragraphs = entry.content.trim().split(/\n\s*\n/);
   if (length > 320 || paragraphs.length > 3) {
-    throw new Error(`${entry.date} 正文最多 320 字、3 段（当前 ${length} 字、${paragraphs.length} 段）`);
+    throw new Error(`${entry.date} 正文最多 320 字、3 段，段与段之间用空行分隔（当前 ${length} 字、${paragraphs.length} 段）`);
   }
   if ([...entry.punchline].length > 60) throw new Error(`${entry.date} 总结短句(punchline)最多 60 字`);
   if (entry.mood !== undefined) {
@@ -198,12 +198,10 @@ export function run({ entries, targetPath = DIARY_PATH, allowHistory = false, no
   const seen = new Set();
   const today = getBeijingDateInfo(now).dateStr;
   for (const entry of incoming) {
-    if (typeof entry.punchline === 'string') {
-      entry.punchline = entry.punchline.trim().replace(/。+$/u, '');
-    }
-    if (typeof entry.content === 'string') {
-      entry.content = entry.content.trim().replace(/。+$/u, '');
-    }
+    // 只做首尾空白清理；其余一律交由 validateEntry 判定。
+    // 结尾句号等违规必须报错让 AI 自己改，不能在这里静默改写正文。
+    if (typeof entry.punchline === 'string') entry.punchline = entry.punchline.trim();
+    if (typeof entry.content === 'string') entry.content = entry.content.trim();
     validateEntry(entry);
     if (Object.hasOwn(entry.stats, 'commits')) throw new Error('新成稿不得包含 Git 提交统计');
     if (entry.date > today || (!allowHistory && entry.date !== today)) throw new Error('历史重写须显式传入 --allow-history；不允许未来日记');
