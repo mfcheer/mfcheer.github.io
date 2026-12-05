@@ -8,7 +8,7 @@ const oauthStart = script.slice(script.indexOf('const SITE_OAUTH_REQUEST_KEY'), 
 const oauthCallback = script.slice(script.indexOf('async function resumeSiteAuth'), script.indexOf('function initSiteAuth()'));
 const footerGesture = script.slice(script.indexOf('function initFooterAuthGesture'), script.indexOf('function createMomentModal'));
 
-function oauthHarness() {
+function oauthHarness(shared = new Map()) {
     const storage = new Map();
     const actions = [];
     const requests = [];
@@ -25,8 +25,9 @@ function oauthHarness() {
         replace(value) { url = new URL(value, url); actions.push('redirect'); }
     };
     const context = vm.createContext({
-        URL, URLSearchParams, crypto: { randomUUID: () => 'test-state' },
+        URL, URLSearchParams, TypeError, siteAuthInProgress: false, crypto: { randomUUID: () => 'test-state' },
         sessionStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) },
+        localStorage: { getItem: key => shared.get(key), setItem: (key, value) => shared.set(key, value), removeItem: key => shared.delete(key) },
         window: {
             location,
             history: { replaceState: (_, __, value) => { location.href = value; } },
@@ -39,7 +40,7 @@ function oauthHarness() {
             return { ok: true, json: async () => endpoint.includes('proxy.test') ? { access_token: 'mock-token' } : { login: 'mfcheer' } };
         },
         isSiteOwner: () => owner,
-        setMomentAuth: () => { owner = true; },
+        setMomentAuth: () => { owner = true; return true; },
         openMomentModal: () => actions.push('moment'),
         openSiteAuthModal: (intent, error) => actions.push([intent, error]),
         showMomentToast: message => actions.push(message)
@@ -84,12 +85,55 @@ test('拒绝不匹配的 OAuth state，取消授权后回到原页面重试', as
     location.href = origin + '/?code=mock&state=wrong';
     await context.checkOAuthCallback();
     assert.equal(requests.length, 0);
+    assert.equal(location.href, origin + '/');
+    assert.deepEqual(actions, [['site', 'GitHub 登录状态已丢失或过期，请在当前浏览器重新登录']]);
+    actions.length = 0;
     location.href = origin + '/?error=access_denied&state=test-state';
     await context.checkOAuthCallback();
     await context.checkOAuthCallback();
     assert.equal(location.href, origin + '/blog/example/');
     assert.deepEqual(actions, ['redirect', ['site', '已取消 GitHub 授权']]);
     assert.equal(context.isSiteOwner(), false);
+});
+
+test('授权回到新标签页时，用短期的同源状态恢复原编辑入口', async () => {
+    const shared = new Map();
+    const source = oauthHarness(shared);
+    source.location.href = source.origin + '/moments/?tag=旅行';
+    source.context.startSiteOAuth('moment');
+
+    const callback = oauthHarness(shared);
+    callback.location.href = callback.origin + '/?code=mock&state=test-state';
+    await callback.context.checkOAuthCallback();
+    await callback.context.checkOAuthCallback();
+    assert.equal(callback.location.href, callback.origin + '/moments/?tag=%E6%97%85%E8%A1%8C');
+    assert.deepEqual(callback.actions, ['redirect', 'moment', '登录成功，已恢复说说草稿']);
+    assert.equal(callback.requests.length, 2);
+    assert.equal(shared.size, 0);
+});
+
+test('过期的同源登录状态不会被换成 Token', async () => {
+    const shared = new Map([['mfcheer_site_oauth_request', JSON.stringify({
+        state: 'old-state', intent: 'site', returnTo: '/', expiresAt: Date.now() - 1000
+    })]]);
+    const { context, location, origin, requests, actions } = oauthHarness(shared);
+    location.href = origin + '/?code=mock&state=old-state';
+    await context.checkOAuthCallback();
+    assert.equal(requests.length, 0);
+    assert.equal(shared.size, 0);
+    assert.deepEqual(actions, [['site', 'GitHub 登录状态已丢失或过期，请在当前浏览器重新登录']]);
+});
+
+test('授权代理无法连接时回到原页面显示重试提示', async () => {
+    const { context, location, origin, actions } = oauthHarness();
+    context.fetch = async () => { throw new TypeError('Failed to fetch'); };
+    location.href = origin + '/gallery/';
+    context.startSiteOAuth('gallery');
+    location.href = origin + '/?code=mock&state=test-state';
+    await context.checkOAuthCallback();
+    await context.checkOAuthCallback();
+    assert.equal(location.href, origin + '/gallery/');
+    assert.deepEqual(actions, ['redirect', ['gallery', '无法连接 GitHub 或授权代理，请检查网络后重试']]);
 });
 
 test('只在同一秒内连点三次坐标时打开认证弹窗', () => {

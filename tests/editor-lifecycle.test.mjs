@@ -26,6 +26,13 @@ function setup({ storageError = false, imageError = false } = {}) {
 test('阅读时新版本刷新一次', () => {
     const env = setup(); env.run('requestSiteUpdate(); requestSiteUpdate()'); assert.equal(env.reloads(), 1);
 });
+test('GitHub 登录换取 Token 时不会被自动更新打断', () => {
+    const env = setup();
+    env.run('siteAuthInProgress = true; requestSiteUpdate()');
+    assert.equal(env.reloads(), 0);
+    env.run('siteAuthInProgress = false; applySiteUpdate()');
+    assert.equal(env.reloads(), 1);
+});
 for (const state of ['open', 'busy', 'saving']) {
     test(`${state} 状态延后更新，结束后应用`, () => {
         const env = setup(); env.run(`var editor = { ${state}: true, textSaved: true, imageSaved: true, files: [] }; siteEditors.add(editor); requestSiteUpdate()`);

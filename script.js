@@ -368,9 +368,10 @@ let siteImageRequest = 0;
 const siteEditors = new Set();
 let sitePendingUpdate = false;
 let siteReloading = false;
+let siteAuthInProgress = false;
 function siteEditing() { return [...siteEditors].some(editor => editor.open || editor.busy || editor.saving || !editor.textSaved || (!editor.imageSaved && editor.files.length)); }
 function applySiteUpdate() {
-    if (!sitePendingUpdate || siteReloading || siteEditing()) return;
+    if (!sitePendingUpdate || siteReloading || siteAuthInProgress || siteEditing()) return;
     siteReloading = true;
     window.location.reload();
 }
@@ -460,6 +461,12 @@ function getOAuthConfig() {
 
 const SITE_OAUTH_REQUEST_KEY = "mfcheer_site_oauth_request";
 const SITE_OAUTH_RESUME_KEY = "mfcheer_site_oauth_resume";
+const SITE_OAUTH_REQUEST_TTL = 30 * 60 * 1000;
+
+function readOAuthRequest(storage) {
+    try { return JSON.parse(storage.getItem(SITE_OAUTH_REQUEST_KEY) || "null"); }
+    catch (_) { return null; }
+}
 
 function currentSitePath() {
     return window.location.pathname + window.location.search + window.location.hash;
@@ -475,7 +482,17 @@ function startSiteOAuth(intent) {
     }
 
     const state = crypto.randomUUID();
-    sessionStorage.setItem(SITE_OAUTH_REQUEST_KEY, JSON.stringify({ state, intent, returnTo: currentSitePath() }));
+    const request = JSON.stringify({ state, intent, returnTo: currentSitePath(), expiresAt: Date.now() + SITE_OAUTH_REQUEST_TTL });
+    // A mobile browser may return from GitHub in a different tab. Keep a short-lived same-origin copy.
+    let savedInSession = false;
+    try {
+        sessionStorage.setItem(SITE_OAUTH_REQUEST_KEY, request);
+        savedInSession = true;
+    } catch (_) {}
+    try { localStorage.setItem(SITE_OAUTH_REQUEST_KEY, request); }
+    catch (_) {
+        if (!savedInSession) throw new Error("浏览器无法保存 GitHub 登录状态，请允许本站存储后重试");
+    }
     const params = new URLSearchParams({
         client_id: config.clientId,
         scope: "public_repo",
@@ -511,8 +528,12 @@ function setMomentAuth(token, user) {
         if (user) {
             localStorage.setItem(MOMENT_AUTH_USER_KEY, JSON.stringify(user));
         }
-    } catch (e) {}
+    } catch (_) {
+        clearMomentAuth();
+        return false;
+    }
     document.dispatchEvent(new Event('site-auth-change'));
+    return true;
 }
 
 function clearMomentAuth() {
@@ -2853,7 +2874,7 @@ function openSiteAuthModal(intent = "site", error = "") {
                     <span>使用 GitHub 账号登录</span>
                 </button>
                 <p class="moment-modal-status is-error" id="siteAuthError" role="alert" hidden></p>
-                <div class="moment-manual-token-section">
+                <div class="site-auth-actions">
                     ${issueTemplate ? `<a class="moment-manual-token-toggle" href="https://github.com/mfcheer/mfcheer.github.io/issues/new?template=${issueTemplate}" target="_blank" rel="noreferrer">前往 GitHub 提交 Issue ↗</a>` : ""}
                     <button type="button" class="moment-manual-token-toggle" id="siteAuthSettings">OAuth 设置</button>
                 </div>
@@ -2876,7 +2897,13 @@ function openSiteAuthModal(intent = "site", error = "") {
         const status = dialog.querySelector("#siteAuthError");
         status.textContent = error;
         status.hidden = !error;
-        dialog.querySelector("#siteAuthLogin").onclick = () => startSiteOAuth(intent);
+        dialog.querySelector("#siteAuthLogin").onclick = () => {
+            try { startSiteOAuth(intent); }
+            catch (e) {
+                status.textContent = e.message || "无法打开 GitHub 登录，请重试";
+                status.hidden = false;
+            }
+        };
         dialog.querySelector("#siteAuthSettings").onclick = () => {
             const config = getOAuthConfig();
             const clientId = prompt("GitHub OAuth Client ID：", config.clientId);
@@ -3717,7 +3744,9 @@ async function resumeSiteAuth(intent, error) {
 }
 
 async function checkOAuthCallback() {
-    const resume = JSON.parse(sessionStorage.getItem(SITE_OAUTH_RESUME_KEY) || "null");
+    let resume;
+    try { resume = JSON.parse(sessionStorage.getItem(SITE_OAUTH_RESUME_KEY) || "null"); }
+    catch (_) {}
     if (resume) {
         sessionStorage.removeItem(SITE_OAUTH_RESUME_KEY);
         if (resume.returnTo === currentSitePath()) {
@@ -3731,16 +3760,33 @@ async function checkOAuthCallback() {
     const oauthError = url.searchParams.get("error");
     if (!code && !oauthError) return;
 
-    const pending = JSON.parse(sessionStorage.getItem(SITE_OAUTH_REQUEST_KEY) || "null");
-    if (!pending || pending.state !== url.searchParams.get("state")) return;
-    sessionStorage.removeItem(SITE_OAUTH_REQUEST_KEY);
-
+    const state = url.searchParams.get("state");
+    const sessionRequest = readOAuthRequest(sessionStorage);
+    const sharedRequest = readOAuthRequest(localStorage);
     for (const key of ["code", "state", "error", "error_description", "error_uri"]) url.searchParams.delete(key);
     window.history.replaceState(window.history.state, "", url);
+
+    const matchesState = request => state && request?.state === state;
+    const sessionMatches = matchesState(sessionRequest);
+    const sharedMatches = matchesState(sharedRequest);
+    if (sessionMatches) sessionStorage.removeItem(SITE_OAUTH_REQUEST_KEY);
+    if (sharedMatches) localStorage.removeItem(SITE_OAUTH_REQUEST_KEY);
+    const now = Date.now();
+    let pending = null;
+    if (sessionMatches && (sessionRequest.expiresAt === undefined || sessionRequest.expiresAt > now)) {
+        pending = sessionRequest;
+    } else if (sharedMatches && sharedRequest.expiresAt > now) {
+        pending = sharedRequest;
+    }
+    if (!pending) {
+        await resumeSiteAuth("site", "GitHub 登录状态已丢失或过期，请在当前浏览器重新登录");
+        return;
+    }
     const destination = new URL(pending.returnTo, window.location.origin);
     if (destination.origin !== window.location.origin) return;
 
     let error = "";
+    siteAuthInProgress = true;
     try {
         if (oauthError) throw new Error(oauthError === "access_denied" ? "已取消 GitHub 授权" : "GitHub 授权失败，请重试");
         const config = getOAuthConfig();
@@ -3751,6 +3797,7 @@ async function checkOAuthCallback() {
         });
         const data = await res.json().catch(() => ({}));
         const token = data.access_token || data.token;
+        if (data.error === "bad_verification_code") throw new Error("GitHub 授权已过期，请重新登录");
         if (!res.ok || !token) {
             throw new Error(data.error_description || data.error || "授权换取 Token 失败，请检查 OAuth 代理配置");
         }
@@ -3759,12 +3806,15 @@ async function checkOAuthCallback() {
             headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
         });
         const user = await userRes.json();
-        if (!userRes.ok || user?.login?.toLowerCase() !== "mfcheer") {
+        if (!userRes.ok) throw new Error("GitHub 暂时无法确认账号，请重试");
+        if (user?.login?.toLowerCase() !== "mfcheer") {
             throw new Error("请使用博主账号 @mfcheer 登录");
         }
-        setMomentAuth(token, user);
+        if (!setMomentAuth(token, user)) throw new Error("浏览器无法保存登录，请允许本站存储后重试");
     } catch (e) {
-        error = e.message || "GitHub 授权失败，请重试";
+        error = e instanceof TypeError ? "无法连接 GitHub 或授权代理，请检查网络后重试" : e.message || "GitHub 授权失败，请重试";
+    } finally {
+        siteAuthInProgress = false;
     }
 
     const returnTo = destination.pathname + destination.search + destination.hash;
