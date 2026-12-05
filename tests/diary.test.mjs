@@ -174,11 +174,11 @@ test('全部手账符合新规则的字数、来源、版本及日期唯一降�
   const entries = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data/diary.json'), 'utf8'));
   for (const entry of entries) {
     validateEntry(entry);
-    assert.ok([PROMPT_VERSION, '2026-12-04', '2026-12-03.4', '2026-12-03.3', '2026-12-03.2', '2026-12-03.1', '2026-12-03', '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
+    assert.ok([PROMPT_VERSION, '2026-12-04.1', '2026-12-04', '2026-12-03.4', '2026-12-03.3', '2026-12-03.2', '2026-12-03.1', '2026-12-03', '2026-11-30', '2026-11-29', '2026-11-17'].includes(entry.promptVersion));
     if (entry.promptVersion !== '2026-11-17') {
       assert.equal(Object.hasOwn(entry.stats, 'commits'), false);
     }
-    if ([PROMPT_VERSION, '2026-12-04', '2026-12-03.4'].includes(entry.promptVersion)) {
+    if ([PROMPT_VERSION, '2026-12-04.1', '2026-12-04', '2026-12-03.4'].includes(entry.promptVersion)) {
       assert.equal(Object.hasOwn(entry, 'mood'), false, `${entry.date} 新版成稿不应包含冗余 mood 占位字段`);
       assert.equal(Object.hasOwn(entry, 'note'), false, `${entry.date} 新版成稿不应包含冗余 note 占位字段`);
       assert.notEqual(entry.weather, '未核实', `${entry.date} 新版成稿不应写入「未核实」占位天气`);
