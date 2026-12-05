@@ -8,7 +8,7 @@
  * 设计原则：
  * 1. 确定性输出 —— 同输入同输出，GitHub Actions 回写 main 时不产生无意义 diff；
  * 2. 不做客户端渲染 —— 全部构建期生成，保住 SEO / AI 检索；
- * 3. 样式与首页同源 —— 模板通过 {{CSS_VERSION}} / {{JS_VERSION}} 注入三同步版本号。
+ * 3. 样式与首页同源 —— 模板通过 {{CSS_VERSION}} / {{JS_VERSION}} 注入自动生成的资源版本号。
  *
  * 本地预览：npm install && npm run build
  */
@@ -20,19 +20,22 @@ import hljs from 'highlight.js';
 import matter from 'gray-matter';
 import { syncSiteChrome } from './build-nav.mjs';
 import { buildToc } from './lib/post-toc.mjs';
+import { collectVersions, syncAssetVersions } from './lib/asset-versions.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 syncSiteChrome(ROOT);
+// 版本号先算出来，保证同一轮里源页面、SW 与文章页引用的是同一个值。
+syncAssetVersions(ROOT);
 const SITE = 'https://mfcheer.github.io';
 const POSTS_DIR = path.join(ROOT, '_posts');
 const TPL_DIR = path.join(ROOT, 'templates');
 
-// 与 index.html / sw.js 的「三同步」版本号保持一处维护（规则见 README）
+// 版本号由资源内容哈希自动生成（见 scripts/lib/asset-versions.mjs），不再手工维护。
 import anchor from 'markdown-it-anchor';
 import taskLists from 'markdown-it-task-lists';
 
-const VERSIONS = { css: '1.3.109', js: '1.3.107' };
+const VERSIONS = collectVersions(ROOT);
 
 // ---------- 工具 ----------
 const esc = (s) =>
@@ -349,8 +352,8 @@ for (let i = 0; i < posts.length; i++) {
         POST_NAV_HTML: postNavHtml,
         KATEX: p.hasMath ? KATEX_HEAD : '',
         CONTENT: p.html,
-        CSS_VERSION: VERSIONS.css,
-        JS_VERSION: VERSIONS.js
+        CSS_VERSION: VERSIONS['styles.css'],
+        JS_VERSION: VERSIONS['script.js']
     };
     const dir = path.join(ROOT, 'blog', p.slug);
     fs.mkdirSync(dir, { recursive: true });
@@ -389,8 +392,8 @@ fs.writeFileSync(
         POST_COUNT: String(posts.length),
         YEAR_LINKS: years.map((year) => `<a href="#year-${year}">${year}</a>`).join('\n'),
         POST_LIST_HTML: listHtml || '<p class="blog-empty">还没有文章，去 _posts/ 里写第一篇吧。</p>',
-        CSS_VERSION: VERSIONS.css,
-        JS_VERSION: VERSIONS.js
+        CSS_VERSION: VERSIONS['styles.css'],
+        JS_VERSION: VERSIONS['script.js']
     })
 );
 

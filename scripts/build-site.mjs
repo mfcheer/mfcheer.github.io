@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { syncSiteChrome } from './build-nav.mjs';
 import { syncLatestDiary } from './lib/diary-home.mjs';
+import { syncAssetVersions } from './lib/asset-versions.mjs';
 
 export const PUBLIC_DIRS = ['assets', 'blog', 'data', 'gallery', 'moments', 'privacy'];
 export const PUBLIC_FILES = ['index.html', '404.html', '.nojekyll', 'CNAME', 'atom.xml', 'sitemap.xml', 'robots.txt', 'manifest.json', 'sw.js', 'styles.css', 'script.js', 'gallery.js', 'avatar.jpg', 'apple-touch-icon.png', 'favicon-32x32.png', 'favicon.ico', 'giscus.json'];
@@ -105,6 +106,9 @@ export async function buildSite({ root, output, getIssues = fetchIssues, run, fo
     catch (e) { if (e.code !== 'ENOENT') throw e; }
     // 在输入摘要前更新模板，联系区或导航变化会自动触发文章重建。
     if (await fs.stat(path.join(root, 'data/nav.json')).catch(() => null)) syncSiteChrome(root);
+    // 版本号会改写 index.html / moments / gallery / sw.js，必须在计算输入摘要之前完成，
+    // 否则摘要与产物会错位，同一份源码在不同机器上算出不同的 publish 判断。
+    syncAssetVersions(root);
     const common = ['package.json', 'package-lock.json'];
     const inputs = {
         blog: await hashFiles(root, [...common, '_posts', 'templates', 'scripts/build-posts.mjs', 'scripts/lib/post-toc.mjs']),

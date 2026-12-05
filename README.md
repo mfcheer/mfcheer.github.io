@@ -28,7 +28,7 @@ Hexo 式写作体验：`_posts/` 里写 Markdown，push 后统一流程（`.gith
 - **图片**：放 `assets/images/`，正文引用 `/assets/images/xxx.png`；Obsidian 的双中括号图片嵌入与相对路径引用，构建时会自动转换为标准语法；
 - **本地构建预览**：`npm install && npm run build`；
 - **生成物（不手改）**：`blog/<slug>/index.html`、`blog/index.html`（列表页）、`atom.xml`（RSS）、`sitemap.xml`（脚本重建）、`data/blog-index.json`（首页「文章」模块数据源）；
-- **模板**：`templates/post.html` 与 `templates/blog-list.html`；页面里的 CSS/JS 版本号用 `{{CSS_VERSION}}` / `{{JS_VERSION}}` 占位符，由 `scripts/build-posts.mjs` 顶部的 `VERSIONS` 统一维护；
+- **模板**：`templates/post.html` 与 `templates/blog-list.html`；页面里的 CSS/JS 版本号用 `{{CSS_VERSION}}` / `{{JS_VERSION}}` 占位符，由 `scripts/lib/asset-versions.mjs` 按文件内容哈希自动生成（见「缓存更新规则」）；
 - **文章页评论**：giscus 直接挂载（`data-mapping=pathname`，每篇文章一个 Discussion）。
 
 ## 💬 说说模块（Moments）
@@ -83,9 +83,8 @@ Justified 行式照片墙（Google Photos 同款布局），独立页面 `/galle
 # 1. 编辑 data/nav.json
 # 2. 一键同步到 5 处（index.html / moments / gallery / 两个博客模板）
 node scripts/build-nav.mjs
-# 3. 若博客模板被更新，重新生成博客页
+# 3. 若博客模板被更新，重新生成博客页（同时会自动同步资源版本号）
 node scripts/build-posts.mjs
-# 4. 按「缓存更新规则」bump sw.js 的 CACHE_VERSION
 ```
 
 子页中与自身路径一致的导航项会自动加 `aria-current="page"`。
@@ -120,16 +119,22 @@ node scripts/build-posts.mjs
 3. 下载新条目封面到 `assets/covers/{subject_id}.jpg`（记得带 Referer）；
 4. 同步更新 `index.html` 中 `#media` 板块的静态条目（标题 / 星级 / 封面路径）；
 5. **同步更新 `data/media-stats.json` 的累计总数**：从豆瓣主页 HTML 中抓取（匿名可访问，必须带浏览器 User-Agent）：电影匹配「`314部看过`」、书匹配「`52本读过`」、游戏匹配「`玩过17款`」（注意游戏是「玩过」在前），依次对应 movies / books / games；
-6. `styles.css` 版本号 +1（缓存刷新）；
-7. 提交并推送到 `main`。
+6. 提交并推送到 `main`。
 
 ## ⚠️ 缓存更新规则（AI 智能体必读）
 
-本站主体（首页、文章页等）都是**纯静态直出**——统一 Actions 流程组装完整站点后部署（见下面「分模块构建与统一发布」）。但手机端（PWA）有一个 Service Worker（`sw.js`）缓存层，更新 CSS/JS 时必须三处同步，否则手机用户会拿到新旧错配的页面（历史事故：弹层加载即显示且无法关闭）：
+本站主体（首页、文章页等）都是**纯静态直出**——统一 Actions 流程组装完整站点后部署（见下面「分模块构建与统一发布」）。但手机端（PWA）有一个 Service Worker（`sw.js`）缓存层，更新 CSS/JS 时必须让页面引用与预缓存一致，否则手机用户会拿到新旧错配的页面（历史事故：弹层加载即显示且无法关闭）。
 
-1. **改了 `styles.css` / `script.js`** → 同步 bump `index.html` 里对应引用的 `?v=` 版本号；
-2. **同步更新 `sw.js`**：`CACHE_VERSION` 递增 + `PRECACHE_ASSETS` 列表里的版本号改成最新；
-3. 不要给 `staleWhileRevalidate` 的 `cache.match` 加回 `ignoreSearch: true`——版本参数 `?v=` 必须参与匹配，否则 query 更新对 SW 缓存无效。
+**版本号已全自动，不要再手工改数字。** `scripts/lib/asset-versions.mjs` 会按文件内容的 sha256 前 10 位生成版本号，并一次性写进所有相关位置：
+
+- `index.html` / `moments/index.html` / `gallery/index.html` 的 `?v=`；
+- `sw.js` 的 `CACHE_VERSION`（只随 `styles.css`、`script.js`、`gallery.js`、`avatar.jpg` 四个文件的内容变化）；
+- `sw.js` 的 `PRECACHE_ASSETS` 里对应的 `?v=` 条目；
+- 博客页通过模板占位符注入，`build-posts.mjs` 每次构建都会重新取值。
+
+触发时机：`npm run build`、`node scripts/build-site.mjs` 或直接 `node scripts/lib/asset-versions.mjs` 都会先同步再生成。内容没变则版本号不变，构建保持确定性。
+
+唯一需要人工注意的：**不要给 `staleWhileRevalidate` 的 `cache.match` 加回 `ignoreSearch: true`**——版本参数 `?v=` 必须参与匹配，否则 query 更新对 SW 缓存无效。
 
 推送后用户端生效需**刷新两次**（第一次触发 SW 更新，第二次拿到新资源）。
 
