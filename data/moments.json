@@ -1,5 +1,16 @@
 [
   {
+    "issueNumber": 123,
+    "issueUpdatedAt": "2026-12-06T14:31:36Z",
+    "date": "2026/12/06 22:31",
+    "text": "我们的目标应该是做好一个产品和功能吧。在我眼里产品经理只是一个帮我们画PRD，去协调资源的角色，我才是主角",
+    "location": "",
+    "name": "mfcheer",
+    "avatar": "https://avatars.githubusercontent.com/u/12843752?v=4",
+    "labels": [],
+    "images": []
+  },
+  {
     "issueNumber": 122,
     "issueUpdatedAt": "2026-12-06T14:30:45Z",
     "date": "2026/12/06 22:30",
