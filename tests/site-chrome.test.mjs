@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { syncSiteChrome } from '../scripts/build-nav.mjs';
+import { syncUses } from '../scripts/lib/uses.mjs';
 
 // 验证新列表页自动沿用，以及重复同步不会累积联系区或触发无意义重建。
 test('共享联系区覆盖现有及新增列表页，保留详情页边界，重复构建稳定', (t) => {
@@ -54,4 +55,33 @@ test('全站导航栏行为一致：首页与各子页面点击「说说」均�
 
     const blogHtml = fs.readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8');
     assert.match(blogHtml, /<a href="\/moments\/">说说<\/a>/, '博客专页说说导航必须指向 /moments/');
+});
+
+test('「在用」紧随书影音，首页只展示前十项，专页按设备和软件完整展示', async (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'site-uses-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const home = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const page = fs.readFileSync(new URL('../uses/index.html', import.meta.url), 'utf8');
+    assert.match(home, /#media">书影音<\/a><\/li>\s*<li><a href="\/uses\/">在用/);
+    assert.match(page, /<a href="\/uses\/" aria-current="page">在用/);
+    assert.ok(home.indexOf('id="media"') < home.indexOf('id="usesPreview"'));
+
+    for (const dir of ['data', 'assets/uses', 'uses']) fs.mkdirSync(path.join(root, dir), { recursive: true });
+    fs.writeFileSync(path.join(root, 'index.html'), home);
+    fs.writeFileSync(path.join(root, 'uses/index.html'), page);
+    const items = Array.from({ length: 11 }, (_, i) => ({ name: `条目 ${i + 1}`, image: 'example.webp' }));
+    fs.writeFileSync(path.join(root, 'data/uses.json'), JSON.stringify({ hardware: items.slice(0, 6), software: items.slice(6) }));
+    fs.writeFileSync(path.join(root, 'assets/uses/example.webp'), 'fixture');
+
+    await syncUses(root);
+    const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+    const renderedHome = read('index.html');
+    const renderedPage = read('uses/index.html');
+    assert.equal((renderedHome.match(/class="uses-item /g) || []).length, 10);
+    assert.doesNotMatch(renderedHome, /条目 11/);
+    assert.equal((renderedPage.match(/class="uses-item /g) || []).length, 11);
+    assert.match(renderedPage, /id="usesSoftware">[\s\S]*条目 11/);
+    await syncUses(root);
+    assert.equal(read('index.html'), renderedHome);
+    assert.equal(read('uses/index.html'), renderedPage);
 });

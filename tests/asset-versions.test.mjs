@@ -114,7 +114,7 @@ test('syncAssetVersions 同步页面与 Service Worker，且幂等', () => {
 test('仓库内所有页面对同一资源使用同一个版本，且与 sw.js 一致', () => {
     // 只校验「页面之间、页面与 SW 之间」是否一致，不校验是否等于当前文件哈希：
     // CI 是先跑测试再构建，构建会自动同步；这里拦的是「只改了一部分」的半同步状态。
-    const pages = ['index.html', 'moments/index.html', 'gallery/index.html'];
+    const pages = ['index.html', 'moments/index.html', 'gallery/index.html', 'uses/index.html'];
     const walk = (relative) => {
         for (const entry of fs.readdirSync(path.join(ROOT, relative), { withFileTypes: true })) {
             const next = path.join(relative, entry.name);

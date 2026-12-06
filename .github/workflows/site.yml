@@ -97,7 +97,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .build-state.json blog atom.xml sitemap.xml data/blog-index.json data/moments.json data/gallery.json assets/moments/ assets/gallery/ assets/github-contributions.svg data/media.json data/media-stats.json assets/covers/ index.html moments/index.html gallery/index.html sw.js
+          git add .build-state.json blog atom.xml sitemap.xml data/blog-index.json data/moments.json data/gallery.json assets/moments/ assets/gallery/ assets/github-contributions.svg data/media.json data/media-stats.json assets/covers/ index.html moments/index.html gallery/index.html uses/index.html sw.js
           if git diff --cached --quiet; then
             echo "没有需要回写的生成物"
           else

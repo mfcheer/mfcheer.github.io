@@ -17,6 +17,11 @@
       "sub": "/#media"
     },
     {
+      "label": "在用",
+      "home": "/uses/",
+      "sub": "/uses/"
+    },
+    {
       "label": "作品",
       "home": "#projects",
       "sub": "/#projects"

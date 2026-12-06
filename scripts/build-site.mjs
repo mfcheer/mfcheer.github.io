@@ -8,9 +8,10 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { syncSiteChrome } from './build-nav.mjs';
 import { syncLatestDiary } from './lib/diary-home.mjs';
+import { syncUses } from './lib/uses.mjs';
 import { syncAssetVersions } from './lib/asset-versions.mjs';
 
-export const PUBLIC_DIRS = ['assets', 'blog', 'data', 'gallery', 'moments', 'privacy'];
+export const PUBLIC_DIRS = ['assets', 'blog', 'data', 'gallery', 'moments', 'privacy', 'uses'];
 export const PUBLIC_FILES = ['index.html', '404.html', '.nojekyll', 'CNAME', 'atom.xml', 'sitemap.xml', 'robots.txt', 'manifest.json', 'sw.js', 'styles.css', 'script.js', 'gallery.js', 'avatar.jpg', 'apple-touch-icon.png', 'favicon-32x32.png', 'favicon.ico', 'giscus.json'];
 const digest = (value) => crypto.createHash('sha256').update(value).digest('hex');
 
@@ -158,6 +159,7 @@ export async function buildSite({ root, output, getIssues = fetchIssues, run, fo
             if (!stat.isFile() || !stat.size) throw new Error(`图片为空：${src}`);
         }
         await syncLatestDiary(root);
+        await syncUses(root);
         const publicPaths = [...PUBLIC_DIRS, ...PUBLIC_FILES];
         const site = await hashFiles(root, publicPaths);
         const publish = force || site !== previous.site;

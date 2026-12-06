@@ -1,0 +1,15 @@
+{
+  "hardware": [
+    { "name": "Mac mini", "image": "mac-mini.webp" },
+    { "name": "iPhone 16", "image": "iphone-16.webp" },
+    { "name": "MacBook Air", "image": "macbook-air.webp" },
+    { "name": "Xbox Series S", "image": "xbox-series-s.webp" },
+    { "name": "川升 CS40X 显示器", "image": "chuansheng-cs40x.webp" },
+    { "name": "极空间 NAS", "image": "zspace-nas.webp" }
+  ],
+  "software": [
+    { "name": "ChatGPT", "image": "chatgpt.webp" },
+    { "name": "Obsidian", "image": "obsidian.webp" },
+    { "name": "DeepSeek Harness", "image": "deepseek-harness.webp" }
+  ]
+}
