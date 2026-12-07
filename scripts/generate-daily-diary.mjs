@@ -134,7 +134,8 @@ export function collect(dateStr, options = {}) {
     moments: getTodayMoments(dateStr, win),
     photos: getTodayGalleryPhotos(dateStr, win),
     mediaHints: getTodayMediaItems(dateStr, win),
-    posts: readJson('data/blog-index.json').posts.filter((p) => {
+    // 允许测试注入合成文章列表，避免夹具依赖真实文章存活（真实文章随时可能下架转 draft）
+    posts: (Array.isArray(options.posts) ? options.posts : readJson('data/blog-index.json').posts).filter((p) => {
       const ts = parseToTimestamp(p.dateText);
       return Number.isFinite(ts) && ts >= win.startTime.getTime() && ts <= win.endTime.getTime() &&
         !p.tags?.includes('历史文章');

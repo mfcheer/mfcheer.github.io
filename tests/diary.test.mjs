@@ -121,10 +121,27 @@ test('素材采集按近 24 小时时间窗口筛选，并提供多模态视觉�
 
 test('文章采集按索引里的北京时间时分归入对应日记窗口', async () => {
   const { collect } = await import('../scripts/generate-daily-diary.mjs');
-  const url = '/blog/silicon-valley-tiger-kunlun/';
-  assert.equal(collect('2026-11-12').posts.find(post => post.url === url)?.dateText, '2026/11/12 20:45');
-  assert.ok(!collect('2026-11-12', { targetHour: 20 }).posts.some(post => post.url === url));
-  assert.ok(collect('2026-11-13', { targetHour: 20 }).posts.some(post => post.url === url));
+  // 合成文章索引：不依赖任何真实文章存活（真实文章随时可能被下架转 draft，
+  // 此前夹具引用 silicon-valley-tiger-kunlun 下架后导致 CI npm test 失败）
+  const posts = [
+    { url: '/blog/window-test-late/', dateText: '2026/11/12 20:45' },
+    { url: '/blog/window-test-early/', dateText: '2026/11/12 19:30' },
+    { url: '/blog/window-test-legacy/', dateText: '2026/11/12 21:00', tags: ['历史文章'] },
+    { url: '/blog/window-test-badtime/', dateText: 'not-a-date' }
+  ];
+  const opts = { posts };
+
+  // 默认 22:00 窗口（2026-11-11 22:00 ~ 2026-11-12 22:00）：两篇当日文章都进，历史标签与无效时间被排除
+  assert.equal(collect('2026-11-12', opts).posts.find((post) => post.url === '/blog/window-test-late/')?.dateText, '2026/11/12 20:45');
+  assert.ok(collect('2026-11-12', opts).posts.some((post) => post.url === '/blog/window-test-early/'));
+  assert.ok(!collect('2026-11-12', opts).posts.some((post) => post.url === '/blog/window-test-legacy/'));
+  assert.ok(!collect('2026-11-12', opts).posts.some((post) => post.url === '/blog/window-test-badtime/'));
+
+  // 20:00 窗口边界：20:45 属于次日窗口，19:30 属于当日窗口
+  assert.ok(!collect('2026-11-12', { ...opts, targetHour: 20 }).posts.some((post) => post.url === '/blog/window-test-late/'));
+  assert.ok(collect('2026-11-13', { ...opts, targetHour: 20 }).posts.some((post) => post.url === '/blog/window-test-late/'));
+  assert.ok(collect('2026-11-12', { ...opts, targetHour: 20 }).posts.some((post) => post.url === '/blog/window-test-early/'));
+  assert.ok(!collect('2026-11-13', { ...opts, targetHour: 20 }).posts.some((post) => post.url === '/blog/window-test-early/'));
 });
 
 test('成稿覆盖保留其他日期，非法批次和损坏旧文件均不写入', async () => {
