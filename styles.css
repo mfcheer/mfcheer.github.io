@@ -2547,6 +2547,50 @@ html[data-theme="dark"] .search-highlight {
     flex-shrink: 0;
 }
 
+.post-unpublish-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 2px;
+    padding: 0;
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: inherit;
+    box-shadow: none;
+    transform: none;
+    transition: color 0.15s ease;
+}
+
+.post-unpublish-btn::before {
+    content: "·";
+    margin-right: 4px;
+    opacity: 0.6;
+    color: var(--muted);
+}
+
+.post-unpublish-btn:hover {
+    color: #ff3b30;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.post-unpublish-btn svg {
+    flex-shrink: 0;
+}
+
+.post-unpublish-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
 .post-tags {
     display: flex;
     flex-wrap: wrap;

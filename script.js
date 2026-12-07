@@ -5531,15 +5531,111 @@ function loadDiaryArchive() {
 
     const DRAFT_KEY = `mfcheer_post_draft_${postSlug}`;
 
+    const unpublishBtn = document.getElementById('postUnpublishBtn');
+    let unpublishBusy = false;
+
     function syncEditBtnVisibility() {
         const isOwner = typeof isSiteOwner === 'function' ? isSiteOwner() : false;
         const displayVal = isOwner ? 'inline-flex' : 'none';
         if (editBtn) editBtn.style.display = displayVal;
         if (footEditBtn) footEditBtn.style.display = displayVal;
+        if (unpublishBtn) unpublishBtn.style.display = displayVal;
     }
 
     syncEditBtnVisibility();
     document.addEventListener('site-auth-change', syncEditBtnVisibility);
+
+    // 下架文章：软删除，给源文件 front matter 插入 draft: true，
+    // 构建管线会自动清理页面/列表/RSS/sitemap；删除该行即可恢复。
+    function addDraftFlagToRaw(raw) {
+        const frontMatch = raw.match(/^---\s*\n[\s\S]*?\n---\s*(\n|$)/);
+        if (frontMatch) {
+            if (/^draft:\s*true\s*$/m.test(frontMatch[0])) return null;
+            return raw.replace(/^---\s*\n/, '---\ndraft: true\n');
+        }
+        return `---\ndraft: true\n---\n\n${raw}`;
+    }
+
+    async function unpublishPost() {
+        if (unpublishBusy || isSaving || isDrawerOpen) return;
+        const cleanPath = sourcePath.replace(/^\/+/, '');
+        if (!cleanPath.startsWith('_posts/')) {
+            showMomentToast('未找到文章源文件路径，无法下架', false);
+            return;
+        }
+        const auth = getMomentAuth();
+        if (!auth?.token) {
+            openSiteAuthModal("post");
+            return;
+        }
+        const confirmed = window.confirm(`确定下架《${postTitle}》？文章将转为草稿并从网站移除（含列表、RSS），源文件保留，随时可恢复。`);
+        if (!confirmed) return;
+        unpublishBusy = true;
+        if (unpublishBtn) {
+            unpublishBtn.disabled = true;
+            const span = unpublishBtn.querySelector('span');
+            if (span) span.textContent = '下架中…';
+        }
+        try {
+            const apiUrl = `https://api.github.com/repos/mfcheer/mfcheer.github.io/contents/${encodeURIComponent(cleanPath).replace(/%2F/g, "/")}`;
+            const getRes = await fetch(apiUrl, {
+                cache: 'no-store',
+                headers: { Authorization: `Bearer ${auth.token}`, Accept: 'application/vnd.github+json' }
+            });
+            if (!getRes.ok) {
+                if (getRes.status === 401) { clearMomentAuth(); throw new Error('登录凭据已过期，请重新登录授权'); }
+                throw new Error(`读取文章源码失败 (${getRes.status})`);
+            }
+            const fileData = await getRes.json();
+            const updated = addDraftFlagToRaw(decodeBase64Utf8(fileData.content));
+            if (!updated) {
+                showMomentToast('该文章已是草稿状态', false);
+                return;
+            }
+            const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                    Authorization: `Bearer ${auth.token}`,
+                    Accept: 'application/vnd.github+json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: `chore(post): unpublish ${cleanPath.replace(/^_posts\//, '')} via web editor`,
+                    content: encodeUtf8Base64(updated),
+                    sha: fileData.sha
+                })
+            });
+            if (!putRes.ok) {
+                if (putRes.status === 401) { clearMomentAuth(); throw new Error('登录凭据已过期，请重新登录授权'); }
+                if (putRes.status === 409) throw new Error('远端文件已被更新 (409 Conflict)，请刷新后重试');
+                const errData = await putRes.json().catch(() => ({}));
+                throw new Error(errData.message || `下架失败 (${putRes.status})`);
+            }
+            localStorage.removeItem(DRAFT_KEY);
+            showMomentToast('🎉 文章已转为草稿下架，网站将自动清理相关页面。在 GitHub 源文件删除 draft: true 即可恢复');
+            setTimeout(() => { window.location.href = '/blog/'; }, 1400);
+        } catch (error) {
+            showMomentToast(error.message || '下架失败，请稍后重试', false);
+        } finally {
+            unpublishBusy = false;
+            if (unpublishBtn) {
+                unpublishBtn.disabled = false;
+                const span = unpublishBtn.querySelector('span');
+                if (span) span.textContent = '下架';
+            }
+        }
+    }
+
+    if (unpublishBtn) {
+        unpublishBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!isSiteOwner()) {
+                openSiteAuthModal("post");
+                return;
+            }
+            unpublishPost();
+        });
+    }
 
     // 快捷键监听：按 E / e 或 ⌘E 打开编辑抽屉
     window.addEventListener('keydown', (e) => {
