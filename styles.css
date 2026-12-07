@@ -1182,6 +1182,17 @@ html[data-theme="dark"] .project-card:hover {
     align-self: center;
 }
 
+/* 软件区小图标密度适配：PC 一行 6 个收成整行，与 66px 图标尺寸咬合 */
+#usesSoftware {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#usesSoftware .uses-item--software .uses-image {
+    width: 56px;
+    height: 56px;
+}
+
 .uses-grid-preview .uses-item {
     min-height: 90px;
     padding: 8px 5px;
@@ -1200,6 +1211,10 @@ html[data-theme="dark"] .project-card:hover {
 @media (max-width: 600px) {
     .uses-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #usesSoftware {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .uses-grid-preview {
