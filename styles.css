@@ -1498,6 +1498,11 @@ html[data-theme="dark"] .media-stars {
     width: 100%;
 }
 
+.moment-media-group {
+    display: grid;
+    gap: 6px;
+}
+
 .moment-media-card {
     display: flex;
     align-items: center;

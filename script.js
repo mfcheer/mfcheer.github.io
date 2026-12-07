@@ -1984,6 +1984,14 @@ function recognizeMomentMediaUrl(rawUrl) {
         }
     }
 
+    // 小红书笔记页和分享短链没有可用的官方嵌入播放器，保留原始链接参数。
+    const isXiaohongshuNote = (bareHost === 'xiaohongshu.com' || host === 'm.xiaohongshu.com')
+        && /^\/(?:explore|discovery\/item|user\/profile\/[a-f0-9]{24})\/[a-f0-9]{24}\/?$/i.test(u.pathname);
+    const isXiaohongshuShortLink = (bareHost === 'xhslink.com' || bareHost === 'xhslink.cn') && u.pathname !== '/';
+    if (isXiaohongshuNote || isXiaohongshuShortLink) {
+        return { kind: 'link', platform: 'xiaohongshu', title: '小红书', sub: '在小红书观看', url: rawUrl };
+    }
+
     // —— 通用原生视频：mp4 / webm / mov / m4v / ogg 直链 ——
     const cleanPath = u.pathname.toLowerCase();
     if (/\.(mp4|webm|mov|m4v|ogg)$/i.test(cleanPath)) {
@@ -2078,6 +2086,7 @@ function recognizeMomentMediaUrl(rawUrl) {
 
 // 富媒体卡片的平台图标（常量 SVG，非用户数据）
 const MOMENT_MEDIA_ICONS = {
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2m2 5a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg>',
     video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9.3 5.2 2.7-5.2 2.7z" fill="currentColor" stroke="none"/></svg>',
     music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6.2l10-2v11"/><circle cx="6.3" cy="18" r="2.7"/><circle cx="16.3" cy="15.2" r="2.7"/></svg>'
 };
@@ -2164,6 +2173,29 @@ function buildMomentMediaCard(media) {
         });
     }
     return card;
+}
+
+function appendMomentMediaCards(container, cards) {
+    const originalPosts = cards.filter(media => media.platform === 'xiaohongshu');
+    const directVideos = cards.filter(media => media.directVideo);
+    // 多条原帖或直链时，保留各自的卡片，不推测对应关系。
+    if (originalPosts.length !== 1 || directVideos.length !== 1) {
+        cards.forEach(media => container.append(buildMomentMediaCard(media)));
+        return;
+    }
+
+    const [originalPost] = originalPosts;
+    const [video] = directVideos;
+    const group = document.createElement('div');
+    group.className = 'moment-media-group';
+    group.append(buildMomentMediaCard(video), buildMomentMediaCard(originalPost));
+    for (const media of cards) {
+        if (media !== video && media !== originalPost) {
+            container.append(buildMomentMediaCard(media));
+        } else if (!group.parentNode) {
+            container.append(group);
+        }
+    }
 }
 
 function renderMomentsState(state = 'ok') {
@@ -2482,9 +2514,7 @@ function renderMomentsState(state = 'ok') {
             if (mediaCards.length) {
                 const cardsWrap = document.createElement('div');
                 cardsWrap.className = 'moment-media-cards';
-                mediaCards.forEach((media) => {
-                    cardsWrap.append(buildMomentMediaCard(media));
-                });
+                appendMomentMediaCards(cardsWrap, mediaCards);
                 item.append(cardsWrap);
             }
         }
@@ -3192,7 +3222,7 @@ function renderMomentModalContent() {
             <button class="moment-modal-close" type="button" aria-label="关闭">&times;</button>
         </div>
         <div class="moment-modal-body">
-            <p class="draft-hint">草稿保存在当前浏览器，关闭后可继续编辑；支持贴入 B 站 / YouTube / 视频直链原位播放。</p>
+            <p class="draft-hint">草稿保存在当前浏览器，关闭后可继续编辑。B 站、YouTube 和视频直链支持原位播放。粘贴小红书链接会生成原帖卡片，同一条说说也可粘贴 MP4 直链供站内播放。</p>
             <textarea id="momentTextInput" class="moment-textarea" placeholder="记录这一刻的想法、生活随想或灵感..." rows="4"></textarea>
             
             <div class="moment-img-picker-wrap">
