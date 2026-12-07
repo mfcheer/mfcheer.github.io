@@ -1100,7 +1100,7 @@ html[data-theme="dark"] .project-card:hover {
 .uses-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 14px;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -1108,7 +1108,7 @@ html[data-theme="dark"] .project-card:hover {
 
 .uses-grid-preview {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
+    gap: 12px;
 }
 
 .uses-item {
@@ -1118,15 +1118,55 @@ html[data-theme="dark"] .project-card:hover {
     gap: 8px;
     min-width: 0;
     padding: 12px 8px 10px;
-    border: 1px solid var(--line-subtle);
-    border-radius: 14px;
-    background: var(--surface-card);
     color: var(--text);
     text-align: center;
     font-size: 13px;
     font-weight: 550;
     line-height: 1.35;
     overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+    .uses-item {
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .uses-item:hover {
+        transform: translateY(-3px);
+    }
+
+    .uses-item:hover .uses-image {
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.16));
+    }
+}
+
+[data-theme="dark"] .uses-image {
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.12));
+}
+
+[data-theme="dark"] .uses-item:hover .uses-image {
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.12));
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .uses-image {
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.12));
+    }
+
+    :root:not([data-theme="light"]) .uses-item:hover .uses-image {
+        filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 0.5px rgba(255, 255, 255, 0.12));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uses-item,
+    .uses-item .uses-image {
+        transition: none !important;
+    }
+
+    .uses-item:hover {
+        transform: none;
+    }
 }
 
 .uses-image {
