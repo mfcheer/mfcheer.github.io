@@ -16,8 +16,9 @@
   ],
   "software": [
     { "name": "ChatGPT", "image": "chatgpt.webp" },
-    { "name": "Obsidian", "image": "obsidian.webp" },
     { "name": "DeepSeek Harness", "image": "deepseek-harness.webp" },
+    { "name": "Obsidian", "image": "obsidian.webp" },
+    { "name": "GitHub", "image": "github.webp" },
     { "name": "Tailscale", "image": "tailscale.webp" },
     { "name": "网易云音乐", "image": "netease-cloud-music.webp" }
   ]
