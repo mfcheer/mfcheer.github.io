@@ -7,6 +7,59 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
+// 解析豆瓣 interests RSS 混合流，只保留「看过」电影与「读过」图书。
+// 状态取自标题前缀（想看/在看/想读/在读等在途状态一律丢弃）；
+// 电影评级取自 description 内「推荐: 力荐/推荐/还行/较差/很差」。
+export function parseRssInterestItems(rssText) {
+    const itemRegex = /<item>[\s\S]*?<title>(.*?)<\/title>[\s\S]*?<link>(.*?)<\/link>[\s\S]*?<description><!\[CDATA\[([\s\S]*?)\]\]>[\s\S]*?<pubDate>(.*?)<\/pubDate>[\s\S]*?<\/item>/g;
+    const RATING_MAP = { "力荐": 5, "推荐": 4, "还行": 3, "较差": 2, "很差": 1 };
+    const movies = [];
+    const books = [];
+    let match;
+
+    while ((match = itemRegex.exec(rssText)) !== null) {
+        const [, rawTitle, link, description, pubDate] = match;
+        const statusMatch = rawTitle.match(/^(想看|看过|在看|听过|读过|在读|想读)/);
+        const status = statusMatch ? statusMatch[1] : null;
+        const title = rawTitle.replace(/^(想看|看过|在看|听过|读过|在读|想读)/, "").trim();
+        const dateObj = new Date(pubDate);
+        const dateStr = !isNaN(dateObj) ? dateObj.toISOString().slice(0, 10) : null;
+        const coverMatch = description.match(/<img src="(.*?)"/);
+        const coverUrl = coverMatch ? coverMatch[1] : null;
+
+        let subjectId = null;
+        const subMatch = link.match(/subject\/(\d+)/);
+        if (subMatch) subjectId = subMatch[1];
+        if (!subjectId || !status) continue;
+
+        if (link.includes("movie.douban.com") && status === "看过") {
+            const ratingMatch = description.match(/推荐[:：]\s*(力荐|推荐|还行|较差|很差)/);
+            movies.push({
+                title,
+                link,
+                cover: `assets/covers/${subjectId}.jpg`,
+                coverUrl,
+                subjectId,
+                rating: ratingMatch ? RATING_MAP[ratingMatch[1]] : null,
+                date: dateStr
+            });
+        } else if (link.includes("book.douban.com") && status === "读过") {
+            books.push({
+                title,
+                link,
+                cover: `assets/covers/${subjectId}.jpg`,
+                coverUrl,
+                subjectId,
+                rating: null,
+                date: dateStr,
+                status: "读过"
+            });
+        }
+    }
+
+    return { movies, books };
+}
+
 export async function syncDouban() {
     console.log("正在同步豆瓣公开书影音数据...");
     const statsPath = path.join(root, "data", "media-stats.json");
@@ -87,45 +140,7 @@ export async function syncDouban() {
 
         if (resRss.ok) {
             const rssText = await resRss.text();
-            const itemRegex = /<item>[\s\S]*?<title>(.*?)<\/title>[\s\S]*?<link>(.*?)<\/link>[\s\S]*?<description><!\[CDATA\[[\s\S]*?<img src="(.*?)"[\s\S]*?\]\]><\/description>[\s\S]*?<pubDate>(.*?)<\/pubDate>[\s\S]*?<\/item>/g;
-            let match;
-            const rssMovies = [];
-            const rssBooks = [];
-
-            while ((match = itemRegex.exec(rssText)) !== null) {
-                const [, rawTitle, link, coverUrl, pubDate] = match;
-                const dateObj = new Date(pubDate);
-                const dateStr = !isNaN(dateObj) ? dateObj.toISOString().slice(0, 10) : null;
-                const title = rawTitle.replace(/^(想看|看过|在看|读过|在读|想读)/, "").trim();
-
-                let subjectId = null;
-                const subMatch = link.match(/subject\/(\d+)/);
-                if (subMatch) subjectId = subMatch[1];
-                if (!subjectId) continue;
-
-                if (link.includes("movie.douban.com")) {
-                    rssMovies.push({
-                        title,
-                        link,
-                        cover: `assets/covers/${subjectId}.jpg`,
-                        coverUrl,
-                        subjectId,
-                        rating: 4,
-                        date: dateStr
-                    });
-                } else if (link.includes("book.douban.com")) {
-                    rssBooks.push({
-                        title,
-                        link,
-                        cover: `assets/covers/${subjectId}.jpg`,
-                        coverUrl,
-                        subjectId,
-                        rating: null,
-                        date: dateStr,
-                        status: "读过"
-                    });
-                }
-            }
+            const { movies: rssMovies, books: rssBooks } = parseRssInterestItems(rssText);
 
             // 合并并去重更新电影
             if (rssMovies.length > 0) {
