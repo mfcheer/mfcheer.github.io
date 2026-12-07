@@ -1113,8 +1113,8 @@ html[data-theme="dark"] .project-card:hover {
 
 .uses-item {
     display: grid;
-    grid-template-rows: 1fr auto;
     justify-items: center;
+    align-content: start;
     gap: 8px;
     min-width: 0;
     padding: 12px 8px 10px;
