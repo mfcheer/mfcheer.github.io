@@ -6595,23 +6595,21 @@ function initHomeLauncher() {
 
     const content = overlay.querySelector(".home-launcher-content");
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    const palette = dark
-        ? [
-            "250, 232, 195", // 香槟暖金
-            "248, 214, 222", // 玫瑰淡粉
-            "222, 207, 228", // 低饱和淡紫
-            "247, 218, 193", // 柔和杏色
-            "221, 229, 222", // 银灰淡绿
-            "246, 245, 242"  // 暖白星芒
-        ]
-        : [
-            "192, 114, 6",   // 鎏金琥珀
-            "214, 82, 18",   // 炽阳丹橙
-            "202, 34, 96",   // 绯红宝石
-            "112, 46, 212",  // 皇家紫晶
-            "12, 108, 212",  // 蔚蓝星芒
-            "6, 138, 108"    // 翡翠翠青
-        ];
+    const lightPalette = [
+        "192, 114, 6",
+        "214, 82, 18",
+        "202, 34, 96",
+        "112, 46, 212",
+        "12, 108, 212",
+        "6, 138, 108"
+    ];
+    const meteorPalette = dark
+        ? ["85, 199, 255", "70, 223, 199", "154, 124, 255", "88, 151, 255", "255, 189, 112", "114, 206, 255"]
+        : lightPalette;
+    const particlePalette = dark
+        ? ["151, 170, 204", "174, 190, 219", "125, 149, 188", "214, 224, 242"]
+        : lightPalette;
+    const darkMeteorCore = "242, 248, 255";
     const driftX = 0.92;
     const driftY = 0.39;
     const playMs = 2700;
@@ -6643,8 +6641,8 @@ function initHomeLauncher() {
                 speed: (portrait ? 0.17 : 0.24) + Math.random() * 0.08,
                 tail: (74 + Math.random() * 50) * tailScale,
                 size: 0.9 + Math.random() * 0.6,
-                rgb: palette[index % palette.length],
-                tailRgb: palette[(index + 1) % palette.length]
+                rgb: meteorPalette[index % meteorPalette.length],
+                tailRgb: meteorPalette[(index + 1) % meteorPalette.length]
             };
         });
     }
@@ -6671,7 +6669,7 @@ function initHomeLauncher() {
                 y: Math.random() * (height + 12),
                 size: [0.6, 1.15, 1.84][depth] + Math.random() * [0.4, 0.575, 0.805][depth],
                 alpha: 0.29 + depth * 0.16 + Math.random() * 0.16,
-                rgb: palette[index % palette.length],
+                rgb: particlePalette[index % particlePalette.length],
                 velocity: 0.025 + depth * 0.026 + Math.random() * 0.024
             };
         });
@@ -6697,20 +6695,29 @@ function initHomeLauncher() {
             const centerFade = 0.35 + 0.65 * Math.min(1, Math.max(0, titleDistance - 0.4));
             const alpha = Math.sin(progress * Math.PI) * centerFade * (dark ? 0.92 : 0.9);
             if (dark) {
+                const halo = ctx.createLinearGradient(endX, endY, x, y);
+                halo.addColorStop(0, `rgba(${meteor.rgb}, 0)`);
+                halo.addColorStop(0.7, `rgba(${meteor.rgb}, ${alpha * 0.25})`);
+                halo.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.35})`);
                 const gradient = ctx.createLinearGradient(endX, endY, x, y);
                 gradient.addColorStop(0, `rgba(${meteor.rgb}, 0)`);
-                gradient.addColorStop(0.55, `rgba(${meteor.rgb}, ${alpha * 0.23})`);
-                gradient.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.9})`);
+                gradient.addColorStop(0.6, `rgba(${meteor.rgb}, ${alpha * 0.72})`);
+                gradient.addColorStop(0.87, `rgba(${meteor.rgb}, ${alpha})`);
+                gradient.addColorStop(1, `rgba(${darkMeteorCore}, ${alpha})`);
                 ctx.beginPath();
                 ctx.moveTo(endX, endY);
                 ctx.lineTo(x, y);
+                ctx.lineCap = "round";
+                ctx.strokeStyle = halo;
+                ctx.lineWidth = meteor.size * 3.8;
+                ctx.stroke();
                 ctx.strokeStyle = gradient;
-                ctx.lineWidth = meteor.size * 1.35;
+                ctx.lineWidth = meteor.size * 1.5;
                 ctx.stroke();
 
                 ctx.beginPath();
                 ctx.arc(x, y, meteor.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${meteor.rgb}, ${alpha})`;
+                ctx.fillStyle = `rgba(${darkMeteorCore}, ${alpha})`;
                 ctx.fill();
             } else {
                 const gradient = ctx.createLinearGradient(endX, endY, x, y);
@@ -6743,7 +6750,7 @@ function initHomeLauncher() {
             const x = (particle.x + travel * driftX) % (width + 12) - 6;
             const y = (particle.y + travel * driftY) % (height + 12) - 6;
             const alpha = dark
-                ? particle.alpha * fade * 0.86
+                ? particle.alpha * fade * 0.66
                 : Math.min(0.75, (particle.alpha + 0.08) * fade * 0.92);
             ctx.beginPath();
             ctx.arc(x, y, particle.size, 0, Math.PI * 2);
