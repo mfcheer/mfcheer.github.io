@@ -270,22 +270,24 @@ test("移动端作品卡片横向吸附滑块 (Horizontal Peek) 与指示点就�
     assert.ok(js.includes("updateActiveDot"), "JS 必须具备基于视口几何计算的动态指示点同步机制");
 });
 
-test("PC 端作品轮播扩展与多作品翻页微控导航就绪", () => {
+test("PC 端作品区为主副分层橱窗，贡献图整块可点跳转 GitHub", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-    assert.ok(html.includes('id="projectsNav"'), "HTML 必须包含作品翻页导航容器");
-    assert.ok(html.includes('id="projectsPrevBtn"'), "HTML 必须包含上一页作品微按钮");
-    assert.ok(html.includes('id="projectsNextBtn"'), "HTML 必须包含下一页作品微按钮");
+    assert.ok(html.includes('class="project-card project-card--main"'), "主位项目卡必须存在（彩虹小队）");
+    assert.ok(html.includes('class="project-cover"') && html.includes("project-cover-icon"), "主位必须包含大视觉封面位");
+    assert.ok((html.match(/project-card--mini/g) || []).length === 2, "副位必须有两张紧凑小卡");
+    assert.ok(!html.includes('id="projectsNav"') && !html.includes('id="projectsPrevBtn"'), "PC 翻页导航已随主副网格移除");
+    assert.ok(html.includes('<a class="gh-chart-container" id="ghChart" href="https://github.com/mfcheer"'), "贡献图容器必须是跳转 GitHub 个人页的链接");
 
     const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
-    assert.ok(css.includes(".projects-grid {\n    display: flex;\n    overflow-x: auto;"), "PC 端作品网格采用 flex + 横向溢出滚动");
-    assert.ok(css.includes("flex: 0 0 calc(50% - 7px);"), "PC 端单张卡片占半屏确保双卡整齐平铺");
-    assert.ok(css.includes(".projects-nav.is-visible {\n    display: inline-flex;\n}"), "多作品时 PC 翻页微按钮激活显示");
-    assert.ok(css.includes(".projects-nav {\n        display: none !important;\n    }"), "移动端强制隐藏 PC 微按钮避免与手势冲突");
+    assert.ok(css.includes(".projects-grid {\n    display: grid;\n    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);"), "PC 端作品网格为主副分层 grid");
+    assert.ok(css.includes(".project-card--main {\n    grid-row: 1 / 3;\n}"), "主位卡必须横跨两行");
+    assert.ok(css.includes("@media (hover: hover) {\n    .project-card:hover {\n        transform: translateY(-3px);"), "卡片 hover 上浮纳入 hover:hover 守卫");
+    assert.ok(css.includes(".gh-chart-container:hover {\n        transform: translateY(-2px);\n        filter: brightness(1.05);"), "贡献图 hover 微亮上浮");
+    assert.ok(!css.includes(".projects-nav-btn"), "翻页按钮样式已清理");
 
     const js = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
-    assert.ok(js.includes("projectsNav"), "JS 必须包含作品导航节点引用");
-    assert.ok(js.includes("projectsPrevBtn") && js.includes("projectsNextBtn"), "JS 必须绑定翻页微按钮");
-    assert.ok(js.includes("cards.length > 2"), "项目多于 2 个时才激活 PC 控制器");
+    assert.ok(!js.includes("projectsPrevBtn") && !js.includes("projectsNextBtn"), "JS 翻页按钮绑定已随元素移除");
+    assert.ok(js.includes("updateActiveDot"), "移动端指示点联动逻辑保留");
 });
 
 test("首页个人卡片隐藏工作经历，转由全局指令面板 (Cmd+K) 彩蛋/关键词检索展示", () => {
