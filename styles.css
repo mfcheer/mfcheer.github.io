@@ -7280,10 +7280,7 @@ button {
 }
 
 [data-theme="dark"] .home-launcher-overlay {
-    background:
-        radial-gradient(ellipse at 46% 43%, rgba(36, 69, 131, 0.19), transparent 52%),
-        radial-gradient(ellipse at 63% 52%, rgba(97, 66, 154, 0.12), transparent 44%),
-        radial-gradient(ellipse at 50% 46%, #07090f 24%, #030409 100%);
+    background: #07080b;
     color: #ffffff;
 }
 
@@ -7340,7 +7337,13 @@ button {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: none;
-    --launch-glow: rgba(122, 148, 255, 0.36);
+}
+
+[data-theme="dark"] .home-launcher-monogram::before {
+    inset: -12px;
+    background: radial-gradient(circle, transparent 29px, rgba(206, 216, 241, 0.2) 33px, transparent 44px);
+    box-shadow: none;
+    opacity: 1;
 }
 
 .home-launcher-monogram img {
