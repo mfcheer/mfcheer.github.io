@@ -1321,6 +1321,40 @@ function openSitePhotos(photos, index = 0, trigger = document.activeElement) {
     });
 }
 
+// 「在用」页沿用站内图片预览，设备和软件分别浏览。
+(() => {
+    const showcase = document.getElementById('usesShowcase');
+    if (!showcase) return;
+
+    const viewSwitch = showcase.querySelector('.uses-view-switch');
+    const views = viewSwitch.querySelectorAll('button');
+    for (const button of views) {
+        button.addEventListener('click', () => {
+            showcase.dataset.view = button.dataset.usesView;
+            views.forEach(view => view.setAttribute('aria-pressed', String(view === button)));
+        });
+    }
+    viewSwitch.hidden = false;
+
+    for (const grid of showcase.querySelectorAll('.uses-grid')) {
+        const cards = [...grid.querySelectorAll('.uses-item')];
+        const photos = cards.map(card => ({
+            src: card.querySelector('img').src,
+            caption: card.querySelector('span').textContent
+        }));
+
+        cards.forEach((card, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'uses-card-button';
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.append(...card.childNodes);
+            card.append(button);
+            button.addEventListener('click', () => openSitePhotos(photos, index, button));
+        });
+    }
+})();
+
 function openLightbox(img) {
     const group = img.closest('.moment-item, .post-body');
     const images = group ? [...group.querySelectorAll('img.zoomable-img')] : [img];

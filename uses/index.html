@@ -37,11 +37,17 @@
             </div>
         </header>
         <main>
-            <section class="glass card-uses" aria-labelledby="usesPageTitle">
-                <h1 class="uses-page-title" id="usesPageTitle">在用</h1>
-                <div class="moments-list-tools">
-                    <p class="momentslist-sub">日常主力使用的硬件和软件</p>
-                </div>
+            <section class="uses-showcase" id="usesShowcase" aria-labelledby="usesPageTitle">
+                <header class="uses-intro">
+                    <div>
+                        <h1 class="uses-page-title" id="usesPageTitle">在用</h1>
+                        <p class="uses-description">日常主力使用的硬件和软件</p>
+                    </div>
+                    <div class="uses-view-switch" role="group" aria-label="显示方式" hidden>
+                        <button type="button" data-uses-view="showcase" aria-pressed="true" aria-controls="usesHardware usesSoftware">展台</button>
+                        <button type="button" data-uses-view="list" aria-pressed="false" aria-controls="usesHardware usesSoftware">列表</button>
+                    </div>
+                </header>
                 <section class="uses-group" aria-labelledby="usesHardwareTitle">
                     <h2 id="usesHardwareTitle">设备</h2>
                     <ul class="uses-grid" id="usesHardware">
