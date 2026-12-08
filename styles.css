@@ -1315,6 +1315,10 @@ html[data-theme="dark"] .project-card:hover {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    #usesSoftware .uses-item {
+        align-content: start;
+    }
+
     .uses-grid-preview {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
