@@ -1,6 +1,6 @@
 {
   "hardware": [
-    { "name": "Mac mini", "image": "mac-mini.webp" },
+    { "name": "Mac mini", "image": "mac-mini-hd.webp" },
     { "name": "iPhone 16", "image": "iphone-16.webp" },
     { "name": "MacBook Air", "image": "macbook-air.webp" },
     { "name": "Apple TV", "image": "apple-tv.webp" },
