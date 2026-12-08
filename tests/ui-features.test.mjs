@@ -29,7 +29,7 @@ test('GitHub 贡献热力图的手机图保留桌面图最新 16 周和对应色
 test('首页通过 picture 直接加载本地桌面或手机版贡献图', () => {
     const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     assert.ok(indexHtml.includes('src="assets/github-contributions.svg"'), 'index.html 必须默认加载本地贡献图');
-    assert.match(indexHtml, /<source media="\(max-width: 768px\)" srcset="assets\/github-contributions-16-weeks\.svg"/);
+    assert.match(indexHtml, /<source media="\(max-width: 600px\)" srcset="assets\/github-contributions-16-weeks\.svg"/);
 });
 
 test('styles.css 包含骨架屏微光动效、可点标签样式与相册灯箱 EXIF 卡片样式', () => {
