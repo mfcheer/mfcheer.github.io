@@ -10,7 +10,7 @@
 
 // 由 scripts/lib/asset-versions.mjs 按资源内容哈希自动生成，勿手改。
 // 资源没变则版本不变；资源变了页面引用与下面的预缓存条目会一起更新。
-const CACHE_VERSION = 'v5bd5ceb6f9';
+const CACHE_VERSION = 'vc62ba0d623';
 const STATIC_CACHE = `mfcheer-static-${CACHE_VERSION}`;
 const DYNAMIC_CACHE = `mfcheer-dynamic-${CACHE_VERSION}`;
 const IMAGE_CACHE = `mfcheer-images-${CACHE_VERSION}`;
@@ -22,8 +22,8 @@ const PRECACHE_ASSETS = [
     './moments/index.html',
     './gallery/index.html',
     './uses/',
-    './styles.css?v=34782a0449',
-    './script.js?v=82a335a7f0',
+    './styles.css?v=e77e964827',
+    './script.js?v=92621e2b15',
     './gallery.js?v=9150944b52',
     './manifest.json',
     './favicon.ico',
