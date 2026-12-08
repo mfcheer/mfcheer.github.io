@@ -232,11 +232,14 @@ loadGitHubChart();
 })();
 
 // ============================================================
-// PROJECTS SLIDER (移动端横滑指示点联动；PC 端为主副网格无需翻页)
+// PROJECTS SLIDER (作品横向滑块、移动端指示点与 PC 端多作品翻页微控)
 // ============================================================
 (function initProjectsSlider() {
     const grid = document.querySelector('.projects-grid');
     const pagination = document.getElementById('projectsPagination');
+    const nav = document.getElementById('projectsNav');
+    const prevBtn = document.getElementById('projectsPrevBtn');
+    const nextBtn = document.getElementById('projectsNextBtn');
     if (!grid) return;
 
     const cards = grid.querySelectorAll('.project-card');
@@ -272,9 +275,15 @@ loadGitHubChart();
         });
     }
 
+    // PC 端翻页微控：当项目数量 > 2 时自动激活显示
+    const hasMultiplePages = cards.length > 2;
+    if (nav) {
+        nav.classList.toggle('is-visible', hasMultiplePages);
+    }
+
     let scrollRaf = null;
     const updateActiveDot = () => {
-        // 同步移动端指示点
+        // 1. 同步移动端指示点
         if (pagination) {
             const dots = pagination.querySelectorAll('.project-dot');
             if (dots.length) {
@@ -294,7 +303,30 @@ loadGitHubChart();
                 });
             }
         }
+
+        // 2. 更新 PC 左右微箭头禁用态
+        if (prevBtn && nextBtn) {
+            const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+            prevBtn.disabled = grid.scrollLeft <= 4;
+            nextBtn.disabled = grid.scrollLeft >= maxScroll - 4;
+        }
     };
+
+    // 绑定左右微箭头翻页事件
+    if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const step = grid.clientWidth;
+            grid.scrollBy({ left: -step, behavior: 'smooth' });
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const step = grid.clientWidth;
+            grid.scrollBy({ left: step, behavior: 'smooth' });
+        });
+    }
 
     grid.addEventListener('scroll', () => {
         if (scrollRaf) cancelAnimationFrame(scrollRaf);
@@ -303,7 +335,7 @@ loadGitHubChart();
 
     window.addEventListener('resize', updateActiveDot, { passive: true });
 
-    // 初始化一次指示点状态
+    // 初始化一次控制器状态
     updateActiveDot();
 })();
 
