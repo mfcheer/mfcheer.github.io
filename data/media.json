@@ -1,6 +1,13 @@
 {
   "movies": [
     {
+      "title": "驯龙高手2",
+      "link": "https://movie.douban.com/subject/4824512/",
+      "cover": "assets/covers/4824512.jpg",
+      "rating": 5,
+      "date": "2026-12-08"
+    },
+    {
       "title": "驯龙高手",
       "link": "https://movie.douban.com/subject/2353023/",
       "cover": "assets/covers/2353023.jpg",
@@ -27,13 +34,6 @@
       "cover": "assets/covers/35468745.jpg",
       "rating": 4,
       "date": "2026-11-26"
-    },
-    {
-      "title": "指环王3：王者无敌",
-      "link": "https://movie.douban.com/subject/1291552/",
-      "cover": "assets/covers/1291552.jpg",
-      "rating": 5,
-      "date": "2026-11-16"
     }
   ],
   "books": [
