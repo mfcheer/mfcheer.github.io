@@ -1326,16 +1326,6 @@ function openSitePhotos(photos, index = 0, trigger = document.activeElement) {
     const showcase = document.getElementById('usesShowcase');
     if (!showcase) return;
 
-    const viewSwitch = showcase.querySelector('.uses-view-switch');
-    const views = viewSwitch.querySelectorAll('button');
-    for (const button of views) {
-        button.addEventListener('click', () => {
-            showcase.dataset.view = button.dataset.usesView;
-            views.forEach(view => view.setAttribute('aria-pressed', String(view === button)));
-        });
-    }
-    viewSwitch.hidden = false;
-
     for (const grid of showcase.querySelectorAll('.uses-grid')) {
         const cards = [...grid.querySelectorAll('.uses-item')];
         const photos = cards.map(card => ({

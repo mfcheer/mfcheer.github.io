@@ -1081,11 +1081,6 @@ html[data-theme="dark"] .project-card:hover {
 }
 
 .uses-intro {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
     margin: 18px 0 32px;
 }
 
@@ -1100,32 +1095,6 @@ html[data-theme="dark"] .project-card:hover {
     margin-top: 10px;
     color: var(--text-secondary);
     font-size: 14px;
-}
-
-.uses-view-switch:not([hidden]) {
-    display: inline-flex;
-    gap: 3px;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 100px;
-    background: var(--surface);
-}
-
-.uses-view-switch button {
-    min-height: 38px;
-    padding: 4px 16px;
-    border: 0;
-    border-radius: 100px;
-    background: transparent;
-    color: var(--text-secondary);
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.uses-view-switch button[aria-pressed="true"] {
-    background: var(--text);
-    color: var(--bg);
 }
 
 .uses-group + .uses-group {
@@ -1245,6 +1214,7 @@ html[data-theme="dark"] .project-card:hover {
 }
 
 .uses-card-button {
+    --uses-card-surface: color-mix(in srgb, var(--surface) 72%, transparent);
     display: grid;
     width: 100%;
     height: 100%;
@@ -1252,16 +1222,15 @@ html[data-theme="dark"] .project-card:hover {
     justify-items: center;
     gap: 10px;
     padding: 14px;
-    border: 1px solid var(--line);
+    border: 0;
     border-radius: 18px;
-    background: var(--surface);
+    background: var(--uses-card-surface);
     color: inherit;
     font: inherit;
     cursor: zoom-in;
 }
 
-.uses-card-button:focus-visible,
-.uses-view-switch button:focus-visible {
+.uses-card-button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
@@ -1304,7 +1273,7 @@ html[data-theme="dark"] .project-card:hover {
     grid-template-rows: minmax(0, 1fr) auto;
     justify-items: start;
     padding: clamp(12px, 2vw, 22px);
-    background: radial-gradient(ellipse at 54% 53%, var(--uses-tint), transparent 76%), var(--surface);
+    background: radial-gradient(ellipse at 54% 53%, var(--uses-tint), transparent 76%), var(--uses-card-surface);
     text-align: left;
     perspective: 650px;
 }
@@ -1329,7 +1298,7 @@ html[data-theme="dark"] .project-card:hover {
 
 @media (hover: hover) and (pointer: fine) {
     .uses-card-button:hover {
-        border-color: var(--accent);
+        --uses-card-surface: var(--surface-hover);
     }
 }
 
@@ -1341,38 +1310,6 @@ html[data-theme="dark"] .project-card:hover {
     .uses-card-button:hover .uses-image {
         transform: rotateX(7deg) rotateY(-9deg) translateZ(15px);
     }
-}
-
-.uses-showcase[data-view="list"] #usesHardware,
-.uses-showcase[data-view="list"] #usesSoftware {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: auto;
-    gap: 9px;
-}
-
-.uses-showcase[data-view="list"] #usesHardware .uses-item {
-    grid-area: auto;
-}
-
-.uses-showcase[data-view="list"] :is(#usesHardware, #usesSoftware) .uses-card-button {
-    grid-template: auto / 52px minmax(0, 1fr);
-    align-items: center;
-    justify-items: start;
-    min-height: 64px;
-    padding: 8px 12px;
-    border-radius: 12px;
-    background: var(--surface);
-    text-align: left;
-}
-
-.uses-showcase[data-view="list"] :is(#usesHardware, #usesSoftware) .uses-card-button .uses-image {
-    width: 52px;
-    height: 40px;
-    padding-inline: 4px;
-}
-
-.uses-showcase[data-view="list"] #usesHardware .uses-card-button span {
-    font-size: 13px;
 }
 
 .uses-grid-preview .uses-item {
@@ -1414,7 +1351,6 @@ html[data-theme="dark"] .project-card:hover {
 
     .uses-intro {
         margin: 8px 0 22px;
-        gap: 14px;
     }
 
     #usesHardware {
@@ -1435,20 +1371,6 @@ html[data-theme="dark"] .project-card:hover {
         height: 82px;
     }
 
-    .uses-showcase[data-view="list"] :is(#usesHardware, #usesSoftware) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .uses-showcase[data-view="list"] :is(#usesHardware, #usesSoftware) .uses-card-button {
-        grid-template-columns: 40px minmax(0, 1fr);
-        gap: 7px;
-        padding: 7px 8px;
-    }
-
-    .uses-showcase[data-view="list"] :is(#usesHardware, #usesSoftware) .uses-card-button .uses-image {
-        width: 40px;
-        height: 36px;
-    }
 }
 
 .media-col-head {
