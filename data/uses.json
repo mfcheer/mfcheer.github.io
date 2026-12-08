@@ -13,7 +13,7 @@
     { "name": "Nintendo Switch 2", "image": "switch-2.webp" },
     { "name": "AirPods 5", "image": "airpods-5.webp" },
     { "name": "Beats Studio Pro", "image": "beats-studio-pro.webp" },
-    { "name": "川升 CS40X 显示器", "image": "chuansheng-cs40x.webp" }
+    { "name": "川升 CS40X 显示器", "image": "chuansheng-cs40x-transparent.webp" }
   ],
   "software": [
     { "name": "ChatGPT", "image": "chatgpt.webp" },
