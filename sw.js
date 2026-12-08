@@ -37,6 +37,7 @@ const PRECACHE_ASSETS = [
     './assets/projects/still.png',
     './assets/projects/tripnote.png',
     './assets/github-contributions.svg',
+    './assets/github-contributions-16-weeks.svg',
     './data/media-stats.json',
     './data/blog-index.json',
     './data/gallery.json',

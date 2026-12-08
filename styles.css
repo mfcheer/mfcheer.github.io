@@ -802,28 +802,28 @@ button.activity-badge {
     }
 }
 
-.gh-chart-container svg,
 .gh-chart-img {
     display: block;
     width: 100%;
     max-width: 100%;
     height: auto;
+    color-scheme: light dark;
     pointer-events: none;
     user-select: none;
     -webkit-user-drag: none;
     transition: filter 0.3s ease;
 }
 
-[data-theme="dark"] .gh-chart-container svg,
 [data-theme="dark"] .gh-chart-img {
-    filter: invert(0.92) hue-rotate(180deg) brightness(1.1);
+    color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .gh-chart-container svg,
-    :root:not([data-theme="light"]) .gh-chart-img {
-        filter: invert(0.92) hue-rotate(180deg) brightness(1.1);
-    }
+[data-theme="light"] .gh-chart-img {
+    color-scheme: light;
+}
+
+.gh-chart-range {
+    display: none;
 }
 
 /* ============================================================
@@ -1200,7 +1200,6 @@ html[data-theme="dark"] .projects-nav-btn:hover:not(:disabled) {
     .uses-item .uses-image,
     .project-card,
     .gh-chart-container,
-    .gh-chart-container svg,
     .gh-chart-container .gh-chart-img {
         transition: none !important;
     }
@@ -2220,15 +2219,11 @@ html[data-theme="dark"] .media-stars {
         border-radius: 12px;
     }
 
-    /* 移动端热力图只显示最近约半年（右侧 26/53 列）：
-       放大整体宽度 + 左移裁掉左侧，格子更大、图表更高；
-       同时覆盖 fetch 成功注入的 svg 与降级显示的 img */
-    .gh-chart-container svg,
-    .gh-chart-container .gh-chart-img {
-        width: 212.5%;
-        max-width: none;
-        height: auto;
-        margin-left: -112.5%;
+    .gh-chart-range {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--text-secondary);
+        font-size: 12px;
     }
 
     .contact-icons {

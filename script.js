@@ -122,32 +122,6 @@ updateBeijingTime();
 setInterval(updateBeijingTime, 1000);
 
 // Load GitHub Chart and ensure responsive vector scaling without dragging/overflow
-// 注意：移动端「只显示最近半年」的裁剪由 styles.css 的 @media (max-width: 768px) 实现，
-// 同时作用于 fetch 成功注入的 svg 与降级显示的 img（ghchart.rshah.org 在部分网络不可达，
-// 依赖 JS 裁剪会在降级场景失效）。此处仅保留 viewBox 补丁保证缩放。
-async function loadGitHubChart() {
-    const container = document.getElementById('ghChart');
-    if (!container) return;
-    try {
-        let res = await fetch('assets/github-contributions.svg');
-        if (!res.ok) {
-            res = await fetch('https://ghchart.rshah.org/0071e3/mfcheer');
-        }
-        if (!res.ok) return;
-        let svgText = await res.text();
-        if (svgText.includes('<svg')) {
-            if (!svgText.includes('viewBox')) {
-                svgText = svgText.replace('<svg ', '<svg viewBox="0 0 663 104" preserveAspectRatio="xMinYMid meet" ');
-            }
-            container.innerHTML = svgText;
-        }
-    } catch (e) {
-        // Fallback: the static img remains displayed safely
-    }
-}
-
-loadGitHubChart();
-
 // ============================================================
 // HOME SECTIONS MAGNETIC FLOAT (首页卡片反重力阻尼吸附动效)
 // ============================================================

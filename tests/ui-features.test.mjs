@@ -2,23 +2,34 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { renderGitHubCharts } from '../scripts/update-github-chart.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-test('GitHub 贡献热力图本地 SVG 存在且为有效矢量图形', () => {
+test('GitHub 贡献热力图的手机图保留桌面图最新 16 周和对应色阶', () => {
     const svgPath = path.join(ROOT, 'assets', 'github-contributions.svg');
     assert.ok(fs.existsSync(svgPath), 'assets/github-contributions.svg 文件必须存在');
     const content = fs.readFileSync(svgPath, 'utf8');
     assert.ok(content.includes('<svg'), '必须包含 svg 根节点');
-    assert.ok(content.includes('viewBox="0 0 663 104"'), '必须包含标准响应式 viewBox');
+    assert.match(content, /viewBox="0 0 \d+ 104"/, '必须包含标准响应式 viewBox');
     assert.ok(content.includes('preserveAspectRatio="xMinYMid meet"'), '必须包含纵横比缩放属性');
+    const compact = fs.readFileSync(path.join(ROOT, 'assets/github-contributions-16-weeks.svg'), 'utf8');
+    assert.match(compact, /viewBox="0 0 219 104"/);
+    assert.match(compact, /@media \(prefers-color-scheme: dark\)/);
+    assert.deepEqual(renderGitHubCharts(content), { desktop: content, mobile: compact });
+    const cells = svg => [...svg.matchAll(/data-score="([0-4])" data-date="([^"]+)" x="(\d+)"/g)];
+    const fullCells = cells(content);
+    const lastColumns = [...new Set(fullCells.map(cell => cell[3]))].slice(-16);
+    const compactCells = cells(compact);
+    assert.equal(new Set(compactCells.map(cell => cell[3])).size, 16);
+    assert.deepEqual(compactCells.map(cell => cell.slice(1, 3)),
+        fullCells.filter(cell => lastColumns.includes(cell[3])).map(cell => cell.slice(1, 3)));
 });
 
-test('index.html 和 script.js 优先引用本地静态贡献图', () => {
+test('首页通过 picture 直接加载本地桌面或手机版贡献图', () => {
     const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     assert.ok(indexHtml.includes('src="assets/github-contributions.svg"'), 'index.html 必须默认加载本地贡献图');
-    const scriptJs = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
-    assert.ok(scriptJs.includes("fetch('assets/github-contributions.svg')"), 'script.js 必须优先 fetch 本地贡献图');
+    assert.match(indexHtml, /<source media="\(max-width: 768px\)" srcset="assets\/github-contributions-16-weeks\.svg"/);
 });
 
 test('styles.css 包含骨架屏微光动效、可点标签样式与相册灯箱 EXIF 卡片样式', () => {
