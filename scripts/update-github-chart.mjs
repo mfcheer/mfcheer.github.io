@@ -6,8 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const desktopFile = path.join(root, 'assets', 'github-contributions.svg');
+const fullFile = path.join(root, 'assets', 'github-contributions.svg');
+const desktopFile = path.join(root, 'assets', 'github-contributions-32-weeks.svg');
 const mobileFile = path.join(root, 'assets', 'github-contributions-16-weeks.svg');
+const desktopWeeks = 32;
 const mobileWeeks = 16;
 const weekSpacing = 12;
 const leftMargin = 27;
@@ -68,7 +70,11 @@ export function renderGitHubCharts(source) {
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 104" preserveAspectRatio="xMinYMid meet">\n<style>${theme}\n</style>\n${labels.join('\n')}\n${cells.join('\n')}\n</svg>\n`;
     }
 
-    return { desktop: render(columns), mobile: render(columns.slice(-mobileWeeks)) };
+    return {
+        full: render(columns),
+        desktop: render(columns.slice(-desktopWeeks)),
+        mobile: render(columns.slice(-mobileWeeks)),
+    };
 }
 
 export async function updateGitHubChart() {
@@ -76,9 +82,13 @@ export async function updateGitHubChart() {
         console.log('正在拉取最新 GitHub 贡献热力图...');
         const res = await fetch('https://ghchart.rshah.org/0071e3/mfcheer', { signal: AbortSignal.timeout(15000) });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const { desktop, mobile } = renderGitHubCharts(await res.text());
-        await Promise.all([fs.writeFile(desktopFile, desktop, 'utf8'), fs.writeFile(mobileFile, mobile, 'utf8')]);
-        console.log('GitHub 贡献热力图已成功本地化更新至 assets/github-contributions.svg');
+        const { full, desktop, mobile } = renderGitHubCharts(await res.text());
+        await Promise.all([
+            fs.writeFile(fullFile, full, 'utf8'),
+            fs.writeFile(desktopFile, desktop, 'utf8'),
+            fs.writeFile(mobileFile, mobile, 'utf8'),
+        ]);
+        console.log('GitHub 贡献热力图已更新全量、桌面和手机 SVG');
         return true;
     } catch (err) {
         console.warn('拉取 GitHub 贡献热力图未成功（保留现有本地静态副本）:', err.message);

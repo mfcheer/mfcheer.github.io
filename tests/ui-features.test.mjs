@@ -6,29 +6,34 @@ import { renderGitHubCharts } from '../scripts/update-github-chart.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-test('GitHub 贡献热力图的手机图保留桌面图最新 16 周和对应色阶', () => {
+test('GitHub 贡献热力图保留桌面最新 32 周和手机最新 16 周及对应色阶', () => {
     const svgPath = path.join(ROOT, 'assets', 'github-contributions.svg');
     assert.ok(fs.existsSync(svgPath), 'assets/github-contributions.svg 文件必须存在');
     const content = fs.readFileSync(svgPath, 'utf8');
     assert.ok(content.includes('<svg'), '必须包含 svg 根节点');
     assert.match(content, /viewBox="0 0 \d+ 104"/, '必须包含标准响应式 viewBox');
     assert.ok(content.includes('preserveAspectRatio="xMinYMid meet"'), '必须包含纵横比缩放属性');
-    const compact = fs.readFileSync(path.join(ROOT, 'assets/github-contributions-16-weeks.svg'), 'utf8');
-    assert.match(compact, /viewBox="0 0 219 104"/);
-    assert.match(compact, /@media \(prefers-color-scheme: dark\)/);
-    assert.deepEqual(renderGitHubCharts(content), { desktop: content, mobile: compact });
+    const charts = renderGitHubCharts(content);
+    assert.equal(charts.full, content);
     const cells = svg => [...svg.matchAll(/data-score="([0-4])" data-date="([^"]+)" x="(\d+)"/g)];
     const fullCells = cells(content);
-    const lastColumns = [...new Set(fullCells.map(cell => cell[3]))].slice(-16);
-    const compactCells = cells(compact);
-    assert.equal(new Set(compactCells.map(cell => cell[3])).size, 16);
-    assert.deepEqual(compactCells.map(cell => cell.slice(1, 3)),
-        fullCells.filter(cell => lastColumns.includes(cell[3])).map(cell => cell.slice(1, 3)));
+    const fullColumns = [...new Set(fullCells.map(cell => cell[3]))];
+    for (const [device, weeks, width] of [['desktop', 32, 411], ['mobile', 16, 219]]) {
+        const svg = fs.readFileSync(path.join(ROOT, `assets/github-contributions-${weeks}-weeks.svg`), 'utf8');
+        assert.ok(svg.includes(`viewBox="0 0 ${width} 104"`));
+        assert.match(svg, /@media \(prefers-color-scheme: dark\)/);
+        assert.equal(charts[device], svg);
+        const visibleCells = cells(svg);
+        const lastColumns = fullColumns.slice(-weeks);
+        assert.equal(new Set(visibleCells.map(cell => cell[3])).size, weeks);
+        assert.deepEqual(visibleCells.map(cell => cell.slice(1, 3)),
+            fullCells.filter(cell => lastColumns.includes(cell[3])).map(cell => cell.slice(1, 3)));
+    }
 });
 
 test('首页通过 picture 直接加载本地桌面或手机版贡献图', () => {
     const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-    assert.ok(indexHtml.includes('src="assets/github-contributions.svg"'), 'index.html 必须默认加载本地贡献图');
+    assert.ok(indexHtml.includes('src="assets/github-contributions-32-weeks.svg"'), 'index.html 必须默认加载本地桌面贡献图');
     assert.match(indexHtml, /<source media="\(max-width: 600px\)" srcset="assets\/github-contributions-16-weeks\.svg"/);
 });
 

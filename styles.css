@@ -823,6 +823,13 @@ button.activity-badge {
 }
 
 .gh-chart-range {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.gh-chart-range-mobile {
     display: none;
 }
 
@@ -2223,11 +2230,12 @@ html[data-theme="dark"] .media-stars {
         border-radius: 12px;
     }
 
-    .gh-chart-range {
+    .gh-chart-range-desktop {
+        display: none;
+    }
+
+    .gh-chart-range-mobile {
         display: block;
-        margin-bottom: 6px;
-        color: var(--text-secondary);
-        font-size: 12px;
     }
 
     .contact-icons {
