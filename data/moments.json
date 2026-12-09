@@ -1,5 +1,16 @@
 [
   {
+    "issueNumber": 137,
+    "issueUpdatedAt": "2026-12-09T06:51:07Z",
+    "date": "2026/12/09 14:51",
+    "text": "删除了电脑上的 GoLand 和 PyCharm",
+    "location": "",
+    "name": "mfcheer",
+    "avatar": "https://avatars.githubusercontent.com/u/12843752?v=4",
+    "labels": [],
+    "images": []
+  },
+  {
     "issueNumber": 136,
     "issueUpdatedAt": "2026-12-09T05:05:30Z",
     "date": "2026/12/09 13:05",
