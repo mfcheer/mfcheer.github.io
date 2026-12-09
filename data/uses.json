@@ -21,6 +21,7 @@
     { "name": "Obsidian", "image": "obsidian.webp" },
     { "name": "GitHub", "image": "github.webp" },
     { "name": "Tailscale", "image": "tailscale.webp" },
-    { "name": "网易云音乐", "image": "netease-cloud-music.webp" }
+    { "name": "网易云音乐", "image": "netease-cloud-music.webp" },
+    { "name": "豆包输入法", "image": "doubao-ime.webp" }
   ]
 }
