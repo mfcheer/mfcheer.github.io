@@ -1,5 +1,16 @@
 [
   {
+    "issueNumber": 142,
+    "issueUpdatedAt": "2026-12-10T08:16:10Z",
+    "date": "2026/12/10 16:16",
+    "text": "网易的LobsterAI居然改成了基于 DeepSeek Harness",
+    "location": "",
+    "name": "mfcheer",
+    "avatar": "https://avatars.githubusercontent.com/u/12843752?v=4",
+    "labels": [],
+    "images": []
+  },
+  {
     "issueNumber": 141,
     "issueUpdatedAt": "2026-12-10T04:36:26Z",
     "date": "2026/12/10 12:36",
