@@ -17,6 +17,8 @@
   ],
   "software": [
     { "name": "ChatGPT", "image": "chatgpt.webp" },
+    { "name": "Gemini", "image": "gemini.webp" },
+    { "name": "T3Code", "image": "t3code.webp" },
     { "name": "DeepSeek Harness", "image": "deepseek-harness.webp" },
     { "name": "Obsidian", "image": "obsidian.webp" },
     { "name": "GitHub", "image": "github.webp" },
