@@ -329,7 +329,17 @@ test("首页个人卡片隐藏工作经历，转由全局指令面板 (Cmd+K) �
 test("个人卡片头衔增加 Dad 角色标识", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert.ok(html.includes('<p class="role-text">Backend Engineer / Developer · Dad</p>'), "首页个人卡片头衔中必须包含 Dad 标识");
-    assert.ok(html.includes('<p class="text-secondary">一个男孩的父亲，正在学习如何陪他慢慢长大</p>'), "首页个人简介中必须包含「一个男孩的父亲，正在学习如何陪他慢慢长大」");
+    assert.ok(html.includes('<p class="bio-lead">一个男孩的父亲，正在学习如何陪他慢慢长大</p>'), "首页个人简介中必须包含「一个男孩的父亲，正在学习如何陪他慢慢长大」且加粗前置");
+    const bioMatch = html.match(/<div class="bio-content">([\s\S]*?)<\/div>/);
+    assert.ok(bioMatch, "首页必须包含 .bio-content 区块");
+    const bioHtml = bioMatch[1];
+    const pos1 = bioHtml.indexOf("写代码，做系统，偶尔做做独立工具");
+    const pos2 = bioHtml.indexOf("一个男孩的父亲，正在学习如何陪他慢慢长大");
+    const pos3 = bioHtml.indexOf("关注后端架构、基础组件与实用软件");
+    assert.ok(pos1 > 0 && pos1 < pos2 && pos2 < pos3, "个人简介前三行顺序应为：工具 -> 父亲 -> 后端架构");
+
+    const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+    assert.match(css, /\.bio-content\s+\.bio-lead\s*\{[^}]*font-weight:\s*600/);
 });
 
 test("相册页照片反重力吸附动效 (Anti-gravity Magnetic Float) 就绪", () => {

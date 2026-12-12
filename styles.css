@@ -353,6 +353,11 @@ main {
     color: var(--text);
 }
 
+.bio-content .bio-lead {
+    font-weight: 600;
+    color: var(--text);
+}
+
 .bio-content .text-secondary {
     color: var(--text-secondary);
 }
