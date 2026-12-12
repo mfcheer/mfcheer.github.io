@@ -492,3 +492,28 @@ test("首页留言展示入口暂隐藏，相关代码与组件逻辑完整保�
     assert.ok(js.includes("initGiscus"), "script.js 必须完整保留 initGiscus 函数");
     assert.ok(js.includes("syncGiscusTheme"), "script.js 必须完整保留 syncGiscusTheme 函数");
 });
+
+test("在用专页首屏开箱聚合 → FLIP 平铺归位动效就绪（每次进入播放、无闪屏、兼容减少动态）", () => {
+    const usesHtml = fs.readFileSync(path.join(ROOT, "uses/index.html"), "utf8");
+    assert.ok(usesHtml.includes("dataset.usesIntro='pending'"), "uses/index.html 头部必须同步设置 pending 标记防止首帧闪屏");
+    assert.ok(usesHtml.includes("prefers-reduced-motion: reduce"), "uses/index.html 内联脚本必须尊重减少动态偏好");
+    assert.equal((usesHtml.match(/loading="eager" fetchpriority="high"/g) || []).length, 8, "uses/index.html 前 8 件首屏硬件应优先加载");
+
+    const homeHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const homePreview = homeHtml.match(/id="usesPreview">[\s\S]*?<\/ul>/)[0];
+    assert.ok(!homePreview.includes('loading="eager"'), "首页在用预览区仍保持懒加载，不拖慢首页");
+
+    const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+    assert.ok(css.includes(".uses-showcase .uses-item::before"), "styles.css 必须将展台底板与柔光放至伪元素以支持纯透明度渐显");
+    assert.ok(css.includes('html[data-uses-intro="pending"]'), "styles.css 必须支持 pending 阶段隐藏首屏防止闪烁");
+    assert.ok(css.includes('html[data-uses-intro="gathered"]'), "styles.css 必须包含聚合群像状态");
+    assert.ok(css.includes('html[data-uses-intro="spreading"]'), "styles.css 必须包含平铺归位过渡状态");
+    assert.ok(css.includes(".uses-showcase .uses-item.uses-item-reveal"), "styles.css 必须包含首屏以下条目的轻量浮现状态");
+
+    const js = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
+    assert.ok(js.includes("initUsesShowcaseIntro"), "script.js 必须包含在用页入场动效模块");
+    assert.ok(js.includes("playUsesShowcaseIntro"), "script.js 必须包含可重复触发的播放函数");
+    assert.ok(js.includes("CLUSTER_SLOTS"), "script.js 必须定义首屏聚合群像坐标槽位");
+    assert.ok(js.includes("event.persisted"), "script.js 必须支持 bfcache 返回时再次播放");
+    assert.ok(!js.slice(js.indexOf("initUsesShowcaseIntro")).includes("sessionStorage"), "按需求每次进入都播放，不得使用 sessionStorage 跳过");
+});

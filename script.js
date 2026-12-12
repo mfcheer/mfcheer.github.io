@@ -6783,3 +6783,228 @@ if (document.readyState === "loading") {
 } else {
     initHomeLauncher();
 }
+
+// ============================================================
+// USES PAGE SHOWCASE INTRO (在用页开箱聚合 → FLIP 平铺归位)
+// ============================================================
+(function initUsesShowcaseIntro() {
+    const showcase = document.querySelector(".uses-showcase");
+    const hardwareGrid = document.getElementById("usesHardware");
+    if (!showcase || !hardwareGrid) return;
+
+    const rootEl = document.documentElement;
+    const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    if (motionQuery && motionQuery.matches) {
+        delete rootEl.dataset.usesIntro;
+        return;
+    }
+
+    const CLUSTER_SLOTS = [
+        { x: 0,     y: -0.06, rot: 0,  scale: 0.96, z: 20 },
+        { x: -0.92, y: -0.56, rot: -8, scale: 0.94, z: 18 },
+        { x: 0.95,  y: -0.50, rot: 7,  scale: 0.94, z: 17 },
+        { x: -1.12, y: 0.44,  rot: -5, scale: 0.90, z: 16 },
+        { x: 1.08,  y: 0.48,  rot: 6,  scale: 0.90, z: 15 },
+        { x: -0.46, y: 0.78,  rot: -4, scale: 0.88, z: 14 },
+        { x: 0.48,  y: 0.74,  rot: 5,  scale: 0.88, z: 13 },
+        { x: 0.04,  y: -0.90, rot: -3, scale: 0.86, z: 12 }
+    ];
+
+    const GATHER_VARS = [
+        "--gather-x",
+        "--gather-y",
+        "--gather-rot",
+        "--gather-scale",
+        "--gather-z",
+        "--cluster-delay",
+        "--gather-delay"
+    ];
+
+    let runId = 0;
+    let timers = [];
+    let rafId = 0;
+    let revealObserver = null;
+
+    function clearTimers() {
+        timers.forEach((id) => clearTimeout(id));
+        timers = [];
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+        }
+    }
+
+    function cleanupIntro(clearReveals = false) {
+        clearTimers();
+        delete rootEl.dataset.usesIntro;
+        showcase.querySelectorAll(".uses-intro-item").forEach((item) => {
+            item.classList.remove("uses-intro-item");
+            GATHER_VARS.forEach((prop) => item.style.removeProperty(prop));
+        });
+        if (clearReveals) {
+            if (revealObserver) {
+                revealObserver.disconnect();
+                revealObserver = null;
+            }
+            showcase.querySelectorAll(".uses-item-reveal").forEach((item) => {
+                item.classList.remove("uses-item-reveal", "uses-revealed");
+                item.style.removeProperty("--reveal-delay");
+            });
+        }
+    }
+
+    function setupScrollReveal(items) {
+        if (revealObserver) {
+            revealObserver.disconnect();
+            revealObserver = null;
+        }
+        if (!items.length || !("IntersectionObserver" in window)) return;
+
+        const foldY = (window.innerHeight || 800) * 0.96;
+        const targets = items.filter((item) => item.getBoundingClientRect().top >= foldY);
+        if (!targets.length) return;
+
+        targets.forEach((item) => {
+            item.classList.remove("uses-revealed");
+            item.classList.add("uses-item-reveal");
+        });
+
+        revealObserver = new IntersectionObserver((entries) => {
+            let batchIndex = 0;
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const delay = Math.min(batchIndex * 28, 140);
+                batchIndex++;
+                el.style.setProperty("--reveal-delay", `${delay}ms`);
+                el.classList.add("uses-revealed");
+                revealObserver.unobserve(el);
+                const t = setTimeout(() => {
+                    el.classList.remove("uses-item-reveal", "uses-revealed");
+                    el.style.removeProperty("--reveal-delay");
+                }, delay + 620);
+                timers.push(t);
+            });
+        }, {
+            rootMargin: "0px 0px -24px 0px",
+            threshold: 0.04
+        });
+
+        targets.forEach((item) => revealObserver.observe(item));
+    }
+
+    async function playUsesShowcaseIntro() {
+        const currentRun = ++runId;
+        cleanupIntro(true);
+
+        if (motionQuery && motionQuery.matches) return;
+
+        const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        if (scrollY > 180) return;
+
+        const hardwareItems = Array.from(hardwareGrid.querySelectorAll(".uses-item"));
+        const softwareItems = Array.from(document.querySelectorAll("#usesSoftware .uses-item"));
+        if (!hardwareItems.length) return;
+
+        const isMobile = window.innerWidth <= 600;
+        const maxCount = isMobile ? 5 : 8;
+        const viewportLimit = (window.innerHeight || 800) * 1.12;
+        const visibleCount = hardwareItems.filter((item) => item.getBoundingClientRect().top < viewportLimit).length;
+        const gatherCount = Math.max(
+            Math.min(hardwareItems.length, 3),
+            Math.min(maxCount, visibleCount || maxCount)
+        );
+
+        const gatherItems = hardwareItems.slice(0, gatherCount);
+        const belowItems = [...hardwareItems.slice(gatherCount), ...softwareItems];
+
+        rootEl.dataset.usesIntro = "pending";
+
+        const waitImages = gatherItems.map((item) => {
+            const img = item.querySelector(".uses-image");
+            if (!img) return Promise.resolve();
+            if (img.complete && img.naturalWidth > 0) {
+                return typeof img.decode === "function" ? img.decode().catch(() => {}) : Promise.resolve();
+            }
+            return new Promise((resolve) => {
+                const done = () => resolve();
+                img.addEventListener("load", done, { once: true });
+                img.addEventListener("error", done, { once: true });
+            });
+        });
+
+        await Promise.race([
+            Promise.all(waitImages),
+            new Promise((resolve) => setTimeout(resolve, 200))
+        ]);
+        if (currentRun !== runId) return;
+
+        const gridRect = hardwareGrid.getBoundingClientRect();
+        const winH = window.innerHeight || 800;
+        const stageCenterX = gridRect.left + gridRect.width / 2;
+        const stageCenterY = Math.min(
+            gridRect.top + Math.min(gridRect.height * 0.42, isMobile ? 165 : 225),
+            Math.max(gridRect.top + 125, winH * 0.47)
+        );
+        const rx = Math.min(gridRect.width * 0.24, isMobile ? 82 : 165);
+        const ry = isMobile ? 62 : 84;
+
+        gatherItems.forEach((item, index) => {
+            const img = item.querySelector(".uses-image");
+            if (!img) return;
+            const slot = CLUSTER_SLOTS[index] || { x: 0, y: 0, rot: 0, scale: 0.88, z: 10 };
+            const imgRect = img.getBoundingClientRect();
+            const dx = (stageCenterX + slot.x * rx) - (imgRect.left + imgRect.width / 2);
+            const dy = (stageCenterY + slot.y * ry) - (imgRect.top + imgRect.height / 2);
+
+            item.style.setProperty("--gather-x", `${dx.toFixed(1)}px`);
+            item.style.setProperty("--gather-y", `${dy.toFixed(1)}px`);
+            item.style.setProperty("--gather-rot", `${slot.rot}deg`);
+            item.style.setProperty("--gather-scale", String(slot.scale));
+            item.style.setProperty("--gather-z", String(slot.z));
+            item.style.setProperty("--cluster-delay", `${Math.min(index * 18, 90)}ms`);
+            item.style.setProperty("--gather-delay", `${index * 32}ms`);
+            item.classList.add("uses-intro-item");
+        });
+
+        rootEl.dataset.usesIntro = "primed";
+        void hardwareGrid.offsetWidth;
+
+        rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            if (currentRun !== runId) return;
+            rootEl.dataset.usesIntro = "gathered";
+
+            const holdTimer = setTimeout(() => {
+                if (currentRun !== runId) return;
+                rootEl.dataset.usesIntro = "spreading";
+            }, 320);
+
+            const totalMs = 320 + Math.max(0, gatherItems.length - 1) * 32 + 740;
+            const settleTimer = setTimeout(() => {
+                if (currentRun !== runId) return;
+                cleanupIntro(false);
+            }, totalMs);
+
+            timers.push(holdTimer, settleTimer);
+        });
+
+        setupScrollReveal(belowItems);
+    }
+
+    if (motionQuery && typeof motionQuery.addEventListener === "function") {
+        motionQuery.addEventListener("change", (event) => {
+            if (event.matches) cleanupIntro(true);
+        });
+    }
+
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) playUsesShowcaseIntro();
+    });
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", playUsesShowcaseIntro, { once: true });
+    } else {
+        playUsesShowcaseIntro();
+    }
+})();
