@@ -90,7 +90,7 @@
 <a href="#year-2014">2014</a>
 <a href="#year-2018">历史归档</a>
                 </nav>
-                <h3 class="post-year" id="year-2016">2016</h3>
+                <h3 class="post-year" id="year-2016">2016 <small class="post-year-count">· 38 篇</small></h3>
 <div class="post-group">
 <a class="post-item" href="/blog/legacy-csdn-9dce7e9b09/" data-tags="">
   <span class="post-item-main">
@@ -397,7 +397,7 @@
   <span class="post-item-arrow" aria-hidden="true">→</span>
 </a>
 </div>
-<h3 class="post-year" id="year-2015">2015</h3>
+<h3 class="post-year" id="year-2015">2015 <small class="post-year-count">· 369 篇</small></h3>
 <div class="post-group">
 <a class="post-item" href="/blog/legacy-csdn-76a1cc5c1e/" data-tags="">
   <span class="post-item-main">
@@ -3352,7 +3352,7 @@
   <span class="post-item-arrow" aria-hidden="true">→</span>
 </a>
 </div>
-<h3 class="post-year" id="year-2014">2014</h3>
+<h3 class="post-year" id="year-2014">2014 <small class="post-year-count">· 133 篇</small></h3>
 <div class="post-group">
 <a class="post-item" href="/blog/legacy-csdn-dd30ce01ea/" data-tags="">
   <span class="post-item-main">
@@ -4419,7 +4419,7 @@
   <span class="post-item-arrow" aria-hidden="true">→</span>
 </a>
 </div>
-<h3 class="post-year" id="year-2018">历史归档</h3>
+<h3 class="post-year" id="year-2018">历史归档 <small class="post-year-count">· 85 篇</small></h3>
 <div class="post-group">
 <a class="post-item" href="/blog/legacy-article-030e869a99/" data-tags="历史文章">
   <span class="post-item-main">
@@ -5225,7 +5225,10 @@
                         }
                     });
                     group.hidden = groupMatches === 0;
-                    if (year && year.classList.contains("post-year")) year.hidden = groupMatches === 0;
+                    if (year && year.classList.contains("post-year")) {
+                        year.hidden = groupMatches === 0;
+                        year.querySelector(".post-year-count").textContent = `· ${groupMatches} 篇`;
+                    }
                     if (yearLink) yearLink.hidden = groupMatches === 0;
                     matches += groupMatches;
                 });
