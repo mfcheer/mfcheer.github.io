@@ -2585,10 +2585,10 @@ html[data-theme="dark"] .search-highlight {
 }
 
 .post-year {
-    scroll-margin-top: 20px;
-    margin: 20px 0 6px;
-    font-size: 13px;
-    font-weight: 600;
+    scroll-margin-top: 110px;
+    margin: 24px 0 4px;
+    font-size: 14px;
+    font-weight: 650;
     color: var(--accent);
 }
 
@@ -2596,37 +2596,40 @@ html[data-theme="dark"] .search-highlight {
     display: none !important;
 }
 
-.post-year:first-of-type {
-    margin-top: 14px;
-}
-
 .post-item {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 10px;
-    margin: 0 -10px;
-    border-radius: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line-subtle);
     text-decoration: none;
     color: var(--text);
     transition: background 0.18s ease;
 }
 
-.post-item:hover {
+.post-item:hover,
+.post-item:focus-visible {
     background: var(--surface-subtle);
+}
+
+.post-item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 .post-item-main {
     flex: 1;
     min-width: 0;
-    display: grid;
-    gap: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .post-item-title {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
 }
 
 .post-item-summary {
@@ -2638,20 +2641,57 @@ html[data-theme="dark"] .search-highlight {
 }
 
 .post-item-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 12px;
     font-size: 12px;
     color: var(--muted);
+}
+
+.post-item-date {
+    order: 1;
+    margin-inline-start: auto;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 .post-item-arrow {
     flex-shrink: 0;
     color: var(--muted);
     font-size: 15px;
-    transition: transform 0.18s ease, color 0.18s ease;
+    opacity: 0.55;
+    transition: transform 0.18s ease, color 0.18s ease, opacity 0.18s ease;
 }
 
-.post-item:hover .post-item-arrow {
+.post-item:hover .post-item-arrow,
+.post-item:focus-visible .post-item-arrow {
     transform: translateX(2px);
     color: var(--accent);
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .post-item-meta {
+        order: -1;
+    }
+
+    .post-item-title {
+        order: -2;
+    }
+
+    .post-item-date {
+        order: 0;
+        margin-inline-start: 0;
+    }
+
+    .post-item-summary {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
 }
 
 /* 文章页 */

@@ -362,25 +362,62 @@ for (let i = 0; i < posts.length; i++) {
 
 // ---------- 列表页 ----------
 const listTpl = fs.readFileSync(path.join(TPL_DIR, 'blog-list.html'), 'utf8');
-const years = [...new Set(posts.map((p) => p.year))];
-const listHtml = years
-    .map((year) => {
-        const group = posts.filter((p) => p.year === year);
+const migrationDates = { article: '2018/01/01', csdn: '2015/01/01' };
+const yearGroups = new Map();
+const archivedPosts = [];
+
+for (const post of posts) {
+    const migrationKind = post.slug.match(/^legacy-(article|csdn)-/)?.[1];
+    const hasPlaceholderSummary = post.summary === `历史迁移文章：${post.title}`;
+    const archive = hasPlaceholderSummary && post.dateText === migrationDates[migrationKind];
+    let summary = post.summary;
+    if (hasPlaceholderSummary) {
+        // 只摘原文段落，跳过标题、独立链接和代码块。
+        summary = '';
+        for (const [, paragraph] of post.html.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+            const text = md.utils.unescapeAll(paragraph.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ''))
+                .replace(/\s+/g, ' ').trim();
+            if (text !== post.title && /\p{L}/u.test(text) && !/^https?:\/\/\S+$/i.test(text)) {
+                const excerpt = Array.from(text);
+                summary = excerpt.length > 96 ? `${excerpt.slice(0, 96).join('').trimEnd()}…` : text;
+                break;
+            }
+        }
+    }
+    const item = { ...post, listSummary: summary, archive };
+    if (archive) {
+        archivedPosts.push(item);
+    } else {
+        if (!yearGroups.has(post.year)) yearGroups.set(post.year, []);
+        yearGroups.get(post.year).push(item);
+    }
+}
+
+const groups = [...yearGroups].map(([year, items]) => ({ id: `year-${year}`, label: year, items }));
+if (archivedPosts.length) {
+    // 旧的 2018 年跳转地址仍可到达原先归在该组的文章。
+    groups.push({ id: yearGroups.has(2018) ? 'history-archive' : 'year-2018', label: '历史归档', items: archivedPosts });
+}
+
+const listHtml = groups
+    .map(({ id, label, items }) => {
         return [
-            `<div class="post-year" id="year-${year}">${year}</div>`,
+            `<h3 class="post-year" id="${id}">${label}</h3>`,
             `<div class="post-group">`,
-            ...group.map(
-                (p) => [
+            ...items.map((p) => {
+                const tagLinks = p.tags.map((tag) => `<span class="post-item-tag" data-tag="${esc(tag)}">${esc(tag)}</span>`).join(' / ');
+                const date = p.archive ? '' : `<time class="post-item-date" datetime="${p.atomDate}">${p.dateText}</time>`;
+                return [
                     `<a class="post-item" href="/blog/${p.slug}/" data-tags="${esc(p.tags.join(','))}">`,
                     `  <span class="post-item-main">`,
                     `    <span class="post-item-title">${esc(p.title)}</span>`,
-                    `    <span class="post-item-summary">${esc(p.summary)}</span>`,
-                    `    <span class="post-item-meta">${p.dateText} · ${p.tags.length ? p.tags.map((t) => `<span class="post-item-tag" data-tag="${esc(t)}">${esc(t)}</span>`).join(' / ') : '随笔'} · 约 ${p.minutes} 分钟</span>`,
+                    ...(p.listSummary ? [`    <span class="post-item-summary">${esc(p.listSummary)}</span>`] : []),
+                    `    <span class="post-item-meta">${date} <span>${tagLinks ? `${tagLinks} · ` : ''}约 ${p.minutes} 分钟</span></span>`,
                     `  </span>`,
                     `  <span class="post-item-arrow" aria-hidden="true">→</span>`,
                     `</a>`
-                ].join('\n')
-            ),
+                ].join('\n');
+            }),
             `</div>`
         ].join('\n');
     })
@@ -390,7 +427,7 @@ fs.writeFileSync(
     path.join(ROOT, 'blog', 'index.html'),
     renderTemplate(listTpl, {
         POST_COUNT: String(posts.length),
-        YEAR_LINKS: years.map((year) => `<a href="#year-${year}">${year}</a>`).join('\n'),
+        YEAR_LINKS: groups.map(({ id, label }) => `<a href="#${id}">${label}</a>`).join('\n'),
         POST_LIST_HTML: listHtml || '<p class="blog-empty">还没有文章，去 _posts/ 里写第一篇吧。</p>',
         CSS_VERSION: VERSIONS['styles.css'],
         JS_VERSION: VERSIONS['script.js']
