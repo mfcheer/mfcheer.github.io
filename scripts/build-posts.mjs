@@ -411,7 +411,7 @@ const listHtml = groups
                     `<a class="post-item" href="/blog/${p.slug}/" data-tags="${esc(p.tags.join(','))}">`,
                     `  <span class="post-item-main">`,
                     `    <span class="post-item-title">${esc(p.title)}</span>`,
-                    ...(p.listSummary ? [`    <span class="post-item-summary">${esc(p.listSummary)}</span>`] : []),
+                    ...(p.listSummary ? [`    <span class="post-item-summary" hidden>${esc(p.listSummary)}</span>`] : []),
                     `    <span class="post-item-meta">${date} <span>${tagLinks ? `${tagLinks} · ` : ''}约 ${p.minutes} 分钟</span></span>`,
                     `  </span>`,
                     `  <span class="post-item-arrow" aria-hidden="true">→</span>`,

@@ -200,18 +200,18 @@
                         const matchesTag = !tagLower || rawTags.includes(tagLower);
                         const visible = matchesQuery && matchesTag;
                         element.hidden = !visible;
-                        if (visible) {
-                            groupMatches++;
-                            if (query) {
-                                if (titleEl) titleEl.innerHTML = highlightText(rawTitle, query);
-                                if (summaryEl) summaryEl.innerHTML = highlightText(rawSummary, query);
-                            } else {
-                                if (titleEl) titleEl.textContent = rawTitle;
-                                if (summaryEl) summaryEl.textContent = rawSummary;
+                        if (visible) groupMatches++;
+                        if (titleEl) {
+                            if (visible && query) titleEl.innerHTML = highlightText(rawTitle, query);
+                            else titleEl.textContent = rawTitle;
+                        }
+                        if (summaryEl) {
+                            summaryEl.hidden = !visible || !query;
+                            if (!summaryEl.hidden) {
+                                const start = Math.max(0, rawSummary.toLocaleLowerCase().indexOf(queryLower) - 12);
+                                const excerpt = start ? `…${rawSummary.slice(start)}` : rawSummary;
+                                summaryEl.innerHTML = highlightText(excerpt, query);
                             }
-                        } else {
-                            if (titleEl) titleEl.textContent = rawTitle;
-                            if (summaryEl) summaryEl.textContent = rawSummary;
                         }
                     });
                     group.hidden = groupMatches === 0;
