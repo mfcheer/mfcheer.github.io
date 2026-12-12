@@ -374,10 +374,19 @@ test("文章列表页轻量微阻尼浮现动效 (Blog Posts Subtle Float-in) �
     const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
     assert.ok(css.includes(".post-item.post-item-float"), "styles.css 必须包含文章微阻尼浮现类名");
     assert.ok(css.includes(".post-item.post-item-float.post-absorbed"), "styles.css 必须包含文章吸附类名");
+    assert.ok(css.includes(".post-item.post-item-enter"), "styles.css 必须包含列表页首屏轻落入场样式");
+    assert.ok(css.includes("postSummaryReveal"), "styles.css 必须包含搜索展开摘要淡入动效");
+    assert.ok(css.includes('html[data-post-intro="ready"]'), "styles.css 必须包含文章详情页抬头先稳、正文轻起样式");
 
     const tpl = fs.readFileSync(path.join(ROOT, "templates/blog-list.html"), "utf8");
     assert.ok(tpl.includes("postObserver"), "templates/blog-list.html 必须包含文章视口观察器");
     assert.ok(tpl.includes("post-item-float"), "templates/blog-list.html 必须给非首屏文章添加微阻尼浮现类名");
+    assert.ok(tpl.includes("playBlogListFirstScreenIntro"), "templates/blog-list.html 必须支持首屏目录轻落入场");
+    assert.ok(tpl.includes("dataset.blogListIntro='pending'"), "templates/blog-list.html 头部必须防首帧闪屏并跳过带查询/锚点直达");
+
+    const postTpl = fs.readFileSync(path.join(ROOT, "templates/post.html"), "utf8");
+    assert.ok(postTpl.includes("playPostIntro"), "templates/post.html 必须包含详情页正文轻起动效");
+    assert.ok(postTpl.includes("dataset.postIntro='pending'"), "templates/post.html 头部必须防首帧闪屏并在锚点直达时跳过");
 });
 
 test("说说图片放大展示说说文字内容与长文本截断防护", () => {

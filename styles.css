@@ -4805,6 +4805,61 @@ section[id] {
 }
 
 /* 文章列表微阻尼浮现 (Blog Posts Subtle Float-in) */
+html[data-blog-list-intro="pending"] .card-bloglist .post-year,
+html[data-blog-list-intro="pending"] .card-bloglist .post-item {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+}
+
+.post-year.post-year-enter,
+.post-item.post-item-enter {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--post-enter-delay, 0ms),
+                opacity 0.28s ease var(--post-enter-delay, 0ms);
+    will-change: transform, opacity;
+}
+
+.post-year.post-year-enter.post-entered,
+.post-item.post-item-enter.post-entered {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes postSummaryReveal {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 2px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.post-item-summary:not([hidden]) {
+    animation: postSummaryReveal 0.16s ease both;
+}
+
+/* 文章详情页抬头先稳、正文轻起 */
+html[data-post-intro="pending"] .card-post .post-body,
+html[data-post-intro="pending"] .card-post .post-nav,
+html[data-post-intro="pending"] .card-post .post-foot {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition: none;
+}
+
+html[data-post-intro="ready"] .card-post .post-body,
+html[data-post-intro="ready"] .card-post .post-nav,
+html[data-post-intro="ready"] .card-post .post-foot {
+    opacity: 1;
+    transform: none;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.26s ease;
+    will-change: transform, opacity;
+}
+
 .post-item.post-item-float {
     opacity: 0;
     transform: translateY(32px);
@@ -5009,13 +5064,23 @@ section[id] {
     .g-row.g-row-float .g-item,
     .moment-item.moment-item-float,
     .post-item.post-item-float,
+    .post-year.post-year-enter,
+    .post-item.post-item-enter,
+    .post-item-summary:not([hidden]),
+    html[data-blog-list-intro] .card-bloglist .post-year,
+    html[data-blog-list-intro] .card-bloglist .post-item,
+    html[data-post-intro] .card-post .post-body,
+    html[data-post-intro] .card-post .post-nav,
+    html[data-post-intro] .card-post .post-foot,
     .home-card-float,
     .g-item,
     .g-item img,
     .lb-img,
     .lightbox {
-        transition: none;
-        animation: none;
+        transition: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 }
 

@@ -28,6 +28,7 @@
 
     <link rel="manifest" href="/manifest.json">
     <link rel="stylesheet" href="/styles.css?v={{CSS_VERSION}}">
+    <script>if((!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!window.location.hash){document.documentElement.dataset.postIntro='pending';setTimeout(function(){if(document.documentElement.dataset.postIntro==='pending')delete document.documentElement.dataset.postIntro;},500);}</script>
 {{KATEX}}
 </head>
 <body>
@@ -105,5 +106,55 @@
     </div>
 
     <script src="/script.js?v={{JS_VERSION}}"></script>
+    <script>
+        (() => {
+            const rootEl = document.documentElement;
+            const motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+            let timer = null;
+            let rafId = 0;
+
+            function cleanup() {
+                clearTimeout(timer);
+                if (rafId && typeof cancelAnimationFrame === 'function') {
+                    cancelAnimationFrame(rafId);
+                    rafId = 0;
+                }
+                if (rootEl?.dataset) delete rootEl.dataset.postIntro;
+            }
+
+            function playPostIntro() {
+                clearTimeout(timer);
+                if (rafId && typeof cancelAnimationFrame === 'function') {
+                    cancelAnimationFrame(rafId);
+                    rafId = 0;
+                }
+                if ((motion && motion.matches) || window.location.hash || (window.scrollY || rootEl?.scrollTop || 0) > 80) {
+                    cleanup();
+                    return;
+                }
+                if (!rootEl?.dataset) return;
+                if (rootEl.dataset.postIntro !== 'pending') {
+                    rootEl.dataset.postIntro = 'pending';
+                    void document.body?.offsetWidth;
+                }
+                const trigger = () => {
+                    rafId = 0;
+                    if (!rootEl?.dataset) return;
+                    rootEl.dataset.postIntro = 'ready';
+                    timer = setTimeout(cleanup, 360);
+                };
+                if (typeof requestAnimationFrame === 'function') {
+                    rafId = requestAnimationFrame(trigger);
+                } else {
+                    trigger();
+                }
+            }
+
+            playPostIntro();
+            window.addEventListener('pageshow', (event) => {
+                if (event.persisted) playPostIntro();
+            });
+        })();
+    </script>
 </body>
 </html>
