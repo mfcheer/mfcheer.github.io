@@ -3958,8 +3958,10 @@ function loadDiaryArchive() {
         { title: "个人首页", desc: "关于我、生活动态与技能地图", url: "/", icon: "🏠", badge: "导航" },
         { title: "说说专页", desc: "即时想法与日常碎片记录", url: "/moments/", icon: "💬", badge: "导航" },
         { title: "相册摄影", desc: "旅途与日常风光摄影作品", url: "/gallery/", icon: "📷", badge: "导航" },
+        { title: "在用", desc: "日常主力使用的设备与软件", url: "/uses/", icon: "🎒", badge: "导航" },
         { title: "博客文章", desc: "625+ 篇技术长文与沉淀", url: "/blog/", icon: "📝", badge: "导航" },
-        { title: "书影音", desc: "看过、读过与玩过", url: "/#media", icon: "🎬", badge: "导航" },
+        { title: "书影音", desc: "看过、读过与玩过", url: "/#media", icon: "🎬", badge: "首页板块" },
+        { title: "作品与动态", desc: "彩虹小队、Still、TripNote 与贡献热力图", url: "/#projects", icon: "🧩", badge: "首页板块" },
         // { title: "留言板", desc: "欢迎交流与留言", url: "/#guestbook", icon: "💌", badge: "导航" }, // 暂隐藏入口，相关代码保留
         { title: "切换主题模式", desc: "在深色与浅色模式之间切换", action: "toggle-theme", icon: "🌓", badge: "快捷指令" }
     ];

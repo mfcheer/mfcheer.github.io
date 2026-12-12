@@ -12,19 +12,9 @@
       "sub": "/gallery/"
     },
     {
-      "label": "书影音",
-      "home": "#media",
-      "sub": "/#media"
-    },
-    {
       "label": "在用",
       "home": "/uses/",
       "sub": "/uses/"
-    },
-    {
-      "label": "作品",
-      "home": "#projects",
-      "sub": "/#projects"
     },
     {
       "label": "文章",
@@ -33,6 +23,18 @@
     }
   ],
   "_hidden_items": [
+    {
+      "label": "书影音",
+      "home": "#media",
+      "sub": "/#media",
+      "_note": "属于首页阅读板块，已从顶部导航移出，保留在首页及全局搜索入口"
+    },
+    {
+      "label": "作品",
+      "home": "#projects",
+      "sub": "/#projects",
+      "_note": "属于首页板块，已从顶部导航移出，保留在首页及全局搜索入口"
+    },
     {
       "label": "留言",
       "home": "#guestbook",

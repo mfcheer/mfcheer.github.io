@@ -38,23 +38,22 @@ test('共享联系区覆盖现有及新增列表页，保留详情页边界，�
     assert.deepEqual(syncSiteChrome(root), []);
 });
 
-test('全站导航栏行为一致：首页与各子页面点击「说说」均指向 /moments/ 专页', () => {
+test('全站导航栏行为一致：首页与各子页面只展示四个独立专页入口', () => {
     const navJson = JSON.parse(fs.readFileSync(new URL('../data/nav.json', import.meta.url), 'utf8'));
+    assert.deepEqual(navJson.items.map(i => i.label), ['说说', '相册', '在用', '文章']);
     const momentsItem = navJson.items.find(i => i.label === '说说');
     assert.equal(momentsItem.home, '/moments/', '首页说说导航必须指向 /moments/');
     assert.equal(momentsItem.sub, '/moments/', '子页面说说导航必须指向 /moments/');
 
-    const indexHtml = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-    assert.match(indexHtml, /<a href="\/moments\/">说说<\/a>/, '首页导航必须包含指向 /moments/ 的说说链接');
+    for (const file of ['../index.html', '../moments/index.html', '../gallery/index.html', '../uses/index.html', '../templates/blog-list.html', '../templates/post.html']) {
+        const html = fs.readFileSync(new URL(file, import.meta.url), 'utf8');
+        const nav = html.match(/<ul class="nav-links">[\s\S]*?<\/ul>/)?.[0] || '';
+        assert.match(nav, /<a href="\/moments\/"[^>]*>说说<\/a>/, `${file} 导航必须包含 /moments/`);
+        assert.doesNotMatch(nav, /#media|#projects|书影音|作品/, `${file} 顶部导航不再包含首页板块锚点`);
+    }
 
     const momentsHtml = fs.readFileSync(new URL('../moments/index.html', import.meta.url), 'utf8');
     assert.match(momentsHtml, /<a href="\/moments\/" aria-current="page">说说<\/a>/, '说说专页导航必须高亮当前页');
-
-    const galleryHtml = fs.readFileSync(new URL('../gallery/index.html', import.meta.url), 'utf8');
-    assert.match(galleryHtml, /<a href="\/moments\/">说说<\/a>/, '相册专页说说导航必须指向 /moments/');
-
-    const blogHtml = fs.readFileSync(new URL('../blog/index.html', import.meta.url), 'utf8');
-    assert.match(blogHtml, /<a href="\/moments\/">说说<\/a>/, '博客专页说说导航必须指向 /moments/');
 });
 
 test('「在用」紧随书影音，首页只展示前十项，专页按设备和软件完整展示', async (t) => {
@@ -62,7 +61,7 @@ test('「在用」紧随书影音，首页只展示前十项，专页按设备�
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const home = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     const page = fs.readFileSync(new URL('../uses/index.html', import.meta.url), 'utf8');
-    assert.match(home, /#media">书影音<\/a><\/li>\s*<li><a href="\/uses\/">在用/);
+    assert.match(home, /\/gallery\/">相册<\/a><\/li>\s*<li><a href="\/uses\/">在用/);
     assert.match(page, /<a href="\/uses\/" aria-current="page">在用/);
     assert.ok(home.indexOf('id="media"') < home.indexOf('id="usesPreview"'));
 
