@@ -517,3 +517,19 @@ test("在用专页首屏开箱聚合 → FLIP 平铺归位动效就绪（每次�
     assert.ok(js.includes("event.persisted"), "script.js 必须支持 bfcache 返回时再次播放");
     assert.ok(!js.slice(js.indexOf("initUsesShowcaseIntro")).includes("sessionStorage"), "按需求每次进入都播放，不得使用 sessionStorage 跳过");
 });
+
+test("相册页首屏相纸叠放 → FLIP 摊平上墙动效就绪（不干扰重排/年份跳转/减少动态）", () => {
+    const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+    assert.ok(css.includes('.gallery-wall[data-gallery-intro="pending"]'), "styles.css 必须支持 pending 阶段防首帧闪烁");
+    assert.ok(css.includes('.gallery-wall[data-gallery-intro="stacked"]'), "styles.css 必须包含相纸叠放状态");
+    assert.ok(css.includes('.gallery-wall[data-gallery-intro="spreading"]'), "styles.css 必须包含摊平落墙过渡状态");
+    assert.ok(css.includes(".gallery-wall[data-gallery-intro] .g-row.g-intro-row"), "styles.css 必须放开首屏动效行 overflow 以避免裁切");
+
+    const js = fs.readFileSync(path.join(ROOT, "gallery.js"), "utf8");
+    assert.ok(js.includes("GALLERY_STACK_SLOTS"), "gallery.js 必须定义相纸叠放槽位");
+    assert.ok(js.includes("playGalleryStackIntro"), "gallery.js 必须包含首屏相纸摊平动效函数");
+    assert.ok(js.includes("cleanupGalleryIntro"), "gallery.js 必须在动效结束、重排与年份跳转时清理临时状态");
+    assert.ok(js.includes("render({ intro: true })"), "gallery.js 仅在初次加载时触发首屏入场动效");
+    assert.ok(js.includes("if (isResize) cleanupGalleryIntro(wall)"), "gallery.js 窗口重排时不得重播并需取消未完成入场");
+    assert.ok(js.includes("event.persisted"), "gallery.js 支持 bfcache 返回时重播首屏动效");
+});

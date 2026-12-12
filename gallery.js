@@ -113,14 +113,14 @@
 
             savePendingGalleryBatches(stillPending);
             albums = remoteAlbums;
-            render();
+            render({ intro: true });
         } catch (err) {
             const pendingBatches = getPendingGalleryBatches();
             if (pendingBatches.length) {
                 const fallbackAlbums = [];
                 for (const b of pendingBatches) mergeBatchIntoAlbums(fallbackAlbums, b);
                 albums = fallbackAlbums;
-                render();
+                render({ intro: true });
             } else {
                 listEl.innerHTML = '<div class="gallery-empty">相册数据加载失败，请刷新重试。</div>';
             }
@@ -213,6 +213,7 @@
 
         const existingRows = wall.querySelectorAll(".g-row");
         const startRow = append ? existingRows.length : 0;
+        if (isResize) cleanupGalleryIntro(wall);
         if (!append) wall.innerHTML = "";
         const rows = buildRows(photos, W);
         if (sentinel) sentinel.hidden = visibleRows >= rows.length;
@@ -269,7 +270,8 @@
                 const img = document.createElement("img");
                 img.src = rootUrl(p.thumb);
                 img.alt = p.date || "";
-                img.loading = "lazy";
+                img.loading = (isInitialRow && rIdx < 2) ? "eager" : "lazy";
+                if (isInitialRow && rIdx < 2) img.fetchPriority = "high";
                 img.decoding = "async";
                 img.addEventListener("load", () => {
                     itemEl.classList.remove("g-error");
@@ -379,6 +381,7 @@
             btn.addEventListener("click", () => {
                 const year = btn.dataset.year;
                 const wall = document.querySelector(".gallery-wall");
+                if (wall) cleanupGalleryIntro(wall);
                 if (wall && wall.dataset.photos) {
                     try {
                         const photos = JSON.parse(wall.dataset.photos);
@@ -415,9 +418,169 @@
         window.addEventListener("scroll", onScrollYear, { passive: true });
     }
 
+    // ---------------- 首屏相纸叠放 → FLIP 摊平上墙 ----------------
+    const GALLERY_STACK_SLOTS = [
+        { x: 0,     y: -0.04, rot: -2.2, scale: 0.94, z: 20 },
+        { x: -0.34, y: 0.10,  rot: -5.8, scale: 0.91, z: 18 },
+        { x: 0.36,  y: 0.08,  rot: 5.2,  scale: 0.91, z: 17 },
+        { x: -0.22, y: -0.22, rot: 3.4,  scale: 0.89, z: 16 },
+        { x: 0.26,  y: 0.24,  rot: -4.2, scale: 0.88, z: 15 },
+        { x: -0.06, y: 0.28,  rot: 2.6,  scale: 0.87, z: 14 }
+    ];
+    const GALLERY_STACK_VARS = [
+        "--g-stack-x",
+        "--g-stack-y",
+        "--g-stack-rot",
+        "--g-stack-scale",
+        "--g-stack-z",
+        "--g-pile-delay",
+        "--g-spread-delay"
+    ];
+    const galleryMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    let galleryIntroRunId = 0;
+    let galleryIntroTimers = [];
+    let galleryIntroRafId = 0;
+
+    function clearGalleryIntroTimers() {
+        galleryIntroTimers.forEach((id) => clearTimeout(id));
+        galleryIntroTimers = [];
+        if (galleryIntroRafId) {
+            cancelAnimationFrame(galleryIntroRafId);
+            galleryIntroRafId = 0;
+        }
+    }
+
+    function cleanupGalleryIntro(wall) {
+        clearGalleryIntroTimers();
+        const target = wall || document.querySelector(".gallery-wall");
+        if (!target) return;
+        delete target.dataset.galleryIntro;
+        target.querySelectorAll(".g-intro-row").forEach((row) => row.classList.remove("g-intro-row"));
+        target.querySelectorAll(".g-intro-after").forEach((row) => row.classList.remove("g-intro-after"));
+        target.querySelectorAll(".g-intro-item").forEach((item) => {
+            item.classList.remove("g-intro-item");
+            GALLERY_STACK_VARS.forEach((prop) => item.style.removeProperty(prop));
+        });
+    }
+
+    async function playGalleryStackIntro(wall) {
+        if (!wall || !wall.isConnected) return;
+        const currentRun = ++galleryIntroRunId;
+        cleanupGalleryIntro(wall);
+
+        if (galleryMotionQuery && galleryMotionQuery.matches) return;
+        const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        if (scrollY > 180) return;
+
+        const rows = Array.from(wall.querySelectorAll(".g-row"));
+        if (!rows.length) return;
+
+        const isMobile = (window.innerWidth || 800) <= 600;
+        const maxStack = isMobile ? 4 : 6;
+        const stackRows = rows.slice(0, Math.min(2, rows.length));
+        const stackItems = [];
+        for (const row of stackRows) {
+            const items = Array.from(row.querySelectorAll(".g-item"));
+            for (const item of items) {
+                if (stackItems.length < maxStack) stackItems.push(item);
+            }
+        }
+        if (stackItems.length < 2) return;
+
+        const afterRows = rows.slice(stackRows.length).filter((r) => !r.classList.contains("g-row-float"));
+        wall.dataset.galleryIntro = "pending";
+
+        const waitThumbs = stackItems.map((item) => {
+            const img = item.querySelector("img");
+            if (!img) return Promise.resolve();
+            if (img.complete && img.naturalWidth > 0) {
+                return typeof img.decode === "function" ? img.decode().catch(() => {}) : Promise.resolve();
+            }
+            return new Promise((resolve) => {
+                const done = () => resolve();
+                img.addEventListener("load", done, { once: true });
+                img.addEventListener("error", done, { once: true });
+            });
+        });
+
+        await Promise.race([
+            Promise.all(waitThumbs),
+            new Promise((resolve) => setTimeout(resolve, 220))
+        ]);
+        if (currentRun !== galleryIntroRunId || !wall.isConnected) return;
+
+        const wallRect = wall.getBoundingClientRect();
+        const firstRowRect = stackRows[0].getBoundingClientRect();
+        const lastStackRowRect = stackRows[stackRows.length - 1].getBoundingClientRect();
+        const stackAreaH = Math.max(120, lastStackRowRect.bottom - firstRowRect.top);
+        const winH = window.innerHeight || 800;
+
+        const stackCenterX = wallRect.left + wallRect.width / 2;
+        const stackCenterY = Math.min(
+            firstRowRect.top + Math.min(stackAreaH * 0.48, isMobile ? 140 : 195),
+            Math.max(firstRowRect.top + 100, winH * 0.46)
+        );
+        const rx = Math.min(wallRect.width * 0.14, isMobile ? 44 : 88);
+        const ry = isMobile ? 28 : 42;
+
+        stackRows.forEach((row) => row.classList.add("g-intro-row"));
+        afterRows.forEach((row) => row.classList.add("g-intro-after"));
+
+        stackItems.forEach((item, index) => {
+            const slot = GALLERY_STACK_SLOTS[index] || { x: 0, y: 0, rot: 0, scale: 0.88, z: 10 };
+            const rect = item.getBoundingClientRect();
+            const dx = (stackCenterX + slot.x * rx) - (rect.left + rect.width / 2);
+            const dy = (stackCenterY + slot.y * ry) - (rect.top + rect.height / 2);
+
+            item.style.setProperty("--g-stack-x", `${dx.toFixed(1)}px`);
+            item.style.setProperty("--g-stack-y", `${dy.toFixed(1)}px`);
+            item.style.setProperty("--g-stack-rot", `${slot.rot}deg`);
+            item.style.setProperty("--g-stack-scale", String(slot.scale));
+            item.style.setProperty("--g-stack-z", String(slot.z));
+            item.style.setProperty("--g-pile-delay", `${Math.min(index * 20, 80)}ms`);
+            item.style.setProperty("--g-spread-delay", `${index * 42}ms`);
+            item.classList.add("g-intro-item");
+        });
+
+        wall.dataset.galleryIntro = "primed";
+        void wall.offsetWidth;
+
+        galleryIntroRafId = requestAnimationFrame(() => {
+            galleryIntroRafId = 0;
+            if (currentRun !== galleryIntroRunId || !wall.isConnected) return;
+            wall.dataset.galleryIntro = "stacked";
+
+            const holdTimer = setTimeout(() => {
+                if (currentRun !== galleryIntroRunId || !wall.isConnected) return;
+                wall.dataset.galleryIntro = "spreading";
+            }, 340);
+
+            const totalMs = 340 + Math.max(0, stackItems.length - 1) * 42 + 720;
+            const settleTimer = setTimeout(() => {
+                if (currentRun !== galleryIntroRunId || !wall.isConnected) return;
+                cleanupGalleryIntro(wall);
+            }, totalMs);
+
+            galleryIntroTimers.push(holdTimer, settleTimer);
+        });
+    }
+
+    if (galleryMotionQuery && typeof galleryMotionQuery.addEventListener === "function") {
+        galleryMotionQuery.addEventListener("change", (event) => {
+            if (event.matches) cleanupGalleryIntro();
+        });
+    }
+
+    window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) return;
+        const wall = document.querySelector(".gallery-wall");
+        if (wall) playGalleryStackIntro(wall);
+    });
+
     let lastClientW = 0;
 
-    function render() {
+    function render({ intro = false } = {}) {
+        cleanupGalleryIntro();
         initFloatObserver();
         if (sentinelIO) sentinelIO.disconnect();
         sentinelIO = null;
@@ -438,6 +601,11 @@
         const wall = document.createElement("div");
         wall.className = "gallery-wall";
         wall.dataset.photos = JSON.stringify(photos);
+        const shouldIntro = intro
+            && !(galleryMotionQuery && galleryMotionQuery.matches)
+            && ((window.scrollY || document.documentElement.scrollTop || 0) <= 180)
+            && photos.length >= 2;
+        if (shouldIntro) wall.dataset.galleryIntro = "pending";
         listEl.appendChild(wall);
         renderYearNav(photos);
 
@@ -458,6 +626,7 @@
             visibleRows = Infinity;
         }
         layoutWall(wall);
+        if (shouldIntro) playGalleryStackIntro(wall);
 
         // 首屏自愈探测（如超大屏或高分辨率显示器首屏未填满）
         requestAnimationFrame(() => {

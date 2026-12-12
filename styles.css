@@ -4617,6 +4617,7 @@ section[id] {
 
 .container-gallery {
     max-width: 1000px;
+    overflow-x: clip;
 }
 
 .card-gallery {
@@ -4672,6 +4673,66 @@ section[id] {
     gap: 6px;
     width: 100%;
     overflow: hidden;
+}
+
+/* 相册首屏入场动效：相纸叠放 → FLIP 摊平上墙 */
+.gallery-wall[data-gallery-intro] .g-row.g-intro-row {
+    overflow: visible;
+}
+
+.gallery-wall[data-gallery-intro="pending"] .g-row {
+    opacity: 0;
+}
+
+.gallery-wall[data-gallery-intro] .g-row.g-intro-after {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition: none;
+}
+
+.gallery-wall[data-gallery-intro="spreading"] .g-row.g-intro-after {
+    opacity: 1;
+    transform: none;
+    transition: opacity 420ms ease 260ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 260ms;
+}
+
+.gallery-wall[data-gallery-intro] .g-item.g-intro-item {
+    z-index: var(--g-stack-z, 1);
+}
+
+.gallery-wall[data-gallery-intro="primed"] .g-item.g-intro-item {
+    opacity: 0;
+    transform: translate3d(var(--g-stack-x, 0px), var(--g-stack-y, 0px), 0) scale(calc(var(--g-stack-scale, 0.92) * 0.94)) rotate(var(--g-stack-rot, 0deg));
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.16);
+    transition: none;
+    will-change: transform, opacity;
+}
+
+.gallery-wall[data-gallery-intro="stacked"] .g-item.g-intro-item {
+    opacity: 1;
+    transform: translate3d(var(--g-stack-x, 0px), var(--g-stack-y, 0px), 0) scale(var(--g-stack-scale, 0.92)) rotate(var(--g-stack-rot, 0deg));
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.16);
+    transition: opacity 180ms ease var(--g-pile-delay, 0ms), transform 240ms cubic-bezier(0.22, 1, 0.36, 1) var(--g-pile-delay, 0ms);
+    will-change: transform, opacity;
+}
+
+.gallery-wall[data-gallery-intro="spreading"] .g-item.g-intro-item {
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1) var(--g-spread-delay, 0ms), box-shadow 560ms ease var(--g-spread-delay, 0ms);
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-wall[data-gallery-intro] .g-row,
+    .gallery-wall[data-gallery-intro] .g-row.g-intro-after,
+    .gallery-wall[data-gallery-intro] .g-item.g-intro-item {
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        transition: none !important;
+    }
 }
 
 /* 相册反重力吸附动效 (Anti-gravity Magnetic Float) */
