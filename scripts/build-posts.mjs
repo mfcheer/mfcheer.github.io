@@ -402,7 +402,7 @@ if (archivedPosts.length) {
 const listHtml = groups
     .map(({ id, label, items }) => {
         return [
-            `<h3 class="post-year" id="${id}">${label}</h3>`,
+            `<h3 class="post-year" id="${id}">${label} <small class="post-year-count">· ${items.length} 篇</small></h3>`,
             `<div class="post-group">`,
             ...items.map((p) => {
                 const tagLinks = p.tags.map((tag) => `<span class="post-item-tag" data-tag="${esc(tag)}">${esc(tag)}</span>`).join(' / ');

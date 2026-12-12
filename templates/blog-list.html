@@ -215,7 +215,10 @@
                         }
                     });
                     group.hidden = groupMatches === 0;
-                    if (year && year.classList.contains("post-year")) year.hidden = groupMatches === 0;
+                    if (year && year.classList.contains("post-year")) {
+                        year.hidden = groupMatches === 0;
+                        year.querySelector(".post-year-count").textContent = `· ${groupMatches} 篇`;
+                    }
                     if (yearLink) yearLink.hidden = groupMatches === 0;
                     matches += groupMatches;
                 });
