@@ -3959,7 +3959,7 @@ function loadDiaryArchive() {
         { title: "说说专页", desc: "即时想法与日常碎片记录", url: "/moments/", icon: "💬", badge: "导航" },
         { title: "相册摄影", desc: "旅途与日常风光摄影作品", url: "/gallery/", icon: "📷", badge: "导航" },
         { title: "在用", desc: "日常主力使用的设备与软件", url: "/uses/", icon: "🎒", badge: "导航" },
-        { title: "博客文章", desc: "625+ 篇技术长文与沉淀", url: "/blog/", icon: "📝", badge: "导航" },
+        { title: "日志", desc: "625+ 篇技术长文与沉淀", url: "/blog/", icon: "📝", badge: "导航" },
         { title: "书影音", desc: "看过、读过与玩过", url: "/#media", icon: "🎬", badge: "首页板块" },
         { title: "作品与动态", desc: "彩虹小队、Still、TripNote 与贡献热力图", url: "/#projects", icon: "🧩", badge: "首页板块" },
         // { title: "留言板", desc: "欢迎交流与留言", url: "/#guestbook", icon: "💌", badge: "导航" }, // 暂隐藏入口，相关代码保留
@@ -4086,7 +4086,7 @@ function loadDiaryArchive() {
                     <span class="cmd-palette-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     </span>
-                    <input class="cmd-palette-input" type="text" placeholder="搜索文章、说说、日记或指令…" autocomplete="off" spellcheck="false" aria-autocomplete="list">
+                    <input class="cmd-palette-input" type="text" placeholder="搜索日志、说说、日记或指令…" autocomplete="off" spellcheck="false" aria-autocomplete="list">
                     <button class="cmd-palette-clear" type="button" aria-label="清空输入" hidden>✕</button>
                     <span class="cmd-palette-esc">ESC</span>
                 </div>
@@ -4259,7 +4259,7 @@ function loadDiaryArchive() {
         if (matchedPosts.length) {
             const groupTitle = document.createElement("div");
             groupTitle.className = "cmd-palette-group-title";
-            groupTitle.textContent = `文章 (${matchedPosts.length})`;
+            groupTitle.textContent = `日志 (${matchedPosts.length})`;
             list.appendChild(groupTitle);
             matchedPosts.forEach((post) => {
                 const item = {
@@ -4267,7 +4267,7 @@ function loadDiaryArchive() {
                     desc: `${post.dateText || ""} · ${(post.tags || []).map(t => "#" + t).join(" ")} ${post.summary || ""}`.trim(),
                     url: post.url,
                     icon: "📄",
-                    badge: "文章"
+                    badge: "日志"
                 };
                 currentResults.push(item);
                 list.appendChild(createItemElement(item, currentResults.length - 1));

@@ -428,7 +428,7 @@ fs.writeFileSync(
     renderTemplate(listTpl, {
         POST_COUNT: String(posts.length),
         YEAR_LINKS: groups.map(({ id, label }) => `<a href="#${id}">${label}</a>`).join('\n'),
-        POST_LIST_HTML: listHtml || '<p class="blog-empty">还没有文章，去 _posts/ 里写第一篇吧。</p>',
+        POST_LIST_HTML: listHtml || '<p class="blog-empty">还没有日志，去 _posts/ 里写第一篇吧。</p>',
         CSS_VERSION: VERSIONS['styles.css'],
         JS_VERSION: VERSIONS['script.js']
     })
@@ -508,7 +508,7 @@ fs.writeFileSync(
     [
         '<?xml version="1.0" encoding="utf-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom">',
-        `  <title>mfcheer 的文章</title>`,
+        `  <title>mfcheer 的日志</title>`,
         `  <subtitle>后端架构 · 基础组件 · 随笔</subtitle>`,
         `  <link href="${SITE}/"/>`,
         `  <link href="${SITE}/atom.xml" rel="self"/>`,
