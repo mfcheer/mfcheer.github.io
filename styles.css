@@ -1468,6 +1468,10 @@ html[data-uses-intro="spreading"] .uses-showcase .uses-item.uses-intro-item span
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .uses-grid-preview .uses-item:nth-child(n + 10) {
+        display: none;
+    }
+
     .uses-grid:not(.uses-grid-preview) .uses-image {
         height: 92px;
     }

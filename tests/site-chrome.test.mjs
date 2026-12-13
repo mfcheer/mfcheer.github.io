@@ -56,30 +56,33 @@ test('全站导航栏行为一致：首页与各子页面只展示四个独立�
     assert.match(momentsHtml, /<a href="\/moments\/" aria-current="page">说说<\/a>/, '说说专页导航必须高亮当前页');
 });
 
-test('「在用」紧随书影音，首页只展示前十项，专页按设备和软件完整展示', async (t) => {
+test('「在用」紧随书影音，首页按 3 行网格上限展示（PC/平板 15 项、手机 9 项），专页按设备和软件完整展示', async (t) => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'site-uses-'));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const home = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
     const page = fs.readFileSync(new URL('../uses/index.html', import.meta.url), 'utf8');
+    const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
     assert.match(home, /\/gallery\/">相册<\/a><\/li>\s*<li><a href="\/uses\/">在用/);
     assert.match(page, /<a href="\/uses\/" aria-current="page">在用/);
     assert.ok(home.indexOf('id="media"') < home.indexOf('id="usesPreview"'));
+    assert.match(css, /\.uses-grid-preview\s*\{[\s\S]*?repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+    assert.match(css, /@media\s*\(max-width:\s*600px\)[\s\S]*?\.uses-grid-preview\s*\{[\s\S]*?repeat\(3,\s*minmax\(0,\s*1fr\)\)[\s\S]*?\.uses-grid-preview\s+\.uses-item:nth-child\(n\s*\+\s*10\)\s*\{\s*display:\s*none;/);
 
     for (const dir of ['data', 'assets/uses', 'uses']) fs.mkdirSync(path.join(root, dir), { recursive: true });
     fs.writeFileSync(path.join(root, 'index.html'), home);
     fs.writeFileSync(path.join(root, 'uses/index.html'), page);
-    const items = Array.from({ length: 11 }, (_, i) => ({ name: `条目 ${i + 1}`, image: 'example.webp' }));
-    fs.writeFileSync(path.join(root, 'data/uses.json'), JSON.stringify({ hardware: items.slice(0, 6), software: items.slice(6) }));
+    const items = Array.from({ length: 17 }, (_, i) => ({ name: `条目 ${i + 1}`, image: 'example.webp' }));
+    fs.writeFileSync(path.join(root, 'data/uses.json'), JSON.stringify({ hardware: items.slice(0, 10), software: items.slice(10) }));
     fs.writeFileSync(path.join(root, 'assets/uses/example.webp'), 'fixture');
 
     await syncUses(root);
     const read = file => fs.readFileSync(path.join(root, file), 'utf8');
     const renderedHome = read('index.html');
     const renderedPage = read('uses/index.html');
-    assert.equal((renderedHome.match(/class="uses-item /g) || []).length, 10);
-    assert.doesNotMatch(renderedHome, /条目 11/);
-    assert.equal((renderedPage.match(/class="uses-item /g) || []).length, 11);
-    assert.match(renderedPage, /id="usesSoftware">[\s\S]*条目 11/);
+    assert.equal((renderedHome.match(/class="uses-item /g) || []).length, 15);
+    assert.doesNotMatch(renderedHome, /条目 16/);
+    assert.equal((renderedPage.match(/class="uses-item /g) || []).length, 17);
+    assert.match(renderedPage, /id="usesSoftware">[\s\S]*条目 17/);
     await syncUses(root);
     assert.equal(read('index.html'), renderedHome);
     assert.equal(read('uses/index.html'), renderedPage);

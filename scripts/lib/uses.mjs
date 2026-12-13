@@ -49,7 +49,7 @@ export async function syncUses(root) {
     const pagePath = path.join(root, 'uses/index.html');
     const page = await fs.readFile(pagePath, 'utf8');
     const { lists, pageLists } = await renderItems(root, data);
-    const nextHome = replaceList(home, 'usesPreview', [...lists.hardware, ...lists.software].slice(0, 10));
+    const nextHome = replaceList(home, 'usesPreview', [...lists.hardware, ...lists.software].slice(0, 15));
     const nextPage = replaceList(replaceList(page, 'usesHardware', pageLists.hardware), 'usesSoftware', pageLists.software);
     if (home !== nextHome) await fs.writeFile(homepage, nextHome);
     if (page !== nextPage) await fs.writeFile(pagePath, nextPage);
