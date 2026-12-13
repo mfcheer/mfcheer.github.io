@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>文章 · mfcheer</title>
-    <meta name="description" content="mfcheer 的全部文章 —— 后端架构、基础组件、任务处理与广告业务的技术沉淀，以及偶尔的随笔。">
+    <title>日志 · mfcheer</title>
+    <meta name="description" content="mfcheer 的全部日志 —— 后端架构、基础组件、任务处理与广告业务的技术沉淀，以及偶尔的随笔。">
     <link rel="canonical" href="https://mfcheer.github.io/blog/">
 
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -13,17 +13,17 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="mfcheer">
-    <meta property="og:title" content="文章 · mfcheer">
+    <meta property="og:title" content="日志 · mfcheer">
     <meta property="og:description" content="后端架构、基础组件与随笔">
     <meta property="og:url" content="https://mfcheer.github.io/blog/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="文章 · mfcheer">
+    <meta name="twitter:title" content="日志 · mfcheer">
 
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0e11">
 
     <link rel="manifest" href="/manifest.json">
-    <link rel="alternate" type="application/atom+xml" title="mfcheer 的文章" href="/atom.xml">
+    <link rel="alternate" type="application/atom+xml" title="mfcheer 的日志" href="/atom.xml">
     <link rel="stylesheet" href="/styles.css?v=34f551f150">
     <script>if((!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!window.location.search&&!window.location.hash){document.documentElement.dataset.blogListIntro='pending';setTimeout(function(){if(document.documentElement.dataset.blogListIntro==='pending')delete document.documentElement.dataset.blogListIntro;},600);}</script>
 </head>
@@ -41,7 +41,7 @@
                         <li><a href="/moments/">说说</a></li>
                         <li><a href="/gallery/">相册</a></li>
                         <li><a href="/uses/">在用</a></li>
-                        <li><a href="/blog/" aria-current="page">文章</a></li>
+                        <li><a href="/blog/" aria-current="page">日志</a></li>
                     </ul>
                 </nav>
                 <button class="search-trigger-btn" id="searchTriggerBtn" type="button" title="搜索全站 (⌘K)" aria-label="搜索全站">
@@ -57,7 +57,7 @@
         <main>
             <section class="glass card-bloglist">
                 <div class="activity-head">
-                    <h2>文章</h2>
+                    <h2>日志</h2>
                     <a class="activity-badge" href="/atom.xml" target="_blank" rel="noreferrer">
                         <span>RSS 订阅</span>
                         <span>↗</span>
@@ -71,7 +71,7 @@
                                 <circle cx="11" cy="11" r="8"></circle>
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                             </svg>
-                            <input id="blogSearch" type="text" placeholder="搜索文章 (按 / 聚焦)" aria-label="搜索文章标题、摘要或标签" autocomplete="off" spellcheck="false">
+                            <input id="blogSearch" type="text" placeholder="搜索日志 (按 / 聚焦)" aria-label="搜索日志标题、摘要或标签" autocomplete="off" spellcheck="false">
                             <button id="blogSearchClear" class="blog-search-clear" type="button" aria-label="清空搜索" title="清空搜索 (Esc)" hidden>
                                 <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -5143,7 +5143,7 @@
         </footer>
     </div>
 
-    <script src="/script.js?v=8f4d0cac29"></script>
+    <script src="/script.js?v=477784173d"></script>
 <script>
         (() => {
             const input = document.getElementById('blogSearch');
@@ -5234,16 +5234,16 @@
 
                 if (activeTag && query) {
                     status.innerHTML = matches > 0
-                        ? `标签「<strong>${escapeHtml(activeTag)}</strong>」下包含「<strong>${escapeHtml(query)}</strong>」的文章共 <strong>${matches}</strong> 篇 <button type="button" class="blog-search-reset-btn" id="blogFilterReset">清除筛选</button>`
-                        : `<div class="blog-search-empty"><span>在标签「<strong>${escapeHtml(activeTag)}</strong>」下未找到与「<strong>${escapeHtml(query)}</strong>」相关的文章</span><button type="button" class="blog-search-reset-btn" id="blogFilterReset">清空筛选</button></div>`;
+                        ? `标签「<strong>${escapeHtml(activeTag)}</strong>」下包含「<strong>${escapeHtml(query)}</strong>」的日志共 <strong>${matches}</strong> 篇 <button type="button" class="blog-search-reset-btn" id="blogFilterReset">清除筛选</button>`
+                        : `<div class="blog-search-empty"><span>在标签「<strong>${escapeHtml(activeTag)}</strong>」下未找到与「<strong>${escapeHtml(query)}</strong>」相关的日志</span><button type="button" class="blog-search-reset-btn" id="blogFilterReset">清空筛选</button></div>`;
                 } else if (activeTag) {
                     status.innerHTML = matches > 0
-                        ? `标签「<strong>${escapeHtml(activeTag)}</strong>」下的文章共 <strong>${matches}</strong> 篇 <button type="button" class="blog-search-reset-btn" id="blogTagReset">清除标签</button>`
-                        : `<div class="blog-search-empty"><span>未找到标签「<strong>${escapeHtml(activeTag)}</strong>」下的文章</span><button type="button" class="blog-search-reset-btn" id="blogTagReset">清空筛选</button></div>`;
+                        ? `标签「<strong>${escapeHtml(activeTag)}</strong>」下的日志共 <strong>${matches}</strong> 篇 <button type="button" class="blog-search-reset-btn" id="blogTagReset">清除标签</button>`
+                        : `<div class="blog-search-empty"><span>未找到标签「<strong>${escapeHtml(activeTag)}</strong>」下的日志</span><button type="button" class="blog-search-reset-btn" id="blogTagReset">清空筛选</button></div>`;
                 } else if (query) {
                     status.innerHTML = matches > 0
-                        ? `找到 <strong>${matches}</strong> 篇文章`
-                        : `<div class="blog-search-empty"><span>未找到与「<strong>${escapeHtml(query)}</strong>」相关的文章</span><button type="button" class="blog-search-reset-btn" id="blogSearchReset">清空搜索</button></div>`;
+                        ? `找到 <strong>${matches}</strong> 篇日志`
+                        : `<div class="blog-search-empty"><span>未找到与「<strong>${escapeHtml(query)}</strong>」相关的日志</span><button type="button" class="blog-search-reset-btn" id="blogSearchReset">清空搜索</button></div>`;
                 } else {
                     status.innerHTML = "";
                 }

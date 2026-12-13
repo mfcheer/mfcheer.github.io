@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>mfcheer 的文章</title>
+  <title>mfcheer 的日志</title>
   <subtitle>后端架构 · 基础组件 · 随笔</subtitle>
   <link href="https://mfcheer.github.io/"/>
   <link href="https://mfcheer.github.io/atom.xml" rel="self"/>
