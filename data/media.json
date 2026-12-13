@@ -1,6 +1,13 @@
 {
   "movies": [
     {
+      "title": "暮光之城",
+      "link": "https://movie.douban.com/subject/2268359/",
+      "cover": "assets/covers/2268359.jpg",
+      "rating": 5,
+      "date": "2026-12-13"
+    },
+    {
       "title": "驯龙高手3",
       "link": "https://movie.douban.com/subject/19899707/",
       "cover": "assets/covers/19899707.jpg",
@@ -27,13 +34,6 @@
       "cover": "assets/covers/36857449.jpg",
       "rating": 5,
       "date": "2026-12-04"
-    },
-    {
-      "title": "末日地堡 第二季",
-      "link": "https://movie.douban.com/subject/36444323/",
-      "cover": "assets/covers/36444323.jpg",
-      "rating": 5,
-      "date": "2026-12-03"
     }
   ],
   "books": [
