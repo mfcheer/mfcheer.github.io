@@ -82,17 +82,35 @@
     }
 }
 
-/* 主题切换全局柔和渐变过渡（纯 CSS 渐变，无全屏截图，杜绝闪烁与眩光） */
+/* 主题切换全局柔和渐变过渡（纯 CSS 渐变，无全屏截图，杜绝闪烁与眩光）
+   注：仅对可见主体过渡核心色彩属性，避免 *::before/*::after 与 box-shadow 在大 DOM 页面（如 625+ 篇日志列表/长代码块）引发全量重绘掉帧 */
 html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                fill 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+html.theme-transitioning body,
+html.theme-transitioning .page-bg,
+html.theme-transitioning .topbar,
+html.theme-transitioning .glass,
+html.theme-transitioning .theme-toggle-btn,
+html.theme-transitioning .float-top-btn,
+html.theme-transitioning .float-toc-btn {
+    transition: background-color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
     transition-delay: 0s !important;
+}
+
+html.theme-transitioning * {
+    transition: background-color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition-delay: 0s !important;
+}
+
+/* 日志列表条目内部嵌套节点与代码高亮 token 不单独开启数千条过渡轨道，
+   标题色随 .post-item 继承渐变，代码块容器自身保持柔和过渡 */
+html.theme-transitioning .post-item *,
+html.theme-transitioning .post-body pre * {
+    transition: none !important;
 }
 
 /* 保留主题按钮内太阳/月亮切换时的旋入旋出交叠微动效 */
@@ -105,8 +123,6 @@ html.theme-transitioning .theme-toggle-btn .theme-icon {
 @media (prefers-reduced-motion: reduce) {
     html.theme-transitioning,
     html.theme-transitioning *,
-    html.theme-transitioning *::before,
-    html.theme-transitioning *::after,
     html.theme-transitioning .theme-toggle-btn .theme-icon {
         transition: none !important;
     }
@@ -2674,9 +2690,18 @@ button:focus-visible {
     background: var(--surface-hover);
 }
 
-/* 列表页：按年份分组与检索 */
+/* 列表页：按年份分组与检索（超高列表与长文卡片移除巨型 backdrop-filter，杜绝主题切换与滚动掉帧） */
 .card-bloglist {
     padding: 26px 24px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface-hover);
+}
+
+.card-post {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface-hover);
 }
 
 .blog-list-tools {
@@ -2881,6 +2906,8 @@ html[data-theme="dark"] .search-highlight {
     border-bottom: 1px solid var(--line-subtle);
     text-decoration: none;
     color: var(--text);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 74px;
     transition: background 0.18s ease;
 }
 
@@ -5050,13 +5077,11 @@ html[data-post-intro="ready"] .card-post .post-foot {
     transform: translateY(32px);
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
                 opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
 }
 
 .post-item.post-item-float.post-absorbed {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
 }
 
 @media (max-width: 600px) {

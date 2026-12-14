@@ -101,6 +101,16 @@ test('主题切换具备平滑过渡机制，采用纯 CSS 柔和全局渐变、
     assert.ok(rootClasses.has('theme-transitioning'), '再次切换保持 theme-transitioning 过渡类');
 });
 
+test('日志页主题切换性能优化：避免海量列表与巨型毛玻璃卡顿', () => {
+    const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+    assert.doesNotMatch(css, /html\.theme-transitioning\s+\*::before/, '主题切换不应全量匹配 *::before/*::after 伪元素');
+    assert.match(css, /html\.theme-transitioning\s+\.post-item\s+\*[\s\S]*?transition:\s*none\s*!important;/, '日志列表子节点不应各自开启数千条独立过渡轨道');
+    assert.match(css, /html\.theme-transitioning\s+\.post-body\s+pre\s+\*[\s\S]*?transition:\s*none\s*!important;/, '日志代码块语法高亮 token 不应开启数千条独立过渡轨道');
+    assert.match(css, /\.card-bloglist\s*\{[\s\S]*?backdrop-filter:\s*none;/, '超高日志列表卡片应关闭 backdrop-filter 避免 GPU 重绘掉帧');
+    assert.match(css, /\.card-post\s*\{[\s\S]*?backdrop-filter:\s*none;/, '长文详情卡片应关闭 backdrop-filter 避免主题切换掉帧');
+    assert.match(css, /\.post-item\s*\{[\s\S]*?content-visibility:\s*auto;/, '625+ 篇日志条目应启用 content-visibility: auto 跳过视口外渲染');
+});
+
 test('相册移动端手势：支持横滑切图、下拉关闭与弹回', () => {
     let closed = false;
     let photoIndex = 0;
