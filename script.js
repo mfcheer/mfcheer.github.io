@@ -63,8 +63,23 @@ function getPreferredTheme() {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+function syncThemeColorMeta(theme) {
+    if (typeof document.querySelectorAll !== 'function') return;
+    const color = theme === 'dark' ? '#0e0e11' : '#f5f5f7';
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    metas.forEach((meta, idx) => {
+        if (idx === 0) {
+            meta.removeAttribute('media');
+            meta.setAttribute('content', color);
+        } else {
+            meta.remove();
+        }
+    });
+}
+
 function applyTheme(theme) {
     ensureThemeToggleIcons(themeToggleBtn);
+    syncThemeColorMeta(theme);
     if (theme === 'dark') {
         rootElement.setAttribute('data-theme', 'dark');
         if (themeToggleBtn) {
@@ -84,9 +99,11 @@ function applyTheme(theme) {
     }
 }
 
-function switchTheme(nextTheme) {
+function switchTheme(nextTheme, options) {
     currentTheme = nextTheme;
-    localStorage.setItem('theme', currentTheme);
+    if (options?.persist !== false) {
+        localStorage.setItem('theme', currentTheme);
+    }
 
     const update = () => {
         applyTheme(currentTheme);
@@ -104,9 +121,9 @@ let currentTheme = getPreferredTheme();
 applyTheme(currentTheme);
 
 if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', (e) => {
+    themeToggleBtn.addEventListener('click', () => {
         const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        switchTheme(nextTheme, e);
+        switchTheme(nextTheme);
     });
 }
 
@@ -114,7 +131,7 @@ if (themeToggleBtn) {
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
     if (!localStorage.getItem('theme')) {
         const nextTheme = e.matches ? 'dark' : 'light';
-        switchTheme(nextTheme);
+        switchTheme(nextTheme, { persist: false });
     }
 });
 
@@ -139,8 +156,10 @@ function updateBeijingTime() {
     }
 }
 
-updateBeijingTime();
-setInterval(updateBeijingTime, 1000);
+if (document.getElementById('beijingTime')) {
+    updateBeijingTime();
+    setInterval(updateBeijingTime, 1000);
+}
 
 // Load GitHub Chart and ensure responsive vector scaling without dragging/overflow
 // ============================================================
@@ -667,6 +686,9 @@ function showMomentToast(msg, isSuccess = true) {
         toast.className = "moment-toast";
         document.body.appendChild(toast);
     }
+    toast.setAttribute("role", isSuccess ? "status" : "alert");
+    toast.setAttribute("aria-live", isSuccess ? "polite" : "assertive");
+    toast.classList.toggle("is-error", !isSuccess);
     toast.textContent = msg;
     toast.classList.add("is-show");
     clearTimeout(toast._timer);
@@ -1512,8 +1534,8 @@ function bindZoomableImage(img) {
             floatTocBtn.id = 'floatTocBtn';
             floatTocBtn.className = 'float-toc-btn';
             floatTocBtn.type = 'button';
-            floatTocBtn.setAttribute('title', '查看文章目录');
-            floatTocBtn.setAttribute('aria-label', '查看文章目录');
+            floatTocBtn.setAttribute('title', '查看日志目录');
+            floatTocBtn.setAttribute('aria-label', '查看日志目录');
             floatTocBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
             document.body.appendChild(floatTocBtn);
         }
@@ -1525,9 +1547,9 @@ function bindZoomableImage(img) {
             tocDrawerBackdrop.id = 'tocDrawerBackdrop';
             tocDrawerBackdrop.className = 'toc-drawer-backdrop';
             tocDrawerBackdrop.innerHTML = `
-                <div class="toc-drawer" role="dialog" aria-label="文章目录">
+                <div class="toc-drawer" role="dialog" aria-label="日志目录">
                     <div class="toc-drawer-head">
-                        <span>📑 文章目录</span>
+                        <span class="toc-drawer-title"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>日志目录</span></span>
                         <button class="toc-drawer-close" type="button" aria-label="关闭目录">✕</button>
                     </div>
                     <div class="toc-drawer-body">
@@ -1757,7 +1779,7 @@ async function loadBarcaSchedule() {
 loadBarcaSchedule();
 
 // Moments (说说) — 静态数据驱动（由 GitHub Actions 自动从 Issues 同步至 data/moments.json）
-const MOMENTS_STATIC_URL = '/data/moments.json?v=1.3.17';
+const MOMENTS_STATIC_URL = '/data/moments.json';
 const MOMENTS_API_URL =
     'https://api.github.com/repos/mfcheer/mfcheer.github.io/issues?state=open&per_page=30&sort=created&direction=desc&labels=moment';
 const MOMENTS_CACHE_KEY = 'momentsData_v2';
@@ -2665,6 +2687,7 @@ function rememberMomentTextEdit(issueNumber, text, issueUpdatedAt) {
 }
 
 async function loadMoments() {
+    if (!document.getElementById('momentList')) return;
     const snapshot = readMomentsCache();
     const cached = snapshot && applyMomentTextEdits(snapshot);
     const lastTime = Number(localStorage.getItem(MOMENTS_TIME_KEY) || 0);
@@ -2898,7 +2921,7 @@ function openSiteAuthModal(intent = "site", error = "") {
                 <p class="moment-auth-desc">已登录 @mfcheer</p>
                 <button type="button" class="moment-btn moment-btn-cancel" id="siteAuthLogout">退出登录</button>
             ` : `
-                <p class="moment-auth-desc">使用 GitHub 登录后，可编辑文章、发布说说与上传相册。</p>
+                <p class="moment-auth-desc">使用 GitHub 登录后，可编辑日志、发布说说与上传相册。</p>
                 <button type="button" class="moment-btn-github" id="siteAuthLogin">
                     <svg class="moment-gh-icon" height="20" width="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                         <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9 1.08 1.48.33.56.98.81 1.77.81.41 0 .78-.06 1.06-.14 0 .71.01 1.34.01 1.58 0 .22-.15.47-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8z"/>
@@ -3377,30 +3400,70 @@ function renderMomentModalContent() {
 
                 navigator.geolocation.getCurrentPosition(
                     async (pos) => {
+                        const lat = pos.coords.latitude;
+                        const lon = pos.coords.longitude;
+                        const geoCacheKey = "mfcheer_geo_cache_v1";
+                        const coordKey = `${lat.toFixed(2)},${lon.toFixed(2)}`;
                         let detected = "";
+
                         try {
-                            const lat = pos.coords.latitude;
-                            const lon = pos.coords.longitude;
-                            const controller = new AbortController();
-                            const timer = setTimeout(() => controller.abort(), 3500);
-                            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=14&addressdetails=1`, {
-                                signal: controller.signal,
-                                headers: { Accept: "application/json" }
-                            });
-                            clearTimeout(timer);
-                            if (res.ok) {
-                                const data = await res.json();
-                                const addr = data.address || {};
-                                const city = addr.city || addr.town || addr.municipality || addr.state || "";
-                                const district = addr.city_district || addr.suburb || addr.district || addr.county || "";
-                                if (city && district && city !== district) detected = `${city} · ${district}`;
-                                else if (city || district) detected = city || district;
-                                else if (data.display_name) detected = data.display_name.split(",")[0].trim();
+                            const cached = JSON.parse(localStorage.getItem(geoCacheKey) || "null");
+                            if (cached && cached.key === coordKey && cached.place && Date.now() - Number(cached.ts || 0) < 7 * 86400 * 1000) {
+                                detected = cached.place;
                             }
                         } catch (_) {}
 
+                        if (!detected) {
+                            const fetchWithTimeout = async (url, options = {}, ms = 3500) => {
+                                const controller = new AbortController();
+                                const timer = setTimeout(() => controller.abort(), ms);
+                                try {
+                                    const res = await fetch(url, { ...options, signal: controller.signal });
+                                    if (!res.ok) throw new Error("HTTP " + res.status);
+                                    return await res.json();
+                                } finally {
+                                    clearTimeout(timer);
+                                }
+                            };
+                            const formatPlace = (city, district, fallback) => {
+                                const c = String(city || "").trim();
+                                const d = String(district || "").trim();
+                                if (c && d && c !== d && !c.includes(d) && !d.includes(c)) return `${c} · ${d}`;
+                                return d || c || String(fallback || "").trim();
+                            };
+                            const queryBigDataCloud = async () => {
+                                const data = await fetchWithTimeout(
+                                    `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=zh`,
+                                    { headers: { Accept: "application/json" } }
+                                );
+                                const place = formatPlace(data.city || data.principalSubdivision, data.locality);
+                                if (!place) throw new Error("Empty place");
+                                return place;
+                            };
+                            const queryNominatim = async () => {
+                                const data = await fetchWithTimeout(
+                                    `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=14&addressdetails=1&accept-language=zh-CN`,
+                                    { headers: { Accept: "application/json" } }
+                                );
+                                const addr = data.address || {};
+                                const city = addr.city || addr.town || addr.municipality || addr.state || "";
+                                const district = addr.city_district || addr.suburb || addr.district || addr.county || "";
+                                const place = formatPlace(city, district, data.display_name ? data.display_name.split(",")[0] : "");
+                                if (!place) throw new Error("Empty place");
+                                return place;
+                            };
+                            try {
+                                detected = await Promise.any([queryBigDataCloud(), queryNominatim()]);
+                                try {
+                                    localStorage.setItem(geoCacheKey, JSON.stringify({ key: coordKey, place: detected, ts: Date.now() }));
+                                } catch (_) {}
+                            } catch (_) {}
+                        }
+
                         if (!detected && pos.coords) {
-                            detected = `${pos.coords.latitude.toFixed(2)}°N, ${pos.coords.longitude.toFixed(2)}°E`;
+                            const ns = lat >= 0 ? "N" : "S";
+                            const ew = lon >= 0 ? "E" : "W";
+                            detected = `${Math.abs(lat).toFixed(2)}°${ns}, ${Math.abs(lon).toFixed(2)}°${ew}`;
                         }
 
                         const confirmed = prompt("检测到当前位置，可直接确认或按需微调：", detected || "北京 · 朝阳区");
@@ -3904,6 +3967,8 @@ if (document.readyState === "loading") {
 // ============================================================
 (function initInstantPage() {
     if (typeof window === "undefined" || !window.fetch || !document.addEventListener) return;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn?.saveData || /2g/.test(conn?.effectiveType || "")) return;
     const prefetched = new Set();
     const prefetch = (url) => {
         if (!url || prefetched.has(url)) return;
@@ -3911,7 +3976,7 @@ if (document.readyState === "loading") {
             const parsed = new URL(url, window.location.href);
             if (parsed.origin !== window.location.origin) return;
             if (parsed.pathname === window.location.pathname && !parsed.search) return;
-            if (/\.(jpg|jpeg|png|webp|gif|svg|ico|zip|pdf)$/i.test(parsed.pathname)) return;
+            if (/\.(jpg|jpeg|png|webp|gif|svg|ico|zip|pdf|xml|json)$/i.test(parsed.pathname)) return;
             prefetched.add(url);
             if (document.createElement("link").relList?.supports?.("prefetch")) {
                 const link = document.createElement("link");
@@ -3981,6 +4046,7 @@ function loadDiaryArchive() {
     let list = null;
     let selectedIndex = 0;
     let currentResults = [];
+    let lastActiveElement = null;
 
     const QUICK_NAV = [
         { title: "个人首页", desc: "关于我、生活动态与技能地图", url: "/", icon: "🏠", badge: "导航" },
@@ -3991,7 +4057,13 @@ function loadDiaryArchive() {
         { title: "书影音", desc: "看过、读过与玩过", url: "/#media", icon: "🎬", badge: "首页板块" },
         { title: "作品与动态", desc: "彩虹小队、Still、TripNote 与贡献热力图", url: "/#projects", icon: "🧩", badge: "首页板块" },
         // { title: "留言板", desc: "欢迎交流与留言", url: "/#guestbook", icon: "💌", badge: "导航" }, // 暂隐藏入口，相关代码保留
-        { title: "切换主题模式", desc: "在深色与浅色模式之间切换", action: "toggle-theme", icon: "🌓", badge: "快捷指令" }
+        {
+            title: "切换主题模式",
+            desc: "在深色与浅色模式之间切换",
+            action: "toggle-theme",
+            icon: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" fill-opacity="0.22" stroke="none"/><path d="M12 3.5v17"/></svg>`,
+            badge: "快捷指令"
+        }
     ];
 
     const CAREER_ITEMS = [
@@ -4116,7 +4188,7 @@ function loadDiaryArchive() {
                     </span>
                     <input class="cmd-palette-input" type="text" placeholder="搜索日志、说说、日记或指令…" autocomplete="off" spellcheck="false" aria-autocomplete="list">
                     <button class="cmd-palette-clear" type="button" aria-label="清空输入" hidden>✕</button>
-                    <span class="cmd-palette-esc">ESC</span>
+                    <button class="cmd-palette-esc" type="button" aria-label="关闭搜索面板">ESC</button>
                 </div>
                 <div class="cmd-palette-list" role="listbox"></div>
                 <div class="cmd-palette-footer">
@@ -4134,6 +4206,7 @@ function loadDiaryArchive() {
         input = backdrop.querySelector(".cmd-palette-input");
         list = backdrop.querySelector(".cmd-palette-list");
         const clearBtn = backdrop.querySelector(".cmd-palette-clear");
+        const escBtn = backdrop.querySelector(".cmd-palette-esc");
 
         clearBtn.addEventListener("click", () => {
             input.value = "";
@@ -4141,6 +4214,8 @@ function loadDiaryArchive() {
             input.focus();
             renderResults();
         });
+
+        escBtn?.addEventListener("click", () => closePalette());
 
         input.addEventListener("input", () => {
             clearBtn.hidden = !input.value.trim();
@@ -4389,6 +4464,7 @@ function loadDiaryArchive() {
     }
 
     function openPalette() {
+        lastActiveElement = document.activeElement;
         createPalette();
         loadSearchData();
         loadSearchDiary();
@@ -4402,13 +4478,25 @@ function loadDiaryArchive() {
 
     function closePalette() {
         if (!backdrop) return;
+        const wasOpen = backdrop.classList.contains("is-open");
         backdrop.classList.remove("is-open");
         document.body.classList.remove("lightbox-open");
+        if (wasOpen) {
+            const target = lastActiveElement;
+            lastActiveElement = null;
+            target?.focus?.();
+        }
     }
 
     window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && backdrop?.classList.contains("is-open")) {
+            e.preventDefault();
+            closePalette();
+            return;
+        }
         const isK = (e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K");
-        const isSlash = e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName) && !document.activeElement?.isContentEditable;
+        const hasPageSearch = Boolean(document.getElementById("blogSearch"));
+        const isSlash = !hasPageSearch && e.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName) && !document.activeElement?.isContentEditable;
         if (isK || isSlash) {
             e.preventDefault();
             if (backdrop?.classList.contains("is-open")) closePalette();

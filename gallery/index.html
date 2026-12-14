@@ -15,15 +15,19 @@
     <meta property="og:site_name" content="mfcheer">
     <meta property="og:title" content="相册 · mfcheer">
     <meta property="og:description" content="旅行、生活与随手记录。">
+    <meta property="og:image" content="https://mfcheer.github.io/assets/share-card.png">
     <meta property="og:url" content="https://mfcheer.github.io/gallery/">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="相册 · mfcheer">
+    <meta name="twitter:description" content="旅行、生活与随手记录。">
+    <meta name="twitter:image" content="https://mfcheer.github.io/assets/share-card.png">
 
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0e11">
 
     <link rel="manifest" href="/manifest.json">
     <link rel="alternate" type="application/atom+xml" title="mfcheer 的日志" href="/atom.xml">
+    <script>(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var c=t==='dark'?'#0e0e11':'#f5f5f7';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m,i){if(i===0){m.removeAttribute('media');m.setAttribute('content',c);}else m.remove();});}}catch(e){}})();</script>
     <link rel="stylesheet" href="/styles.css?v=5a3a193887">
 </head>
 <body>
@@ -63,7 +67,7 @@
                     </div>
                     <button class="activity-badge" id="galleryUploadBtn" type="button" aria-label="上传照片到相册" title="在本页完成上传发布">
                         <span>上传照片</span>
-                        <span>📷</span>
+                        <svg class="badge-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
                     </button>
                 </div>
                 <div class="moments-list-tools">

@@ -5,10 +5,15 @@ import { readFileSync } from 'node:fs';
 
 const scriptSource = readFileSync(new URL('../script.js', import.meta.url), 'utf8');
 
-test('主题切换具备平滑过渡机制，采用纯 CSS 柔和全局渐变与双态 SVG 图标', () => {
+test('主题切换具备平滑过渡机制，采用纯 CSS 柔和全局渐变、双态 SVG 图标与 theme-color 同步，且系统切换不误锁持久化', () => {
     let themeSet = null;
     let stored = {};
+    let systemChangeHandler = null;
     const rootClasses = new Set();
+    const themeColorMetas = [
+        { attrs: { media: '(prefers-color-scheme: light)', content: '#f5f5f7' }, removed: false, removeAttribute(k) { delete this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; }, remove() { this.removed = true; } },
+        { attrs: { media: '(prefers-color-scheme: dark)', content: '#0e0e11' }, removed: false, removeAttribute(k) { delete this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; }, remove() { this.removed = true; } }
+    ];
     const btn = {
         innerHTML: '',
         attributes: {},
@@ -33,14 +38,21 @@ test('主题切换具备平滑过渡机制，采用纯 CSS 柔和全局渐变与
             documentElement: htmlEl,
             getElementById(id) { if (id === 'themeToggle') return btn; return null; },
             addEventListener() {},
-            querySelector() { return null; }
+            querySelector() { return null; },
+            querySelectorAll(sel) {
+                if (sel === 'meta[name="theme-color"]') return themeColorMetas.filter(m => !m.removed);
+                return [];
+            }
         },
         localStorage: {
             getItem(k) { return stored[k] || null; },
             setItem(k, v) { stored[k] = v; }
         },
         window: {
-            matchMedia: () => ({ matches: false, addEventListener() {} })
+            matchMedia: () => ({
+                matches: false,
+                addEventListener(ev, fn) { if (ev === 'change') systemChangeHandler = fn; }
+            })
         },
         clearTimeout,
         setTimeout,
@@ -59,21 +71,33 @@ test('主题切换具备平滑过渡机制，采用纯 CSS 柔和全局渐变与
     assert.match(btn.innerHTML, /class="theme-icon theme-icon-moon"/, '自动补齐月亮 SVG 图标');
     assert.equal(btn.attributes['data-theme-icon'], 'moon');
     assert.equal(btn.attributes['aria-pressed'], 'false');
+    assert.equal(themeColorMetas[0].attrs.content, '#f5f5f7', '浅色模式同步浅色状态栏色');
+    assert.equal(themeColorMetas[0].attrs.media, undefined, '移除静态 media 避免覆盖手动主题');
+    assert.equal(themeColorMetas[1].removed, true, '合并移除重复的静态 theme-color meta');
 
-    // 点击切换为深色模式，使用纯 CSS 平滑过渡
+    // 系统自动切换为深色时，跟随切换但绝不误写入 localStorage
+    assert.equal(typeof systemChangeHandler, 'function', '必须监听系统深浅色变化');
+    systemChangeHandler({ matches: true });
+    assert.equal(themeSet, 'dark', '跟随系统切换为深色');
+    assert.equal(stored.theme, undefined, '跟随系统变化不应持久化锁死 localStorage');
+    assert.equal(themeColorMetas[0].attrs.content, '#0e0e11', '深色模式同步深色状态栏色');
+
+    // 点击手动切换回浅色模式，此时才写入 localStorage
     btn._handler();
-    assert.equal(themeSet, 'dark', '切换为深色');
+    assert.equal(themeSet, 'light', '手动点击切回浅色');
+    assert.equal(stored.theme, 'light', '手动切换应持久化主题选择');
+    assert.equal(btn.attributes['data-theme-icon'], 'moon');
+    assert.equal(btn.attributes['aria-pressed'], 'false');
+    assert.equal(themeColorMetas[0].attrs.content, '#f5f5f7');
+    assert.ok(rootClasses.has('theme-transitioning'), '切换时打上 theme-transitioning 过渡类');
+
+    // 再次点击切为深色模式
+    btn._handler();
+    assert.equal(themeSet, 'dark', '再次点击切换为深色');
     assert.equal(stored.theme, 'dark');
     assert.equal(btn.attributes['data-theme-icon'], 'sun');
     assert.equal(btn.attributes['aria-pressed'], 'true');
-    assert.ok(rootClasses.has('theme-transitioning'), '切换时打上 theme-transitioning 过渡类');
-
-    // 再次点击切回浅色模式
-    btn._handler();
-    assert.equal(themeSet, 'light', '再次点击切回浅色');
-    assert.equal(stored.theme, 'light');
-    assert.equal(btn.attributes['data-theme-icon'], 'moon');
-    assert.equal(btn.attributes['aria-pressed'], 'false');
+    assert.equal(themeColorMetas[0].attrs.content, '#0e0e11');
     assert.ok(rootClasses.has('theme-transitioning'), '再次切换保持 theme-transitioning 过渡类');
 });
 

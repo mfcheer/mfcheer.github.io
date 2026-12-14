@@ -55,7 +55,17 @@ test('全站导航栏行为一致：首页与各子页面只展示四个独立�
         assert.match(themeBtn, /class="theme-icon theme-icon-sun"/, `${file} 主题切换按钮必须包含太阳 SVG`);
         assert.match(themeBtn, /class="theme-icon theme-icon-moon"/, `${file} 主题切换按钮必须包含月亮 SVG`);
         assert.doesNotMatch(themeBtn, /🌙|☀️/, `${file} 主题切换按钮不应再使用原生 Emoji`);
+        assert.match(html, /type="application\/atom\+xml"[^>]*href="\/atom\.xml"/, `${file} 必须声明 Atom RSS 自动发现`);
+        assert.match(html, /property="og:image"/, `${file} 必须包含 og:image 分享封面`);
+        assert.match(html, /localStorage\.getItem\('theme'\)/, `${file} 必须在 head 内同步执行主题防闪烁脚本`);
     }
+
+    const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
+    assert.match(sitemap, /https:\/\/mfcheer\.github\.io\/gallery\//, 'sitemap.xml 必须包含 /gallery/ 一级页面');
+
+    const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+    assert.match(css, /\.nav-links\s+a\[aria-current="page"\]/, 'styles.css 必须包含顶栏当前页高亮样式');
+    assert.match(css, /a:focus-visible,\s*button:focus-visible\s*\{\s*outline:\s*2px\s+solid\s+var\(--accent\);\s*outline-offset:\s*3px;\s*\}/, '全局焦点样式应使用 var(--accent) 且不强行改写按钮圆角');
 
     const momentsHtml = fs.readFileSync(new URL('../moments/index.html', import.meta.url), 'utf8');
     assert.match(momentsHtml, /<a href="\/moments\/" aria-current="page">说说<\/a>/, '说说专页导航必须高亮当前页');

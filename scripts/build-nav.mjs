@@ -37,7 +37,9 @@ export function syncSiteChrome(root = ROOT) {
         if (!original.includes('<ul class="nav-links">')) continue;
         const items = config.items.map((item) => {
             const href = pagePath === '/' ? item.home : item.sub;
-            const current = pagePath && href === pagePath ? ' aria-current="page"' : '';
+            const current = pagePath && href === pagePath
+                ? ' aria-current="page"'
+                : (file === 'templates/post.html' && href === '/blog/' ? ' aria-current="true"' : '');
             return `                        <li><a href="${href}"${current}>${item.label}</a></li>`;
         });
         let html = original.replace(/<ul class="nav-links">[\s\S]*?<\/ul>/,

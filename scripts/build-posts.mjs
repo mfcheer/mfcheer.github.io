@@ -311,7 +311,7 @@ for (let i = 0; i < posts.length; i++) {
         : `<div class="post-nav-card post-nav-empty" aria-hidden="true"></div>`;
 
     const postNavHtml = (prev || next)
-        ? `<nav class="post-nav" aria-label="文章翻页导航">
+        ? `<nav class="post-nav" aria-label="日志翻页导航">
               ${prevHtml}
               ${nextHtml}
           </nav>`
@@ -333,7 +333,7 @@ for (let i = 0; i < posts.length; i++) {
         author: { '@type': 'Person', name: 'mfcheer', url: `${SITE}/` }
     });
     const tagsHtml = p.tags.length
-        ? `<div class="post-tags">${p.tags.map((t) => `<a class="post-tag" href="/blog/?tag=${encodeURIComponent(t)}" title="查看「${esc(t)}」标签的所有文章">#${esc(t)}</a>`).join('')}</div>`
+        ? `<div class="post-tags">${p.tags.map((t) => `<a class="post-tag" href="/blog/?tag=${encodeURIComponent(t)}" title="查看「${esc(t)}」标签的所有日志">#${esc(t)}</a>`).join('')}</div>`
         : '';
     const vars = {
         TITLE: esc(p.title),
@@ -462,6 +462,7 @@ const sitemapUrls = [
     { loc: `${SITE}/`, lastmod: today, priority: '1.0' },
     { loc: `${SITE}/blog/`, lastmod: today, priority: '0.9' },
     { loc: `${SITE}/moments/`, lastmod: today, priority: '0.9' },
+    { loc: `${SITE}/gallery/`, lastmod: today, priority: '0.8' },
     { loc: `${SITE}/uses/`, lastmod: today, priority: '0.8' },
     ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: p.atomDate.slice(0, 10), priority: '0.8' }))
 ];
