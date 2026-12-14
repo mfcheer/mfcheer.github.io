@@ -5,11 +5,21 @@ import { readFileSync } from 'node:fs';
 
 const scriptSource = readFileSync(new URL('../script.js', import.meta.url), 'utf8');
 
-test('主题切换具备平滑过渡机制，采用纯 CSS 柔和全局渐变', () => {
+test('主题切换具备平滑过渡机制，采用纯 CSS 柔和全局渐变与双态 SVG 图标', () => {
     let themeSet = null;
     let stored = {};
     const rootClasses = new Set();
-    const btn = { textContent: '', attributes: {}, setAttribute(k, v) { this.attributes[k] = v; }, addEventListener(ev, fn) { this._handler = fn; } };
+    const btn = {
+        innerHTML: '',
+        attributes: {},
+        querySelector(sel) {
+            if (sel === '.theme-icon-sun') return this.innerHTML.includes('theme-icon-sun') ? {} : null;
+            if (sel === '.theme-icon-moon') return this.innerHTML.includes('theme-icon-moon') ? {} : null;
+            return null;
+        },
+        setAttribute(k, v) { this.attributes[k] = v; },
+        addEventListener(ev, fn) { this._handler = fn; }
+    };
     const htmlEl = {
         setAttribute(k, v) { if (k === 'data-theme') themeSet = v; },
         classList: {
@@ -45,20 +55,25 @@ test('主题切换具备平滑过渡机制，采用纯 CSS 柔和全局渐变', 
     vm.runInContext(themeSnippet, ctx);
 
     assert.equal(themeSet, 'light', '初始默认为浅色模式');
-    assert.equal(btn.textContent, '🌙');
+    assert.match(btn.innerHTML, /class="theme-icon theme-icon-sun"/, '自动补齐太阳 SVG 图标');
+    assert.match(btn.innerHTML, /class="theme-icon theme-icon-moon"/, '自动补齐月亮 SVG 图标');
+    assert.equal(btn.attributes['data-theme-icon'], 'moon');
+    assert.equal(btn.attributes['aria-pressed'], 'false');
 
     // 点击切换为深色模式，使用纯 CSS 平滑过渡
     btn._handler();
     assert.equal(themeSet, 'dark', '切换为深色');
     assert.equal(stored.theme, 'dark');
-    assert.equal(btn.textContent, '☀️');
+    assert.equal(btn.attributes['data-theme-icon'], 'sun');
+    assert.equal(btn.attributes['aria-pressed'], 'true');
     assert.ok(rootClasses.has('theme-transitioning'), '切换时打上 theme-transitioning 过渡类');
 
     // 再次点击切回浅色模式
     btn._handler();
     assert.equal(themeSet, 'light', '再次点击切回浅色');
     assert.equal(stored.theme, 'light');
-    assert.equal(btn.textContent, '🌙');
+    assert.equal(btn.attributes['data-theme-icon'], 'moon');
+    assert.equal(btn.attributes['aria-pressed'], 'false');
     assert.ok(rootClasses.has('theme-transitioning'), '再次切换保持 theme-transitioning 过渡类');
 });
 

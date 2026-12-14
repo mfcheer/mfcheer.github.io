@@ -51,6 +51,10 @@ test('全站导航栏行为一致：首页与各子页面只展示四个独立�
         assert.match(nav, /<a href="\/moments\/"[^>]*>说说<\/a>/, `${file} 导航必须包含 /moments/`);
         assert.match(nav, /<a href="\/blog\/"[^>]*>日志<\/a>/, `${file} 导航必须将 /blog/ 标为日志`);
         assert.doesNotMatch(nav, /#media|#projects|书影音|作品/, `${file} 顶部导航不再包含首页板块锚点`);
+        const themeBtn = html.match(/<button[^>]*id="themeToggle"[\s\S]*?<\/button>/)?.[0] || '';
+        assert.match(themeBtn, /class="theme-icon theme-icon-sun"/, `${file} 主题切换按钮必须包含太阳 SVG`);
+        assert.match(themeBtn, /class="theme-icon theme-icon-moon"/, `${file} 主题切换按钮必须包含月亮 SVG`);
+        assert.doesNotMatch(themeBtn, /🌙|☀️/, `${file} 主题切换按钮不应再使用原生 Emoji`);
     }
 
     const momentsHtml = fs.readFileSync(new URL('../moments/index.html', import.meta.url), 'utf8');

@@ -27,6 +27,24 @@ document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach((anchor) => {
 // Theme Management (Light / Dark mode)
 const themeToggleBtn = document.getElementById('themeToggle');
 const rootElement = document.documentElement;
+const THEME_TOGGLE_ICONS_SVG =
+    '<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="4.1" fill="currentColor" fill-opacity="0.16"/>' +
+    '<path d="M12 2.75v2.1M12 19.15v2.1M2.75 12h2.1M19.15 12h2.1M5.46 5.46l1.48 1.48M17.06 17.06l1.48 1.48M18.54 5.46l-1.48 1.48M6.94 17.06l-1.48 1.48"/>' +
+    '</svg>' +
+    '<svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M19.6 14.7A7.4 7.4 0 0 1 9.3 4.4a8.2 8.2 0 1 0 10.3 10.3Z" fill="currentColor" fill-opacity="0.14"/>' +
+    '<path d="M17.9 3.6c.18 1.48.92 2.22 2.4 2.4-1.48.18-2.22.92-2.4 2.4-.18-1.48-.92-2.22-2.4-2.4 1.48-.18 2.22-.92 2.4-2.4Z" fill="currentColor" stroke="none"/>' +
+    '<circle cx="14.2" cy="4.3" r="0.85" fill="currentColor" stroke="none"/>' +
+    '</svg>';
+
+function ensureThemeToggleIcons(btn) {
+    if (!btn) return;
+    if (typeof btn.querySelector === 'function' && btn.querySelector('.theme-icon-sun') && btn.querySelector('.theme-icon-moon')) {
+        return;
+    }
+    btn.innerHTML = THEME_TOGGLE_ICONS_SVG;
+}
 
 let themeTransitionTimer = null;
 function enableThemeTransition() {
@@ -46,18 +64,21 @@ function getPreferredTheme() {
 }
 
 function applyTheme(theme) {
+    ensureThemeToggleIcons(themeToggleBtn);
     if (theme === 'dark') {
         rootElement.setAttribute('data-theme', 'dark');
         if (themeToggleBtn) {
-            themeToggleBtn.textContent = '☀️';
+            themeToggleBtn.setAttribute('data-theme-icon', 'sun');
             themeToggleBtn.setAttribute('title', '切换至浅色模式');
+            themeToggleBtn.setAttribute('aria-label', '切换至浅色模式');
             themeToggleBtn.setAttribute('aria-pressed', 'true');
         }
     } else {
         rootElement.setAttribute('data-theme', 'light');
         if (themeToggleBtn) {
-            themeToggleBtn.textContent = '🌙';
+            themeToggleBtn.setAttribute('data-theme-icon', 'moon');
             themeToggleBtn.setAttribute('title', '切换至深色模式');
+            themeToggleBtn.setAttribute('aria-label', '切换至深色模式');
             themeToggleBtn.setAttribute('aria-pressed', 'false');
         }
     }
