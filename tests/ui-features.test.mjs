@@ -146,6 +146,9 @@ test('纯图说说不展示 Issue 标题（含系统带时间戳标题与自定�
 test('说说前端定位样式与选择器交互代码就绪', () => {
     const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
     assert.ok(css.includes('.moment-location'), '必须包含 .moment-location 地理位置样式');
+    assert.ok(css.includes('.moment-foot'), '必须包含 .moment-foot 底部元信息区样式，避免定位挤占头部行宽');
+    assert.match(css, /\.moment-item\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\);/, '.moment-item 必须锁定 minmax(0, 1fr) 防止子项撑破卡片');
+    assert.match(css, /\.moment-location\s*>\s*span\s*\{[\s\S]*?text-overflow:\s*ellipsis;/, '.moment-location 内部文字节点必须具备省略号截断');
     assert.ok(css.includes('.moment-location-picker'), '必须包含 .moment-location-picker 定位选择器');
     assert.ok(css.includes('.moment-loc-btn'), '必须包含 .moment-loc-btn 定位操作按钮样式');
     assert.ok(css.includes('.moment-loc-tag'), '必须包含 .moment-loc-tag 已选地点样式');
@@ -154,6 +157,7 @@ test('说说前端定位样式与选择器交互代码就绪', () => {
     assert.ok(js.includes('selectedMomentLocation'), '必须声明并维护 selectedMomentLocation 状态');
     assert.ok(js.includes('navigator.geolocation'), '必须支持原生 navigator.geolocation 获取经纬度');
     assert.ok(js.includes('moment-location'), '必须在说说条目中渲染 moment-location');
+    assert.ok(js.includes("foot.className = 'moment-foot'"), '定位与标签应统一挂载在底部 .moment-foot，避免窄屏溢出');
     assert.ok(js.includes('location: selectedMomentLocation'), '发布说说与草稿必须保存 location 字段');
 });
 

@@ -1758,6 +1758,7 @@ html[data-theme="dark"] .media-stars {
 
 .moment-item {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
     padding: 14px 2px;
     border-top: 1px solid var(--line-subtle);
@@ -1780,6 +1781,7 @@ html[data-theme="dark"] .media-stars {
     display: flex;
     align-items: center;
     gap: 7px;
+    min-width: 0;
 }
 
 .moment-avatar {
@@ -1796,6 +1798,8 @@ html[data-theme="dark"] .media-stars {
     font-size: 12.5px;
     font-weight: 600;
     color: var(--text);
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .moment-date {
@@ -1808,6 +1812,7 @@ html[data-theme="dark"] .media-stars {
     margin-left: auto;
     display: inline-flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 8px;
     min-width: 0;
     flex-shrink: 1;
@@ -1816,20 +1821,40 @@ html[data-theme="dark"] .media-stars {
 .moment-meta .moment-date {
     margin-left: 0;
     white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.moment-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 2px;
+    min-width: 0;
+}
+
+.moment-foot .moment-tags {
+    margin-top: 0;
 }
 
 .moment-location {
     display: inline-flex;
     align-items: center;
-    gap: 3.5px;
+    gap: 4px;
     font-size: 11.5px;
+    line-height: 1.4;
     color: var(--muted);
-    max-width: 150px;
+    max-width: 100%;
+    min-width: 0;
+    cursor: pointer;
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.moment-location > span {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    cursor: pointer;
-    transition: color 0.15s ease, opacity 0.15s ease;
 }
 
 .moment-location:hover {
@@ -2471,6 +2496,14 @@ html[data-theme="dark"] .media-stars {
 
     .moment-item {
         padding: 12px 2px;
+    }
+
+    .moment-head {
+        gap: 5px;
+    }
+
+    .moment-date {
+        font-size: 11.5px;
     }
 
     .moment-text {

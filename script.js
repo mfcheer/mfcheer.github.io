@@ -2376,46 +2376,6 @@ function renderMomentsState(state = 'ok') {
         const meta = document.createElement('div');
         meta.className = 'moment-meta';
 
-        if (m.location) {
-            const loc = document.createElement('span');
-            loc.className = 'moment-location';
-            loc.setAttribute('role', 'button');
-            loc.setAttribute('tabindex', '0');
-            loc.title = `筛选位于 ${m.location} 的说说`;
-            loc.addEventListener('click', (e) => {
-                e.stopPropagation();
-                setMomentsFilter(momentsFilter, m.location, true);
-            });
-            loc.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setMomentsFilter(momentsFilter, m.location, true);
-                }
-            });
-            const pinSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-            pinSvg.setAttribute('viewBox', '0 0 24 24');
-            pinSvg.setAttribute('width', '11');
-            pinSvg.setAttribute('height', '11');
-            pinSvg.setAttribute('stroke', 'currentColor');
-            pinSvg.setAttribute('stroke-width', '2');
-            pinSvg.setAttribute('fill', 'none');
-            pinSvg.setAttribute('stroke-linecap', 'round');
-            pinSvg.setAttribute('stroke-linejoin', 'round');
-            pinSvg.setAttribute('aria-hidden', 'true');
-            pinSvg.setAttribute('class', 'moment-loc-pin');
-            const pinPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            pinPath.setAttribute('d', 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z');
-            const pinCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            pinCircle.setAttribute('cx', '12');
-            pinCircle.setAttribute('cy', '10');
-            pinCircle.setAttribute('r', '3');
-            pinSvg.append(pinPath, pinCircle);
-            const locText = document.createElement('span');
-            locText.textContent = m.location;
-            loc.append(pinSvg, locText);
-            meta.append(loc);
-        }
-
         const date = document.createElement('span');
         date.className = 'moment-date';
         date.textContent = m.date;
@@ -2564,24 +2524,71 @@ function renderMomentsState(state = 'ok') {
             item.append(gallery);
         }
 
-        // 标签胶囊区：放在正文/配图下方，独立 flex-wrap 排版，点击进入筛选
+        // 底部元信息区：定位与标签放在正文/配图下方，避免窄屏下挤压头部时间与操作按钮
         const momentTags = Array.isArray(m.labels) ? m.labels.filter(Boolean) : [];
-        if (momentTags.length) {
-            const tagsWrap = document.createElement('div');
-            tagsWrap.className = 'moment-tags';
-            momentTags.forEach((label) => {
-                const tag = document.createElement('button');
-                tag.type = 'button';
-                tag.className = 'moment-tag';
-                tag.textContent = `#${label}`;
-                tag.title = `筛选 #${label} 的说说`;
-                tag.addEventListener('click', (e) => {
+        if (m.location || momentTags.length) {
+            const foot = document.createElement('div');
+            foot.className = 'moment-foot';
+
+            if (m.location) {
+                const loc = document.createElement('span');
+                loc.className = 'moment-location';
+                loc.setAttribute('role', 'button');
+                loc.setAttribute('tabindex', '0');
+                loc.title = `筛选位于 ${m.location} 的说说`;
+                loc.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    setMomentsFilter(label, momentsLocationFilter, true);
+                    setMomentsFilter(momentsFilter, m.location, true);
                 });
-                tagsWrap.append(tag);
-            });
-            item.append(tagsWrap);
+                loc.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setMomentsFilter(momentsFilter, m.location, true);
+                    }
+                });
+                const pinSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                pinSvg.setAttribute('viewBox', '0 0 24 24');
+                pinSvg.setAttribute('width', '11');
+                pinSvg.setAttribute('height', '11');
+                pinSvg.setAttribute('stroke', 'currentColor');
+                pinSvg.setAttribute('stroke-width', '2');
+                pinSvg.setAttribute('fill', 'none');
+                pinSvg.setAttribute('stroke-linecap', 'round');
+                pinSvg.setAttribute('stroke-linejoin', 'round');
+                pinSvg.setAttribute('aria-hidden', 'true');
+                pinSvg.setAttribute('class', 'moment-loc-pin');
+                const pinPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                pinPath.setAttribute('d', 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z');
+                const pinCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                pinCircle.setAttribute('cx', '12');
+                pinCircle.setAttribute('cy', '10');
+                pinCircle.setAttribute('r', '3');
+                pinSvg.append(pinPath, pinCircle);
+                const locText = document.createElement('span');
+                locText.textContent = m.location;
+                loc.append(pinSvg, locText);
+                foot.append(loc);
+            }
+
+            if (momentTags.length) {
+                const tagsWrap = document.createElement('div');
+                tagsWrap.className = 'moment-tags';
+                momentTags.forEach((label) => {
+                    const tag = document.createElement('button');
+                    tag.type = 'button';
+                    tag.className = 'moment-tag';
+                    tag.textContent = `#${label}`;
+                    tag.title = `筛选 #${label} 的说说`;
+                    tag.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        setMomentsFilter(label, momentsLocationFilter, true);
+                    });
+                    tagsWrap.append(tag);
+                });
+                foot.append(tagsWrap);
+            }
+
+            item.append(foot);
         }
 
         return item;
