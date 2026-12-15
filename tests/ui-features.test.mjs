@@ -309,6 +309,18 @@ test("PC 端作品区为横滑轮播与翻页微控，贡献图整块可点跳�
     const js = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
     assert.ok(js.includes("projectsPrevBtn") && js.includes("projectsNextBtn"), "JS 必须绑定翻页微按钮");
     assert.ok(js.includes("updateActiveDot"), "移动端指示点联动逻辑保留");
+
+    // 3 个公开作品在前，3 个本地自用作品在后（轻虚线 + 本地自用徽标，无仓库外链）
+    const projectCards = html.match(/<(?:a|article) class="project-card\b[\s\S]*?<\/(?:a|article)>/g) || [];
+    assert.equal(projectCards.length, 6, "首页作品区应展示 6 个项目");
+    assert.ok(projectCards.slice(0, 3).every(c => c.startsWith('<a class="project-card"')), "前 3 张应为公开外链作品");
+    assert.ok(projectCards.slice(3).every(c => c.startsWith('<article class="project-card project-card--private">')), "后 3 张应为本地自用纯展示作品");
+    assert.ok(projectCards.slice(3).every(c => !c.includes('href=') && c.includes('本地自用')), "本地自用作品不暴露仓库链接且标注「本地自用」");
+    assert.ok(html.includes('微信亲密度分析') && html.includes('AIMate') && html.includes('家庭健康'), "包含新增的 3 个自用作品");
+    assert.match(css, /\.project-card--private\s*\{[\s\S]*?border-style:\s*dashed;/, "私有自用卡片采用轻虚线边框区分");
+    for (const icon of ['assets/projects/wechat-intimacy.png', 'assets/projects/aimate.png', 'assets/projects/health-manager.png']) {
+        assert.ok(fs.existsSync(path.join(ROOT, icon)), `${icon} 必须存在`);
+    }
 });
 
 test("首页个人卡片隐藏工作经历，转由全局指令面板 (Cmd+K) 彩蛋/关键词检索展示", () => {
