@@ -282,7 +282,7 @@ test("移动端作品卡片双行横向吸附滑块（上公开下私有）与 3
     const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
     assert.ok(css.includes(".projects-pagination {\n    display: none;\n}"), "桌面端必须隐藏分页指示点");
     assert.ok(css.includes("grid-template-rows: repeat(2, 1fr);"), "移动端作品网格采用双行排布");
-    assert.ok(css.includes("grid-auto-flow: column;"), "移动端作品网格按列横向延展");
+    assert.ok(css.includes("grid-auto-flow: column dense;"), "移动端作品网格必须使用 column dense 防止第二行前两列留空");
     assert.ok(css.includes(".project-card:not(.project-card--private) {\n        grid-row: 1;\n    }"), "移动端上排展示公开作品");
     assert.ok(css.includes(".project-card--private {\n        grid-row: 2;\n    }"), "移动端下排展示暂未开源作品");
     assert.ok(css.includes("scroll-snap-type: x mandatory;"), "移动端作品网格必须启用横向物理吸附");
