@@ -273,13 +273,18 @@ test("移动端导航栏 brand 标志字号适配（主次层级分明且垂直�
     assert.ok(css.includes("line-height: 28px"), "移动端 brand 必须与右侧 28px 操作按钮垂直居中平齐");
     assert.doesNotMatch(css, /@media \(max-width: 400px\) \{[\s\S]*?\.brand\s*\{\s*font-size:\s*13\.5px/, "窄屏不得将 brand 再次压缩为 13.5px 导致与导航小字混淆");
 });
-test("移动端作品卡片横向吸附滑块 (Horizontal Peek) 与指示点就绪", () => {
+test("移动端作品卡片双行横向吸附滑块（上公开下私有）与 3 页指示点就绪", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert.ok(html.includes('class="projects-pagination"'), "HTML 必须包含作品移动端分页指示容器");
-    assert.ok(html.includes('class="project-dot active"'), "默认第一项指示点激活");
+    assert.ok(html.includes('class="project-dot active"'), "默认第一页指示点激活");
+    assert.equal((html.match(/class="project-dot\b/g) || []).length, 3, "6 个项目双行排布对应 3 页指示点");
 
     const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
     assert.ok(css.includes(".projects-pagination {\n    display: none;\n}"), "桌面端必须隐藏分页指示点");
+    assert.ok(css.includes("grid-template-rows: repeat(2, 1fr);"), "移动端作品网格采用双行排布");
+    assert.ok(css.includes("grid-auto-flow: column;"), "移动端作品网格按列横向延展");
+    assert.ok(css.includes(".project-card:not(.project-card--private) {\n        grid-row: 1;\n    }"), "移动端上排展示公开作品");
+    assert.ok(css.includes(".project-card--private {\n        grid-row: 2;\n    }"), "移动端下排展示暂未开源作品");
     assert.ok(css.includes("scroll-snap-type: x mandatory;"), "移动端作品网格必须启用横向物理吸附");
     assert.ok(css.includes("-webkit-overflow-scrolling: touch;"), "移动端必须开启平滑弹性滚动");
     assert.ok(css.includes("scroll-snap-align: start;"), "作品卡片必须设置 snap 吸附起点");
@@ -287,21 +292,21 @@ test("移动端作品卡片横向吸附滑块 (Horizontal Peek) 与指示点就�
 
     const js = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
     assert.ok(js.includes("initProjectsSlider"), "JS 必须包含作品滑块与指示点联动初始化逻辑");
+    assert.ok(js.includes("columnAnchors"), "JS 必须按双行列锚点计算移动端分页指示点");
     assert.ok(js.includes("updateActiveDot"), "JS 必须具备基于视口几何计算的动态指示点同步机制");
 });
 
-test("PC 端作品区为横滑轮播与翻页微控，贡献图整块可点跳转 GitHub，hover 语言统一", () => {
+test("PC 端作品区为 2 列全平铺网格，贡献图整块可点跳转 GitHub，hover 语言统一", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert.ok(html.includes('id="projectsNav"'), "HTML 必须包含作品翻页导航容器");
     assert.ok(html.includes('id="projectsPrevBtn"'), "HTML 必须包含上一页作品微按钮");
     assert.ok(html.includes('id="projectsNextBtn"'), "HTML 必须包含下一页作品微按钮");
-    assert.ok(!html.includes("project-card--main") && !html.includes("project-cover"), "主副分层橱窗已回滚，三卡等宽");
+    assert.ok(!html.includes("project-card--main") && !html.includes("project-cover"), "主副分层橱窗已回滚，多卡等宽");
     assert.ok(html.includes('<a class="gh-chart-container" id="ghChart" href="https://github.com/mfcheer"'), "贡献图容器必须是跳转 GitHub 个人页的链接");
 
     const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
-    assert.ok(css.includes(".projects-grid {\n    display: flex;\n    overflow-x: auto;"), "PC 端作品网格采用 flex + 横向溢出滚动");
-    assert.ok(css.includes("flex: 0 0 calc(50% - 7px);"), "PC 端单张卡片占半屏确保双卡整齐平铺");
-    assert.ok(css.includes(".projects-nav.is-visible {\n    display: inline-flex;\n}"), "多作品时 PC 翻页微按钮激活显示");
+    assert.ok(css.includes(".projects-grid {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));"), "PC 端作品网格采用 2 列全平铺网格");
+    assert.ok(css.includes(".projects-nav.is-visible {\n    display: inline-flex;\n}"), "可横向滚动时翻页微按钮激活显示");
     assert.ok(css.includes(".projects-nav {\n        display: none !important;\n    }"), "移动端强制隐藏 PC 微按钮避免与手势冲突");
     assert.ok(css.includes("@media (hover: hover) {\n    .project-card:hover {\n        transform: translateY(-3px);"), "卡片 hover 上浮纳入 hover:hover 守卫");
     assert.ok(css.includes(".gh-chart-container:hover {\n        transform: translateY(-2px);\n        filter: brightness(1.05);"), "贡献图 hover 微亮上浮");
@@ -310,7 +315,7 @@ test("PC 端作品区为横滑轮播与翻页微控，贡献图整块可点跳�
     assert.ok(js.includes("projectsPrevBtn") && js.includes("projectsNextBtn"), "JS 必须绑定翻页微按钮");
     assert.ok(js.includes("updateActiveDot"), "移动端指示点联动逻辑保留");
 
-    // 3 个公开作品在前，3 个本地自用作品在后（轻虚线 + 本地自用徽标，无仓库外链）
+    // 3 个公开作品在前，3 个本地自用作品在后（轻虚线 + 暂未开源徽标，无仓库外链）
     const projectCards = html.match(/<(?:a|article) class="project-card\b[\s\S]*?<\/(?:a|article)>/g) || [];
     assert.equal(projectCards.length, 6, "首页作品区应展示 6 个项目");
     assert.ok(projectCards.slice(0, 3).every(c => c.startsWith('<a class="project-card"')), "前 3 张应为公开外链作品");

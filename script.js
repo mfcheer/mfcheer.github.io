@@ -246,7 +246,7 @@ if (document.getElementById('beijingTime')) {
 })();
 
 // ============================================================
-// PROJECTS SLIDER (作品横向滑块、移动端指示点与 PC 端多作品翻页微控)
+// PROJECTS SLIDER (作品双行横向滑块、移动端列指示点与 PC 端翻页微控)
 // ============================================================
 (function initProjectsSlider() {
     const grid = document.querySelector('.projects-grid');
@@ -256,55 +256,63 @@ if (document.getElementById('beijingTime')) {
     const nextBtn = document.getElementById('projectsNextBtn');
     if (!grid) return;
 
-    const cards = grid.querySelectorAll('.project-card');
+    const cards = Array.from(grid.querySelectorAll('.project-card'));
     if (!cards.length) return;
 
-    // 动态同步项目计数（如：2 个项目、3 个项目）
+    // 动态同步项目计数（如：6 个项目）
     const countEl = document.querySelector('#projects .moment-count');
     if (countEl) countEl.textContent = `${cards.length} 个项目`;
 
-    // 移动端指示点：如果作品数量多于既有指示点，自动动态补全
+    // 移动端为双行横滑（上排公开、下排暂未开源），按列生成页面锚点
+    const publicCards = cards.filter((c) => !c.classList.contains('project-card--private'));
+    const privateCards = cards.filter((c) => c.classList.contains('project-card--private'));
+    const colCount = Math.max(publicCards.length, privateCards.length) || cards.length;
+    const columnAnchors = Array.from({ length: colCount }, (_, i) => publicCards[i] || privateCards[i]).filter(Boolean);
+
+    // 移动端指示点：按列数精确同步（多删少补）
     if (pagination) {
-        let dots = pagination.querySelectorAll('.project-dot');
-        if (dots.length < cards.length) {
-            for (let i = dots.length; i < cards.length; i++) {
-                const dot = document.createElement('span');
-                dot.className = 'project-dot';
-                dot.setAttribute('data-index', String(i));
-                dot.setAttribute('role', 'button');
-                dot.setAttribute('aria-label', `项目 ${i + 1}`);
-                pagination.appendChild(dot);
-            }
+        while (pagination.children.length > columnAnchors.length) {
+            pagination.lastElementChild.remove();
         }
-        dots = pagination.querySelectorAll('.project-dot');
+        for (let i = pagination.children.length; i < columnAnchors.length; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'project-dot';
+            dot.setAttribute('data-index', String(i));
+            dot.setAttribute('role', 'button');
+            dot.setAttribute('aria-label', `第 ${i + 1} 页`);
+            pagination.appendChild(dot);
+        }
+        const dots = pagination.querySelectorAll('.project-dot');
         dots.forEach((dot) => {
             dot.addEventListener('click', (e) => {
                 e.preventDefault();
                 const idx = parseInt(dot.getAttribute('data-index') || '0', 10);
-                if (cards[idx]) {
-                    const targetLeft = cards[idx].offsetLeft - grid.offsetLeft;
+                const anchor = columnAnchors[idx];
+                if (anchor) {
+                    const targetLeft = anchor.offsetLeft - grid.offsetLeft;
                     grid.scrollTo({ left: targetLeft, behavior: 'smooth' });
                 }
             });
         });
     }
 
-    // PC 端翻页微控：当项目数量 > 2 时自动激活显示
-    const hasMultiplePages = cards.length > 2;
-    if (nav) {
-        nav.classList.toggle('is-visible', hasMultiplePages);
-    }
-
     let scrollRaf = null;
     const updateActiveDot = () => {
-        // 1. 同步移动端指示点
+        const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+
+        // PC 端 2 列网格全平铺时不溢出，自动隐藏翻页微控；仅横向可滚动时显示
+        if (nav) {
+            nav.classList.toggle('is-visible', maxScroll > 4);
+        }
+
+        // 1. 同步移动端列指示点
         if (pagination) {
             const dots = pagination.querySelectorAll('.project-dot');
-            if (dots.length) {
+            if (dots.length && columnAnchors.length) {
                 const scrollCenter = grid.scrollLeft + grid.clientWidth / 2;
                 let closestIdx = 0;
                 let minDistance = Infinity;
-                cards.forEach((card, idx) => {
+                columnAnchors.forEach((card, idx) => {
                     const cardCenter = card.offsetLeft - grid.offsetLeft + card.offsetWidth / 2;
                     const dist = Math.abs(scrollCenter - cardCenter);
                     if (dist < minDistance) {
@@ -318,9 +326,8 @@ if (document.getElementById('beijingTime')) {
             }
         }
 
-        // 2. 更新 PC 左右微箭头禁用态
+        // 2. 更新左右微箭头禁用态
         if (prevBtn && nextBtn) {
-            const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
             prevBtn.disabled = grid.scrollLeft <= 4;
             nextBtn.disabled = grid.scrollLeft >= maxScroll - 4;
         }
