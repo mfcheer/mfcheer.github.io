@@ -20,6 +20,7 @@
     { "name": "Gemini", "image": "gemini.webp" },
     { "name": "T3Code", "image": "t3code.webp" },
     { "name": "DeepSeek Harness", "image": "deepseek-harness.webp" },
+    { "name": "小豆", "image": "xiaodou.webp" },
     { "name": "Obsidian", "image": "obsidian.webp" },
     { "name": "GitHub", "image": "github.webp" },
     { "name": "Tailscale", "image": "tailscale.webp" },
