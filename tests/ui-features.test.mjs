@@ -283,8 +283,7 @@ test("移动端作品卡片双行横向吸附滑块（上公开下私有）与 4
     assert.ok(css.includes(".projects-pagination {\n    display: none;\n}"), "桌面端必须隐藏分页指示点");
     assert.ok(css.includes("grid-template-rows: repeat(2, 1fr);"), "移动端作品网格采用双行排布");
     assert.ok(css.includes("grid-auto-flow: column dense;"), "移动端作品网格必须使用 column dense 防止第二行前两列留空");
-    assert.ok(css.includes(".project-card:not(.project-card--private) {\n        grid-row: 1;\n    }"), "移动端上排展示公开作品");
-    assert.ok(css.includes(".project-card--private {\n        grid-row: 2;\n    }"), "移动端下排展示暂未开源作品");
+    assert.ok(css.includes("grid-auto-columns: calc(100% - 44px);"), "移动端每屏展示一张完整卡片与右侧探头");
     assert.ok(css.includes("scroll-snap-type: x mandatory;"), "移动端作品网格必须启用横向物理吸附");
     assert.ok(css.includes("-webkit-overflow-scrolling: touch;"), "移动端必须开启平滑弹性滚动");
     assert.ok(css.includes("scroll-snap-align: start;"), "作品卡片必须设置 snap 吸附起点");
@@ -296,7 +295,7 @@ test("移动端作品卡片双行横向吸附滑块（上公开下私有）与 4
     assert.ok(js.includes("updateActiveDot"), "JS 必须具备基于视口几何计算的动态指示点同步机制");
 });
 
-test("PC 端作品区为 2 列全平铺网格，贡献图整块可点跳转 GitHub，hover 语言统一", () => {
+test("PC 端作品区为双行双列横滑，每屏展示 4 个作品，贡献图整块可点跳转 GitHub", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert.ok(html.includes('id="projectsNav"'), "HTML 必须包含作品翻页导航容器");
     assert.ok(html.includes('id="projectsPrevBtn"'), "HTML 必须包含上一页作品微按钮");
@@ -305,7 +304,10 @@ test("PC 端作品区为 2 列全平铺网格，贡献图整块可点跳转 GitH
     assert.ok(html.includes('<a class="gh-chart-container" id="ghChart" href="https://github.com/mfcheer"'), "贡献图容器必须是跳转 GitHub 个人页的链接");
 
     const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
-    assert.ok(css.includes(".projects-grid {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));"), "PC 端作品网格采用 2 列全平铺网格");
+    assert.ok(css.includes(".projects-grid {\n    display: grid;\n    grid-template-columns: none;\n    grid-template-rows: repeat(2, 1fr);\n    grid-auto-flow: column dense;\n    grid-auto-columns: calc((100% - 14px) / 2);"), "PC 端作品网格采用双行双列横滑，每屏展示 2 列");
+    assert.ok(css.includes("overflow-x: auto;\n    overflow-y: hidden;\n    scroll-snap-type: x mandatory;"), "PC 端作品网格必须支持横向吸附翻页");
+    assert.ok(css.includes(".project-card:not(.project-card--private) {\n    grid-row: 1;\n}"), "PC 端上排展示公开作品");
+    assert.ok(css.includes(".project-card--private {\n    border-style: dashed;\n    cursor: default;\n    grid-row: 2;\n}"), "PC 端下排展示暂未开源作品");
     assert.ok(css.includes(".projects-nav.is-visible {\n    display: inline-flex;\n}"), "可横向滚动时翻页微按钮激活显示");
     assert.ok(css.includes(".projects-nav {\n        display: none !important;\n    }"), "移动端强制隐藏 PC 微按钮避免与手势冲突");
     assert.ok(css.includes("@media (hover: hover) {\n    .project-card:hover {\n        transform: translateY(-3px);"), "卡片 hover 上浮纳入 hover:hover 守卫");

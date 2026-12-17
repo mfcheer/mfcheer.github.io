@@ -300,7 +300,7 @@ if (document.getElementById('beijingTime')) {
     const updateActiveDot = () => {
         const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
 
-        // PC 端 2 列网格全平铺时不溢出，自动隐藏翻页微控；仅横向可滚动时显示
+        // PC/移动端均为双行横滑；仅存在横向溢出时显示翻页微控
         if (nav) {
             nav.classList.toggle('is-visible', maxScroll > 4);
         }
