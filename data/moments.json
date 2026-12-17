@@ -1,5 +1,19 @@
 [
   {
+    "issueNumber": 159,
+    "issueUpdatedAt": "2026-12-17T01:54:17Z",
+    "date": "2026/12/17 09:54",
+    "text": "现在我使用多个Agent，每个Agent都会写日记，去记录一些事情的进展、 todo，还有关于我的用户画像、习惯、上下文之类的东西。\n\n日记都会落到统一的一个markdown仓库里。然后再由另外一个任务进行多条日记的汇总。\n\n这样多个Agent就能够共享上下文。后续就算切换其他Agent使用也不会丢。",
+    "location": "",
+    "name": "mfcheer",
+    "avatar": "https://avatars.githubusercontent.com/u/12843752?v=4",
+    "labels": [
+      "技术",
+      "折腾"
+    ],
+    "images": []
+  },
+  {
     "issueNumber": 158,
     "issueUpdatedAt": "2026-12-16T16:13:00Z",
     "date": "2026/12/17 00:10",
