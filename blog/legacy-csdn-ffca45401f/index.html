@@ -90,103 +90,103 @@
 <h2 id="生产者消费者模型" tabindex="-1">生产者消费者模型</h2>
 <p>生产者和消费者之间用中间类似一个队列一样的东西串起来。这个队列可以想像成一个存放产品的“仓库”，生产者只需要关心这个“仓库”，并不需要关心具体的消费者，对于生产者而言甚至都不知道有这些消费者存在。对于消费者而言他也不需要关心具体的生产者，到底有多少生产者也不是他关心的事情，他只要关心这个“仓库”中还有没有东西。这种模型是一种松耦合模型。</p>
 <h2 id="c代码：" tabindex="-1">C代码：</h2>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;pthread.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span>
 
-#define BUFFER_SIZE 4
-#define OVER -1
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> BUFFER_SIZE 4</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> OVER -1</span>
 
-struct producers
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">producers</span>
 {
-    int buffer[BUFFER_SIZE];
-    pthread_mutex_t lock;
-    int readpos,writepos;
-    pthread_cond_t notempty;
-    pthread_cond_t notfull;
+    <span class="hljs-type">int</span> buffer[BUFFER_SIZE];
+    <span class="hljs-type">pthread_mutex_t</span> lock;
+    <span class="hljs-type">int</span> readpos,writepos;
+    <span class="hljs-type">pthread_cond_t</span> notempty;
+    <span class="hljs-type">pthread_cond_t</span> notfull;
 };
 
-void init(struct producers *b)
-{
-    pthread_mutex_init(&amp;b-&gt;lock,NULL);
-    pthread_cond_init(&amp;b-&gt;notempty,NULL);
-    pthread_cond_init(&amp;b-&gt;notfull,NULL);
-    b-&gt;readpos = 0;
-    b-&gt;writepos = 0;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> producers *b)</span>
+</span>{
+    <span class="hljs-built_in">pthread_mutex_init</span>(&amp;b-&gt;lock,<span class="hljs-literal">NULL</span>);
+    <span class="hljs-built_in">pthread_cond_init</span>(&amp;b-&gt;notempty,<span class="hljs-literal">NULL</span>);
+    <span class="hljs-built_in">pthread_cond_init</span>(&amp;b-&gt;notfull,<span class="hljs-literal">NULL</span>);
+    b-&gt;readpos = <span class="hljs-number">0</span>;
+    b-&gt;writepos = <span class="hljs-number">0</span>;
 }
 
 
-void put(struct producers *b, int data)
-{
-    pthread_mutex_lock(&amp;b-&gt;lock);
-    while ((b-&gt;writepos + 1)%BUFFER_SIZE == b-&gt;readpos)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">put</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> producers *b, <span class="hljs-type">int</span> data)</span>
+</span>{
+    <span class="hljs-built_in">pthread_mutex_lock</span>(&amp;b-&gt;lock);
+    <span class="hljs-keyword">while</span> ((b-&gt;writepos + <span class="hljs-number">1</span>)%BUFFER_SIZE == b-&gt;readpos)
     {
-        pthread_cond_wait(&amp;b-&gt;notfull,&amp;b-&gt;lock);
+        <span class="hljs-built_in">pthread_cond_wait</span>(&amp;b-&gt;notfull,&amp;b-&gt;lock);
     }
     b-&gt;buffer[b-&gt;writepos] = data;
     b-&gt;writepos++;
-    if(b-&gt;writepos &gt;= BUFFER_SIZE)
-        b-&gt;writepos = 0;
-    pthread_cond_signal(&amp;b-&gt;notempty);
-    pthread_mutex_unlock(&amp;b-&gt;lock);
+    <span class="hljs-keyword">if</span>(b-&gt;writepos &gt;= BUFFER_SIZE)
+        b-&gt;writepos = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">pthread_cond_signal</span>(&amp;b-&gt;notempty);
+    <span class="hljs-built_in">pthread_mutex_unlock</span>(&amp;b-&gt;lock);
 }
 
-int get(struct producers *b)
-{
-    int data;
-    pthread_mutex_lock(&amp;b-&gt;lock);
-    while (b-&gt;writepos == b-&gt;readpos)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> producers *b)</span>
+</span>{
+    <span class="hljs-type">int</span> data;
+    <span class="hljs-built_in">pthread_mutex_lock</span>(&amp;b-&gt;lock);
+    <span class="hljs-keyword">while</span> (b-&gt;writepos == b-&gt;readpos)
     {
-        pthread_cond_wait(&amp;b-&gt;notempty,&amp;b-&gt;lock);
+        <span class="hljs-built_in">pthread_cond_wait</span>(&amp;b-&gt;notempty,&amp;b-&gt;lock);
     }
     data = b-&gt;buffer[b-&gt;readpos];
     b-&gt;readpos++;
-    if(b-&gt;readpos &gt;= BUFFER_SIZE)
-        b-&gt;readpos = 0;
-    pthread_cond_signal(&amp;b-&gt;notfull);
-    pthread_mutex_unlock(&amp;b-&gt;lock);
+    <span class="hljs-keyword">if</span>(b-&gt;readpos &gt;= BUFFER_SIZE)
+        b-&gt;readpos = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">pthread_cond_signal</span>(&amp;b-&gt;notfull);
+    <span class="hljs-built_in">pthread_mutex_unlock</span>(&amp;b-&gt;lock);
 
-    return data;
+    <span class="hljs-keyword">return</span> data;
 }
 
-struct producers buffer;
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">producers</span> buffer;
 
-void *producer(void *data)
-{
-    int n;
-    for(n=0;n&lt;10;n++)
+<span class="hljs-function"><span class="hljs-type">void</span> *<span class="hljs-title">producer</span><span class="hljs-params">(<span class="hljs-type">void</span> *data)</span>
+</span>{
+    <span class="hljs-type">int</span> n;
+    <span class="hljs-keyword">for</span>(n=<span class="hljs-number">0</span>;n&lt;<span class="hljs-number">10</span>;n++)
     {
-        printf(&quot;Producer: %d--\n&quot;,n);
-        put(&amp;buffer,n);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Producer: %d--\n&quot;</span>,n);
+        <span class="hljs-built_in">put</span>(&amp;buffer,n);
     }
-    put(&amp;buffer,OVER);
+    <span class="hljs-built_in">put</span>(&amp;buffer,OVER);
 }
 
-void *consumer(void *data)
-{
-    int d;
-    while (1)
+<span class="hljs-function"><span class="hljs-type">void</span> *<span class="hljs-title">consumer</span><span class="hljs-params">(<span class="hljs-type">void</span> *data)</span>
+</span>{
+    <span class="hljs-type">int</span> d;
+    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)
     {
-        d = get(&amp;buffer);
-        if (d == OVER)
-            break;
-        printf(&quot;Consumer: %d--\n&quot;,d);
+        d = <span class="hljs-built_in">get</span>(&amp;buffer);
+        <span class="hljs-keyword">if</span> (d == OVER)
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Consumer: %d--\n&quot;</span>,d);
     }
 }
 
-int main()
-{
-    pthread_t tha,thb;
-    void *retval;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">pthread_t</span> tha,thb;
+    <span class="hljs-type">void</span> *retval;
 
-    init(&amp;buffer);
+    <span class="hljs-built_in">init</span>(&amp;buffer);
 
-    pthread_create(&amp;tha,NULL,producer,0);
-    pthread_create(&amp;thb,NULL,consumer,0);
+    <span class="hljs-built_in">pthread_create</span>(&amp;tha,<span class="hljs-literal">NULL</span>,producer,<span class="hljs-number">0</span>);
+    <span class="hljs-built_in">pthread_create</span>(&amp;thb,<span class="hljs-literal">NULL</span>,consumer,<span class="hljs-number">0</span>);
 
-    pthread_join(tha,&amp;retval);
-    pthread_join(thb,&amp;retval);
+    <span class="hljs-built_in">pthread_join</span>(tha,&amp;retval);
+    <span class="hljs-built_in">pthread_join</span>(thb,&amp;retval);
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <h2 id="pthread-api:" tabindex="-1">pthread API:</h2>

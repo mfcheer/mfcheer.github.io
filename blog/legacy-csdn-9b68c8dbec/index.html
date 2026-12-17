@@ -90,189 +90,189 @@
 <p>A <a href="http://codeforces.com/contest/570/problem/A" target="_blank" rel="noreferrer"> http://codeforces.com/contest/570/problem/A
 </a><br>
 简单题</p>
-<pre><code>int n, m;
+<pre><code class="hljs language-cpp"><span class="hljs-type">int</span> n, m;
 
-long long  cnt[1000];
+<span class="hljs-type">long</span> <span class="hljs-type">long</span>  cnt[<span class="hljs-number">1000</span>];
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    long long nb;
-    long long sum;
-}res[1000],ans[1000];
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> nb;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> sum;
+}res[<span class="hljs-number">1000</span>],ans[<span class="hljs-number">1000</span>];
 
-bool cmp(node a, node b)
-{
-    if (a.sum != b.sum)
-        return a.sum &gt; b.sum;
-    else
-        return a.nb &lt; b.nb;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(node a, node b)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (a.sum != b.sum)
+        <span class="hljs-keyword">return</span> a.sum &gt; b.sum;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> a.nb &lt; b.nb;
 }
 
-bool cmp2(int a, int b)
-{
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp2</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span>
+</span>{
 
-    return a &gt; b;
+    <span class="hljs-keyword">return</span> a &gt; b;
 }
 
 
 
-int main()
-{
-    while (~scanf(&quot;%d%d&quot;, &amp;n, &amp;m))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m))
     {
-        memset(ans, 0, sizeof(ans));
-        memset(cnt, 0, sizeof(cnt));
+        <span class="hljs-built_in">memset</span>(ans, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(ans));
+        <span class="hljs-built_in">memset</span>(cnt, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(cnt));
 
-        long long t;
-        for (int i = 1; i &lt;= m; i++)
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> t;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++)
         {
-            memset(res, 0, sizeof(res));
-            for (int j = 1; j &lt;= n; j++)
+            <span class="hljs-built_in">memset</span>(res, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(res));
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
             {
-                scanf(&quot;%lld&quot;,&amp;t);
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lld&quot;</span>,&amp;t);
                 res[j].sum += t;
                 res[j].nb = j;
             }
-            sort(res + 1, res + 1 + n, cmp);
-            cnt[res[1].nb]++;
+            <span class="hljs-built_in">sort</span>(res + <span class="hljs-number">1</span>, res + <span class="hljs-number">1</span> + n, cmp);
+            cnt[res[<span class="hljs-number">1</span>].nb]++;
         }
-        long long  MAX = -1;
-        for (int i = 0; i &lt;= n; i++)
-            MAX = max(MAX, cnt[i]);
-        for (int i = 0; i &lt;= n; i++)
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span>  MAX = <span class="hljs-number">-1</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= n; i++)
+            MAX = <span class="hljs-built_in">max</span>(MAX, cnt[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= n; i++)
         {
-            if (cnt[i] == MAX)
+            <span class="hljs-keyword">if</span> (cnt[i] == MAX)
             {
-                printf(&quot;%d\n&quot;, i);
-                break;
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, i);
+                <span class="hljs-keyword">break</span>;
             }
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>B <a href="http://codeforces.com/contest/570/problem/B" target="_blank" rel="noreferrer"> http://codeforces.com/contest/570/problem/B
 </a><br>
 简单题</p>
-<pre><code>int n, m;
+<pre><code class="hljs language-cpp"><span class="hljs-type">int</span> n, m;
 
-int main()
-{
-    while (~scanf(&quot;%d%d&quot;, &amp;n, &amp;m))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m))
     {
-        if (n == 1 &amp;&amp; m == 1)
+        <span class="hljs-keyword">if</span> (n == <span class="hljs-number">1</span> &amp;&amp; m == <span class="hljs-number">1</span>)
         {
-            printf(&quot;1\n&quot;);
-            continue;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;1\n&quot;</span>);
+            <span class="hljs-keyword">continue</span>;
         }
-        int ans = n / 2;
-        if (ans &gt;= m) ans = m+1;
-        else ans = m - 1;
-        printf(&quot;%d\n&quot;,ans);
+        <span class="hljs-type">int</span> ans = n / <span class="hljs-number">2</span>;
+        <span class="hljs-keyword">if</span> (ans &gt;= m) ans = m<span class="hljs-number">+1</span>;
+        <span class="hljs-keyword">else</span> ans = m - <span class="hljs-number">1</span>;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>C <a href="http://codeforces.com/contest/570/problem/C" target="_blank" rel="noreferrer"> http://codeforces.com/contest/570/problem/C
 </a><br>
 思路见代码</p>
-<pre><code>int n, m;
-char s[300010];
+<pre><code class="hljs language-cpp"><span class="hljs-type">int</span> n, m;
+<span class="hljs-type">char</span> s[<span class="hljs-number">300010</span>];
 
-int main()
-{
-    while (~scanf(&quot;%d%d&quot;, &amp;n, &amp;m))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m))
     {
-        scanf(&quot;%s&quot;, s+1);
-        int pos;
-        char c[10];
-        int ans = 0;
-        for (int i = 1; i &lt; n; i++) if (s[i] == '.' &amp;&amp; s[i + 1] == '.') ans++;
-        while (m--)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, s<span class="hljs-number">+1</span>);
+        <span class="hljs-type">int</span> pos;
+        <span class="hljs-type">char</span> c[<span class="hljs-number">10</span>];
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) <span class="hljs-keyword">if</span> (s[i] == <span class="hljs-string">&#x27;.&#x27;</span> &amp;&amp; s[i + <span class="hljs-number">1</span>] == <span class="hljs-string">&#x27;.&#x27;</span>) ans++;
+        <span class="hljs-keyword">while</span> (m--)
         {
-            scanf(&quot;%d%s&quot;, &amp;pos, c);
-            if (pos &gt; 1 &amp;&amp; s[pos] == '.' &amp;&amp; s[pos - 1] == '.') ans--;
-            if (pos + 1 &lt;= n &amp;&amp; s[pos] == '.' &amp;&amp; s[pos + 1] == '.') ans--;
-            s[pos] = c[0];
-            if (pos &gt; 1 &amp;&amp; s[pos] == '.' &amp;&amp; s[pos - 1] == '.') ans++;
-            if (pos + 1 &lt;= n &amp;&amp; s[pos] == '.' &amp;&amp; s[pos + 1] == '.') ans++;
-            printf(&quot;%d\n&quot;,ans);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%s&quot;</span>, &amp;pos, c);
+            <span class="hljs-keyword">if</span> (pos &gt; <span class="hljs-number">1</span> &amp;&amp; s[pos] == <span class="hljs-string">&#x27;.&#x27;</span> &amp;&amp; s[pos - <span class="hljs-number">1</span>] == <span class="hljs-string">&#x27;.&#x27;</span>) ans--;
+            <span class="hljs-keyword">if</span> (pos + <span class="hljs-number">1</span> &lt;= n &amp;&amp; s[pos] == <span class="hljs-string">&#x27;.&#x27;</span> &amp;&amp; s[pos + <span class="hljs-number">1</span>] == <span class="hljs-string">&#x27;.&#x27;</span>) ans--;
+            s[pos] = c[<span class="hljs-number">0</span>];
+            <span class="hljs-keyword">if</span> (pos &gt; <span class="hljs-number">1</span> &amp;&amp; s[pos] == <span class="hljs-string">&#x27;.&#x27;</span> &amp;&amp; s[pos - <span class="hljs-number">1</span>] == <span class="hljs-string">&#x27;.&#x27;</span>) ans++;
+            <span class="hljs-keyword">if</span> (pos + <span class="hljs-number">1</span> &lt;= n &amp;&amp; s[pos] == <span class="hljs-string">&#x27;.&#x27;</span> &amp;&amp; s[pos + <span class="hljs-number">1</span>] == <span class="hljs-string">&#x27;.&#x27;</span>) ans++;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>D <a href="http://codeforces.com/contest/570/problem/D" target="_blank" rel="noreferrer"> http://codeforces.com/contest/570/problem/D
 </a><br>
 代码TLE了。。。之后改</p>
-<pre><code>int n, m;
-int deep[500010];
-int fa[500010];
-char s[500010];
-char ss[30] = {'a','q','w','e','r','t','y','u','i','o','p','a','s','d','f','g','h','j','k','l','z','x','c','v','b','n','m'};
-map&lt;char, int&gt;mp;
-vector&lt;int&gt; g[500010];
+<pre><code class="hljs language-cpp"><span class="hljs-type">int</span> n, m;
+<span class="hljs-type">int</span> deep[<span class="hljs-number">500010</span>];
+<span class="hljs-type">int</span> fa[<span class="hljs-number">500010</span>];
+<span class="hljs-type">char</span> s[<span class="hljs-number">500010</span>];
+<span class="hljs-type">char</span> ss[<span class="hljs-number">30</span>] = {<span class="hljs-string">&#x27;a&#x27;</span>,<span class="hljs-string">&#x27;q&#x27;</span>,<span class="hljs-string">&#x27;w&#x27;</span>,<span class="hljs-string">&#x27;e&#x27;</span>,<span class="hljs-string">&#x27;r&#x27;</span>,<span class="hljs-string">&#x27;t&#x27;</span>,<span class="hljs-string">&#x27;y&#x27;</span>,<span class="hljs-string">&#x27;u&#x27;</span>,<span class="hljs-string">&#x27;i&#x27;</span>,<span class="hljs-string">&#x27;o&#x27;</span>,<span class="hljs-string">&#x27;p&#x27;</span>,<span class="hljs-string">&#x27;a&#x27;</span>,<span class="hljs-string">&#x27;s&#x27;</span>,<span class="hljs-string">&#x27;d&#x27;</span>,<span class="hljs-string">&#x27;f&#x27;</span>,<span class="hljs-string">&#x27;g&#x27;</span>,<span class="hljs-string">&#x27;h&#x27;</span>,<span class="hljs-string">&#x27;j&#x27;</span>,<span class="hljs-string">&#x27;k&#x27;</span>,<span class="hljs-string">&#x27;l&#x27;</span>,<span class="hljs-string">&#x27;z&#x27;</span>,<span class="hljs-string">&#x27;x&#x27;</span>,<span class="hljs-string">&#x27;c&#x27;</span>,<span class="hljs-string">&#x27;v&#x27;</span>,<span class="hljs-string">&#x27;b&#x27;</span>,<span class="hljs-string">&#x27;n&#x27;</span>,<span class="hljs-string">&#x27;m&#x27;</span>};
+map&lt;<span class="hljs-type">char</span>, <span class="hljs-type">int</span>&gt;mp;
+vector&lt;<span class="hljs-type">int</span>&gt; g[<span class="hljs-number">500010</span>];
 
-void dfs(int x,int d)
-{
-    if (deep[x] == d)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> x,<span class="hljs-type">int</span> d)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (deep[x] == d)
         mp[s[x]]++;
-    for (int i = 0; i &lt; g[x].size(); i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; g[x].<span class="hljs-built_in">size</span>(); i++)
     {
-        if (fa[g[x][i]] == x)
-            dfs(g[x][i], d);
+        <span class="hljs-keyword">if</span> (fa[g[x][i]] == x)
+            <span class="hljs-built_in">dfs</span>(g[x][i], d);
     }
 }
 
-int main()
-{
-    while (~scanf(&quot;%d%d&quot;, &amp;n, &amp;m))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m))
     {
-        memset(fa, -1, sizeof(fa));
-        for (int i = 1; i &lt;= n; i++) g[i].clear();
-        fa[1] = 1;
-        deep[1] = 1;
-        int max_deep = 1;
+        <span class="hljs-built_in">memset</span>(fa, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(fa));
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) g[i].<span class="hljs-built_in">clear</span>();
+        fa[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;
+        deep[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> max_deep = <span class="hljs-number">1</span>;
 
-        int tmp;
-        for (int i = 2; i &lt;= n; i++)
+        <span class="hljs-type">int</span> tmp;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
         {
-            scanf(&quot;%d&quot;, &amp;tmp);
-            g[tmp].push_back(i);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;tmp);
+            g[tmp].<span class="hljs-built_in">push_back</span>(i);
             fa[i] = tmp;
-            deep[i] = deep[fa[i]] + 1;
-            max_deep = max(max_deep, deep[i]);
+            deep[i] = deep[fa[i]] + <span class="hljs-number">1</span>;
+            max_deep = <span class="hljs-built_in">max</span>(max_deep, deep[i]);
         }
-        scanf(&quot;%s&quot;, s + 1);
-        int a, b;
-        while (m--)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, s + <span class="hljs-number">1</span>);
+        <span class="hljs-type">int</span> a, b;
+        <span class="hljs-keyword">while</span> (m--)
         {
-            scanf(&quot;%d%d&quot;, &amp;a, &amp;b);
-            if (b &gt; max_deep)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;a, &amp;b);
+            <span class="hljs-keyword">if</span> (b &gt; max_deep)
             {
-                puts(&quot;Yes&quot;);
-                continue;
+                <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;Yes&quot;</span>);
+                <span class="hljs-keyword">continue</span>;
             }
-            if (deep[a] &gt; deep[b])
+            <span class="hljs-keyword">if</span> (deep[a] &gt; deep[b])
             {
-                puts(&quot;Yes&quot;);
-                continue;
+                <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;Yes&quot;</span>);
+                <span class="hljs-keyword">continue</span>;
             }
 
-            mp.clear();
-            dfs(a, b);
-            int cnt = 0;
-            for (int i = 1; i &lt;= 26; i++)
+            mp.<span class="hljs-built_in">clear</span>();
+            <span class="hljs-built_in">dfs</span>(a, b);
+            <span class="hljs-type">int</span> cnt = <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">26</span>; i++)
             {
-                if (mp[ss[i]] % 2 == 1) cnt++;
-                if (cnt &gt; 1) break;
+                <span class="hljs-keyword">if</span> (mp[ss[i]] % <span class="hljs-number">2</span> == <span class="hljs-number">1</span>) cnt++;
+                <span class="hljs-keyword">if</span> (cnt &gt; <span class="hljs-number">1</span>) <span class="hljs-keyword">break</span>;
             }
-            //cout &lt;&lt; &quot;  ***  &quot; &lt;&lt; str &lt;&lt; endl;
-            if (cnt &gt; 1) puts(&quot;No&quot;);
-            else puts(&quot;Yes&quot;);
+            <span class="hljs-comment">//cout &lt;&lt; &quot;  ***  &quot; &lt;&lt; str &lt;&lt; endl;</span>
+            <span class="hljs-keyword">if</span> (cnt &gt; <span class="hljs-number">1</span>) <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;No&quot;</span>);
+            <span class="hljs-keyword">else</span> <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;Yes&quot;</span>);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

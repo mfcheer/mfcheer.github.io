@@ -88,218 +88,218 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/49720821" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/49720821</a></p>
 <p>Rabin数字签名 代码：</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;string.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;time.h&gt;
-#include&lt;iostream&gt;
-#include&lt;string.h&gt;
-#include&lt;math.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;random&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;random&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int S = 10;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> S = <span class="hljs-number">10</span>;
 
-long long mult_mod(long long a, long long b, long long c)
-{
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">mult_mod</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b, <span class="hljs-type">long</span> <span class="hljs-type">long</span> c)</span>
+</span>{
     a %= c;
     b %= c;
-    long long ret = 0;
-    while (b)
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> ret = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (b)
     {
-        if (b &amp; 1) { ret += a; ret %= c; }
-        a &lt;&lt;= 1;
-        if (a &gt;= c)a %= c;
-        b &gt;&gt;= 1;
+        <span class="hljs-keyword">if</span> (b &amp; <span class="hljs-number">1</span>) { ret += a; ret %= c; }
+        a &lt;&lt;= <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> (a &gt;= c)a %= c;
+        b &gt;&gt;= <span class="hljs-number">1</span>;
     }
-    return ret;
+    <span class="hljs-keyword">return</span> ret;
 }
 
-//计算 ret =  x^n %c
-long long pow_mod(long long x, long long n, long long mod)//x^n%c
-{
-    if (n == 1)return x%mod;
+<span class="hljs-comment">//计算 ret =  x^n %c</span>
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">pow_mod</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> x, <span class="hljs-type">long</span> <span class="hljs-type">long</span> n, <span class="hljs-type">long</span> <span class="hljs-type">long</span> mod)</span><span class="hljs-comment">//x^n%c</span>
+</span>{
+    <span class="hljs-keyword">if</span> (n == <span class="hljs-number">1</span>)<span class="hljs-keyword">return</span> x%mod;
     x %= mod;
-    long long tmp = x;
-    long long ret = 1;
-    while (n)
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> tmp = x;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> ret = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (n)
     {
-        if (n &amp; 1) ret = mult_mod(ret, tmp, mod);
-        tmp = mult_mod(tmp, tmp, mod);
-        n &gt;&gt;= 1;
+        <span class="hljs-keyword">if</span> (n &amp; <span class="hljs-number">1</span>) ret = <span class="hljs-built_in">mult_mod</span>(ret, tmp, mod);
+        tmp = <span class="hljs-built_in">mult_mod</span>(tmp, tmp, mod);
+        n &gt;&gt;= <span class="hljs-number">1</span>;
     }
-    return ret;
+    <span class="hljs-keyword">return</span> ret;
 }
 
-bool check(long long a, long long n, long long x, long long t)
-{
-    long long ret = pow_mod(a, x, n);
-    long long last = ret;
-    for (int i = 1; i &lt;= t; i++)
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">check</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> n, <span class="hljs-type">long</span> <span class="hljs-type">long</span> x, <span class="hljs-type">long</span> <span class="hljs-type">long</span> t)</span>
+</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> ret = <span class="hljs-built_in">pow_mod</span>(a, x, n);
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> last = ret;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= t; i++)
     {
-        ret = mult_mod(ret, ret, n);
-        if (ret == 1 &amp;&amp; last != 1 &amp;&amp; last != n - 1) return true;//合数
+        ret = <span class="hljs-built_in">mult_mod</span>(ret, ret, n);
+        <span class="hljs-keyword">if</span> (ret == <span class="hljs-number">1</span> &amp;&amp; last != <span class="hljs-number">1</span> &amp;&amp; last != n - <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<span class="hljs-comment">//合数</span>
         last = ret;
     }
-    if (ret != 1) return true;
-    return false;
+    <span class="hljs-keyword">if</span> (ret != <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
 
-bool Miller_Rabin(long long n)//Miller_Rabin算法判断素数
-{
-    if (n&lt;2)return false;
-    if (n == 2)return true;
-    if ((n &amp; 1) == 0) return false;//偶数
-    long long x = n - 1;
-    long long t = 0;
-    while ((x &amp; 1) == 0) { x &gt;&gt;= 1; t++; }
-    for (int i = 0; i&lt;S; i++)
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">Miller_Rabin</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> n)</span><span class="hljs-comment">//Miller_Rabin算法判断素数</span>
+</span>{
+    <span class="hljs-keyword">if</span> (n&lt;<span class="hljs-number">2</span>)<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    <span class="hljs-keyword">if</span> (n == <span class="hljs-number">2</span>)<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">if</span> ((n &amp; <span class="hljs-number">1</span>) == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<span class="hljs-comment">//偶数</span>
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> x = n - <span class="hljs-number">1</span>;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> t = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> ((x &amp; <span class="hljs-number">1</span>) == <span class="hljs-number">0</span>) { x &gt;&gt;= <span class="hljs-number">1</span>; t++; }
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;S; i++)
     {
-        long long a = rand() % (n - 1) + 1;
-        if (check(a, n, x, t))
-            return false;//合数
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> a = <span class="hljs-built_in">rand</span>() % (n - <span class="hljs-number">1</span>) + <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">check</span>(a, n, x, t))
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<span class="hljs-comment">//合数</span>
     }
-    return true;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
 
-long long gcd(long long a, long long b)
-{
-    if (a == 0)return 1;
-    if (a&lt;0) return gcd(-a, b);
-    while (b)
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">gcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (a == <span class="hljs-number">0</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">if</span> (a&lt;<span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-built_in">gcd</span>(-a, b);
+    <span class="hljs-keyword">while</span> (b)
     {
-        long long t = a%b;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> t = a%b;
         a = b;
         b = t;
     }
-    return a;
+    <span class="hljs-keyword">return</span> a;
 }
 
-bool Legendre(int a, int p)
-{
-    int tmp = pow(a, (p - 1) / 2);
-    if (tmp % p == 1)
-        return true;
-    else
-        return false;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">Legendre</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> p)</span>
+</span>{
+    <span class="hljs-type">int</span> tmp = <span class="hljs-built_in">pow</span>(a, (p - <span class="hljs-number">1</span>) / <span class="hljs-number">2</span>);
+    <span class="hljs-keyword">if</span> (tmp % p == <span class="hljs-number">1</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
 
-int main()
-{
-    cout &lt;&lt; &quot;*******************************************&quot; &lt;&lt; endl;
-    cout &lt;&lt; &quot;测试数据假定 p = 7 q = 11 ，进行签名和验证&quot; &lt;&lt; endl;
-    cout &lt;&lt; &quot;*******************************************&quot; &lt;&lt; endl &lt;&lt; endl &lt;&lt; endl;
-    static uniform_int_distribution&lt;unsigned&gt; u(1000000, 1000000000);
-    static default_random_engine e(time(0));
-    long long p = 6, q = 6;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    cout &lt;&lt; <span class="hljs-string">&quot;*******************************************&quot;</span> &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;测试数据假定 p = 7 q = 11 ，进行签名和验证&quot;</span> &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-string">&quot;*******************************************&quot;</span> &lt;&lt; endl &lt;&lt; endl &lt;&lt; endl;
+    <span class="hljs-function"><span class="hljs-type">static</span> uniform_int_distribution&lt;<span class="hljs-type">unsigned</span>&gt; <span class="hljs-title">u</span><span class="hljs-params">(<span class="hljs-number">1000000</span>, <span class="hljs-number">1000000000</span>)</span></span>;
+    <span class="hljs-function"><span class="hljs-type">static</span> default_random_engine <span class="hljs-title">e</span><span class="hljs-params">(time(<span class="hljs-number">0</span>))</span></span>;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> p = <span class="hljs-number">6</span>, q = <span class="hljs-number">6</span>;
 
-    //随机产生素数p q
-    while (!Miller_Rabin(p))
-        p = u(e);
-    while (!Miller_Rabin(q))
-        q = u(e);
+    <span class="hljs-comment">//随机产生素数p q</span>
+    <span class="hljs-keyword">while</span> (!<span class="hljs-built_in">Miller_Rabin</span>(p))
+        p = <span class="hljs-built_in">u</span>(e);
+    <span class="hljs-keyword">while</span> (!<span class="hljs-built_in">Miller_Rabin</span>(q))
+        q = <span class="hljs-built_in">u</span>(e);
 
-    //cout &lt;&lt; p &lt;&lt; &quot; &quot; &lt;&lt; q &lt;&lt; endl;
-    long long n = p*q;
-    cout &lt;&lt; &quot;素数p,q生成完毕！&quot; &lt;&lt; endl;
-    p = 7;
-    q = 11;
+    <span class="hljs-comment">//cout &lt;&lt; p &lt;&lt; &quot; &quot; &lt;&lt; q &lt;&lt; endl;</span>
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> n = p*q;
+    cout &lt;&lt; <span class="hljs-string">&quot;素数p,q生成完毕！&quot;</span> &lt;&lt; endl;
+    p = <span class="hljs-number">7</span>;
+    q = <span class="hljs-number">11</span>;
 
-    //签名生成
-    cout &lt;&lt; &quot;请输入 m 进行签名:&quot; &lt;&lt; endl;
-    long long m;
+    <span class="hljs-comment">//签名生成</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;请输入 m 进行签名:&quot;</span> &lt;&lt; endl;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> m;
     cin &gt;&gt; m;
 
-    if (!(Legendre(m, p) &amp;&amp; Legendre(m, q)))
+    <span class="hljs-keyword">if</span> (!(<span class="hljs-built_in">Legendre</span>(m, p) &amp;&amp; <span class="hljs-built_in">Legendre</span>(m, q)))
     {
-        while (!(Legendre(m, p) &amp;&amp; Legendre(m, q)))
-            m = m - 1;
+        <span class="hljs-keyword">while</span> (!(<span class="hljs-built_in">Legendre</span>(m, p) &amp;&amp; <span class="hljs-built_in">Legendre</span>(m, q)))
+            m = m - <span class="hljs-number">1</span>;
     }
 
-    long long s = ((long long)sqrt(m)) % n; 
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> s = ((<span class="hljs-type">long</span> <span class="hljs-type">long</span>)<span class="hljs-built_in">sqrt</span>(m)) % n; 
 
-    //签名验证
-    cout &lt;&lt; &quot;请输入s进行签名验证:&quot; &lt;&lt; endl;
-    int ss;
+    <span class="hljs-comment">//签名验证</span>
+    cout &lt;&lt; <span class="hljs-string">&quot;请输入s进行签名验证:&quot;</span> &lt;&lt; endl;
+    <span class="hljs-type">int</span> ss;
     cin &gt;&gt; ss;
-    if (m == ss*ss%n)
-        cout &lt;&lt; &quot;true 验证成功！&quot; &lt;&lt; endl;
-    else
-        cout &lt;&lt; &quot;false 验证失败！&quot; &lt;&lt; endl;
+    <span class="hljs-keyword">if</span> (m == ss*ss%n)
+        cout &lt;&lt; <span class="hljs-string">&quot;true 验证成功！&quot;</span> &lt;&lt; endl;
+    <span class="hljs-keyword">else</span>
+        cout &lt;&lt; <span class="hljs-string">&quot;false 验证失败！&quot;</span> &lt;&lt; endl;
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>Lamport 一次签名：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;cmath&gt;
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int quickpow(int m, int n, int k)
-{
-    int  b = 1;
-    while (n &gt; 0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">quickpow</span><span class="hljs-params">(<span class="hljs-type">int</span> m, <span class="hljs-type">int</span> n, <span class="hljs-type">int</span> k)</span>
+</span>{
+    <span class="hljs-type">int</span>  b = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (n &gt; <span class="hljs-number">0</span>)
     {
-        if (n &amp; 1)
+        <span class="hljs-keyword">if</span> (n &amp; <span class="hljs-number">1</span>)
             b = (b*m) % k;
-        n = n &gt;&gt; 1;
+        n = n &gt;&gt; <span class="hljs-number">1</span>;
         m = (m*m) % k;
     }
-    return b;
+    <span class="hljs-keyword">return</span> b;
 }
 
-int main()
-{
-    int n, MOD;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n, MOD;
     cin &gt;&gt; n &gt;&gt; MOD;
 
-    int y10, y11, y20, y21, y30, y31;
+    <span class="hljs-type">int</span> y10, y11, y20, y21, y30, y31;
     cin&gt;&gt;y10&gt;&gt;y11&gt;&gt;y20&gt;&gt;y21&gt;&gt;y30&gt;&gt;y31;
 
-    int z10, z11, z20, z21, z30, z31;
-    //
-    z10 = quickpow(n, y10, MOD);
-    z11 = quickpow(n, y11, MOD);
-    z20 = quickpow(n, y20, MOD);
-    z21 = quickpow(n, y21, MOD);
-    z30 = quickpow(n, y30, MOD);
-    z31 = quickpow(n, y31, MOD);
-    //
+    <span class="hljs-type">int</span> z10, z11, z20, z21, z30, z31;
+    <span class="hljs-comment">//</span>
+    z10 = <span class="hljs-built_in">quickpow</span>(n, y10, MOD);
+    z11 = <span class="hljs-built_in">quickpow</span>(n, y11, MOD);
+    z20 = <span class="hljs-built_in">quickpow</span>(n, y20, MOD);
+    z21 = <span class="hljs-built_in">quickpow</span>(n, y21, MOD);
+    z30 = <span class="hljs-built_in">quickpow</span>(n, y30, MOD);
+    z31 = <span class="hljs-built_in">quickpow</span>(n, y31, MOD);
+    <span class="hljs-comment">//</span>
 
     string cl;
     cin &gt;&gt; cl;
-    int len = cl.size();
-    int Sign[100];
+    <span class="hljs-type">int</span> len = cl.<span class="hljs-built_in">size</span>();
+    <span class="hljs-type">int</span> Sign[<span class="hljs-number">100</span>];
 
-    if (cl[0] == '0')
-        Sign[0] = y30;
-    else 
-        Sign[0] = y31;
-    if (cl[1] == '0')
-        Sign[1] = y20;
-    else
-        Sign[1] = y21;
-    if (cl[2] == '0')
-        Sign[2] = y10;
-    else
-        Sign[2] = y11;
+    <span class="hljs-keyword">if</span> (cl[<span class="hljs-number">0</span>] == <span class="hljs-string">&#x27;0&#x27;</span>)
+        Sign[<span class="hljs-number">0</span>] = y30;
+    <span class="hljs-keyword">else</span> 
+        Sign[<span class="hljs-number">0</span>] = y31;
+    <span class="hljs-keyword">if</span> (cl[<span class="hljs-number">1</span>] == <span class="hljs-string">&#x27;0&#x27;</span>)
+        Sign[<span class="hljs-number">1</span>] = y20;
+    <span class="hljs-keyword">else</span>
+        Sign[<span class="hljs-number">1</span>] = y21;
+    <span class="hljs-keyword">if</span> (cl[<span class="hljs-number">2</span>] == <span class="hljs-string">&#x27;0&#x27;</span>)
+        Sign[<span class="hljs-number">2</span>] = y10;
+    <span class="hljs-keyword">else</span>
+        Sign[<span class="hljs-number">2</span>] = y11;
 
 
-    int Sign_ans[100];
+    <span class="hljs-type">int</span> Sign_ans[<span class="hljs-number">100</span>];
 
-    for (int i = 0; i &lt; 3; i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++)
     {
-        Sign_ans[i] = quickpow(n, Sign[2-i],MOD);
+        Sign_ans[i] = <span class="hljs-built_in">quickpow</span>(n, Sign[<span class="hljs-number">2</span>-i],MOD);
         cout &lt;&lt; Sign_ans[i] &lt;&lt; endl;
     }
 
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

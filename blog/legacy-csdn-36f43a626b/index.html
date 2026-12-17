@@ -93,31 +93,31 @@
 <p>nth_element(start, start+n, end)</p>
 <p>使第n大元素处于第n位置（从0开始,其位置是下标为n的元素），并且比这个元素小的元素都排在这个元素之前，比这个元素大的元素都排在这个元素之后，但不能保证他们是有序的,原理类似快速排序吧。</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string&gt;
-#include &lt;string.h&gt;
-#include &lt;cmath&gt;
-#include &lt;queue&gt;
-#include &lt;vector&gt;
-#include &lt;map&gt;
-#include &lt;set&gt;
-#include &lt;algorithm&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int a[5001000];
-int n, k;
+<span class="hljs-type">int</span> a[<span class="hljs-number">5001000</span>];
+<span class="hljs-type">int</span> n, k;
 
-int main()
-{
-    while (scanf(&quot;%d%d&quot;,&amp;n,&amp;k)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;k)!=EOF)
     {
-        for(int i=1;i&lt;=n;i++) scanf(&quot;%d&quot;,&amp;a[i]);
-        nth_element(a+1,a+1+n-k+1,a+1+n);
-        printf(&quot;%d\n&quot;,a[n-k+1]);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i]);
+        <span class="hljs-built_in">nth_element</span>(a<span class="hljs-number">+1</span>,a<span class="hljs-number">+1</span>+n-k<span class="hljs-number">+1</span>,a<span class="hljs-number">+1</span>+n);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,a[n-k<span class="hljs-number">+1</span>]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

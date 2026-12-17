@@ -91,103 +91,103 @@
 <p>求起点到终点的一条路径，使得路径最长边与最短边比值最小。<br>
 边按小到大排序。枚举最小边值依次加边，直至起点终点联通，更新答案。</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;sstream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-struct  Node
+<span class="hljs-keyword">struct</span>  <span class="hljs-title class_">Node</span>
 {
-    int x,y;
-    int w;
-}a[500010];
+    <span class="hljs-type">int</span> x,y;
+    <span class="hljs-type">int</span> w;
+}a[<span class="hljs-number">500010</span>];
 
-bool cmp(Node a,Node b)
-{
-    return a.w &lt; b.w;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(Node a,Node b)</span>
+</span>{
+    <span class="hljs-keyword">return</span> a.w &lt; b.w;
 }
 
-int gcd(int a,int b)
-{
-    if (b == 0) return a;
-    else return gcd(b,a%b);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">gcd</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (b == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> a;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-built_in">gcd</span>(b,a%b);
 }
 
-int f[10010];
-int fi(int x)
-{
-    if(f[x] == -1) return x;
-    else return f[x] = fi(f[x]);
+<span class="hljs-type">int</span> f[<span class="hljs-number">10010</span>];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">fi</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-keyword">if</span>(f[x] == <span class="hljs-number">-1</span>) <span class="hljs-keyword">return</span> x;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> f[x] = <span class="hljs-built_in">fi</span>(f[x]);
 }
 
-void un(int x,int y)
-{
-    int fx = fi(x);
-    int fy = fi(y);
-    if (fx != fy)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">un</span><span class="hljs-params">(<span class="hljs-type">int</span> x,<span class="hljs-type">int</span> y)</span>
+</span>{
+    <span class="hljs-type">int</span> fx = <span class="hljs-built_in">fi</span>(x);
+    <span class="hljs-type">int</span> fy = <span class="hljs-built_in">fi</span>(y);
+    <span class="hljs-keyword">if</span> (fx != fy)
         f[fx] = fy;
 }
 
-int n,m;
+<span class="hljs-type">int</span> n,m;
 
-int main()
-{
-    while (scanf(&quot;%d%d&quot;,&amp;n,&amp;m) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m) != EOF)
     {
-        int s,t;
-        for(int i=1;i&lt;=m;i++)
-            scanf(&quot;%d%d%d&quot;,&amp;a[i].x,&amp;a[i].y,&amp;a[i].w);
-        scanf(&quot;%d%d&quot;,&amp;s,&amp;t);
-        sort(a+1,a+1+m,cmp);
+        <span class="hljs-type">int</span> s,t;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=m;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>,&amp;a[i].x,&amp;a[i].y,&amp;a[i].w);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;s,&amp;t);
+        <span class="hljs-built_in">sort</span>(a<span class="hljs-number">+1</span>,a<span class="hljs-number">+1</span>+m,cmp);
 
-        int ans1,ans2;
-        double tmp = 1e8;
+        <span class="hljs-type">int</span> ans1,ans2;
+        <span class="hljs-type">double</span> tmp = <span class="hljs-number">1e8</span>;
 
-        for(int i=1;i&lt;=m;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=m;i++)
         {
-            memset(f,-1,sizeof(f));
-            int ok = 0;
-            int MIN = a[i].w;
-            int MAX;
-            for(int j=i;j&lt;=m;j++)
+            <span class="hljs-built_in">memset</span>(f,<span class="hljs-number">-1</span>,<span class="hljs-keyword">sizeof</span>(f));
+            <span class="hljs-type">int</span> ok = <span class="hljs-number">0</span>;
+            <span class="hljs-type">int</span> MIN = a[i].w;
+            <span class="hljs-type">int</span> MAX;
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=i;j&lt;=m;j++)
             {
                 MAX = a[j].w;
-                un(a[j].x,a[j].y);
-                if (fi(s) == fi(t))
+                <span class="hljs-built_in">un</span>(a[j].x,a[j].y);
+                <span class="hljs-keyword">if</span> (<span class="hljs-built_in">fi</span>(s) == <span class="hljs-built_in">fi</span>(t))
                 {
-                    ok = 1;
-                    double tt = (double)(MAX*1.0/MIN);
-                    if (tt &lt; tmp)
+                    ok = <span class="hljs-number">1</span>;
+                    <span class="hljs-type">double</span> tt = (<span class="hljs-type">double</span>)(MAX*<span class="hljs-number">1.0</span>/MIN);
+                    <span class="hljs-keyword">if</span> (tt &lt; tmp)
                     {
                         tmp = tt;
                         ans1 = MAX;
                         ans2 = MIN;
                     }
-                    break;
+                    <span class="hljs-keyword">break</span>;
                 }
-                if (ok) break;
+                <span class="hljs-keyword">if</span> (ok) <span class="hljs-keyword">break</span>;
             }
         }
-        if (tmp == 1e8) puts(&quot;IMPOSSIBLE&quot;);
-        else
+        <span class="hljs-keyword">if</span> (tmp == <span class="hljs-number">1e8</span>) <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;IMPOSSIBLE&quot;</span>);
+        <span class="hljs-keyword">else</span>
         {
-            int tt = gcd(ans1,ans2);
-            if (ans2 == tt)
-                printf(&quot;%d&quot;,ans1/ans2);
-            else
-                printf(&quot;%d/%d\n&quot;,ans1/tt,ans2/tt);
+            <span class="hljs-type">int</span> tt = <span class="hljs-built_in">gcd</span>(ans1,ans2);
+            <span class="hljs-keyword">if</span> (ans2 == tt)
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>,ans1/ans2);
+            <span class="hljs-keyword">else</span>
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d/%d\n&quot;</span>,ans1/tt,ans2/tt);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

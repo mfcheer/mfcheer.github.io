@@ -88,107 +88,107 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/41485583" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/41485583</a></p>
 <p>三维的BFS</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;sstream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char str[10];
-int n;
-int sx,sy,sz;
-int ex,ey,ez;
-int ans ;
+<span class="hljs-type">char</span> str[<span class="hljs-number">10</span>];
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> sx,sy,sz;
+<span class="hljs-type">int</span> ex,ey,ez;
+<span class="hljs-type">int</span> ans ;
 
-int vis[33][33][33];
-char p[33][33][33];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">33</span>][<span class="hljs-number">33</span>][<span class="hljs-number">33</span>];
+<span class="hljs-type">char</span> p[<span class="hljs-number">33</span>][<span class="hljs-number">33</span>][<span class="hljs-number">33</span>];
 
-int dir[6][3] = {{0,0,1},{0,0,-1},{1,0,0},{-1,0,0},{0,-1,0},{0,1,0}};
+<span class="hljs-type">int</span> dir[<span class="hljs-number">6</span>][<span class="hljs-number">3</span>] = {{<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">-1</span>},{<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">-1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">-1</span>,<span class="hljs-number">0</span>},{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>}};
 
-struct node 
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span> 
 {
-	int x,y,z;
-	int step;
+	<span class="hljs-type">int</span> x,y,z;
+	<span class="hljs-type">int</span> step;
 };
 
-int bfs ()
-{
-	memset(vis,0,sizeof(vis));
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">bfs</span> <span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-built_in">memset</span>(vis,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(vis));
 	
 	node qq,qqq;
 
 	qq.x = sx;
 	qq.y = sy;
 	qq.z = sz;
-	qq.step = 0;
+	qq.step = <span class="hljs-number">0</span>;
 
-	vis[qq.x][qq.y][qq.z] = 1;
+	vis[qq.x][qq.y][qq.z] = <span class="hljs-number">1</span>;
 
 	queue&lt;node&gt; q;
-	q.push(qq);
+	q.<span class="hljs-built_in">push</span>(qq);
 
-	while (!q.empty())
+	<span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>())
 	{
-		qqq = q.front();
-		q.pop();
-		if (qqq.x == ex &amp;&amp; qqq.y == ey &amp;&amp; qqq.z == ez)
+		qqq = q.<span class="hljs-built_in">front</span>();
+		q.<span class="hljs-built_in">pop</span>();
+		<span class="hljs-keyword">if</span> (qqq.x == ex &amp;&amp; qqq.y == ey &amp;&amp; qqq.z == ez)
 		{
 			ans = qqq.step;
-			return 1;
+			<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
 		}
-		for(int i=0;i&lt;6;i++)
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">6</span>;i++)
 		{
-			qq.x = qqq.x + dir[i][0];
-			qq.y = qqq.y + dir[i][1];
-			qq.z = qqq.z + dir[i][2];
+			qq.x = qqq.x + dir[i][<span class="hljs-number">0</span>];
+			qq.y = qqq.y + dir[i][<span class="hljs-number">1</span>];
+			qq.z = qqq.z + dir[i][<span class="hljs-number">2</span>];
 			qq.step = qqq.step;
-			if (qq.x &lt; 0 || qq.x &gt;=n || qq.y &lt; 0 || qq.y &gt;=n || qq.z &lt; 0 || qq.z &gt;=n )
-				continue;
-			if(vis[qq.x][qq.y][qq.z] || p[qq.x][qq.y][qq.z]=='X')
-                continue;
+			<span class="hljs-keyword">if</span> (qq.x &lt; <span class="hljs-number">0</span> || qq.x &gt;=n || qq.y &lt; <span class="hljs-number">0</span> || qq.y &gt;=n || qq.z &lt; <span class="hljs-number">0</span> || qq.z &gt;=n )
+				<span class="hljs-keyword">continue</span>;
+			<span class="hljs-keyword">if</span>(vis[qq.x][qq.y][qq.z] || p[qq.x][qq.y][qq.z]==<span class="hljs-string">&#x27;X&#x27;</span>)
+                <span class="hljs-keyword">continue</span>;
 
-			vis[qq.x][qq.y][qq.z] = 1;
-			qq.step = qqq.step + 1;
-			q.push(qq);
+			vis[qq.x][qq.y][qq.z] = <span class="hljs-number">1</span>;
+			qq.step = qqq.step + <span class="hljs-number">1</span>;
+			q.<span class="hljs-built_in">push</span>(qq);
 		}
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 
-int main()
-{
-	while (scanf (&quot;%s%d&quot;,str,&amp;n)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%s%d&quot;</span>,str,&amp;n)!=EOF)
 	{
-		for(int i=0;i&lt;n;i++)
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
 		{
-			for(int j=0;j&lt;n;j++)
+			<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;n;j++)
 			{
-				scanf(&quot;%s&quot;,p[i][j]);
+				<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,p[i][j]);
 			}
 		}
-		scanf(&quot;%d %d %d&quot;,&amp;sx,&amp;sy,&amp;sz);
-		scanf(&quot;%d %d %d&quot;,&amp;ex,&amp;ey,&amp;ez);
-		scanf(&quot;%s&quot;,str);
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d %d&quot;</span>,&amp;sx,&amp;sy,&amp;sz);
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d %d&quot;</span>,&amp;ex,&amp;ey,&amp;ez);
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,str);
 
-		p[ex][ey][ez] = 0;
+		p[ex][ey][ez] = <span class="hljs-number">0</span>;
 
-		if (bfs())
+		<span class="hljs-keyword">if</span> (<span class="hljs-built_in">bfs</span>())
 		{
-			printf(&quot;%d %d\n&quot;,n,ans);
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d\n&quot;</span>,n,ans);
 		}
-		else 
-			printf(&quot;NO ROUTE\n&quot;);
+		<span class="hljs-keyword">else</span> 
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;NO ROUTE\n&quot;</span>);
 
 	}
 
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

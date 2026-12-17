@@ -114,303 +114,303 @@ numbers into pairs.</p>
 <p>Source</p>
 <p><a href="http://acm.hdu.edu.cn/search.php?field=problem&amp;key=Asia+2004%2C+Shanghai+%28Mainland+China%29%2C+Preliminary&amp;source=1&amp;searchmode=source" target="_blank" rel="noreferrer"> Asia 2004, Shanghai (Mainland China), Preliminary
 </a></p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;iterator&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-#define MAXN 9999
-#define MAXSIZE 1010
-#define DLEN 4
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> MAXN 9999</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> MAXSIZE 1010</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> DLEN 4</span>
 
-class BigNum
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BigNum</span>
 {
-private:
-	int a[1000];  //可以控制大数的位数
-	int len;
-public:
-	BigNum(){ len = 1; memset(a, 0, sizeof(a)); }  //构造函数
-	BigNum(const int);     //将一个int类型的变量转化成大数
-	BigNum(const char*);   //将一个字符串类型的变量转化为大数
-	BigNum(const BigNum &amp;); //拷贝构造函数
-	BigNum &amp;operator=(const BigNum &amp;); //重载赋值运算符，大数之间进行赋值运算
-	friend istream&amp; operator&gt;&gt;(istream&amp;, BigNum&amp;); //重载输入运算符
-	friend ostream&amp; operator&lt;&lt;(ostream&amp;, BigNum&amp;); //重载输出运算符
+<span class="hljs-keyword">private</span>:
+	<span class="hljs-type">int</span> a[<span class="hljs-number">1000</span>];  <span class="hljs-comment">//可以控制大数的位数</span>
+	<span class="hljs-type">int</span> len;
+<span class="hljs-keyword">public</span>:
+	<span class="hljs-built_in">BigNum</span>(){ len = <span class="hljs-number">1</span>; <span class="hljs-built_in">memset</span>(a, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(a)); }  <span class="hljs-comment">//构造函数</span>
+	<span class="hljs-built_in">BigNum</span>(<span class="hljs-type">const</span> <span class="hljs-type">int</span>);     <span class="hljs-comment">//将一个int类型的变量转化成大数</span>
+	<span class="hljs-built_in">BigNum</span>(<span class="hljs-type">const</span> <span class="hljs-type">char</span>*);   <span class="hljs-comment">//将一个字符串类型的变量转化为大数</span>
+	<span class="hljs-built_in">BigNum</span>(<span class="hljs-type">const</span> BigNum &amp;); <span class="hljs-comment">//拷贝构造函数</span>
+	BigNum &amp;<span class="hljs-keyword">operator</span>=(<span class="hljs-type">const</span> BigNum &amp;); <span class="hljs-comment">//重载赋值运算符，大数之间进行赋值运算</span>
+	<span class="hljs-keyword">friend</span> istream&amp; <span class="hljs-keyword">operator</span>&gt;&gt;(istream&amp;, BigNum&amp;); <span class="hljs-comment">//重载输入运算符</span>
+	<span class="hljs-keyword">friend</span> ostream&amp; <span class="hljs-keyword">operator</span>&lt;&lt;(ostream&amp;, BigNum&amp;); <span class="hljs-comment">//重载输出运算符</span>
 
-	BigNum operator+(const BigNum &amp;)const;  //重载加法运算符，两个大数之间的相加运算
-	BigNum operator-(const BigNum &amp;)const;  //重载减法运算符，两个大数之间的相减运算
-	BigNum operator*(const BigNum &amp;)const;  //重载乘法运算符，两个大数之间的相乘运算
-	BigNum operator/(const int &amp;)const;     //重载除法运算符，大数对一个整数进行相除运算
+	BigNum <span class="hljs-keyword">operator</span>+(<span class="hljs-type">const</span> BigNum &amp;)<span class="hljs-type">const</span>;  <span class="hljs-comment">//重载加法运算符，两个大数之间的相加运算</span>
+	BigNum <span class="hljs-keyword">operator</span>-(<span class="hljs-type">const</span> BigNum &amp;)<span class="hljs-type">const</span>;  <span class="hljs-comment">//重载减法运算符，两个大数之间的相减运算</span>
+	BigNum <span class="hljs-keyword">operator</span>*(<span class="hljs-type">const</span> BigNum &amp;)<span class="hljs-type">const</span>;  <span class="hljs-comment">//重载乘法运算符，两个大数之间的相乘运算</span>
+	BigNum <span class="hljs-keyword">operator</span>/(<span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;)<span class="hljs-type">const</span>;     <span class="hljs-comment">//重载除法运算符，大数对一个整数进行相除运算</span>
 
-	BigNum operator^(const int &amp;)const;     //大数的n次方运算
-	int operator%(const int &amp;)const;        //大数对一个int类型的变量进行取模运算
-	bool operator&gt;(const BigNum &amp;T)const;   //大数和另一个大数的大小比较
-	bool operator&gt;(const int &amp;t)const;      //大数和一个int类型的变量的大小比较
+	BigNum <span class="hljs-keyword">operator</span>^(<span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;)<span class="hljs-type">const</span>;     <span class="hljs-comment">//大数的n次方运算</span>
+	<span class="hljs-type">int</span> <span class="hljs-keyword">operator</span>%(<span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;)<span class="hljs-type">const</span>;        <span class="hljs-comment">//大数对一个int类型的变量进行取模运算</span>
+	<span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span>&gt;(<span class="hljs-type">const</span> BigNum &amp;T)<span class="hljs-type">const</span>;   <span class="hljs-comment">//大数和另一个大数的大小比较</span>
+	<span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span>&gt;(<span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;t)<span class="hljs-type">const</span>;      <span class="hljs-comment">//大数和一个int类型的变量的大小比较</span>
 
-	void print();        //输出大数
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">print</span><span class="hljs-params">()</span></span>;        <span class="hljs-comment">//输出大数</span>
 };
-BigNum::BigNum(const int b)   //将一个int类型的变量转化为大数
+BigNum::<span class="hljs-built_in">BigNum</span>(<span class="hljs-type">const</span> <span class="hljs-type">int</span> b)   <span class="hljs-comment">//将一个int类型的变量转化为大数</span>
 {
-	int c, d = b;
-	len = 0;
-	memset(a, 0, sizeof(a));
-	while (d&gt;MAXN)
+	<span class="hljs-type">int</span> c, d = b;
+	len = <span class="hljs-number">0</span>;
+	<span class="hljs-built_in">memset</span>(a, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(a));
+	<span class="hljs-keyword">while</span> (d&gt;MAXN)
 	{
-		c = d - (d / (MAXN + 1))*(MAXN + 1);
-		d = d / (MAXN + 1);
+		c = d - (d / (MAXN + <span class="hljs-number">1</span>))*(MAXN + <span class="hljs-number">1</span>);
+		d = d / (MAXN + <span class="hljs-number">1</span>);
 		a[len++] = c;
 	}
 	a[len++] = d;
 }
-BigNum::BigNum(const char *s)  //将一个字符串类型的变量转化为大数
+BigNum::<span class="hljs-built_in">BigNum</span>(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *s)  <span class="hljs-comment">//将一个字符串类型的变量转化为大数</span>
 {
-	int t, k, index, L, i;
-	memset(a, 0, sizeof(a));
-	L = strlen(s);
+	<span class="hljs-type">int</span> t, k, index, L, i;
+	<span class="hljs-built_in">memset</span>(a, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(a));
+	L = <span class="hljs-built_in">strlen</span>(s);
 	len = L / DLEN;
-	if (L%DLEN)len++;
-	index = 0;
-	for (i = L - 1; i &gt;= 0; i -= DLEN)
+	<span class="hljs-keyword">if</span> (L%DLEN)len++;
+	index = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">for</span> (i = L - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i -= DLEN)
 	{
-		t = 0;
-		k = i - DLEN + 1;
-		if (k&lt;0)k = 0;
-		for (int j = k; j &lt;= i; j++)
-			t = t * 10 + s[j] - '0';
+		t = <span class="hljs-number">0</span>;
+		k = i - DLEN + <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">if</span> (k&lt;<span class="hljs-number">0</span>)k = <span class="hljs-number">0</span>;
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = k; j &lt;= i; j++)
+			t = t * <span class="hljs-number">10</span> + s[j] - <span class="hljs-string">&#x27;0&#x27;</span>;
 		a[index++] = t;
 	}
 }
-BigNum::BigNum(const BigNum &amp;T) :len(T.len)  //拷贝构造函数
+BigNum::<span class="hljs-built_in">BigNum</span>(<span class="hljs-type">const</span> BigNum &amp;T) :<span class="hljs-built_in">len</span>(T.len)  <span class="hljs-comment">//拷贝构造函数</span>
 {
-	int i;
-	memset(a, 0, sizeof(a));
-	for (i = 0; i&lt;len; i++)
+	<span class="hljs-type">int</span> i;
+	<span class="hljs-built_in">memset</span>(a, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(a));
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;len; i++)
 		a[i] = T.a[i];
 }
-BigNum &amp; BigNum::operator=(const BigNum &amp;n)  //重载赋值运算符，大数之间赋值运算
+BigNum &amp; BigNum::<span class="hljs-keyword">operator</span>=(<span class="hljs-type">const</span> BigNum &amp;n)  <span class="hljs-comment">//重载赋值运算符，大数之间赋值运算</span>
 {
-	int i;
+	<span class="hljs-type">int</span> i;
 	len = n.len;
-	memset(a, 0, sizeof(a));
-	for (i = 0; i&lt;len; i++)
+	<span class="hljs-built_in">memset</span>(a, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(a));
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;len; i++)
 		a[i] = n.a[i];
-	return *this;
+	<span class="hljs-keyword">return</span> *<span class="hljs-keyword">this</span>;
 }
-istream&amp; operator&gt;&gt;(istream &amp;in, BigNum &amp;b)
+istream&amp; <span class="hljs-keyword">operator</span>&gt;&gt;(istream &amp;in, BigNum &amp;b)
 {
-	char ch[MAXSIZE * 4];
-	int i = -1;
+	<span class="hljs-type">char</span> ch[MAXSIZE * <span class="hljs-number">4</span>];
+	<span class="hljs-type">int</span> i = <span class="hljs-number">-1</span>;
 	in &gt;&gt; ch;
-	int L = strlen(ch);
-	int count = 0, sum = 0;
-	for (i = L - 1; i &gt;= 0;)
+	<span class="hljs-type">int</span> L = <span class="hljs-built_in">strlen</span>(ch);
+	<span class="hljs-type">int</span> count = <span class="hljs-number">0</span>, sum = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">for</span> (i = L - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>;)
 	{
-		sum = 0;
-		int t = 1;
-		for (int j = 0; j&lt;4 &amp;&amp; i &gt;= 0; j++, i--, t *= 10)
+		sum = <span class="hljs-number">0</span>;
+		<span class="hljs-type">int</span> t = <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j&lt;<span class="hljs-number">4</span> &amp;&amp; i &gt;= <span class="hljs-number">0</span>; j++, i--, t *= <span class="hljs-number">10</span>)
 		{
-			sum += (ch[i] - '0')*t;
+			sum += (ch[i] - <span class="hljs-string">&#x27;0&#x27;</span>)*t;
 		}
 		b.a[count] = sum;
 		count++;
 	}
 	b.len = count++;
-	return in;
+	<span class="hljs-keyword">return</span> in;
 }
-ostream&amp; operator&lt;&lt;(ostream&amp; out, BigNum&amp; b)  //重载输出运算符
+ostream&amp; <span class="hljs-keyword">operator</span>&lt;&lt;(ostream&amp; out, BigNum&amp; b)  <span class="hljs-comment">//重载输出运算符</span>
 {
-	int i;
-	cout &lt;&lt; b.a[b.len - 1];
-	for (i = b.len - 2; i &gt;= 0; i--)
+	<span class="hljs-type">int</span> i;
+	cout &lt;&lt; b.a[b.len - <span class="hljs-number">1</span>];
+	<span class="hljs-keyword">for</span> (i = b.len - <span class="hljs-number">2</span>; i &gt;= <span class="hljs-number">0</span>; i--)
 	{
-		printf(&quot;%04d&quot;, b.a[i]);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%04d&quot;</span>, b.a[i]);
 	}
-	return out;
+	<span class="hljs-keyword">return</span> out;
 }
-BigNum BigNum::operator+(const BigNum &amp;T)const   //两个大数之间的相加运算
+BigNum BigNum::<span class="hljs-keyword">operator</span>+(<span class="hljs-type">const</span> BigNum &amp;T)<span class="hljs-type">const</span>   <span class="hljs-comment">//两个大数之间的相加运算</span>
 {
-	BigNum t(*this);
-	int i, big;
+	<span class="hljs-function">BigNum <span class="hljs-title">t</span><span class="hljs-params">(*<span class="hljs-keyword">this</span>)</span></span>;
+	<span class="hljs-type">int</span> i, big;
 	big = T.len&gt;len ? T.len : len;
-	for (i = 0; i&lt;big; i++)
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;big; i++)
 	{
 		t.a[i] += T.a[i];
-		if (t.a[i]&gt;MAXN)
+		<span class="hljs-keyword">if</span> (t.a[i]&gt;MAXN)
 		{
-			t.a[i + 1]++;
-			t.a[i] -= MAXN + 1;
+			t.a[i + <span class="hljs-number">1</span>]++;
+			t.a[i] -= MAXN + <span class="hljs-number">1</span>;
 		}
 	}
-	if (t.a[big] != 0)
-		t.len = big + 1;
-	else t.len = big;
-	return t;
+	<span class="hljs-keyword">if</span> (t.a[big] != <span class="hljs-number">0</span>)
+		t.len = big + <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">else</span> t.len = big;
+	<span class="hljs-keyword">return</span> t;
 }
-BigNum BigNum::operator-(const BigNum &amp;T)const  //两个大数之间的相减运算
+BigNum BigNum::<span class="hljs-keyword">operator</span>-(<span class="hljs-type">const</span> BigNum &amp;T)<span class="hljs-type">const</span>  <span class="hljs-comment">//两个大数之间的相减运算</span>
 {
-	int i, j, big;
-	bool flag;
+	<span class="hljs-type">int</span> i, j, big;
+	<span class="hljs-type">bool</span> flag;
 	BigNum t1, t2;
-	if (*this&gt;T)
+	<span class="hljs-keyword">if</span> (*<span class="hljs-keyword">this</span>&gt;T)
 	{
-		t1 = *this;
+		t1 = *<span class="hljs-keyword">this</span>;
 		t2 = T;
-		flag = 0;
+		flag = <span class="hljs-number">0</span>;
 	}
-	else
+	<span class="hljs-keyword">else</span>
 	{
 		t1 = T;
-		t2 = *this;
-		flag = 1;
+		t2 = *<span class="hljs-keyword">this</span>;
+		flag = <span class="hljs-number">1</span>;
 	}
 	big = t1.len;
-	for (i = 0; i&lt;big; i++)
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;big; i++)
 	{
-		if (t1.a[i]&lt;t2.a[i])
+		<span class="hljs-keyword">if</span> (t1.a[i]&lt;t2.a[i])
 		{
-			j = i + 1;
-			while (t1.a[j] == 0)
+			j = i + <span class="hljs-number">1</span>;
+			<span class="hljs-keyword">while</span> (t1.a[j] == <span class="hljs-number">0</span>)
 				j++;
 			t1.a[j--]--;
-			while (j&gt;i)
+			<span class="hljs-keyword">while</span> (j&gt;i)
 				t1.a[j--] += MAXN;
-			t1.a[i] += MAXN + 1 - t2.a[i];
+			t1.a[i] += MAXN + <span class="hljs-number">1</span> - t2.a[i];
 		}
-		else t1.a[i] -= t2.a[i];
+		<span class="hljs-keyword">else</span> t1.a[i] -= t2.a[i];
 	}
 	t1.len = big;
-	while (t1.a[t1.len - 1] == 0 &amp;&amp; t1.len&gt;1)
+	<span class="hljs-keyword">while</span> (t1.a[t1.len - <span class="hljs-number">1</span>] == <span class="hljs-number">0</span> &amp;&amp; t1.len&gt;<span class="hljs-number">1</span>)
 	{
 		t1.len--;
 		big--;
 	}
-	if (flag)
-		t1.a[big - 1] = 0 - t1.a[big - 1];
-	return t1;
+	<span class="hljs-keyword">if</span> (flag)
+		t1.a[big - <span class="hljs-number">1</span>] = <span class="hljs-number">0</span> - t1.a[big - <span class="hljs-number">1</span>];
+	<span class="hljs-keyword">return</span> t1;
 }
-BigNum BigNum::operator*(const BigNum &amp;T)const  //两个大数之间的相乘
+BigNum BigNum::<span class="hljs-keyword">operator</span>*(<span class="hljs-type">const</span> BigNum &amp;T)<span class="hljs-type">const</span>  <span class="hljs-comment">//两个大数之间的相乘</span>
 {
 	BigNum ret;
-	int i, j, up;
-	int temp, temp1;
-	for (i = 0; i&lt;len; i++)
+	<span class="hljs-type">int</span> i, j, up;
+	<span class="hljs-type">int</span> temp, temp1;
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;len; i++)
 	{
-		up = 0;
-		for (j = 0; j&lt;T.len; j++)
+		up = <span class="hljs-number">0</span>;
+		<span class="hljs-keyword">for</span> (j = <span class="hljs-number">0</span>; j&lt;T.len; j++)
 		{
 			temp = a[i] * T.a[j] + ret.a[i + j] + up;
-			if (temp&gt;MAXN)
+			<span class="hljs-keyword">if</span> (temp&gt;MAXN)
 			{
-				temp1 = temp - temp / (MAXN + 1)*(MAXN + 1);
-				up = temp / (MAXN + 1);
+				temp1 = temp - temp / (MAXN + <span class="hljs-number">1</span>)*(MAXN + <span class="hljs-number">1</span>);
+				up = temp / (MAXN + <span class="hljs-number">1</span>);
 				ret.a[i + j] = temp1;
 			}
-			else
+			<span class="hljs-keyword">else</span>
 			{
-				up = 0;
+				up = <span class="hljs-number">0</span>;
 				ret.a[i + j] = temp;
 			}
 		}
-		if (up != 0)
+		<span class="hljs-keyword">if</span> (up != <span class="hljs-number">0</span>)
 			ret.a[i + j] = up;
 	}
 	ret.len = i + j;
-	while (ret.a[ret.len - 1] == 0 &amp;&amp; ret.len&gt;1)ret.len--;
-	return ret;
+	<span class="hljs-keyword">while</span> (ret.a[ret.len - <span class="hljs-number">1</span>] == <span class="hljs-number">0</span> &amp;&amp; ret.len&gt;<span class="hljs-number">1</span>)ret.len--;
+	<span class="hljs-keyword">return</span> ret;
 }
-BigNum BigNum::operator/(const int &amp;b)const  //大数对一个整数进行相除运算
+BigNum BigNum::<span class="hljs-keyword">operator</span>/(<span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;b)<span class="hljs-type">const</span>  <span class="hljs-comment">//大数对一个整数进行相除运算</span>
 {
 	BigNum ret;
-	int i, down = 0;
-	for (i = len - 1; i &gt;= 0; i--)
+	<span class="hljs-type">int</span> i, down = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">for</span> (i = len - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--)
 	{
-		ret.a[i] = (a[i] + down*(MAXN + 1)) / b;
-		down = a[i] + down*(MAXN + 1) - ret.a[i] * b;
+		ret.a[i] = (a[i] + down*(MAXN + <span class="hljs-number">1</span>)) / b;
+		down = a[i] + down*(MAXN + <span class="hljs-number">1</span>) - ret.a[i] * b;
 	}
 	ret.len = len;
-	while (ret.a[ret.len - 1] == 0 &amp;&amp; ret.len&gt;1)
+	<span class="hljs-keyword">while</span> (ret.a[ret.len - <span class="hljs-number">1</span>] == <span class="hljs-number">0</span> &amp;&amp; ret.len&gt;<span class="hljs-number">1</span>)
 		ret.len--;
-	return ret;
+	<span class="hljs-keyword">return</span> ret;
 }
-int BigNum::operator%(const int &amp;b)const   //大数对一个 int类型的变量进行取模
+<span class="hljs-type">int</span> BigNum::<span class="hljs-keyword">operator</span>%(<span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;b)<span class="hljs-type">const</span>   <span class="hljs-comment">//大数对一个 int类型的变量进行取模</span>
 {
-	int i, d = 0;
-	for (i = len - 1; i &gt;= 0; i--)
-		d = ((d*(MAXN + 1)) % b + a[i]) % b;
-	return d;
+	<span class="hljs-type">int</span> i, d = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">for</span> (i = len - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--)
+		d = ((d*(MAXN + <span class="hljs-number">1</span>)) % b + a[i]) % b;
+	<span class="hljs-keyword">return</span> d;
 }
-BigNum BigNum::operator^(const int &amp;n)const  //大数的n次方运算
+BigNum BigNum::<span class="hljs-keyword">operator</span>^(<span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;n)<span class="hljs-type">const</span>  <span class="hljs-comment">//大数的n次方运算</span>
 {
-	BigNum t, ret(1);
-	int i;
-	if (n&lt;0)exit(-1);
-	if (n == 0)return 1;
-	if (n == 1)return *this;
-	int m = n;
-	while (m&gt;1)
+	BigNum t, <span class="hljs-built_in">ret</span>(<span class="hljs-number">1</span>);
+	<span class="hljs-type">int</span> i;
+	<span class="hljs-keyword">if</span> (n&lt;<span class="hljs-number">0</span>)<span class="hljs-built_in">exit</span>(<span class="hljs-number">-1</span>);
+	<span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">if</span> (n == <span class="hljs-number">1</span>)<span class="hljs-keyword">return</span> *<span class="hljs-keyword">this</span>;
+	<span class="hljs-type">int</span> m = n;
+	<span class="hljs-keyword">while</span> (m&gt;<span class="hljs-number">1</span>)
 	{
-		t = *this;
-		for (i = 1; (i &lt;&lt; 1) &lt;= m; i &lt;&lt;= 1)
+		t = *<span class="hljs-keyword">this</span>;
+		<span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; (i &lt;&lt; <span class="hljs-number">1</span>) &lt;= m; i &lt;&lt;= <span class="hljs-number">1</span>)
 			t = t*t;
 		m -= i;
 		ret = ret*t;
-		if (m == 1)ret = ret*(*this);
+		<span class="hljs-keyword">if</span> (m == <span class="hljs-number">1</span>)ret = ret*(*<span class="hljs-keyword">this</span>);
 	}
-	return ret;
+	<span class="hljs-keyword">return</span> ret;
 }
-bool BigNum::operator&gt;(const BigNum &amp;T)const    //大数和另一个大数的大小比较
+<span class="hljs-type">bool</span> BigNum::<span class="hljs-keyword">operator</span>&gt;(<span class="hljs-type">const</span> BigNum &amp;T)<span class="hljs-type">const</span>    <span class="hljs-comment">//大数和另一个大数的大小比较</span>
 {
-	int ln;
-	if (len&gt;T.len)return true;
-	else if (len == T.len)
+	<span class="hljs-type">int</span> ln;
+	<span class="hljs-keyword">if</span> (len&gt;T.len)<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+	<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (len == T.len)
 	{
-		ln = len - 1;
-		while (a[ln] == T.a[ln] &amp;&amp; ln &gt;= 0)
+		ln = len - <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">while</span> (a[ln] == T.a[ln] &amp;&amp; ln &gt;= <span class="hljs-number">0</span>)
 			ln--;
-		if (ln &gt;= 0 &amp;&amp; a[ln]&gt;T.a[ln])
-			return true;
-		else
-			return false;
+		<span class="hljs-keyword">if</span> (ln &gt;= <span class="hljs-number">0</span> &amp;&amp; a[ln]&gt;T.a[ln])
+			<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+		<span class="hljs-keyword">else</span>
+			<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 	}
-	else
-		return false;
+	<span class="hljs-keyword">else</span>
+		<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
-bool BigNum::operator&gt;(const int &amp;t)const  //大数和一个int类型的变量的大小比较
+<span class="hljs-type">bool</span> BigNum::<span class="hljs-keyword">operator</span>&gt;(<span class="hljs-type">const</span> <span class="hljs-type">int</span> &amp;t)<span class="hljs-type">const</span>  <span class="hljs-comment">//大数和一个int类型的变量的大小比较</span>
 {
-	BigNum b(t);
-	return *this&gt;b;
+	<span class="hljs-function">BigNum <span class="hljs-title">b</span><span class="hljs-params">(t)</span></span>;
+	<span class="hljs-keyword">return</span> *<span class="hljs-keyword">this</span>&gt;b;
 }
-void BigNum::print()   //输出大数
-{
-	int i;
-	printf(&quot;%d&quot;, a[len - 1]);
-	for (i = len - 2; i &gt;= 0; i--)
-		printf(&quot;%04d&quot;, a[i]);
-	printf(&quot;\n&quot;);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">BigNum::print</span><span class="hljs-params">()</span>   <span class="hljs-comment">//输出大数</span>
+</span>{
+	<span class="hljs-type">int</span> i;
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, a[len - <span class="hljs-number">1</span>]);
+	<span class="hljs-keyword">for</span> (i = len - <span class="hljs-number">2</span>; i &gt;= <span class="hljs-number">0</span>; i--)
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%04d&quot;</span>, a[i]);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
 }
 
-BigNum p[3010];
+BigNum p[<span class="hljs-number">3010</span>];
 
 
-int main()
-{
-	int i, n;
-	p[0] = 1;
-	for (int i = 1; i&lt;= 100; i++)
-		p[i] = p[i - 1] * (4 * i - 2) / (i + 1);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> i, n;
+	p[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i&lt;= <span class="hljs-number">100</span>; i++)
+		p[i] = p[i - <span class="hljs-number">1</span>] * (<span class="hljs-number">4</span> * i - <span class="hljs-number">2</span>) / (i + <span class="hljs-number">1</span>);
 	
-	while (cin&gt;&gt;n &amp;&amp; n!=-1)
+	<span class="hljs-keyword">while</span> (cin&gt;&gt;n &amp;&amp; n!=<span class="hljs-number">-1</span>)
 	{
-		p[n].print();
+		p[n].<span class="hljs-built_in">print</span>();
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -100,44 +100,44 @@
 </ol>
 <p>if (i &amp;1) dp[i] = dp[i-1] eles dp[i] = dp[i-2] + dp[i&gt;&gt;1];</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;iterator&gt;
-#include &lt;vector&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n;
-long long dp[1000010]; 
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> dp[<span class="hljs-number">1000010</span>]; 
 
-long long MOD = 1e9;
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> MOD = <span class="hljs-number">1e9</span>;
 
-void init()
-{
-    dp[1] = 1;
-    dp[2] = 2;
-    for (int i = 3; i &lt;= 1000000; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+    dp[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;
+    dp[<span class="hljs-number">2</span>] = <span class="hljs-number">2</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">3</span>; i &lt;= <span class="hljs-number">1000000</span>; i++)
     {
-        if (i &amp; 1) dp[i] = dp[i-1];
-        else  dp[i] = (dp[i - 1] + dp[i &gt;&gt; 1]) % MOD;
+        <span class="hljs-keyword">if</span> (i &amp; <span class="hljs-number">1</span>) dp[i] = dp[i<span class="hljs-number">-1</span>];
+        <span class="hljs-keyword">else</span>  dp[i] = (dp[i - <span class="hljs-number">1</span>] + dp[i &gt;&gt; <span class="hljs-number">1</span>]) % MOD;
     }
 }
 
-int main()
-{
-    init();
-    while (scanf(&quot;%d&quot;, &amp;n) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">init</span>();
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n) != EOF)
     {
-        printf(&quot;%lld\n&quot;,dp[n]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld\n&quot;</span>,dp[n]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

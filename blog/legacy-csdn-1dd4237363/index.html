@@ -88,28 +88,28 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/44493835" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/44493835</a></p>
 <p>首先给出代码：</p>
-<pre><code>#include &lt;iostream&gt;     
-using namespace std;     
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>     </span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;     
 
-//计算a^bmodn     
-int modexp(int a,int b,int n)     
-{     
-    int ret=1;     
-    int tmp=a;     
-    while(b)     
+<span class="hljs-comment">//计算a^bmodn     </span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">modexp</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b,<span class="hljs-type">int</span> n)</span>     
+</span>{     
+    <span class="hljs-type">int</span> ret=<span class="hljs-number">1</span>;     
+    <span class="hljs-type">int</span> tmp=a;     
+    <span class="hljs-keyword">while</span>(b)     
     {       
-       if(b&amp;1) 
+       <span class="hljs-keyword">if</span>(b&amp;<span class="hljs-number">1</span>) 
            ret=ret*tmp%n;     
        tmp=tmp*tmp%n;     
-       b&gt;&gt;=1;     
+       b&gt;&gt;=<span class="hljs-number">1</span>;     
     }     
-    return ret;     
+    <span class="hljs-keyword">return</span> ret;     
 }     
 
-int main()     
-{     
-    cout&lt;&lt;modexp(2,10,3)&lt;&lt;endl;     
-    return 0;     
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>     
+</span>{     
+    cout&lt;&lt;<span class="hljs-built_in">modexp</span>(<span class="hljs-number">2</span>,<span class="hljs-number">10</span>,<span class="hljs-number">3</span>)&lt;&lt;endl;     
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;     
 }    
 </code></pre>
 <p>接下来进行讲解,快速幂算法，就是快速求 x^n mod (m) 的快速算法。<br>
@@ -119,7 +119,7 @@ int main()
 依次计算 12996^227 = 12996 + 12996^2 + 12996^2^5 + 12996^2^ 6 + 12996^2^7;<br>
 运用二进制操作,也就是二分的思想,可以达到O(logn)。二进制扫描从最高位一直扫描到最低位。<br>
 运用上面的例子：</p>
-<pre><code> if(227&amp;1) //也就是说存在2的某次幂不为0,所以需要计算; 
+<pre><code class="hljs"> if(227&amp;1) //也就是说存在2的某次幂不为0,所以需要计算; 
  ………………
  227&gt;&gt;=1 //右移一位，继续检查。
 </code></pre>

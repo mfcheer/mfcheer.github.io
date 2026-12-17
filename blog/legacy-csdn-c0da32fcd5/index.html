@@ -89,90 +89,90 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/43230537" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/43230537</a></p>
 <p>题目链接： <a href="http://poj.org/problem?id=2253" target="_blank" rel="noreferrer"> http://poj.org/problem?id=2253 </a></p>
 <p>求最短路径中的最长边，修改的 d [MAXN]; 的意义即可</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdlib&gt;
-#include &lt;cmath&gt;
-using namespace std;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXV = 4010;
-const int inf = 10000000;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXV = <span class="hljs-number">4010</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> inf = <span class="hljs-number">10000000</span>;
 
-struct Node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>
 {
-    float x,y;
-}node[10010];
+    <span class="hljs-type">float</span> x,y;
+}node[<span class="hljs-number">10010</span>];
 
-float makedis(Node a ,Node b)
-{
-    return sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+<span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">makedis</span><span class="hljs-params">(Node a ,Node b)</span>
+</span>{
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sqrt</span>((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
 }
 
-float map[MAXV][MAXV];
-float d[MAXV];
-bool vis[MAXV];
-int n,m;
+<span class="hljs-type">float</span> map[MAXV][MAXV];
+<span class="hljs-type">float</span> d[MAXV];
+<span class="hljs-type">bool</span> vis[MAXV];
+<span class="hljs-type">int</span> n,m;
 
-void dijkstra(int s)
-{
-	for(int i=1;i&lt;=n;i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dijkstra</span><span class="hljs-params">(<span class="hljs-type">int</span> s)</span>
+</span>{
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
     {
-		vis[i]=0;
+		vis[i]=<span class="hljs-number">0</span>;
 		d[i]=map[s][i];
 	}
-    d[1] = 0;
+    d[<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>;
 
-	while (1)
+	<span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)
     {
-		float min=inf;int v = -1;
-		for(int i=1;i&lt;=n;i++)
-			if(!vis[i] &amp;&amp; d[i]&lt;min)
+		<span class="hljs-type">float</span> min=inf;<span class="hljs-type">int</span> v = <span class="hljs-number">-1</span>;
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+			<span class="hljs-keyword">if</span>(!vis[i] &amp;&amp; d[i]&lt;min)
 			{
 				v=i;
 				min=d[i];
 			}
-        if(v == -1)
-            break;
-		vis[v]=1;
-        if (v == 2)
-            break;
-		for(int i=1;i&lt;=n;i++)
-			if(!vis[i] &amp;&amp; d[i] &gt; max(d[v] , map[v][i]))
-				d[i] = max(map[v][i],d[v]);
+        <span class="hljs-keyword">if</span>(v == <span class="hljs-number">-1</span>)
+            <span class="hljs-keyword">break</span>;
+		vis[v]=<span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> (v == <span class="hljs-number">2</span>)
+            <span class="hljs-keyword">break</span>;
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+			<span class="hljs-keyword">if</span>(!vis[i] &amp;&amp; d[i] &gt; <span class="hljs-built_in">max</span>(d[v] , map[v][i]))
+				d[i] = <span class="hljs-built_in">max</span>(map[v][i],d[v]);
 	}
 }
 
-int main()
-{
-	int i,j,a,b,c;
-	int cases = 1;
-	while(scanf(&quot;%d&quot;,&amp;n) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> i,j,a,b,c;
+	<span class="hljs-type">int</span> cases = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n) != EOF)
     {
-        if(n == 0 ) break;
-        for(i=1;i&lt;=n;i++)
-            for(j=1;j&lt;=n;j++)
+        <span class="hljs-keyword">if</span>(n == <span class="hljs-number">0</span> ) <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">for</span>(i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(j=<span class="hljs-number">1</span>;j&lt;=n;j++)
             {
-                if(i==j)
-                    map[i][i]=0;
-                else
+                <span class="hljs-keyword">if</span>(i==j)
+                    map[i][i]=<span class="hljs-number">0</span>;
+                <span class="hljs-keyword">else</span>
                     map[i][j]=map[j][i]=inf;
             }
-            for(i=1;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(i=<span class="hljs-number">1</span>;i&lt;=n;i++)
             {
-                scanf(&quot;%f%f&quot;,&amp;node[i].x,&amp;node[i].y);
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%f%f&quot;</span>,&amp;node[i].x,&amp;node[i].y);
             }
-            for(int i=1;i&lt;=n;i++)
-                for(int j=1;j&lt;=n;j++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+                <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
                     {
-                        if (makedis(node[i],node[j]) &lt; map[i][j])
-                            map[j][i] = map[i][j] = makedis(node[i],node[j]);
+                        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">makedis</span>(node[i],node[j]) &lt; map[i][j])
+                            map[j][i] = map[i][j] = <span class="hljs-built_in">makedis</span>(node[i],node[j]);
                     }
-		dijkstra(1);
-		printf(&quot;Scenario #%d\nFrog Distance = &quot;,cases++);
-		printf(&quot;%.3f\n\n&quot;,d[2]);
+		<span class="hljs-built_in">dijkstra</span>(<span class="hljs-number">1</span>);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Scenario #%d\nFrog Distance = &quot;</span>,cases++);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%.3f\n\n&quot;</span>,d[<span class="hljs-number">2</span>]);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

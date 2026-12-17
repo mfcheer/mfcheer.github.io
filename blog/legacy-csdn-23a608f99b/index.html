@@ -87,62 +87,62 @@
                 </header>
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/44730343" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/44730343</a></p>
-<pre><code>const int MAXN = 110;//点
-const int MAXM = 10000;//边
+<pre><code class="hljs language-java">const <span class="hljs-type">int</span> <span class="hljs-variable">MAXN</span> <span class="hljs-operator">=</span> <span class="hljs-number">110</span>;<span class="hljs-comment">//点</span>
+const <span class="hljs-type">int</span> <span class="hljs-variable">MAXM</span> <span class="hljs-operator">=</span> <span class="hljs-number">10000</span>;<span class="hljs-comment">//边</span>
 
-int f[MAXN];//并查集使用
+<span class="hljs-type">int</span> f[MAXN];<span class="hljs-comment">//并查集使用</span>
 
 struct Edge
 {
-    int u, v, w;
+    <span class="hljs-type">int</span> u, v, w;
 }edge[MAXN];
 
-int tol;//边数 初始化 0
+<span class="hljs-type">int</span> tol;<span class="hljs-comment">//边数 初始化 0</span>
 
-void addedge(int u,int v,int w)
+<span class="hljs-type">void</span> <span class="hljs-title function_">addedge</span><span class="hljs-params">(<span class="hljs-type">int</span> u,<span class="hljs-type">int</span> v,<span class="hljs-type">int</span> w)</span>
 {
     edge[tol].u = u;
     edge[tol].v = v;
     edge[tol++].w = w;
 }
 
-bool cmp(Edge a,Edge b)
+<span class="hljs-type">bool</span> <span class="hljs-title function_">cmp</span><span class="hljs-params">(Edge a,Edge b)</span>
 {
-    return a.w &lt; b.w;
+    <span class="hljs-keyword">return</span> a.w &lt; b.w;
 }
 
-int find(int x)
+<span class="hljs-type">int</span> <span class="hljs-title function_">find</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
 {
-    if (f[x] == -1)
-        return x;
-    else
-        return f[x] = find(f[x]);
+    <span class="hljs-keyword">if</span> (f[x] == -<span class="hljs-number">1</span>)
+        <span class="hljs-keyword">return</span> x;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> f[x] = find(f[x]);
 }
 
-int kruskal(int n)
+<span class="hljs-type">int</span> <span class="hljs-title function_">kruskal</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span>
 {
-    memset(f,-1,sizeof(f));
+    memset(f,-<span class="hljs-number">1</span>,sizeof(f));
     sort(edge, edge+tol, cmp);
-    int cnt = 0;
-    int ans = 0;
-    for (int i = 0; i &lt; tol; i++)
+    <span class="hljs-type">int</span> <span class="hljs-variable">cnt</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> <span class="hljs-variable">ans</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; tol; i++)
     {
-        int u = edge[i].u;
-        int v = edge[i].v;
-        int w = edge[i].w;
-        int t1 = find(u);
-        int t2 = find(v);
-        if (t1 != t2)
+        <span class="hljs-type">int</span> <span class="hljs-variable">u</span> <span class="hljs-operator">=</span> edge[i].u;
+        <span class="hljs-type">int</span> <span class="hljs-variable">v</span> <span class="hljs-operator">=</span> edge[i].v;
+        <span class="hljs-type">int</span> <span class="hljs-variable">w</span> <span class="hljs-operator">=</span> edge[i].w;
+        <span class="hljs-type">int</span> <span class="hljs-variable">t1</span> <span class="hljs-operator">=</span> find(u);
+        <span class="hljs-type">int</span> <span class="hljs-variable">t2</span> <span class="hljs-operator">=</span> find(v);
+        <span class="hljs-keyword">if</span> (t1 != t2)
         {
             ans += w;
             f[t1] = t2;
             cnt++;
         }
-        if (cnt == n - 1)
-            break;
+        <span class="hljs-keyword">if</span> (cnt == n - <span class="hljs-number">1</span>)
+            <span class="hljs-keyword">break</span>;
     }
-    if (cnt &lt; n - 1) return -1;//不连通
-    else return ans;
+    <span class="hljs-keyword">if</span> (cnt &lt; n - <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>;<span class="hljs-comment">//不连通</span>
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> ans;
 }
 </code></pre>
 

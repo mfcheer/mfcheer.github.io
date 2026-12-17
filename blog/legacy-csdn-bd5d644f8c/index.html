@@ -97,119 +97,119 @@ Total Submission(s): 15413 Accepted Submission(s): 4658</p>
 输入n,m，点的编号是1~n,然后是m行，每行4个数 a,b,d,p，表示a和b之间有一条边，且其长度为d，花费为p。最后一行是两个数
 s,t;起点s，终点。n和m为0时输入结束。<br>
 (1</p>
-<pre><code>#include &lt;stdio.h&gt;  
-#include &lt;iostream&gt;  
-#include &lt;math.h&gt;  
-#include &lt;stdlib.h&gt;  
-#include &lt;ctype.h&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;vector&gt;  
-#include &lt;string.h&gt;  
-#include &lt;queue&gt;  
-#include &lt;stack&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
-#include &lt;sstream&gt;  
-#include &lt;time.h&gt;  
-#include &lt;malloc.h&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-/*
+<span class="hljs-comment">/*
 邻接矩阵的dij求最短路径
 源点beg 到其他点最短路径
-*/
-const int MAXN = 1010;
-const int INF = 1e9;
+*/</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1010</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">1e9</span>;
 
-bool vis[MAXN];
-int pre[MAXN];
+<span class="hljs-type">bool</span> vis[MAXN];
+<span class="hljs-type">int</span> pre[MAXN];
 
-//beg 起点
-void dijkstra(int cost[][MAXN], int lowcost[], int n, int beg,int val[][MAXN],int lowval[])
-{
-    memset(vis,false,sizeof(vis));
-    for (int i = 1; i &lt;= n; i++)
+<span class="hljs-comment">//beg 起点</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dijkstra</span><span class="hljs-params">(<span class="hljs-type">int</span> cost[][MAXN], <span class="hljs-type">int</span> lowcost[], <span class="hljs-type">int</span> n, <span class="hljs-type">int</span> beg,<span class="hljs-type">int</span> val[][MAXN],<span class="hljs-type">int</span> lowval[])</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(vis,<span class="hljs-literal">false</span>,<span class="hljs-keyword">sizeof</span>(vis));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
     {
         lowcost[i] = cost[beg][i];
         lowval[i] = val[beg][i];
     }
-    lowcost[beg] = 0;
-    lowval[beg] = 0;
-    vis[beg] = true;
-    for (int j = 1; j &lt; n; j++)
+    lowcost[beg] = <span class="hljs-number">0</span>;
+    lowval[beg] = <span class="hljs-number">0</span>;
+    vis[beg] = <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt; n; j++)
     {
-        int k = -1;
-        int MIN = INF;
-        for (int i = 1; i &lt;= n; i++)
-            if (!vis[i] &amp;&amp; lowcost[i] &lt; MIN)
+        <span class="hljs-type">int</span> k = <span class="hljs-number">-1</span>;
+        <span class="hljs-type">int</span> MIN = INF;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            <span class="hljs-keyword">if</span> (!vis[i] &amp;&amp; lowcost[i] &lt; MIN)
             {
                 MIN = lowcost[i];
                 k = i;
             }
-        if (k == -1) break;
-        vis[k] = true;
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-keyword">if</span> (k == <span class="hljs-number">-1</span>) <span class="hljs-keyword">break</span>;
+        vis[k] = <span class="hljs-literal">true</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            if (!vis[i] &amp;&amp; lowcost[k] + cost[k][i] &lt; lowcost[i])
+            <span class="hljs-keyword">if</span> (!vis[i] &amp;&amp; lowcost[k] + cost[k][i] &lt; lowcost[i])
             {
                 lowcost[i] = lowcost[k] + cost[k][i];
                 lowval[i] = lowval[k] + val[k][i];
             }
-            else if (!vis[i] &amp;&amp; lowcost[k] + cost[k][i] == lowcost[i])
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (!vis[i] &amp;&amp; lowcost[k] + cost[k][i] == lowcost[i])
             {
-                lowval[i] = min(lowval[i],lowval[k] + val[k][i]);
+                lowval[i] = <span class="hljs-built_in">min</span>(lowval[i],lowval[k] + val[k][i]);
             }
         }
     }
 }
 
-int n, m;
-int a, b, c, d;
-int s, t;
-int p[MAXN][MAXN];
-int val[MAXN][MAXN];
-int lowcost[MAXN];
-int lowval[MAXN];
+<span class="hljs-type">int</span> n, m;
+<span class="hljs-type">int</span> a, b, c, d;
+<span class="hljs-type">int</span> s, t;
+<span class="hljs-type">int</span> p[MAXN][MAXN];
+<span class="hljs-type">int</span> val[MAXN][MAXN];
+<span class="hljs-type">int</span> lowcost[MAXN];
+<span class="hljs-type">int</span> lowval[MAXN];
 
-int main()
-{
-    while (scanf(&quot;%d%d&quot;, &amp;n, &amp;m) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m) != EOF)
     {
-        if (n == 0 &amp;&amp; m == 0)
-            break;
-        for (int i = 1; i &lt;= n; i++)
-            for (int j = 1; j &lt;= n; j++)
+        <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span> &amp;&amp; m == <span class="hljs-number">0</span>)
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
             {
-                if (i != j)
+                <span class="hljs-keyword">if</span> (i != j)
                 {
                     p[i][j] = INF;
                     val[i][j] = INF;
                 }
-                else
+                <span class="hljs-keyword">else</span>
                 {
-                    p[i][j] = 0;
-                    val[i][j] = 0;
+                    p[i][j] = <span class="hljs-number">0</span>;
+                    val[i][j] = <span class="hljs-number">0</span>;
                 }
             }
-        for (int i = 0; i &lt; m; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++)
         {
-            scanf(&quot;%d%d%d%d&quot;, &amp;a, &amp;b, &amp;c, &amp;d);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d%d&quot;</span>, &amp;a, &amp;b, &amp;c, &amp;d);
             {
-                if (p[a][b] &gt; c)
+                <span class="hljs-keyword">if</span> (p[a][b] &gt; c)
                 {
                     p[a][b] = p[b][a] = c;
                     val[a][b] = val[b][a] = d;
                 }
-                else if (p[a][b] == c &amp;&amp; val[a][b] &gt; d)
+                <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (p[a][b] == c &amp;&amp; val[a][b] &gt; d)
                     val[a][b] = val[b][a] = d;
             }
         }
-        scanf(&quot;%d%d&quot;,&amp;s,&amp;t);
-        dijkstra(p,lowcost,n,s,val,lowval);
-        printf(&quot;%d %d\n&quot;, lowcost[t],lowval[t]);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;s,&amp;t);
+        <span class="hljs-built_in">dijkstra</span>(p,lowcost,n,s,val,lowval);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d\n&quot;</span>, lowcost[t],lowval[t]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

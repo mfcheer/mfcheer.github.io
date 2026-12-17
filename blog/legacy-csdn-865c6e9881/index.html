@@ -96,19 +96,19 @@
 <p>=0.5<em>ln(2</em>PI<em>n)+n</em>ln(n)-n</p>
 <p>根据换底公式ln(n)/ln(10)=log10(n)得：</p>
 <p>log10(n!)=(0.5<em>log(2</em>PI<em>n)+n</em>log(n)-n)/log(10)</p>
-<pre><code>#define PI 3.1415926 
-int main()  
-{
-       int n,count;    
-  while(scanf(&quot;%d&quot;,&amp;count)!=EOF)  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">define</span> PI 3.1415926 </span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>  
+</span>{
+       <span class="hljs-type">int</span> n,count;    
+  <span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;count)!=EOF)  
  {         
-            while(count--)  
+            <span class="hljs-keyword">while</span>(count--)  
        {           
-             scanf(&quot;%d&quot;,&amp;n);       
-             printf(&quot;%d\n&quot;,(int)((n*log(n)-n+0.5*log(2*n*PI))/log(10.0))+1);         
+             <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);       
+             <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,(<span class="hljs-type">int</span>)((n*<span class="hljs-built_in">log</span>(n)-n<span class="hljs-number">+0.5</span>*<span class="hljs-built_in">log</span>(<span class="hljs-number">2</span>*n*PI))/<span class="hljs-built_in">log</span>(<span class="hljs-number">10.0</span>))<span class="hljs-number">+1</span>);         
      }         
  } 
-return 0; 
+<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; 
 }
 </code></pre>
 

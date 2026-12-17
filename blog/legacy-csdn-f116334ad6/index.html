@@ -92,137 +92,137 @@
 <p>题意：有向图，选择尽量少的点，从这些点出发，使得所有点都被到达过。</p>
 <p>思路：首先，进行强连通缩点。然后每个强连通间按照拓扑排序的思想建边。入度为0的强连通的个数即为答案。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;string&gt;
-#include &lt;sstream&gt;
-#include &lt;malloc.h&gt;
-#include &lt;functional&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 20010;
-const int MAXM = 500100;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">20010</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXM = <span class="hljs-number">500100</span>;
 
-struct Edge
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Edge</span>
 {
-    int to, next;
+    <span class="hljs-type">int</span> to, next;
 }edge[MAXM];
 
-int head[MAXM], tot;
-int Low[MAXN], Dfn[MAXN], Stack[MAXN], Belong[MAXN];//Belong的值为 1 ~ scc
-int Index, top;
-int scc;//强连通个数
-bool Instack[MAXN];
-int num[MAXN];//各个强连通包含的点的个数
+<span class="hljs-type">int</span> head[MAXM], tot;
+<span class="hljs-type">int</span> Low[MAXN], Dfn[MAXN], Stack[MAXN], Belong[MAXN];<span class="hljs-comment">//Belong的值为 1 ~ scc</span>
+<span class="hljs-type">int</span> Index, top;
+<span class="hljs-type">int</span> scc;<span class="hljs-comment">//强连通个数</span>
+<span class="hljs-type">bool</span> Instack[MAXN];
+<span class="hljs-type">int</span> num[MAXN];<span class="hljs-comment">//各个强连通包含的点的个数</span>
 
-void addedge(int u, int v)
-{
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">addedge</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v)</span>
+</span>{
     edge[tot].to = v;
     edge[tot].next = head[u];
     head[u] = tot++;
 }
 
-void Tarjan(int u)
-{
-    int v;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Tarjan</span><span class="hljs-params">(<span class="hljs-type">int</span> u)</span>
+</span>{
+    <span class="hljs-type">int</span> v;
     Low[u] = Dfn[u] = ++Index;
     Stack[top++] = u;
-    Instack[u] = true;
-    for (int i = head[u]; i != -1; i = edge[i].next)
+    Instack[u] = <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = head[u]; i != <span class="hljs-number">-1</span>; i = edge[i].next)
     {
         v = edge[i].to;
-        if (!Dfn[v])
+        <span class="hljs-keyword">if</span> (!Dfn[v])
         {
-            Tarjan(v);
-            if (Low[u] &gt; Low[v])
+            <span class="hljs-built_in">Tarjan</span>(v);
+            <span class="hljs-keyword">if</span> (Low[u] &gt; Low[v])
                 Low[u] = Low[v];
         }
-        else if (Instack[v] &amp;&amp; Low[u] &gt; Dfn[v])
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (Instack[v] &amp;&amp; Low[u] &gt; Dfn[v])
             Low[u] = Dfn[v];
     }
-    if (Low[u] == Dfn[u])
+    <span class="hljs-keyword">if</span> (Low[u] == Dfn[u])
     {
         scc++;
-        do
+        <span class="hljs-keyword">do</span>
         {
             v = Stack[--top];
-            Instack[v] = false;
+            Instack[v] = <span class="hljs-literal">false</span>;
             Belong[v] = scc;
             num[scc]++;
-        } while (v != u);
+        } <span class="hljs-keyword">while</span> (v != u);
     }
 }
 
-void solve(int N)
-{
-    memset(Dfn, 0, sizeof(Dfn));
-    memset(Instack, false, sizeof(Instack));
-    memset(num, 0, sizeof(num));
-    Index = scc = top = 0;
-    for (int i = 1; i &lt;= N; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> N)</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(Dfn, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(Dfn));
+    <span class="hljs-built_in">memset</span>(Instack, <span class="hljs-literal">false</span>, <span class="hljs-keyword">sizeof</span>(Instack));
+    <span class="hljs-built_in">memset</span>(num, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(num));
+    Index = scc = top = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= N; i++)
     {
-        if (!Dfn[i])
-            Tarjan(i);
+        <span class="hljs-keyword">if</span> (!Dfn[i])
+            <span class="hljs-built_in">Tarjan</span>(i);
     }
 }
 
-void init()
-{
-    tot = 0;
-    memset(head, -1, sizeof(head));
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+    tot = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">memset</span>(head, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(head));
 }
 
-int n, m;
-int in[100010];
+<span class="hljs-type">int</span> n, m;
+<span class="hljs-type">int</span> in[<span class="hljs-number">100010</span>];
 
-int main()
-{
-    int t, cases = 1;
-    scanf(&quot;%d&quot;, &amp;t);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t, cases = <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;t);
 
-    while (t--)
+    <span class="hljs-keyword">while</span> (t--)
     {
-        init();
-        memset(in, 0, sizeof(in));
+        <span class="hljs-built_in">init</span>();
+        <span class="hljs-built_in">memset</span>(in, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(in));
 
-        scanf(&quot;%d%d&quot;, &amp;n, &amp;m);
-        int u, v;
-        for (int i = 1;i &lt;= m;i++)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m);
+        <span class="hljs-type">int</span> u, v;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= m;i++)
         {
-            scanf(&quot;%d%d&quot;, &amp;u, &amp;v);
-            addedge(u, v);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;u, &amp;v);
+            <span class="hljs-built_in">addedge</span>(u, v);
         }
-        solve(n);
-        for (int u = 1;u &lt;= n;u++)
+        <span class="hljs-built_in">solve</span>(n);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">1</span>;u &lt;= n;u++)
         {
-            for (int j = head[u];j != -1;j = edge[j].next)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = head[u];j != <span class="hljs-number">-1</span>;j = edge[j].next)
             {
-                int v = edge[j].to;
-                int t1 = Belong[u];
-                int t2 = Belong[v];
-                if (t1 != t2)
+                <span class="hljs-type">int</span> v = edge[j].to;
+                <span class="hljs-type">int</span> t1 = Belong[u];
+                <span class="hljs-type">int</span> t2 = Belong[v];
+                <span class="hljs-keyword">if</span> (t1 != t2)
                     in[t2]++;
             }
         }
 
-        int ans = 0;
-        for (int i = 1;i &lt;= scc;i++)
-            if (in[i] == 0) ans++;
-        printf(&quot;Case %d: %d\n&quot;, cases++, ans);
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= scc;i++)
+            <span class="hljs-keyword">if</span> (in[i] == <span class="hljs-number">0</span>) ans++;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: %d\n&quot;</span>, cases++, ans);
 
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

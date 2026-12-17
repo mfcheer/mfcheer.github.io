@@ -88,57 +88,57 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40427637" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40427637</a></p>
 <p>首先计算出在前 i 项的和 然后快速枚举 计算最小值 ：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;queue&gt;
-#include &lt;iostream&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int a[100100];
-int sum[100100];
+<span class="hljs-type">int</span> a[<span class="hljs-number">100100</span>];
+<span class="hljs-type">int</span> sum[<span class="hljs-number">100100</span>];
 
-int main ()
-{
-   int t;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+   <span class="hljs-type">int</span> t;
    cin&gt;&gt;t;
-   while (t--)
+   <span class="hljs-keyword">while</span> (t--)
    {
-        int n,m;
+        <span class="hljs-type">int</span> n,m;
         cin&gt;&gt;n&gt;&gt;m;
-        for (int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
             cin&gt;&gt;a[i];
 
-        sum[0]= 0;
-        for (int i=1;i&lt;=n;i++)
-            sum[i]=sum[i-1]+a[i];
+        sum[<span class="hljs-number">0</span>]= <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            sum[i]=sum[i<span class="hljs-number">-1</span>]+a[i];
 
-        int ans = n;
-        int ok =1 ,ko;
-        if ( sum[n] &lt; m )
-            ok = 0;
+        <span class="hljs-type">int</span> ans = n;
+        <span class="hljs-type">int</span> ok =<span class="hljs-number">1</span> ,ko;
+        <span class="hljs-keyword">if</span> ( sum[n] &lt; m )
+            ok = <span class="hljs-number">0</span>;
 
-        int i = 1;
-        for (int j=1;j&lt;=n;j++)
+        <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
         {
-            ko=0;
-            while (sum [j] - sum [i] &gt;= m)
+            ko=<span class="hljs-number">0</span>;
+            <span class="hljs-keyword">while</span> (sum [j] - sum [i] &gt;= m)
             {
                 i++;
-                ko=1;
+                ko=<span class="hljs-number">1</span>;
             }
-            if (ko)
-            ans = min (ans , j - i + 1 );
+            <span class="hljs-keyword">if</span> (ko)
+            ans = <span class="hljs-built_in">min</span> (ans , j - i + <span class="hljs-number">1</span> );
         }
 
-        if (ok)
-            printf(&quot;%d\n&quot;,ans);
-        else
-            printf (&quot;0\n&quot;);
+        <span class="hljs-keyword">if</span> (ok)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
+        <span class="hljs-keyword">else</span>
+            <span class="hljs-built_in">printf</span> (<span class="hljs-string">&quot;0\n&quot;</span>);
    }
-   return 0;
+   <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

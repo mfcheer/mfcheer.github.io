@@ -127,76 +127,76 @@ Output the sum of the maximal sub-rectangle.</p>
 <p>Source<br>
 Greater New York 2001</p>
 <p>代码：</p>
-<pre><code>#include&lt;stdio.h&gt;  
-#include&lt;iostream&gt;  
-#include&lt;math.h&gt;  
-#include&lt;stdlib.h&gt;  
-#include&lt;ctype.h&gt;  
-#include&lt;algorithm&gt;  
-#include&lt;vector&gt;  
-#include&lt;string.h&gt;  
-#include&lt;queue&gt;  
-#include&lt;stack&gt;  
-#include&lt;set&gt;  
-#include&lt;map&gt;  
-#include&lt;sstream&gt;  
-#include&lt;time.h&gt;  
-#include&lt;malloc.h&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span>  </span>
 
-using namespace std;  
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;  
 
-const int MAXN = 1010;
-int n;
-int p[MAXN][MAXN];
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1010</span>;
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> p[MAXN][MAXN];
 
-int longmax(int a[],int n)
-{
-    int b = 0;
-    int ans = -10000000;
-    for(int i=0;i&lt;n;i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">longmax</span><span class="hljs-params">(<span class="hljs-type">int</span> a[],<span class="hljs-type">int</span> n)</span>
+</span>{
+    <span class="hljs-type">int</span> b = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">-10000000</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
     {
-        if (b&gt;0)
+        <span class="hljs-keyword">if</span> (b&gt;<span class="hljs-number">0</span>)
             b+= a[i];
-        else b= a[i];
-        ans = max (ans,b);
+        <span class="hljs-keyword">else</span> b= a[i];
+        ans = <span class="hljs-built_in">max</span> (ans,b);
     }
-    return ans;
+    <span class="hljs-keyword">return</span> ans;
 }
 
-int work()
-{
-    int t[1010];
-    int ans = -10000000;
-    for(int i=0;i&lt;n;i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">work</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t[<span class="hljs-number">1010</span>];
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">-10000000</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
     {
-        memset(t,0,sizeof(t));
-        for(int j = i;j&lt;n;j++)//枚举第i到第j行的所有可能矩阵的和
+        <span class="hljs-built_in">memset</span>(t,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(t));
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j = i;j&lt;n;j++)<span class="hljs-comment">//枚举第i到第j行的所有可能矩阵的和</span>
         {
-            int k;
-            for(k=0;k&lt;n;k++)
+            <span class="hljs-type">int</span> k;
+            <span class="hljs-keyword">for</span>(k=<span class="hljs-number">0</span>;k&lt;n;k++)
             {
                 t[k] += p[j][k];
             }
-            int tt = longmax(t,k);
-            ans = max(ans,tt);
+            <span class="hljs-type">int</span> tt = <span class="hljs-built_in">longmax</span>(t,k);
+            ans = <span class="hljs-built_in">max</span>(ans,tt);
         }
     }
-    return ans;
+    <span class="hljs-keyword">return</span> ans;
 }
 
-int main()
-{
-    while(scanf(&quot;%d&quot;,&amp;n)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF)
     {
-        for(int i=0;i&lt;n;i++)
-            for(int j=0;j&lt;n;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;n;j++)
             {
-                scanf(&quot;%d&quot;,&amp;p[i][j]);
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;p[i][j]);
             }
-            int ans = work();
-            printf(&quot;%d\n&quot;,ans);
+            <span class="hljs-type">int</span> ans = <span class="hljs-built_in">work</span>();
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

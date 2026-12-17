@@ -111,13 +111,13 @@ Table。在这个表中，主是要一个类的虚函数的地址表，这张表
 <p>从表中可以看到下面几点，</p>
 <p>1）覆盖的f()函数被放到了虚表中原来父类虚函数的位置。</p>
 <p>2）没有被覆盖的函数依旧。</p>
-<pre><code>这样，我们就可以看到对于下面这样的程序，
+<pre><code class="hljs language-cpp">这样，我们就可以看到对于下面这样的程序，
 
-Base *b = new Derive();
+Base *b = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Derive</span>();
 
-b-&gt;f();
+b-&gt;<span class="hljs-built_in">f</span>();
 
-由b所指的内存中的虚函数表的f()的位置已经被Derive::f()函数地址所取代，于是在实际调用发生时，是Derive::f()被调用了。这就实现了多态。
+由b所指的内存中的虚函数表的<span class="hljs-built_in">f</span>()的位置已经被Derive::<span class="hljs-built_in">f</span>()函数地址所取代，于是在实际调用发生时，是Derive::<span class="hljs-built_in">f</span>()被调用了。这就实现了多态。
 </code></pre>
 <h2 id="多重继承（无虚函数覆盖）" tabindex="-1">多重继承（无虚函数覆盖）</h2>
 <p>下面，再让我们来看看多重继承中的情况，假设有下面这样一个类的继承关系。注意：子类并没有覆盖父类的函数。<br>
@@ -135,7 +135,7 @@ b-&gt;f();
 下面是对于子类实例中的虚函数表的图：<br>
 <img src="https://img-blog.csdn.net/20160909235345620" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <p>可以看见，三个父类虚函数表中的f()的位置被替换成了子类的函数指针。这样，我们就可以任一静态类型的父类来指向子类，并调用子类的f()了。如：</p>
-<pre><code>Derive d;
+<pre><code class="hljs language-rust">Derive d;
 
 Base1 *b1 = &amp;d;
 
@@ -143,17 +143,17 @@ Base2 *b2 = &amp;d;
 
 Base3 *b3 = &amp;d;
 
-b1-&gt;f(); //Derive::f()
+b1<span class="hljs-punctuation">-&gt;</span><span class="hljs-title function_ invoke__">f</span>(); <span class="hljs-comment">//Derive::f()</span>
 
-b2-&gt;f(); //Derive::f()
+b2<span class="hljs-punctuation">-&gt;</span><span class="hljs-title function_ invoke__">f</span>(); <span class="hljs-comment">//Derive::f()</span>
 
-b3-&gt;f(); //Derive::f()
+b3<span class="hljs-punctuation">-&gt;</span><span class="hljs-title function_ invoke__">f</span>(); <span class="hljs-comment">//Derive::f()</span>
 
-b1-&gt;g(); //Base1::g()
+b1<span class="hljs-punctuation">-&gt;</span><span class="hljs-title function_ invoke__">g</span>(); <span class="hljs-comment">//Base1::g()</span>
 
-b2-&gt;g(); //Base2::g()
+b2<span class="hljs-punctuation">-&gt;</span><span class="hljs-title function_ invoke__">g</span>(); <span class="hljs-comment">//Base2::g()</span>
 
-b3-&gt;g(); //Base3::g()
+b3<span class="hljs-punctuation">-&gt;</span><span class="hljs-title function_ invoke__">g</span>(); <span class="hljs-comment">//Base3::g()</span>
 </code></pre>
 <h2 id="析构函数定义为虚函数原因" tabindex="-1">析构函数定义为虚函数原因</h2>
 <p>用基类的指针指向派生类的时候，虚函数发挥了动态的作用。<br>

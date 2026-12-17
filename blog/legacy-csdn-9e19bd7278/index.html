@@ -116,46 +116,46 @@ Hint</p>
 (-32, -54, 56, 30).<br>
 折半枚举时间复杂度O(n^2logn)</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;queue&gt;
-#include &lt;iostream&gt;
-#include &lt;set&gt;
-#include &lt;string.h&gt;
-#include &lt;functional&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int a[4444],b[4444],c[4444],d[4444];
-int p [4444 * 4444];
+<span class="hljs-type">int</span> a[<span class="hljs-number">4444</span>],b[<span class="hljs-number">4444</span>],c[<span class="hljs-number">4444</span>],d[<span class="hljs-number">4444</span>];
+<span class="hljs-type">int</span> p [<span class="hljs-number">4444</span> * <span class="hljs-number">4444</span>];
 
-int main()
-{
-    int n ;
-    while (scanf(&quot;%d&quot;,&amp;n)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n ;
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF)
     {
-        for (int i=0;i&lt;n;i++)
-            scanf (&quot;%d%d%d%d&quot;,&amp;a[i],&amp;b[i],&amp;c[i],&amp;d[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d%d%d%d&quot;</span>,&amp;a[i],&amp;b[i],&amp;c[i],&amp;d[i]);
 
-        for (int i=0;i&lt;n;i++)
-            for (int j=0;j&lt;n;j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;n;j++)
         {
             p[i*n+j] = a[i] + b[j] ;
         }
 
-        sort (p,p+n*n);
-        long long  ans = 0;
-        for (int i=0;i&lt;n;i++)
-            for (int j=0;j&lt;n;j++)
+        <span class="hljs-built_in">sort</span> (p,p+n*n);
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span>  ans = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;n;j++)
         {
-            int cd = -1*(c[i] + d[j]);
-            ans += (upper_bound(p,p+n*n ,cd) - lower_bound(p,p+n*n,cd));
+            <span class="hljs-type">int</span> cd = <span class="hljs-number">-1</span>*(c[i] + d[j]);
+            ans += (<span class="hljs-built_in">upper_bound</span>(p,p+n*n ,cd) - <span class="hljs-built_in">lower_bound</span>(p,p+n*n,cd));
         }
-        printf(&quot;%I64d\n&quot;,ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

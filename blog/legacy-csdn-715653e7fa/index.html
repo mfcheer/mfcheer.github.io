@@ -89,68 +89,68 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40289019" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40289019</a></p>
 <p>睡不着了 起来A一题</p>
 <p>最小生成树变形之 最大生成树...</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#define N 1100
-int map[N][N],low[N],visited[N];
-int n;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> N 1100</span>
+<span class="hljs-type">int</span> map[N][N],low[N],visited[N];
+<span class="hljs-type">int</span> n;
 
-int prim()
-{
-    int i,j,pos,min,result=0;
-    memset(visited,0,sizeof(visited));
-    visited[1]=1;pos=1;
-    for(i=1;i&lt;=n;i++)
-        if(i!=pos) low[i]=map[pos][i];
-    for(i=1;i&lt;n;i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">prim</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> i,j,pos,min,result=<span class="hljs-number">0</span>;
+    <span class="hljs-built_in">memset</span>(visited,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(visited));
+    visited[<span class="hljs-number">1</span>]=<span class="hljs-number">1</span>;pos=<span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span>(i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+        <span class="hljs-keyword">if</span>(i!=pos) low[i]=map[pos][i];
+    <span class="hljs-keyword">for</span>(i=<span class="hljs-number">1</span>;i&lt;n;i++)
     {
-     min=-1;
-     for(j=1;j&lt;=n;j++)
-         if(visited[j]==0 &amp;&amp; min&lt;low[j])
+     min=<span class="hljs-number">-1</span>;
+     <span class="hljs-keyword">for</span>(j=<span class="hljs-number">1</span>;j&lt;=n;j++)
+         <span class="hljs-keyword">if</span>(visited[j]==<span class="hljs-number">0</span> &amp;&amp; min&lt;low[j])
          {
              min=low[j];
              pos=j;
          }
-    if (min == -1)
-        return -1;
+    <span class="hljs-keyword">if</span> (min == <span class="hljs-number">-1</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
     result+=min;
-    visited[pos]=1;
-    for(j=1;j&lt;=n;j++)
-        if(visited[j]==0 &amp;&amp; low[j]&lt;map[pos][j])
+    visited[pos]=<span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span>(j=<span class="hljs-number">1</span>;j&lt;=n;j++)
+        <span class="hljs-keyword">if</span>(visited[j]==<span class="hljs-number">0</span> &amp;&amp; low[j]&lt;map[pos][j])
             low[j]=map[pos][j];
     }
-    return result;
+    <span class="hljs-keyword">return</span> result;
 }
 
-int main()
-{
-    int i,v,j,ans,m;
-    while(scanf(&quot;%d%d&quot;,&amp;n,&amp;m)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> i,v,j,ans,m;
+    <span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m)!=EOF)
     {
-        int c,d;
-        memset(map,-1,sizeof(map));
-            for(j=1;j&lt;=m;j++)
+        <span class="hljs-type">int</span> c,d;
+        <span class="hljs-built_in">memset</span>(map,<span class="hljs-number">-1</span>,<span class="hljs-keyword">sizeof</span>(map));
+            <span class="hljs-keyword">for</span>(j=<span class="hljs-number">1</span>;j&lt;=m;j++)
             {
-                scanf(&quot;%d%d%d&quot;,&amp;c,&amp;d,&amp;v);
-                if(v&gt;map[c][d])
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>,&amp;c,&amp;d,&amp;v);
+                <span class="hljs-keyword">if</span>(v&gt;map[c][d])
                 map[c][d]=map[d][c]=v;
             }
-            ans=prim();
-            if (ans &lt; 0)
-                printf (&quot;-1\n&quot;);
-            else
-                printf(&quot;%d\n&quot;,ans);
+            ans=<span class="hljs-built_in">prim</span>();
+            <span class="hljs-keyword">if</span> (ans &lt; <span class="hljs-number">0</span>)
+                <span class="hljs-built_in">printf</span> (<span class="hljs-string">&quot;-1\n&quot;</span>);
+            <span class="hljs-keyword">else</span>
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

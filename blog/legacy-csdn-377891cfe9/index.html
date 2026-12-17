@@ -92,57 +92,57 @@
 ](<a href="http://www.51nod.com/onlineJudge/questionCode.html#!problemId=1256" target="_blank" rel="noreferrer">http://www.51nod.com/onlineJudge/questionCode.html#!problemId=1256</a>)</p>
 <p>水题求逆元。。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
-#include &lt;cstring&gt;
-#include &lt;cmath&gt;
-#include &lt;cstdlib&gt;
-#include &lt;algorithm&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;vector&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-long long ext_gcd(long long a, long long b, long long &amp;x, long long &amp;y)
-{
-    if (a == 0 &amp;&amp; b == 0) return -1;
-    if (b == 0)
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">ext_gcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b, <span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp;x, <span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp;y)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (a == <span class="hljs-number">0</span> &amp;&amp; b == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">if</span> (b == <span class="hljs-number">0</span>)
     {
-        x = 1;
-        y = 0;
-        return a;
+        x = <span class="hljs-number">1</span>;
+        y = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">return</span> a;
     }
-    long long d = ext_gcd(b, a%b, y, x);
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> d = <span class="hljs-built_in">ext_gcd</span>(b, a%b, y, x);
     y -= a / b*x;
-    return d;
+    <span class="hljs-keyword">return</span> d;
 }
 
-//求逆元素
-// ax=1(mod n)
-long long mod_reverse(long long a, long long n)
-{
-    long long x, y;
-    long long d = ext_gcd(a, n, x, y);
-    if (d == 1)
-        return (x%n + n) % n;
-    else
-        return -1;
+<span class="hljs-comment">//求逆元素</span>
+<span class="hljs-comment">// ax=1(mod n)</span>
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">mod_reverse</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> n)</span>
+</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> x, y;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> d = <span class="hljs-built_in">ext_gcd</span>(a, n, x, y);
+    <span class="hljs-keyword">if</span> (d == <span class="hljs-number">1</span>)
+        <span class="hljs-keyword">return</span> (x%n + n) % n;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
 }
 
-int main()
-{
-    long long a, b;
-    while (cin &gt;&gt; a &gt;&gt; b)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> a, b;
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; a &gt;&gt; b)
     {
-        int ans = mod_reverse(a, b);
+        <span class="hljs-type">int</span> ans = <span class="hljs-built_in">mod_reverse</span>(a, b);
         cout &lt;&lt; ans &lt;&lt; endl;
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -91,36 +91,36 @@
 </a></p>
 <p>题意：有向图，求源点到各个点最短路径和+各个点到源点最短路径和。</p>
 <p>spfa求单源最短路径，求各个点到源点最短路径翻转边。</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;string&gt;
-#include &lt;set&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;vector&gt;
-#include &lt;map&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 2000010;
-const int INF = 1e9+10;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">2000010</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">1e9</span><span class="hljs-number">+10</span>;
 
-struct
+<span class="hljs-keyword">struct</span>
 {
-    int a, b, c;
+    <span class="hljs-type">int</span> a, b, c;
 }Map[MAXN];
 
-int t;
-int n, m, a, b, c;
+<span class="hljs-type">int</span> t;
+<span class="hljs-type">int</span> n, m, a, b, c;
 
-struct Edge
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Edge</span>
 {
-    int v;
-    int cost;
-    Edge(int _v = 0, int _cost = 0)
+    <span class="hljs-type">int</span> v;
+    <span class="hljs-type">int</span> cost;
+    <span class="hljs-built_in">Edge</span>(<span class="hljs-type">int</span> _v = <span class="hljs-number">0</span>, <span class="hljs-type">int</span> _cost = <span class="hljs-number">0</span>)
     {
         v = _v;
         cost = _cost;
@@ -128,75 +128,75 @@ struct Edge
 };
 vector&lt;Edge&gt; E[MAXN];
 
-void addedge(int u, int v, int cost)
-{
-    E[u].push_back(Edge(v, cost));
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">addedge</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v, <span class="hljs-type">int</span> cost)</span>
+</span>{
+    E[u].<span class="hljs-built_in">push_back</span>(<span class="hljs-built_in">Edge</span>(v, cost));
 }
 
-bool vis[MAXN];
-int cnt[MAXN];
-int dist[MAXN];
+<span class="hljs-type">bool</span> vis[MAXN];
+<span class="hljs-type">int</span> cnt[MAXN];
+<span class="hljs-type">int</span> dist[MAXN];
 
-void SPFA(int start, int n)
-{
-    memset(vis, false, sizeof(vis));
-    for (int i = 1; i &lt;= n; i++) dist[i] = INF;
-    vis[start] = true;
-    dist[start] = 0;
-    queue&lt;int&gt; que;
-    while (!que.empty()) que.pop();
-    que.push(start);
-    memset(cnt, 0, sizeof(cnt));
-    cnt[start] = 1;
-    while (!que.empty())
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">SPFA</span><span class="hljs-params">(<span class="hljs-type">int</span> start, <span class="hljs-type">int</span> n)</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(vis, <span class="hljs-literal">false</span>, <span class="hljs-keyword">sizeof</span>(vis));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) dist[i] = INF;
+    vis[start] = <span class="hljs-literal">true</span>;
+    dist[start] = <span class="hljs-number">0</span>;
+    queue&lt;<span class="hljs-type">int</span>&gt; que;
+    <span class="hljs-keyword">while</span> (!que.<span class="hljs-built_in">empty</span>()) que.<span class="hljs-built_in">pop</span>();
+    que.<span class="hljs-built_in">push</span>(start);
+    <span class="hljs-built_in">memset</span>(cnt, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(cnt));
+    cnt[start] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (!que.<span class="hljs-built_in">empty</span>())
     {
-        int u = que.front(); que.pop();
-        vis[u] = false;
-        for (int i = 0; i&lt;E[u].size(); i++)
+        <span class="hljs-type">int</span> u = que.<span class="hljs-built_in">front</span>(); que.<span class="hljs-built_in">pop</span>();
+        vis[u] = <span class="hljs-literal">false</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;E[u].<span class="hljs-built_in">size</span>(); i++)
         {
-            int v = E[u][i].v;
-            if (dist[v]&gt;dist[u] + E[u][i].cost)
+            <span class="hljs-type">int</span> v = E[u][i].v;
+            <span class="hljs-keyword">if</span> (dist[v]&gt;dist[u] + E[u][i].cost)
             {
                 dist[v] = dist[u] + E[u][i].cost;
-                if (!vis[v])
+                <span class="hljs-keyword">if</span> (!vis[v])
                 {
-                    vis[v] = true;
-                    que.push(v);
-                    if (++cnt[v] &gt; n) return;
+                    vis[v] = <span class="hljs-literal">true</span>;
+                    que.<span class="hljs-built_in">push</span>(v);
+                    <span class="hljs-keyword">if</span> (++cnt[v] &gt; n) <span class="hljs-keyword">return</span>;
                 }
             }
         }
     }
 }
 
-int main()
-{
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%d%d&quot;, &amp;n, &amp;m);
-        for (int i = 1; i &lt;= n; i++)
-            E[i].clear();
-        for (int i = 1; i &lt;= m; i++)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            E[i].<span class="hljs-built_in">clear</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++)
         {
-            scanf(&quot;%d%d%d&quot;, &amp;Map[i].a, &amp;Map[i].b, &amp;Map[i].c);
-            addedge(Map[i].a, Map[i].b, Map[i].c);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;Map[i].a, &amp;Map[i].b, &amp;Map[i].c);
+            <span class="hljs-built_in">addedge</span>(Map[i].a, Map[i].b, Map[i].c);
         }
-        int ans = 0;
-        SPFA(1, n);
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">SPFA</span>(<span class="hljs-number">1</span>, n);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
             ans += dist[i];
 
-        for (int i = 1; i &lt;= n; i++)
-            E[i].clear();
-        for (int i = 1; i &lt;= m; i++)
-            addedge(Map[i].b, Map[i].a, Map[i].c);
-        SPFA(1, n);
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            E[i].<span class="hljs-built_in">clear</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++)
+            <span class="hljs-built_in">addedge</span>(Map[i].b, Map[i].a, Map[i].c);
+        <span class="hljs-built_in">SPFA</span>(<span class="hljs-number">1</span>, n);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
             ans += dist[i];
-        printf(&quot;%d\n&quot;, ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

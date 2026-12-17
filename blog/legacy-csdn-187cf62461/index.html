@@ -91,76 +91,76 @@
 <a href="http://codeforces.com/contest/560/problem/A" target="_blank" rel="noreferrer"> http://codeforces.com/contest/560/problem/A
 </a><br>
 判断给出的数是否能组成所有自然数。水题</p>
-<pre><code>int a[1010];
-bool b[1000010];
+<pre><code class="hljs language-cpp"><span class="hljs-type">int</span> a[<span class="hljs-number">1010</span>];
+<span class="hljs-type">bool</span> b[<span class="hljs-number">1000010</span>];
 
-int main()
-{
-    int n;
-    while (scanf(&quot;%d&quot;, &amp;n) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n;
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n) != EOF)
     {
-        memset(b,false,sizeof(b));
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-built_in">memset</span>(b,<span class="hljs-literal">false</span>,<span class="hljs-keyword">sizeof</span>(b));
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            scanf(&quot;%d&quot;, &amp;a[i]);
-            b[a[i]] = true;
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i]);
+            b[a[i]] = <span class="hljs-literal">true</span>;
         }
-        int ans = 0;
-        if (b[1] == false) ans = 1;
-        else if (b[1]) ans = -1;
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">if</span> (b[<span class="hljs-number">1</span>] == <span class="hljs-literal">false</span>) ans = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (b[<span class="hljs-number">1</span>]) ans = <span class="hljs-number">-1</span>;
 
-        printf(&quot;%d\n&quot;,ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>B<br>
 <a href="http://codeforces.com/contest/560/problem/B" target="_blank" rel="noreferrer"> http://codeforces.com/contest/560/problem/B
 </a><br>
 判断一个矩形是否能装下另外两个矩形</p>
-<pre><code>int a1, a2, a3, b1, b2, b3;
+<pre><code class="hljs language-python"><span class="hljs-built_in">int</span> a1, a2, a3, b1, b2, b3;
 
-int main()
+<span class="hljs-built_in">int</span> main()
 {
-    while (scanf(&quot;%d%d%d%d%d%d&quot;, &amp;a1, &amp;b1, &amp;a2, &amp;b2, &amp;a3, &amp;b3) != EOF)
+    <span class="hljs-keyword">while</span> (scanf(<span class="hljs-string">&quot;%d%d%d%d%d%d&quot;</span>, &amp;a1, &amp;b1, &amp;a2, &amp;b2, &amp;a3, &amp;b3) != EOF)
     {
-        int ok = 0;
+        <span class="hljs-built_in">int</span> ok = <span class="hljs-number">0</span>;
 
-        int t1 = max(b2, b3);
-        int r1 = max(a2, a3);
+        <span class="hljs-built_in">int</span> t1 = <span class="hljs-built_in">max</span>(b2, b3);
+        <span class="hljs-built_in">int</span> r1 = <span class="hljs-built_in">max</span>(a2, a3);
 
-        if ((t1 &lt;= a1 &amp;&amp; (a2 + a3) &lt;= b1)) ok = 1;
-        if ((t1 &lt;= b1 &amp;&amp; (a2 + a3) &lt;= a1)) ok = 1;
-        if ((r1 &lt;= a1 &amp;&amp; (b2 + b3) &lt;= b1)) ok = 1;
-        if ((r1 &lt;= b1 &amp;&amp; (b2 + b3) &lt;= a1)) ok = 1;
+        <span class="hljs-keyword">if</span> ((t1 &lt;= a1 &amp;&amp; (a2 + a3) &lt;= b1)) ok = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> ((t1 &lt;= b1 &amp;&amp; (a2 + a3) &lt;= a1)) ok = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> ((r1 &lt;= a1 &amp;&amp; (b2 + b3) &lt;= b1)) ok = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> ((r1 &lt;= b1 &amp;&amp; (b2 + b3) &lt;= a1)) ok = <span class="hljs-number">1</span>;
 
-        int t11 = max(b2, a3);
-        int r11 = max(a2, b3);
+        <span class="hljs-built_in">int</span> t11 = <span class="hljs-built_in">max</span>(b2, a3);
+        <span class="hljs-built_in">int</span> r11 = <span class="hljs-built_in">max</span>(a2, b3);
 
-        if ((r11 &lt;= a1 &amp;&amp; (b2 + a3) &lt;= b1)) ok = 1;
-        if ((r11 &lt;= b1 &amp;&amp; (b2 + a3) &lt;= a1)) ok = 1;
-        if ((t11 &lt;= a1 &amp;&amp; (a2 + b3) &lt;= b1)) ok = 1;
-        if ((t11 &lt;= b1 &amp;&amp; (a2 + b3) &lt;= a1)) ok = 1;
+        <span class="hljs-keyword">if</span> ((r11 &lt;= a1 &amp;&amp; (b2 + a3) &lt;= b1)) ok = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> ((r11 &lt;= b1 &amp;&amp; (b2 + a3) &lt;= a1)) ok = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> ((t11 &lt;= a1 &amp;&amp; (a2 + b3) &lt;= b1)) ok = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> ((t11 &lt;= b1 &amp;&amp; (a2 + b3) &lt;= a1)) ok = <span class="hljs-number">1</span>;
 
-        if (ok) puts(&quot;YES&quot;);
-        else puts(&quot;NO&quot;);
+        <span class="hljs-keyword">if</span> (ok) puts(<span class="hljs-string">&quot;YES&quot;</span>);
+        <span class="hljs-keyword">else</span> puts(<span class="hljs-string">&quot;NO&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>C<br>
 <a href="http://codeforces.com/contest/560/problem/C" target="_blank" rel="noreferrer"> http://codeforces.com/contest/560/problem/C
 </a><br>
 判断组成六边形需要的三角形个数</p>
-<pre><code>int a, b, c, d, e, f;
+<pre><code class="hljs language-cpp"><span class="hljs-type">int</span> a, b, c, d, e, f;
 
-int main()
-{
-    while (scanf(&quot;%d%d%d%d%d%d&quot;, &amp;a, &amp;b, &amp;c, &amp;d, &amp;e, &amp;f) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d%d%d%d&quot;</span>, &amp;a, &amp;b, &amp;c, &amp;d, &amp;e, &amp;f) != EOF)
     {
-        printf(&quot;%d\n&quot;, (a + b + c)*(a + b + c) - (a*a + c*c + e*e));
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, (a + b + c)*(a + b + c) - (a*a + c*c + e*e));
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

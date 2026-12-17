@@ -89,104 +89,104 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/41038245" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/41038245</a></p>
 <p>题目大意：一群牛参加完牛的节日后都有了不同程度的耳聋，第i头牛听见别人的讲话，别人的音量必须大于v[i]，当两头牛i，j交流的时候，交流的最小声音为max{v[i],v[j]}*他们之间的距离。现在有n头牛，求他们之间两两交流最少要的音量和。</p>
 <p>解题思路：一开始水水的写了一个n^2的算法，这题终究没有那么白痴。原来是用了树状数组。首先将这n头牛按照v值从小到大排序（后面说的排在谁的前面，都是基于这个排序）。这样，排在后面的牛和排在前面的牛讲话，两两之间所用的音量必定为后面的牛的v值，这样一来才有优化的余地。然后，对于某头牛i来说，只要关心跟排在他前面的牛交流就好了。我们必须快速地求出排在他前面的牛和他之间距离的绝对值只和ans，只要快速地求出ans，就大功告成。这里需要两个树状数组。树状数组可以用来快速地求出某个区间内和，利用这个性质，我们可以快速地求出对于牛i，x位置比i小牛的个数，以及这个牛的位置之和。这里就需要两个树状数组，一个记录比x小的牛的个数a，一个记录比x小的牛的位置之和b，然后，我们可以快速地求出牛i和比牛i位置小的牛的所有距离的绝对值为：a*x[i]-b;也可以方便地求出比牛i位置大的牛到牛i的距离和，即所有距离-b-(i-1-a)*x[i]；那么此题就差不多了。</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;utility&gt;
-#include&lt;malloc.h&gt;
-#include&lt;stdexcept&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n;
+<span class="hljs-type">int</span> n;
 
-struct q
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">q</span>
 {
-    int v;
-    int x;
-}p[20005];
+    <span class="hljs-type">int</span> v;
+    <span class="hljs-type">int</span> x;
+}p[<span class="hljs-number">20005</span>];
 
-int a[20005];
-int b[20005];
+<span class="hljs-type">int</span> a[<span class="hljs-number">20005</span>];
+<span class="hljs-type">int</span> b[<span class="hljs-number">20005</span>];
 
-bool cmp (q a,q b)
-{
-    if (a.v != b.v)
-        return a.v &lt;= b.v;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span> <span class="hljs-params">(q a,q b)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (a.v != b.v)
+        <span class="hljs-keyword">return</span> a.v &lt;= b.v;
 }
 
-int lowbit(int i)
-{
-	return i&amp;-i;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">lowbit</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span>
+</span>{
+	<span class="hljs-keyword">return</span> i&amp;-i;
 }
 
-void add(int i,int v,int *a)
-{
-	while (i&lt;=20004)//求所有牛总和
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">add</span><span class="hljs-params">(<span class="hljs-type">int</span> i,<span class="hljs-type">int</span> v,<span class="hljs-type">int</span> *a)</span>
+</span>{
+	<span class="hljs-keyword">while</span> (i&lt;=<span class="hljs-number">20004</span>)<span class="hljs-comment">//求所有牛总和</span>
 	{
 		a[i] += v;
-		i+=lowbit(i);
+		i+=<span class="hljs-built_in">lowbit</span>(i);
 	}
 }
 
-int sum (int i,int *a)
-{
-	long long ans =0;
-	while (i&gt;0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sum</span> <span class="hljs-params">(<span class="hljs-type">int</span> i,<span class="hljs-type">int</span> *a)</span>
+</span>{
+	<span class="hljs-type">long</span> <span class="hljs-type">long</span> ans =<span class="hljs-number">0</span>;
+	<span class="hljs-keyword">while</span> (i&gt;<span class="hljs-number">0</span>)
 	{
 		ans += a[i];
-		i-=lowbit(i);
+		i-=<span class="hljs-built_in">lowbit</span>(i);
 	}
-	return ans;
+	<span class="hljs-keyword">return</span> ans;
 }
 
-int main()
-{
-	while ( scanf(&quot;%d&quot;,&amp;n)!=EOF )
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> ( <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF )
 	{
-		memset (a,0,sizeof(a));
-		memset (b,0,sizeof(b));
+		<span class="hljs-built_in">memset</span> (a,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(a));
+		<span class="hljs-built_in">memset</span> (b,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(b));
 
-		for (int i=1;i&lt;=n;i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
 		{
-			scanf(&quot;%d %d&quot;,&amp;p[i].v,&amp;p[i].x);
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;p[i].v,&amp;p[i].x);
 		}
 
-		sort (p+1,p+1+n,cmp);
+		<span class="hljs-built_in">sort</span> (p<span class="hljs-number">+1</span>,p<span class="hljs-number">+1</span>+n,cmp);
 
-		long long  ans = 0;
-		long long  dis1;
-        long long num1;
-        long long alldis=0;
+		<span class="hljs-type">long</span> <span class="hljs-type">long</span>  ans = <span class="hljs-number">0</span>;
+		<span class="hljs-type">long</span> <span class="hljs-type">long</span>  dis1;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> num1;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> alldis=<span class="hljs-number">0</span>;
 
-        long long  all=0;;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span>  all=<span class="hljs-number">0</span>;;
 
-		for (int i=1;i&lt;=n;i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
 		{
-		    dis1 = sum( p[i].x ,a);
-		    num1 = sum( p[i].x ,b);
+		    dis1 = <span class="hljs-built_in">sum</span>( p[i].x ,a);
+		    num1 = <span class="hljs-built_in">sum</span>( p[i].x ,b);
 
-		    ans += p[i].v * ( num1 * p[i].x - dis1 + all- dis1-(i-num1-1)*p[i].x );
+		    ans += p[i].v * ( num1 * p[i].x - dis1 + all- dis1-(i-num1<span class="hljs-number">-1</span>)*p[i].x );
 
-		    add( p[i].x , p[i].x ,a);
-		    add( p[i].x , 1,b);
+		    <span class="hljs-built_in">add</span>( p[i].x , p[i].x ,a);
+		    <span class="hljs-built_in">add</span>( p[i].x , <span class="hljs-number">1</span>,b);
 
 		    all += p[i].x;
 		}
-		printf(&quot;%I64d\n&quot;,ans);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,ans);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

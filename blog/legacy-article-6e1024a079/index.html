@@ -117,13 +117,13 @@
 <p>使用 create table 语句可完成对表的创建, create table 的常见形式:</p>
 <p>create table 表名称(列声明);</p>
 <p>以创建 students 表为例, 表中将存放 学号(id)、姓名(name)、性别(sex)、年龄(age)、联系电话(tel) 这些内容:</p>
-<pre><code>create table students
+<pre><code class="hljs language-sql"><span class="hljs-keyword">create table</span> students
 （
-	id int unsigned not null auto_increment primary key,
-	name char(8) not null,
-	sex char(4) not null,
-	age tinyint unsigned not null,
-	tel char(13) null default &quot;-&quot;
+	id <span class="hljs-type">int</span> unsigned <span class="hljs-keyword">not null</span> auto_increment <span class="hljs-keyword">primary key</span>,
+	name <span class="hljs-type">char</span>(<span class="hljs-number">8</span>) <span class="hljs-keyword">not null</span>,
+	sex <span class="hljs-type">char</span>(<span class="hljs-number">4</span>) <span class="hljs-keyword">not null</span>,
+	age tinyint unsigned <span class="hljs-keyword">not null</span>,
+	tel <span class="hljs-type">char</span>(<span class="hljs-number">13</span>) <span class="hljs-keyword">null</span> <span class="hljs-keyword">default</span> &quot;-&quot;
 );
 </code></pre>
 <h1 id="向表中插入数据" tabindex="-1">向表中插入数据</h1>

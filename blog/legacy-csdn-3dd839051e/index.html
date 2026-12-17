@@ -88,263 +88,263 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/41845187" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/41845187</a></p>
 <p>bfs 六种状态</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;utility&gt;
-#include&lt;malloc.h&gt;
-#include&lt;stdexcept&gt;
-#include&lt;iomanip&gt;
-#include&lt;iterator&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iomanip&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iterator&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int s,n,m;
+<span class="hljs-type">int</span> s,n,m;
 
-struct ss
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">ss</span>
 {
-    int ml[4];
-    int step;
+    <span class="hljs-type">int</span> ml[<span class="hljs-number">4</span>];
+    <span class="hljs-type">int</span> step;
 };
 
-int vis[110][110][110];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
 
-void bfs ()
-{
-    memset(vis,0,sizeof(vis));
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">bfs</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(vis,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(vis));
     queue&lt;ss&gt; q;
     ss qq ,qqq;
 
-    qq.ml[0] = s;
-    qq.ml[1] = 0;//初始是0  不是n
-    qq.ml[2] = 0;
-    vis[qq.ml[0]][qq.ml[1]][qq.ml[2]] = 1;
-    qq.step = 0;
+    qq.ml[<span class="hljs-number">0</span>] = s;
+    qq.ml[<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>;<span class="hljs-comment">//初始是0  不是n</span>
+    qq.ml[<span class="hljs-number">2</span>] = <span class="hljs-number">0</span>;
+    vis[qq.ml[<span class="hljs-number">0</span>]][qq.ml[<span class="hljs-number">1</span>]][qq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+    qq.step = <span class="hljs-number">0</span>;
 
-    q.push(qq);
+    q.<span class="hljs-built_in">push</span>(qq);
 
-    while (!q.empty())
+    <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>())
     {
-        qq = q.front();
-        q.pop();
+        qq = q.<span class="hljs-built_in">front</span>();
+        q.<span class="hljs-built_in">pop</span>();
 
-        if ((qq.ml[0] == s/2 &amp;&amp; qq.ml[1] == s/2) || (qq.ml[0] == s/2 &amp;&amp; qq.ml[2] == s/2) || (qq.ml[1] == s/2 &amp;&amp; qq.ml[2] == s/2) )
+        <span class="hljs-keyword">if</span> ((qq.ml[<span class="hljs-number">0</span>] == s/<span class="hljs-number">2</span> &amp;&amp; qq.ml[<span class="hljs-number">1</span>] == s/<span class="hljs-number">2</span>) || (qq.ml[<span class="hljs-number">0</span>] == s/<span class="hljs-number">2</span> &amp;&amp; qq.ml[<span class="hljs-number">2</span>] == s/<span class="hljs-number">2</span>) || (qq.ml[<span class="hljs-number">1</span>] == s/<span class="hljs-number">2</span> &amp;&amp; qq.ml[<span class="hljs-number">2</span>] == s/<span class="hljs-number">2</span>) )
         {
-            printf(&quot;%d\n&quot;,qq.step);
-            return ;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,qq.step);
+            <span class="hljs-keyword">return</span> ;
         }
 
-        //a b ok
+        <span class="hljs-comment">//a b ok</span>
         {
-            //a b倒不完
-            if (qq.ml[0] &gt; n - qq.ml[1] )
+            <span class="hljs-comment">//a b倒不完</span>
+            <span class="hljs-keyword">if</span> (qq.ml[<span class="hljs-number">0</span>] &gt; n - qq.ml[<span class="hljs-number">1</span>] )
             {
                 qqq = qq;
-                qqq.ml[0] = qq.ml[0] - (n- qq.ml[1]);
-                qqq.ml[1] = n;
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
+                qqq.ml[<span class="hljs-number">0</span>] = qq.ml[<span class="hljs-number">0</span>] - (n- qq.ml[<span class="hljs-number">1</span>]);
+                qqq.ml[<span class="hljs-number">1</span>] = n;
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
                 {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
                 }
             }
-            else
+            <span class="hljs-keyword">else</span>
             {
-                //a b倒完
+                <span class="hljs-comment">//a b倒完</span>
                 qqq = qq;
-                qqq.ml[0] = 0;
-                qqq.ml[1] = qq.ml[1] + qq.ml[0] ;
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
+                qqq.ml[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;
+                qqq.ml[<span class="hljs-number">1</span>] = qq.ml[<span class="hljs-number">1</span>] + qq.ml[<span class="hljs-number">0</span>] ;
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
                 {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
                 }
             }
         }
-        //a c ok
+        <span class="hljs-comment">//a c ok</span>
         {
-            //a c倒不完
-            if (qq.ml[0] &gt; m - qq.ml[2] )
+            <span class="hljs-comment">//a c倒不完</span>
+            <span class="hljs-keyword">if</span> (qq.ml[<span class="hljs-number">0</span>] &gt; m - qq.ml[<span class="hljs-number">2</span>] )
             {
                 qqq = qq;
-                qqq.ml[0] = qq.ml[0] - (m - qq.ml[2]);
-                qqq.ml[2] = m;
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
+                qqq.ml[<span class="hljs-number">0</span>] = qq.ml[<span class="hljs-number">0</span>] - (m - qq.ml[<span class="hljs-number">2</span>]);
+                qqq.ml[<span class="hljs-number">2</span>] = m;
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
                 {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
                 }
             }
-            else
+            <span class="hljs-keyword">else</span>
             {
-                //a c倒完
+                <span class="hljs-comment">//a c倒完</span>
                 qqq = qq;
-                qqq.ml[0] = 0;
-                qqq.ml[2] = qq.ml[2] + qq.ml[0] ;
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
+                qqq.ml[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;
+                qqq.ml[<span class="hljs-number">2</span>] = qq.ml[<span class="hljs-number">2</span>] + qq.ml[<span class="hljs-number">0</span>] ;
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
                 {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
                 }
             }
         }
-        //b a  ok
+        <span class="hljs-comment">//b a  ok</span>
         {
 
-            //b a 倒不完
-            if (qq.ml[1] &gt; s - qq.ml[0] )
+            <span class="hljs-comment">//b a 倒不完</span>
+            <span class="hljs-keyword">if</span> (qq.ml[<span class="hljs-number">1</span>] &gt; s - qq.ml[<span class="hljs-number">0</span>] )
             {
                 qqq = qq;
-                qqq.ml[0] = s;
-                qqq.ml[1] = qq.ml[1] - (s - qq.ml[0]);
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
+                qqq.ml[<span class="hljs-number">0</span>] = s;
+                qqq.ml[<span class="hljs-number">1</span>] = qq.ml[<span class="hljs-number">1</span>] - (s - qq.ml[<span class="hljs-number">0</span>]);
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
                 {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
                 }
             }
-            else
+            <span class="hljs-keyword">else</span>
             {
-                //b a倒完
+                <span class="hljs-comment">//b a倒完</span>
                 qqq = qq;
-                qqq.ml[1] = 0;
-                qqq.ml[0] = qq.ml[1] + qq.ml[0] ;
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
+                qqq.ml[<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>;
+                qqq.ml[<span class="hljs-number">0</span>] = qq.ml[<span class="hljs-number">1</span>] + qq.ml[<span class="hljs-number">0</span>] ;
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
                 {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
-                }
-            }
-
-        }
-        // b c ok
-        {
-            //b c 倒不完
-            if (qq.ml[1] &gt; m - qq.ml[2] )
-            {
-                qqq = qq;
-                qqq.ml[1] = qq.ml[1] - (m - qq.ml[2] );
-                qqq.ml[2] = m;
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
-                {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
-                }
-            }
-            else
-            {
-                //b  c 倒完
-                qqq = qq;
-                qqq.ml[2]= qq.ml[2] + qq.ml[1];
-                qqq.ml[1] = 0;
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
-                {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
-                }
-            }
-        }
-        //c a ok
-        {
-            //c a 倒不完
-            if (qq.ml[2] &gt; s - qq.ml[0] )
-            {
-                qqq = qq;
-                qqq.ml[0] = s;
-                qqq.ml[2] = qq.ml[2] - (s - qq.ml[0]);
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
-                {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
-                }
-            }
-            else
-            {
-                //c a 倒完
-                qqq = qq;
-                qqq.ml[2] = 0;
-                qqq.ml[0] = qq.ml[0] + qq.ml[2] ;
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
-                {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
                 }
             }
 
         }
-        //c b ok
+        <span class="hljs-comment">// b c ok</span>
         {
-            //倒不完
-            if (qq.ml[2] &gt; n - qq.ml[1] )
+            <span class="hljs-comment">//b c 倒不完</span>
+            <span class="hljs-keyword">if</span> (qq.ml[<span class="hljs-number">1</span>] &gt; m - qq.ml[<span class="hljs-number">2</span>] )
             {
                 qqq = qq;
-                qqq.ml[1] = n;
-                qqq.ml[2] = qq.ml[2] - (n - qq.ml[1]);
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
+                qqq.ml[<span class="hljs-number">1</span>] = qq.ml[<span class="hljs-number">1</span>] - (m - qq.ml[<span class="hljs-number">2</span>] );
+                qqq.ml[<span class="hljs-number">2</span>] = m;
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
                 {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
                 }
             }
-            else
+            <span class="hljs-keyword">else</span>
             {
-                //倒完
+                <span class="hljs-comment">//b  c 倒完</span>
                 qqq = qq;
-                qqq.ml[2] = 0;
-                qqq.ml[1] = qq.ml[1] + qq.ml[2] ;
-                qqq.step = qq.step + 1;
-                if(!vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]])
+                qqq.ml[<span class="hljs-number">2</span>]= qq.ml[<span class="hljs-number">2</span>] + qq.ml[<span class="hljs-number">1</span>];
+                qqq.ml[<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>;
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
                 {
-                    vis[qqq.ml[0]][qqq.ml[1]][qqq.ml[2]] = 1;
-                    q.push(qqq);
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
+                }
+            }
+        }
+        <span class="hljs-comment">//c a ok</span>
+        {
+            <span class="hljs-comment">//c a 倒不完</span>
+            <span class="hljs-keyword">if</span> (qq.ml[<span class="hljs-number">2</span>] &gt; s - qq.ml[<span class="hljs-number">0</span>] )
+            {
+                qqq = qq;
+                qqq.ml[<span class="hljs-number">0</span>] = s;
+                qqq.ml[<span class="hljs-number">2</span>] = qq.ml[<span class="hljs-number">2</span>] - (s - qq.ml[<span class="hljs-number">0</span>]);
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
+                {
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
+                }
+            }
+            <span class="hljs-keyword">else</span>
+            {
+                <span class="hljs-comment">//c a 倒完</span>
+                qqq = qq;
+                qqq.ml[<span class="hljs-number">2</span>] = <span class="hljs-number">0</span>;
+                qqq.ml[<span class="hljs-number">0</span>] = qq.ml[<span class="hljs-number">0</span>] + qq.ml[<span class="hljs-number">2</span>] ;
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
+                {
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
+                }
+            }
+
+        }
+        <span class="hljs-comment">//c b ok</span>
+        {
+            <span class="hljs-comment">//倒不完</span>
+            <span class="hljs-keyword">if</span> (qq.ml[<span class="hljs-number">2</span>] &gt; n - qq.ml[<span class="hljs-number">1</span>] )
+            {
+                qqq = qq;
+                qqq.ml[<span class="hljs-number">1</span>] = n;
+                qqq.ml[<span class="hljs-number">2</span>] = qq.ml[<span class="hljs-number">2</span>] - (n - qq.ml[<span class="hljs-number">1</span>]);
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
+                {
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
+                }
+            }
+            <span class="hljs-keyword">else</span>
+            {
+                <span class="hljs-comment">//倒完</span>
+                qqq = qq;
+                qqq.ml[<span class="hljs-number">2</span>] = <span class="hljs-number">0</span>;
+                qqq.ml[<span class="hljs-number">1</span>] = qq.ml[<span class="hljs-number">1</span>] + qq.ml[<span class="hljs-number">2</span>] ;
+                qqq.step = qq.step + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span>(!vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]])
+                {
+                    vis[qqq.ml[<span class="hljs-number">0</span>]][qqq.ml[<span class="hljs-number">1</span>]][qqq.ml[<span class="hljs-number">2</span>]] = <span class="hljs-number">1</span>;
+                    q.<span class="hljs-built_in">push</span>(qqq);
                 }
             }
         }
 
     }
-    printf(&quot;NO\n&quot;);
-    return ;
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;NO\n&quot;</span>);
+    <span class="hljs-keyword">return</span> ;
 }
 
-int main()
-{
-    while (scanf(&quot;%d %d %d&quot;,&amp;s,&amp;n,&amp;m) != EOF )
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d %d&quot;</span>,&amp;s,&amp;n,&amp;m) != EOF )
     {
-        if (n == 0 &amp;&amp; s == 0 &amp;&amp; m ==0)
-            return 0;
+        <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span> &amp;&amp; s == <span class="hljs-number">0</span> &amp;&amp; m ==<span class="hljs-number">0</span>)
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 
-        if (s % 2 != 0 )
+        <span class="hljs-keyword">if</span> (s % <span class="hljs-number">2</span> != <span class="hljs-number">0</span> )
         {
-            printf(&quot;NO\n&quot;);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;NO\n&quot;</span>);
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
-            bfs ();
+            <span class="hljs-built_in">bfs</span> ();
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

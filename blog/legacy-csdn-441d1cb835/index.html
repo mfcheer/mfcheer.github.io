@@ -92,50 +92,50 @@
 只能向右或者向下走，向下一次只能走一格。但是如果向右走，则每次可以走一格或者走到该行的列数是当前所在列数倍数的格子，即：如果当前格子是（x,y），下一步可以是（x+1,y），(x,y+1)或者(x,y*k)
 其中k&gt;1。</p>
 <p>由于幸运值可能为负值，所以初始化dp数组为负数</p>
-<pre><code>#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;sstream&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;malloc.h&gt;
-#include&lt;bitset&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bitset&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int p[25][1010];
-int dp[25][1010];
+<span class="hljs-type">int</span> p[<span class="hljs-number">25</span>][<span class="hljs-number">1010</span>];
+<span class="hljs-type">int</span> dp[<span class="hljs-number">25</span>][<span class="hljs-number">1010</span>];
 
-int main()
-{
-    int t;
-    scanf (&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        int n,m;
-        scanf (&quot;%d%d&quot;,&amp;n,&amp;m);
-        for (int i=1;i&lt;=n;i++)
-            for (int j =1;j&lt;=m;j++)
-            scanf(&quot;%d&quot;,&amp;p[i][j]);
+        <span class="hljs-type">int</span> n,m;
+        <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j =<span class="hljs-number">1</span>;j&lt;=m;j++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;p[i][j]);
 
-        for (int i=0;i&lt;=n;i++)
-            for (int j =0;j&lt;=m;j++)
-                dp[i][j]=-99999999;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j =<span class="hljs-number">0</span>;j&lt;=m;j++)
+                dp[i][j]=<span class="hljs-number">-99999999</span>;
 
-        dp[1][0]=dp[0][1]=0;
+        dp[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>]=dp[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]=<span class="hljs-number">0</span>;
 
-        for (int i =1;i&lt;=n;i++)
-            for (int j=1;j&lt;=m;j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i =<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=m;j++)
         {
-            dp[i][j]=max( dp[i-1][j],dp[i][j-1] );
-            for (int k=2;k&lt;=j;k++)
+            dp[i][j]=<span class="hljs-built_in">max</span>( dp[i<span class="hljs-number">-1</span>][j],dp[i][j<span class="hljs-number">-1</span>] );
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k=<span class="hljs-number">2</span>;k&lt;=j;k++)
             {
-                if (j%k==0)
-                dp[i][j]=max(dp[i][j],dp[i][j/k]);
+                <span class="hljs-keyword">if</span> (j%k==<span class="hljs-number">0</span>)
+                dp[i][j]=<span class="hljs-built_in">max</span>(dp[i][j],dp[i][j/k]);
             }
             dp[i][j]+=p[i][j];
         }
-        printf(&quot;%d\n&quot;,dp[n][m]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,dp[n][m]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

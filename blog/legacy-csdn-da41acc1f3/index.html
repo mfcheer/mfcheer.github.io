@@ -92,34 +92,34 @@
 <p>题意：给你圆心坐标及圆上的两点坐标，求两点距离。<br>
 求对应的圆心角度再求距离。水~</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;cmath&gt;
-#include &lt;string&gt;
-#include &lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int main()
-{
-    double x0, y0, x1, y1, x2, y2;
-    int t, cases1 = 1;
-    scanf(&quot;%d&quot;, &amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">double</span> x0, y0, x1, y1, x2, y2;
+    <span class="hljs-type">int</span> t, cases1 = <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%lf%lf%lf%lf%lf%lf&quot;, &amp;x0, &amp;y0, &amp;x1, &amp;y1, &amp;x2, &amp;y2);
-        printf(&quot;Case %d: &quot;, cases1++);
-        double dis1 = sqrt((x1 - x0)*(x1 - x0) + (y1 - y0)*(y1 - y0));
-        double dis2 = sqrt((x1 - x2)*(x1 - x2) + (y1 - y2)*(y1 - y2));
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lf%lf%lf%lf%lf%lf&quot;</span>, &amp;x0, &amp;y0, &amp;x1, &amp;y1, &amp;x2, &amp;y2);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: &quot;</span>, cases1++);
+        <span class="hljs-type">double</span> dis1 = <span class="hljs-built_in">sqrt</span>((x1 - x0)*(x1 - x0) + (y1 - y0)*(y1 - y0));
+        <span class="hljs-type">double</span> dis2 = <span class="hljs-built_in">sqrt</span>((x1 - x2)*(x1 - x2) + (y1 - y2)*(y1 - y2));
 
-        double tmp = asinf(dis2*1.0 / 2 / dis1);
+        <span class="hljs-type">double</span> tmp = <span class="hljs-built_in">asinf</span>(dis2*<span class="hljs-number">1.0</span> / <span class="hljs-number">2</span> / dis1);
 
-        double l = 2.0 *dis1;
+        <span class="hljs-type">double</span> l = <span class="hljs-number">2.0</span> *dis1;
 
-        double ans = (tmp) * l;
-        printf(&quot;%.6lf\n&quot;,ans);
+        <span class="hljs-type">double</span> ans = (tmp) * l;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%.6lf\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

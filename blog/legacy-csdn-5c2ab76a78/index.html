@@ -87,31 +87,31 @@
                 </header>
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40650997" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40650997</a></p>
-<pre><code>int BitCount(unsigned int n)
-{
-    unsigned int c =0 ; // 计数器
-    while (n &gt;0)
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">BitCount</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> n)</span>
+</span>{
+    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> c =<span class="hljs-number">0</span> ; <span class="hljs-comment">// 计数器</span>
+    <span class="hljs-keyword">while</span> (n &gt;<span class="hljs-number">0</span>)
     {
-        if((n &amp;1) ==1) // 当前位是1
-            ++c ; // 计数器加1
-        n &gt;&gt;=1 ; // 移位
+        <span class="hljs-keyword">if</span>((n &amp;<span class="hljs-number">1</span>) ==<span class="hljs-number">1</span>) <span class="hljs-comment">// 当前位是1</span>
+            ++c ; <span class="hljs-comment">// 计数器加1</span>
+        n &gt;&gt;=<span class="hljs-number">1</span> ; <span class="hljs-comment">// 移位</span>
     }
-    return c ;
+    <span class="hljs-keyword">return</span> c ;
 }
 
-2. 快速移位+计数
+<span class="hljs-number">2.</span> 快速移位+计数
 
-int BitCount2(unsigned int n)
-{
-    unsigned int c =0 ;
-    while(n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">BitCount2</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> n)</span>
+</span>{
+    <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> c =<span class="hljs-number">0</span> ;
+    <span class="hljs-keyword">while</span>(n)
 
   {
-        n &amp;= (n -1) ;
+        n &amp;= (n <span class="hljs-number">-1</span>) ;
 
-        c++;// 清除最低位的1
+        c++;<span class="hljs-comment">// 清除最低位的1</span>
     }
-    return c ;
+    <span class="hljs-keyword">return</span> c ;
 }
 </code></pre>
 

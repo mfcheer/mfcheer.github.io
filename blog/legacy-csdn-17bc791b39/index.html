@@ -96,33 +96,33 @@
 <p>二、</p>
 <p>至少有一份包含1，拿出1个当为一份。剩下的n-1个分为k-1份，分法有dp[n-1][k-1].</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;  
-#include &lt;cstdio&gt;  
-#include &lt;cstring&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;string&gt;  
-#include &lt;queue&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, k;
-int dp[222][10];
+<span class="hljs-type">int</span> n, k;
+<span class="hljs-type">int</span> dp[<span class="hljs-number">222</span>][<span class="hljs-number">10</span>];
 
-int main()
-{
-    while (cin &gt;&gt; n &gt;&gt; k)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; n &gt;&gt; k)
     {
-        dp[0][0] = 1;
-        for (int i = 1; i &lt;= n; i++)
+        dp[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            for (int j = 1; j &lt;= k; j++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= k; j++)
             {
-                if (i &gt;= j) dp[i][j] = dp[i - j][j] + dp[i - 1][j - 1];
+                <span class="hljs-keyword">if</span> (i &gt;= j) dp[i][j] = dp[i - j][j] + dp[i - <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>];
             }
         }
         cout &lt;&lt; dp[n][k] &lt;&lt; endl;
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

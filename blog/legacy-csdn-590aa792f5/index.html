@@ -88,66 +88,66 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40818459" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40818459</a></p>
 <p>在没学算法之前就做过这道题 ，当时不会做，也不知道动态规划算法，最近在做DP入门，碰到这个题，感觉AC萌萌哒。</p>
-<pre><code>本题的主要思路：先考虑可能在任意一个加油站作为乌龟最后加油的地方。。。然后利用第推的思想卒个求和。。。。比如乌龟可能把第二个加油站作为最后加油的地点。。。由此我们需要依次求出把原点作为前一个加油站到第二个加油站的时间和把第一个加油站作为前一个加油站到第二加油站的时间。。。然后比较两种路径所用时间的多少求出把第二个作为最后加油站所用的最短时间。。。以此类推。。。以后各种情况均可由此法求得。。。。
+<pre><code class="hljs language-cpp">本题的主要思路：先考虑可能在任意一个加油站作为乌龟最后加油的地方。。。然后利用第推的思想卒个求和。。。。比如乌龟可能把第二个加油站作为最后加油的地点。。。由此我们需要依次求出把原点作为前一个加油站到第二个加油站的时间和把第一个加油站作为前一个加油站到第二加油站的时间。。。然后比较两种路径所用时间的多少求出把第二个作为最后加油站所用的最短时间。。。以此类推。。。以后各种情况均可由此法求得。。。。
 
 
 
 
 
-#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;malloc.h&gt;
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int l,n,c,t,vr,v1,v2;
-int p[110];
+<span class="hljs-type">int</span> l,n,c,t,vr,v1,v2;
+<span class="hljs-type">int</span> p[<span class="hljs-number">110</span>];
 
-double dp[110];
+<span class="hljs-type">double</span> dp[<span class="hljs-number">110</span>];
 
-int main ()
-{
-    while (scanf (&quot;%d%d%d%d%d%d%d&quot;,&amp;l,&amp;n,&amp;c,&amp;t,&amp;vr,&amp;v1,&amp;v2)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d%d%d%d%d%d%d&quot;</span>,&amp;l,&amp;n,&amp;c,&amp;t,&amp;vr,&amp;v1,&amp;v2)!=EOF)
     {
-        for (int i=1 ;i&lt;=n;i++)
-            scanf (&quot;%d&quot;,&amp;p[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span> ;i&lt;=n;i++)
+            <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;p[i]);
 
-        p[0]=0;
-        p[n+1]=l;
-        dp[0]=0.0;
+        p[<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>;
+        p[n<span class="hljs-number">+1</span>]=l;
+        dp[<span class="hljs-number">0</span>]=<span class="hljs-number">0.0</span>;
 
-        /*for (int i=2 ;i&lt;=n;i++)
+        <span class="hljs-comment">/*for (int i=2 ;i&lt;=n;i++)
         {
             dp[i] = min ( dp[i-1] +( p[i] - p[i-1])*1.0/v2*1.0,dp[i-1] + (p[i] - p[i-1])*1.0/v1 + t*1.0 );
         }
-        */
-        for (int i =1 ;i&lt;=n+1;i++)
+        */</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i =<span class="hljs-number">1</span> ;i&lt;=n<span class="hljs-number">+1</span>;i++)
         {
-            dp[i]=1000000;
-            for (int j =0 ;j&lt;i;j++)
+            dp[i]=<span class="hljs-number">1000000</span>;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j =<span class="hljs-number">0</span> ;j&lt;i;j++)
             {
-                double tmp;
-                double len = (p[i] - p[j])*1.0;
-                if ( len &gt;= c )
-                    tmp = c*1.0/v1 + (len - c)*1.0/v2;
-                else
-                    tmp = len*1.0/v1 ;
-                if (j)
+                <span class="hljs-type">double</span> tmp;
+                <span class="hljs-type">double</span> len = (p[i] - p[j])*<span class="hljs-number">1.0</span>;
+                <span class="hljs-keyword">if</span> ( len &gt;= c )
+                    tmp = c*<span class="hljs-number">1.0</span>/v1 + (len - c)*<span class="hljs-number">1.0</span>/v2;
+                <span class="hljs-keyword">else</span>
+                    tmp = len*<span class="hljs-number">1.0</span>/v1 ;
+                <span class="hljs-keyword">if</span> (j)
                     tmp+=t;
-                dp[i] = min( dp[i],dp[j]+tmp);
+                dp[i] = <span class="hljs-built_in">min</span>( dp[i],dp[j]+tmp);
             }
         }
-        double t1 = l*1.0 / vr;
-        if (t1 &gt; dp[n+1])
-            printf(&quot;What a pity rabbit!\n&quot;);
-        else
-            printf(&quot;Good job,rabbit!\n&quot;);
+        <span class="hljs-type">double</span> t1 = l*<span class="hljs-number">1.0</span> / vr;
+        <span class="hljs-keyword">if</span> (t1 &gt; dp[n<span class="hljs-number">+1</span>])
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;What a pity rabbit!\n&quot;</span>);
+        <span class="hljs-keyword">else</span>
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Good job,rabbit!\n&quot;</span>);
 
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

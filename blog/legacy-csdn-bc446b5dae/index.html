@@ -119,61 +119,61 @@ Case 6: the next triple peak occurs in 10789 days.<br>
 Source</p>
 <p>East Central North America 1999</p>
 <p>裸的中国剩余定理</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int p, e, i, d;
+<span class="hljs-type">int</span> p, e, i, d;
 
-long long ext_gcd(long long a, long long b, long long &amp;x, long long &amp;y)
-{
-    if (a == 0 &amp;&amp; b == 0) return -1;
-    if (b == 0)
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">ext_gcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b, <span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp;x, <span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp;y)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (a == <span class="hljs-number">0</span> &amp;&amp; b == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">if</span> (b == <span class="hljs-number">0</span>)
     {
-        x = 1;
-        y = 0;
-        return a;
+        x = <span class="hljs-number">1</span>;
+        y = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">return</span> a;
     }
-    long long d = ext_gcd(b, a%b, y, x);
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> d = <span class="hljs-built_in">ext_gcd</span>(b, a%b, y, x);
     y -= a / b*x;
-    return d;
+    <span class="hljs-keyword">return</span> d;
 }
 
-//求逆元素
-// ax=1(mod n)
-long long mod_reverse(long long a, long long n)
-{
-    long long x, y;
-    long long d = ext_gcd(a, n, x, y);
-    if (d == 1)
-        return (x%n + n) % n;
-    else
-        return -1;
+<span class="hljs-comment">//求逆元素</span>
+<span class="hljs-comment">// ax=1(mod n)</span>
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">mod_reverse</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> n)</span>
+</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> x, y;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> d = <span class="hljs-built_in">ext_gcd</span>(a, n, x, y);
+    <span class="hljs-keyword">if</span> (d == <span class="hljs-number">1</span>)
+        <span class="hljs-keyword">return</span> (x%n + n) % n;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
 }
 
-int cases = 1;
+<span class="hljs-type">int</span> cases = <span class="hljs-number">1</span>;
 
-int main()
-{
-    while (cin &gt;&gt; p &gt;&gt; e &gt;&gt; i &gt;&gt; d)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; p &gt;&gt; e &gt;&gt; i &gt;&gt; d)
     {
-        if (p == -1 &amp;&amp; e == -1 &amp;&amp; i == -1 &amp;&amp; d == -1)
-            return 0;
-        int d1 = p * 33 * 28 * mod_reverse(33 * 28, 23);
-        int d2 = e * 23 * 33 * mod_reverse(23 * 33, 28);
-        int d3 = i * 23 * 28 * mod_reverse(23 * 28, 33);
-        int ans = ((d1 + d2 + d3 - d) % (23 * 28 * 33) + (23 * 28 * 33)) % (23 * 28 * 33);
-        if (ans == 0) ans = (23 * 28 * 33);
-        printf(&quot;Case %d: the next triple peak occurs in %d days.\n&quot;,cases++,ans);
+        <span class="hljs-keyword">if</span> (p == <span class="hljs-number">-1</span> &amp;&amp; e == <span class="hljs-number">-1</span> &amp;&amp; i == <span class="hljs-number">-1</span> &amp;&amp; d == <span class="hljs-number">-1</span>)
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> d1 = p * <span class="hljs-number">33</span> * <span class="hljs-number">28</span> * <span class="hljs-built_in">mod_reverse</span>(<span class="hljs-number">33</span> * <span class="hljs-number">28</span>, <span class="hljs-number">23</span>);
+        <span class="hljs-type">int</span> d2 = e * <span class="hljs-number">23</span> * <span class="hljs-number">33</span> * <span class="hljs-built_in">mod_reverse</span>(<span class="hljs-number">23</span> * <span class="hljs-number">33</span>, <span class="hljs-number">28</span>);
+        <span class="hljs-type">int</span> d3 = i * <span class="hljs-number">23</span> * <span class="hljs-number">28</span> * <span class="hljs-built_in">mod_reverse</span>(<span class="hljs-number">23</span> * <span class="hljs-number">28</span>, <span class="hljs-number">33</span>);
+        <span class="hljs-type">int</span> ans = ((d1 + d2 + d3 - d) % (<span class="hljs-number">23</span> * <span class="hljs-number">28</span> * <span class="hljs-number">33</span>) + (<span class="hljs-number">23</span> * <span class="hljs-number">28</span> * <span class="hljs-number">33</span>)) % (<span class="hljs-number">23</span> * <span class="hljs-number">28</span> * <span class="hljs-number">33</span>);
+        <span class="hljs-keyword">if</span> (ans == <span class="hljs-number">0</span>) ans = (<span class="hljs-number">23</span> * <span class="hljs-number">28</span> * <span class="hljs-number">33</span>);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: the next triple peak occurs in %d days.\n&quot;</span>,cases++,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

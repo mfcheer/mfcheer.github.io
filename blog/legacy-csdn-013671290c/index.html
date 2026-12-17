@@ -90,86 +90,86 @@
 <p>AC <a href="http://acm.hdu.edu.cn/showproblem.php?pid=2602" target="_blank" rel="noreferrer"> Hdu 2602 Bone Collector
 </a> 非常常规的  01
 背包问题，用一维和二维数组都可以做，一维快相当多。</p>
-<pre><code>#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include &lt;string&gt;
-#include &lt;sstream&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int max(int a,int b)
-{
-    if(a&gt;b)
-        return a;
-    else
-        return b;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">max</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span>(a&gt;b)
+        <span class="hljs-keyword">return</span> a;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> b;
 }
 
-int main()
-{
-    int t;
-    scanf(&quot;%d&quot;,&amp;t);
-    int a[1000],c[1000],dp[10000];
-    while(t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-type">int</span> a[<span class="hljs-number">1000</span>],c[<span class="hljs-number">1000</span>],dp[<span class="hljs-number">10000</span>];
+    <span class="hljs-keyword">while</span>(t--)
     {
-        int n,v;
-        scanf(&quot;%d%d&quot;,&amp;n,&amp;v);
+        <span class="hljs-type">int</span> n,v;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;v);
 
-        for(int i=0;i&lt;n;i++)
-            scanf(&quot;%d&quot;,&amp;a[i]);
-        for(int i=0;i&lt;n;i++)
-            scanf(&quot;%d&quot;,&amp;c[i]);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i]);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;c[i]);
 
-            memset(dp,0,sizeof(dp));
+            <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
 
-            for(int i=0;i&lt;n;i++)
-            for(int j=v;j&gt;=0;j--)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=v;j&gt;=<span class="hljs-number">0</span>;j--)
             {
-                if(j-c[i]&gt;=0)
-                    dp[j]=max(dp[j],dp[j-c[i]]+a[i]);
+                <span class="hljs-keyword">if</span>(j-c[i]&gt;=<span class="hljs-number">0</span>)
+                    dp[j]=<span class="hljs-built_in">max</span>(dp[j],dp[j-c[i]]+a[i]);
             }
-            printf(&quot;%d\n&quot;,dp[v]);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,dp[v]);
     }
 }
 </code></pre>
 <p>AC <a href="http://poj.org/problem?id=3624" target="_blank" rel="noreferrer"> Poj 3624 Charm Bracelet  </a> 赤裸裸的  01
 背包问题。</p>
-<pre><code>#include &quot;iostream&quot;
-#include &quot;math.h&quot;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;iostream&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;math.h&quot;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int max(int a,int b)
-{
-    if(a&gt;b)
-        return a;
-    else
-        return b;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">max</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span>(a&gt;b)
+        <span class="hljs-keyword">return</span> a;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> b;
 }
 
-int main()
-{
-    int n,m;
-    int a[40000],b[40000];
-    int dp[40000];
-    while( cin&gt;&gt;n&gt;&gt;m )
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n,m;
+    <span class="hljs-type">int</span> a[<span class="hljs-number">40000</span>],b[<span class="hljs-number">40000</span>];
+    <span class="hljs-type">int</span> dp[<span class="hljs-number">40000</span>];
+    <span class="hljs-keyword">while</span>( cin&gt;&gt;n&gt;&gt;m )
     {
-        for(int i=0;i&lt;n;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
             cin&gt;&gt;a[i]&gt;&gt;b[i];
 
-memset(dp,0,sizeof(dp));
-            for(int i=0;i&lt;n;i++)
-                for(int j=m;j&gt;=0;j--)
+<span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+                <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=m;j&gt;=<span class="hljs-number">0</span>;j--)
             {
-                if(j-a[i]&gt;=0)
-                    dp[j]=max(dp[j],dp[j-a[i]]+b[i]);
+                <span class="hljs-keyword">if</span>(j-a[i]&gt;=<span class="hljs-number">0</span>)
+                    dp[j]=<span class="hljs-built_in">max</span>(dp[j],dp[j-a[i]]+b[i]);
             }
             cout&lt;&lt;dp[m]&lt;&lt;endl;
     }
@@ -177,112 +177,112 @@ memset(dp,0,sizeof(dp));
 </code></pre>
 <p>AC <a href="http://acm.hdu.edu.cn/showproblem.php?pid=2546" target="_blank" rel="noreferrer"> Hdu 2546  饭卡  </a> n
 种菜选若干种使剩下的钱最少，背包容量是开始时的钱，物品体积是菜的价格，状态转移时记录答案。</p>
-<pre><code>#include &quot;iostream&quot;
-#include &quot;cstdlib&quot;
-#include &quot;cstring&quot;
-#include &quot;cmath&quot;
-#include &quot;algorithm&quot;
-using namespace std;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;iostream&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;cstdlib&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;cstring&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;cmath&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;algorithm&quot;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int max(int a,int b)
-{
-    if(a&gt;b)
-        return a;
-    else 
-        return b;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">max</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span>(a&gt;b)
+        <span class="hljs-keyword">return</span> a;
+    <span class="hljs-keyword">else</span> 
+        <span class="hljs-keyword">return</span> b;
 }
-int main()
-{
-    int i,j,m,n,a[2000],d[2000];
-    while( scanf(&quot;%d&quot;,&amp;n)!=EOF &amp;&amp; n )
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> i,j,m,n,a[<span class="hljs-number">2000</span>],d[<span class="hljs-number">2000</span>];
+    <span class="hljs-keyword">while</span>( <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF &amp;&amp; n )
     {
-        for(i=0;i&lt;n;i++)
-            scanf(&quot;%d&quot;,&amp;a[i]);
-            scanf(&quot;%d&quot;,&amp;m);
+        <span class="hljs-keyword">for</span>(i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i]);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;m);
 
-        sort(a,a+n);
-        memset(d,0,sizeof(d));
+        <span class="hljs-built_in">sort</span>(a,a+n);
+        <span class="hljs-built_in">memset</span>(d,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(d));
         
-        if(m&gt;=5)
+        <span class="hljs-keyword">if</span>(m&gt;=<span class="hljs-number">5</span>)
         {
             {
-            for(i=0;i&lt;n-1;i++)
-                for(j=m-5;j&gt;=a[i];j--)
+            <span class="hljs-keyword">for</span>(i=<span class="hljs-number">0</span>;i&lt;n<span class="hljs-number">-1</span>;i++)
+                <span class="hljs-keyword">for</span>(j=m<span class="hljs-number">-5</span>;j&gt;=a[i];j--)
                 {
-                    d[j]=max(d[j],d[j-a[i]]+a[i]);      
+                    d[j]=<span class="hljs-built_in">max</span>(d[j],d[j-a[i]]+a[i]);      
                 }
             }
-            printf(&quot;%d\n&quot;,m-d[m-5]-a[n-1]);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,m-d[m<span class="hljs-number">-5</span>]-a[n<span class="hljs-number">-1</span>]);
         }
-        else 
-            printf(&quot;%d\n&quot;,m);
+        <span class="hljs-keyword">else</span> 
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,m);
     }
 }
 
-//先计算出m-5块钱在n-1个物品内最多买多少钱的菜，然后再减去最大价格的菜
+<span class="hljs-comment">//先计算出m-5块钱在n-1个物品内最多买多少钱的菜，然后再减去最大价格的菜</span>
 </code></pre>
 <p>AC <a href="http://acm.hdu.edu.cn/showproblem.php?pid=2955" target="_blank" rel="noreferrer"> Hdu 2955 Robberies  </a> （推荐
 )  抢劫方案最优问题，需要一个简单地转换，我们求的是不被抓的概率而非被抓的概率，各个银行的储蓄总和为背包容量，体积为单个银行 的储蓄，价值为不被抓概率。</p>
-<pre><code>#include &quot;iostream&quot;
-#include &quot;cstdlib&quot;
-#include &quot;cstring&quot;
-#include &quot;cmath&quot;
-#include &quot;algorithm&quot;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;iostream&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;cstdlib&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;cstring&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;cmath&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;algorithm&quot;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int max(int a,int b)
-{
-    if(a&gt;b)
-        return a;
-    else
-        return b;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">max</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span>(a&gt;b)
+        <span class="hljs-keyword">return</span> a;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> b;
 }
 
-double p;
-int n,t,sum;
-int m[1000];
-double q[1000];
-double dp[10000];
-int main()
-{
-    scanf(&quot;%d&quot;,&amp;t);
-    while(t--)
+<span class="hljs-type">double</span> p;
+<span class="hljs-type">int</span> n,t,sum;
+<span class="hljs-type">int</span> m[<span class="hljs-number">1000</span>];
+<span class="hljs-type">double</span> q[<span class="hljs-number">1000</span>];
+<span class="hljs-type">double</span> dp[<span class="hljs-number">10000</span>];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span>(t--)
     {
 
-        int ss;
-        sum=0;
-        scanf(&quot;%lf %d&quot;,&amp;p,&amp;n);
-        for(int i=0;i&lt;n;i++)
+        <span class="hljs-type">int</span> ss;
+        sum=<span class="hljs-number">0</span>;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lf %d&quot;</span>,&amp;p,&amp;n);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
         {
-            scanf(&quot;%d%lf&quot;,&amp;m[i],&amp;q[i]);
-            q[i]=1.0-q[i];
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%lf&quot;</span>,&amp;m[i],&amp;q[i]);
+            q[i]=<span class="hljs-number">1.0</span>-q[i];
             sum+=m[i];
         }
 
 
-        memset(dp,0,sizeof(dp));
-        dp[0]=1;
+        <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
+        dp[<span class="hljs-number">0</span>]=<span class="hljs-number">1</span>;
 
 
-        for(int i=0;i&lt;n;i++)
-            for(int j=sum;j&gt;=0;j--)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=sum;j&gt;=<span class="hljs-number">0</span>;j--)
             {
-                if(j-m[i]&gt;=0)
-                dp[j]=max(dp[j],dp[j-m[i]]*q[i]);
+                <span class="hljs-keyword">if</span>(j-m[i]&gt;=<span class="hljs-number">0</span>)
+                dp[j]=<span class="hljs-built_in">max</span>(dp[j],dp[j-m[i]]*q[i]);
             }
 
-        for(int i=0;i&lt;=sum;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;=sum;i++)
         {
-            int big=-1;
-            if( dp[i]&gt;big &amp;&amp; ( dp[i]&gt;=(1-p)) )
+            <span class="hljs-type">int</span> big=<span class="hljs-number">-1</span>;
+            <span class="hljs-keyword">if</span>( dp[i]&gt;big &amp;&amp; ( dp[i]&gt;=(<span class="hljs-number">1</span>-p)) )
             {
                 big=dp[i];
                 ss=i;
             }
         }
 
-        printf(&quot;%d\n&quot;,ss);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ss);
         
          
 
@@ -293,180 +293,180 @@ int main()
 </code></pre>
 <p>AC <a href="http://poj.org/problem?id=2184" target="_blank" rel="noreferrer"> Poj 2184 Cow Exhibition  </a> （推荐  )  变形的
 01  背包，其实问题的本质是保证智商和幽默感和不为负数情况下的最大和。智商属性体积，幽默感属性为价值，问题转换为求体积大等于  0  时的体积、价值总和。</p>
-<pre><code>#include &quot;stdio.h&quot;
-#include &quot;stdlib.h&quot;
-#include &quot;algorithm&quot;
-#include &quot;iostream&quot;
-#include &quot;math.h&quot;
-#include &quot;string.h&quot;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdlib.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;algorithm&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;iostream&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;math.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;string.h&quot;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-#define max(a,b)    ((a)&gt;(b)?(a):(b))  
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> max(a,b)    ((a)&gt;(b)?(a):(b))  </span>
 
-int a[110],b[110];
-int dp[200000];
+<span class="hljs-type">int</span> a[<span class="hljs-number">110</span>],b[<span class="hljs-number">110</span>];
+<span class="hljs-type">int</span> dp[<span class="hljs-number">200000</span>];
 
-int main()
-{
-	int n;
-	int t=10000;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> n;
+	<span class="hljs-type">int</span> t=<span class="hljs-number">10000</span>;
 
-	while(scanf(&quot;%d&quot;,&amp;n)!=EOF )
+	<span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF )
 	{
-		for(int i=0;i&lt;n;i++)
-			scanf(&quot;%d%d&quot;,&amp;a[i],&amp;b[i]);
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;a[i],&amp;b[i]);
 
-		memset(dp,-10000,sizeof(dp));
+		<span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">-10000</span>,<span class="hljs-keyword">sizeof</span>(dp));
 
-		dp[t]=0;
+		dp[t]=<span class="hljs-number">0</span>;
 
-		for(int i=0;i&lt;n;i++)
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
 		{
-			if(a[i]&lt;0 &amp;&amp; b[i]&lt;0 )
-				continue ;
-			else if(a[i]&gt;0)
+			<span class="hljs-keyword">if</span>(a[i]&lt;<span class="hljs-number">0</span> &amp;&amp; b[i]&lt;<span class="hljs-number">0</span> )
+				<span class="hljs-keyword">continue</span> ;
+			<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(a[i]&gt;<span class="hljs-number">0</span>)
 			{
-				for(int j=199999;j&gt;=a[i];j--)
-				dp[j]=max(dp[j-a[i]]+b[i],dp[j]);
+				<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">199999</span>;j&gt;=a[i];j--)
+				dp[j]=<span class="hljs-built_in">max</span>(dp[j-a[i]]+b[i],dp[j]);
 			}
-			else
+			<span class="hljs-keyword">else</span>
 			{
-				for(int j=0;j&lt;200000+a[i];j++)
-				dp[j]=max(dp[j-a[i]]+b[i],dp[j]);
+				<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;<span class="hljs-number">200000</span>+a[i];j++)
+				dp[j]=<span class="hljs-built_in">max</span>(dp[j-a[i]]+b[i],dp[j]);
 			}
 		}
 
-		int ans=0;
+		<span class="hljs-type">int</span> ans=<span class="hljs-number">0</span>;
 
-		for(int i=t;i&lt;200000;i++)
-			if(dp[i]&gt;0)
-			ans=max(ans,i-t+dp[i]);
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=t;i&lt;<span class="hljs-number">200000</span>;i++)
+			<span class="hljs-keyword">if</span>(dp[i]&gt;<span class="hljs-number">0</span>)
+			ans=<span class="hljs-built_in">max</span>(ans,i-t+dp[i]);
 
-		printf(&quot;%d\n&quot;,ans);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>AC  <a href="http://acm.hdu.edu.cn/showproblem.php?pid=3466" target="_blank" rel="noreferrer"> Hdu 3466 Proud Merchants
 </a> 与顺序有关的  01  背包，先按  q-p
 排序再来处理，难想容易敲。</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include &lt;string&gt;
-#include &lt;sstream&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int dp[100000];
+<span class="hljs-type">int</span> dp[<span class="hljs-number">100000</span>];
 
-int max (int a,int b)
-{
-    if (a&gt;b )
-        return a ;
-    else 
-        return b;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">max</span> <span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (a&gt;b )
+        <span class="hljs-keyword">return</span> a ;
+    <span class="hljs-keyword">else</span> 
+        <span class="hljs-keyword">return</span> b;
 }
 
-struct Ac
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Ac</span>
 {
-    int p;
-    int q;
-    int v;
-}ac[1000000];
+    <span class="hljs-type">int</span> p;
+    <span class="hljs-type">int</span> q;
+    <span class="hljs-type">int</span> v;
+}ac[<span class="hljs-number">1000000</span>];
 
-bool cmp(Ac ss ,Ac sss)
-{
-    return ( ss.q-ss.p )  &lt; ( sss.q- sss.p )  ; 
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(Ac ss ,Ac sss)</span>
+</span>{
+    <span class="hljs-keyword">return</span> ( ss.q-ss.p )  &lt; ( sss.q- sss.p )  ; 
 }
 
 
-int main()
-{
-    int n,m;
-    int t,s ,k;
-    while(scanf(&quot;%d%d&quot;,&amp;n,&amp;m)!=EOF )
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n,m;
+    <span class="hljs-type">int</span> t,s ,k;
+    <span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m)!=EOF )
     {
-        for(int i=0;i&lt;n;i++)
-            scanf(&quot;%d%d%d&quot;,&amp;ac[i].p,&amp;ac[i].q,&amp;ac[i].v);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>,&amp;ac[i].p,&amp;ac[i].q,&amp;ac[i].v);
 
-        memset(dp,0,sizeof(dp));
+        <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
 
-        sort(ac,ac+n,cmp);
+        <span class="hljs-built_in">sort</span>(ac,ac+n,cmp);
 
-            for (int i=0;i&lt;n;i++)
-                for (int j=m;j&gt;=0;j--)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=m;j&gt;=<span class="hljs-number">0</span>;j--)
                 {
-                    if ( j-ac[i].q&gt;=0 ) 
-                    dp[j]=max (dp[j],dp[j-ac[i].p]+ac[i].v); 
+                    <span class="hljs-keyword">if</span> ( j-ac[i].q&gt;=<span class="hljs-number">0</span> ) 
+                    dp[j]=<span class="hljs-built_in">max</span> (dp[j],dp[j-ac[i].p]+ac[i].v); 
                 }
 
-                printf(&quot;%d\n&quot;,dp[m]);
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,dp[m]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>AC <a href="http://acm.hdu.edu.cn/showproblem.php?pid=1114" target="_blank" rel="noreferrer"> Hdu 1114 Piggy-Bank  </a>
 简单多重背包，但当成  01  背包来暴力也完全没有问题</p>
-<pre><code>#include &quot;iostream&quot;
-#include &quot;cstdlib&quot;
-#include &quot;cstring&quot;
-#include &quot;cmath&quot;
-#include &quot;algorithm&quot;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;iostream&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;cstdlib&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;cstring&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;cmath&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;algorithm&quot;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int min(int a,int b)
-{
-    if(a&gt;b)
-        return b;
-    else 
-        return a;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">min</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span>(a&gt;b)
+        <span class="hljs-keyword">return</span> b;
+    <span class="hljs-keyword">else</span> 
+        <span class="hljs-keyword">return</span> a;
 }
 
-int main()
-{
-    int t,ok,k;
-    int e,f,n,s;
-    int p[1000],w[1000],dp[10000];
-    scanf(&quot;%d&quot;,&amp;t);
-    while(t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t,ok,k;
+    <span class="hljs-type">int</span> e,f,n,s;
+    <span class="hljs-type">int</span> p[<span class="hljs-number">1000</span>],w[<span class="hljs-number">1000</span>],dp[<span class="hljs-number">10000</span>];
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span>(t--)
     {
-        scanf(&quot;%d%d&quot;,&amp;e,&amp;f);
-        scanf(&quot;%d&quot;,&amp;n);
-        for(int i=0;i&lt;n;i++)
-            scanf(&quot;%d%d&quot;,&amp;p[i],&amp;w[i]);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;e,&amp;f);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;p[i],&amp;w[i]);
 
         
-        memset(dp,1000000,sizeof(dp));
-        dp[0]=0;
+        <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">1000000</span>,<span class="hljs-keyword">sizeof</span>(dp));
+        dp[<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>;
 
         s=f-e;
-        ok=0;
+        ok=<span class="hljs-number">0</span>;
 
-        for(int i=0;i&lt;n;i++)
-            for(int j=0;j&lt;=s;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;=s;j++)
             {
-                if(j-w[i]&gt;=0)
-                    dp[j]=min(dp[j],dp[j-w[i]]+p[i]);
+                <span class="hljs-keyword">if</span>(j-w[i]&gt;=<span class="hljs-number">0</span>)
+                    dp[j]=<span class="hljs-built_in">min</span>(dp[j],dp[j-w[i]]+p[i]);
             }
 
             
             
-                if(dp[s]!=1000000 &amp;&amp; dp[s]&lt;1000000)
-                printf(&quot;The minimum amount of money in the piggy-bank is %d.\n&quot;,dp[s]);
-                else
-                    printf(&quot;This is impossible.\n&quot;);
+                <span class="hljs-keyword">if</span>(dp[s]!=<span class="hljs-number">1000000</span> &amp;&amp; dp[s]&lt;<span class="hljs-number">1000000</span>)
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;The minimum amount of money in the piggy-bank is %d.\n&quot;</span>,dp[s]);
+                <span class="hljs-keyword">else</span>
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;This is impossible.\n&quot;</span>);
 
     }
 
@@ -474,137 +474,137 @@ int main()
 </code></pre>
 <p>AC  <a href="http://acm.hdu.edu.cn/showproblem.php?pid=1059" target="_blank" rel="noreferrer"> Hdu 1059 Dividing  </a>
 简单多重背包，体积为硬币数，价值为币值，可用二进制处理成  01  背包求解，可用  30  对  num  进行优化。</p>
-<pre><code>//多重背包
-//HDU 1059
-//题意：价值分别为1,2,3,4,5,6的物品的个数分别为 a[1],a[2],````a[6]
-//问能不能分成两堆价值相等的
+<pre><code class="hljs language-cpp"><span class="hljs-comment">//多重背包</span>
+<span class="hljs-comment">//HDU 1059</span>
+<span class="hljs-comment">//题意：价值分别为1,2,3,4,5,6的物品的个数分别为 a[1],a[2],````a[6]</span>
+<span class="hljs-comment">//问能不能分成两堆价值相等的</span>
  
-#include&lt;stdio.h&gt;
-#include&lt;string.h&gt;
-int a[7];
-int f[120005];
-int v,k;
-void ZeroOnePack(int cost,int weight)//cost 为费用， weight 为价值 
-{
-    for(int i=v;i&gt;=cost;i--)
-       if(f[i-cost]+weight&gt;f[i]) f[i]=f[i-cost]+weight;
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-type">int</span> a[<span class="hljs-number">7</span>];
+<span class="hljs-type">int</span> f[<span class="hljs-number">120005</span>];
+<span class="hljs-type">int</span> v,k;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ZeroOnePack</span><span class="hljs-params">(<span class="hljs-type">int</span> cost,<span class="hljs-type">int</span> weight)</span><span class="hljs-comment">//cost 为费用， weight 为价值 </span>
+</span>{
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=v;i&gt;=cost;i--)
+       <span class="hljs-keyword">if</span>(f[i-cost]+weight&gt;f[i]) f[i]=f[i-cost]+weight;
 }    
-void CompletePack(int cost,int weight)
-{
-    for(int i=cost;i&lt;=v;i++)
-        if(f[i-cost]+weight&gt;f[i]) f[i]=f[i-cost]+weight;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">CompletePack</span><span class="hljs-params">(<span class="hljs-type">int</span> cost,<span class="hljs-type">int</span> weight)</span>
+</span>{
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=cost;i&lt;=v;i++)
+        <span class="hljs-keyword">if</span>(f[i-cost]+weight&gt;f[i]) f[i]=f[i-cost]+weight;
 }         
-void MultiplePack(int cost ,int weight,int amount)
-{
-    if(cost*amount&gt;=v) CompletePack(cost,weight);
-    else
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">MultiplePack</span><span class="hljs-params">(<span class="hljs-type">int</span> cost ,<span class="hljs-type">int</span> weight,<span class="hljs-type">int</span> amount)</span>
+</span>{
+    <span class="hljs-keyword">if</span>(cost*amount&gt;=v) <span class="hljs-built_in">CompletePack</span>(cost,weight);
+    <span class="hljs-keyword">else</span>
     {
-        for(int k=1;k&lt;amount;)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k=<span class="hljs-number">1</span>;k&lt;amount;)
         {
-            ZeroOnePack(k*cost,k*weight);
+            <span class="hljs-built_in">ZeroOnePack</span>(k*cost,k*weight);
             amount-=k;
-            k&lt;&lt;=1;
+            k&lt;&lt;=<span class="hljs-number">1</span>;
         }    
-        ZeroOnePack(amount*cost,amount*weight);
+        <span class="hljs-built_in">ZeroOnePack</span>(amount*cost,amount*weight);
     }    
 }    
-int main()
-{
-    int tol;
-    int iCase=0;
-    while(1)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> tol;
+    <span class="hljs-type">int</span> iCase=<span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span>(<span class="hljs-number">1</span>)
     {
         iCase++;
-        tol=0;
-        for(int i=1;i&lt;7;i++)
+        tol=<span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;<span class="hljs-number">7</span>;i++)
         {
-            scanf(&quot;%d&quot;,&amp;a[i]);
-            tol+=a[i]*i;//总价值数 
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i]);
+            tol+=a[i]*i;<span class="hljs-comment">//总价值数 </span>
         }  
-        if(tol==0) break;
-        if(tol%2==1)
+        <span class="hljs-keyword">if</span>(tol==<span class="hljs-number">0</span>) <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">if</span>(tol%<span class="hljs-number">2</span>==<span class="hljs-number">1</span>)
         {
-            printf(&quot;Collection #%d:\nCan't be divided.\n\n&quot;,iCase);
-            continue;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Collection #%d:\nCan&#x27;t be divided.\n\n&quot;</span>,iCase);
+            <span class="hljs-keyword">continue</span>;
         }      
-        else
+        <span class="hljs-keyword">else</span>
         {
-            v=tol/2;
-            memset(f,0,sizeof(f));
-            for(int i=1;i&lt;7;i++)
-              MultiplePack(i,i,a[i]);
-            if(f[v]==v) 
-              printf(&quot;Collection #%d:\nCan be divided.\n\n&quot;,iCase);
-            else printf(&quot;Collection #%d:\nCan't be divided.\n\n&quot;,iCase);
+            v=tol/<span class="hljs-number">2</span>;
+            <span class="hljs-built_in">memset</span>(f,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(f));
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;<span class="hljs-number">7</span>;i++)
+              <span class="hljs-built_in">MultiplePack</span>(i,i,a[i]);
+            <span class="hljs-keyword">if</span>(f[v]==v) 
+              <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Collection #%d:\nCan be divided.\n\n&quot;</span>,iCase);
+            <span class="hljs-keyword">else</span> <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Collection #%d:\nCan&#x27;t be divided.\n\n&quot;</span>,iCase);
         }    
     }    
-    return 0;    
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;    
 }
 </code></pre>
 <p>AC <a href="http://acm.hdu.edu.cn/showproblem.php?pid=2191" target="_blank" rel="noreferrer"> Hdu 2191  悼念  512  汶川大地震遇难同胞  ——  珍惜现在，感恩生活
 </a> 标题超长超简单的多重背包，可用  01  背包求解。</p>
-<pre><code>#include &lt;stdio.h&gt;  
-#include &lt;string.h&gt;  
-#include &lt;algorithm&gt;  
-using namespace std;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;  
   
-const int INF = 0x3f3f3f3f;  
-int n,m;  
-int c[110],w[110],num[110],dp[110];  
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">0x3f3f3f3f</span>;  
+<span class="hljs-type">int</span> n,m;  
+<span class="hljs-type">int</span> c[<span class="hljs-number">110</span>],w[<span class="hljs-number">110</span>],num[<span class="hljs-number">110</span>],dp[<span class="hljs-number">110</span>];  
    
- void ZeroOnePack(int cost, int weight)  
- {  
-     for(int i = n; i &gt;= cost; i--)  
-         dp[i] = max(dp[i],dp[i-cost]+weight);  
+ <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ZeroOnePack</span><span class="hljs-params">(<span class="hljs-type">int</span> cost, <span class="hljs-type">int</span> weight)</span>  
+ </span>{  
+     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = n; i &gt;= cost; i--)  
+         dp[i] = <span class="hljs-built_in">max</span>(dp[i],dp[i-cost]+weight);  
 }  
   
-void CompletePack(int cost, int weight)  
-{  
-    for(int i = cost; i &lt;= n; i++)  
-        dp[i] = max(dp[i],dp[i-cost]+weight);  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">CompletePack</span><span class="hljs-params">(<span class="hljs-type">int</span> cost, <span class="hljs-type">int</span> weight)</span>  
+</span>{  
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = cost; i &lt;= n; i++)  
+        dp[i] = <span class="hljs-built_in">max</span>(dp[i],dp[i-cost]+weight);  
   
 }  
  
-void MultiplePack(int cost, int weight, int amount)  
-{  
-    if(cost * amount &gt;= n)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">MultiplePack</span><span class="hljs-params">(<span class="hljs-type">int</span> cost, <span class="hljs-type">int</span> weight, <span class="hljs-type">int</span> amount)</span>  
+</span>{  
+    <span class="hljs-keyword">if</span>(cost * amount &gt;= n)
     {  
-        CompletePack(cost,weight);  
+        <span class="hljs-built_in">CompletePack</span>(cost,weight);  
     }  
-    else
+    <span class="hljs-keyword">else</span>
    {  
-        int k = 1;  
-        while(k &lt; amount)  
+        <span class="hljs-type">int</span> k = <span class="hljs-number">1</span>;  
+        <span class="hljs-keyword">while</span>(k &lt; amount)  
         {  
-           ZeroOnePack(k*cost,k*weight);  
+           <span class="hljs-built_in">ZeroOnePack</span>(k*cost,k*weight);  
             amount -= k;  
-            k = k &lt;&lt; 1;  
+            k = k &lt;&lt; <span class="hljs-number">1</span>;  
        }  
-        ZeroOnePack(amount*cost,amount*weight);  
+        <span class="hljs-built_in">ZeroOnePack</span>(amount*cost,amount*weight);  
    }  
 }  
   
-int main()  
-{  
-    int test;  
-    scanf(&quot;%d&quot;,&amp;test);  
-    while(test--)  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>  
+</span>{  
+    <span class="hljs-type">int</span> test;  
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;test);  
+    <span class="hljs-keyword">while</span>(test--)  
     {  
-       scanf(&quot;%d %d&quot;,&amp;n,&amp;m);  
-        for(int i = 1; i &lt;= m; i++)  
+       <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;n,&amp;m);  
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++)  
        {  
-            scanf(&quot;%d %d %d&quot;,&amp;c[i],&amp;w[i],&amp;num[i]);  
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d %d&quot;</span>,&amp;c[i],&amp;w[i],&amp;num[i]);  
         }  
  
-        memset(dp,0,sizeof(dp));          
+        <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));          
   
-       for(int i = 1; i &lt;= m; i++)  
+       <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++)  
         {  
-           MultiplePack(c[i],w[i],num[i]);  
+           <span class="hljs-built_in">MultiplePack</span>(c[i],w[i],num[i]);  
         }  
-       printf(&quot;%d\n&quot;,dp[n]);  
+       <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,dp[n]);  
    }  
-   return 0;  
+   <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
 }  
 </code></pre>
 

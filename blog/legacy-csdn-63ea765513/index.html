@@ -100,47 +100,47 @@ dp[i][j] = dp[i+1][j] + dp[i][j-1] - dp[i+1][j-1]<br>
 dp[i][j] = （dp[i+1][j] + dp[i][j-1] - dp[i+1][j-1]）+（dp[i+1][j-1] + 1)<br>
 后面的括号dp[i+1][j-1]表示按照原方案忽略i,j的方法数目，+1表示把[i+1]到[j-1] 全部删除的方法。</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;algorithm&gt;
-#include &lt;cmath&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char s[100];
+<span class="hljs-type">char</span> s[<span class="hljs-number">100</span>];
 
-long long dp[100][100];
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> dp[<span class="hljs-number">100</span>][<span class="hljs-number">100</span>];
 
-int main()
-{
-    int T;
-    scanf(&quot;%d&quot;, &amp;T);
-    for (int t = 1;t &lt;= T;t++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> T;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;T);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> t = <span class="hljs-number">1</span>;t &lt;= T;t++)
     {
-        memset(dp, 0, sizeof(dp));
-        scanf(&quot;%s&quot;, s);
-        int len = strlen(s);
+        <span class="hljs-built_in">memset</span>(dp, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(dp));
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, s);
+        <span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(s);
 
-        for (int i = 0;i &lt; len;i++)
-            dp[i][i] = 1;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; len;i++)
+            dp[i][i] = <span class="hljs-number">1</span>;
 
-        for (int p = 1;p &lt;= len;p++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p = <span class="hljs-number">1</span>;p &lt;= len;p++)
         {
-            for (int i = 0;i + p &lt; len;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i + p &lt; len;i++)
             {
-                int j = i + p;
+                <span class="hljs-type">int</span> j = i + p;
 
-                if (s[i] == s[j])
-                    dp[i][j] = (dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1]) + (dp[i+1][j-1] + 1);
-                else
-                    dp[i][j] = dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1];
+                <span class="hljs-keyword">if</span> (s[i] == s[j])
+                    dp[i][j] = (dp[i + <span class="hljs-number">1</span>][j] + dp[i][j - <span class="hljs-number">1</span>] - dp[i + <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>]) + (dp[i<span class="hljs-number">+1</span>][j<span class="hljs-number">-1</span>] + <span class="hljs-number">1</span>);
+                <span class="hljs-keyword">else</span>
+                    dp[i][j] = dp[i + <span class="hljs-number">1</span>][j] + dp[i][j - <span class="hljs-number">1</span>] - dp[i + <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>];
             }
         }
-        printf(&quot;Case %d: %lld\n&quot;, t, dp[0][len-1]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: %lld\n&quot;</span>, t, dp[<span class="hljs-number">0</span>][len<span class="hljs-number">-1</span>]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

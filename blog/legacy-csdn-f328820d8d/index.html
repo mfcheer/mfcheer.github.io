@@ -90,63 +90,63 @@
 <p>dp状态方程dp[i][j] = max(dp[i-1][j], dp[i-1][j-1])</p>
 <p>dp[i][j]标示在时间i，已经来回了j次时的最大苹果数目。</p>
 <p>dp方程肯定苹果数目不会变的，所以要注意，如果当前的次数刚到当前树下，dp[i][j]++;</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
-#include &lt;sstream&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;malloc.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int dp[1010][40];
- int a[1010];
-int main ()
-{
-    int t,n;
-    while(cin&gt;&gt;t&gt;&gt;n)
+<span class="hljs-type">int</span> dp[<span class="hljs-number">1010</span>][<span class="hljs-number">40</span>];
+ <span class="hljs-type">int</span> a[<span class="hljs-number">1010</span>];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t,n;
+    <span class="hljs-keyword">while</span>(cin&gt;&gt;t&gt;&gt;n)
     {
-        for (int i=1;i&lt;=t;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=t;i++)
         {
             cin&gt;&gt;a[i];
         }
 
-        if (a[1]==1)
+        <span class="hljs-keyword">if</span> (a[<span class="hljs-number">1</span>]==<span class="hljs-number">1</span>)
         {
-            dp[1][1]=0;
-            dp[1][0]=1;
+            dp[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]=<span class="hljs-number">0</span>;
+            dp[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>]=<span class="hljs-number">1</span>;
         }
-        else if (a[1]==2)
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (a[<span class="hljs-number">1</span>]==<span class="hljs-number">2</span>)
         {
-            dp[1][1]=1;
-            dp[1][0]=0;
+            dp[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]=<span class="hljs-number">1</span>;
+            dp[<span class="hljs-number">1</span>][<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>;
         }
-        for (int i=2;i&lt;=t;i++)
-            for (int j=0;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">2</span>;i&lt;=t;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;=n;j++)
         {
-            if (j==0)//初始化
+            <span class="hljs-keyword">if</span> (j==<span class="hljs-number">0</span>)<span class="hljs-comment">//初始化</span>
             {
-                dp[i][j]=dp[i-1][j]+a[i]%2;
-                continue;
+                dp[i][j]=dp[i<span class="hljs-number">-1</span>][j]+a[i]%<span class="hljs-number">2</span>;
+                <span class="hljs-keyword">continue</span>;
             }
-            dp[i][j]=max(dp[i-1][j],dp[i-1][j-1]);
-            if ( j%2+1 == a[i])
+            dp[i][j]=<span class="hljs-built_in">max</span>(dp[i<span class="hljs-number">-1</span>][j],dp[i<span class="hljs-number">-1</span>][j<span class="hljs-number">-1</span>]);
+            <span class="hljs-keyword">if</span> ( j%<span class="hljs-number">2</span><span class="hljs-number">+1</span> == a[i])
             {
                 dp[i][j]++;
             }
         }
-        int ans=-100;
-        for (int i=1;i&lt;=n;i++)//寻找最值
+        <span class="hljs-type">int</span> ans=<span class="hljs-number">-100</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)<span class="hljs-comment">//寻找最值</span>
         {
-            if (ans &lt; dp[t][i])
+            <span class="hljs-keyword">if</span> (ans &lt; dp[t][i])
                 ans = dp[t][i];
         }
         cout&lt;&lt;ans&lt;&lt;endl;
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

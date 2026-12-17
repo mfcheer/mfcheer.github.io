@@ -91,55 +91,55 @@
 </a></p>
 <p>题意：LIS nlogn算法</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string&gt;
-#include &lt;string.h&gt;
-#include &lt;cmath&gt;
-#include &lt;queue&gt;
-#include &lt;vector&gt;
-#include &lt;map&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int ans[40010];
-int a[40010];
-int n;
+<span class="hljs-type">int</span> ans[<span class="hljs-number">40010</span>];
+<span class="hljs-type">int</span> a[<span class="hljs-number">40010</span>];
+<span class="hljs-type">int</span> n;
 
-int main()
-{
-    int T;
-    scanf(&quot;%d&quot;,&amp;T);
-    while (T--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> T;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;T);
+    <span class="hljs-keyword">while</span> (T--)
     {
-        memset(a,0,sizeof(a));
-        memset(ans,0,sizeof(ans));
-        scanf(&quot;%d&quot;,&amp;n);
-        for(int i=1;i&lt;=n;i++)
-            scanf(&quot;%d&quot;,&amp;a[i]);
-        ans [1] = a[1];
-        int len = 1;
+        <span class="hljs-built_in">memset</span>(a,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(a));
+        <span class="hljs-built_in">memset</span>(ans,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(ans));
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i]);
+        ans [<span class="hljs-number">1</span>] = a[<span class="hljs-number">1</span>];
+        <span class="hljs-type">int</span> len = <span class="hljs-number">1</span>;
 
-        for(int i=2;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">2</span>;i&lt;=n;i++)
         {
-            if (a[i] &gt; ans[len])
+            <span class="hljs-keyword">if</span> (a[i] &gt; ans[len])
                 ans[++len] = a[i];
-            else
+            <span class="hljs-keyword">else</span>
             {
-                int left = 1,right = len;
-                while (left &lt;= right)
+                <span class="hljs-type">int</span> left = <span class="hljs-number">1</span>,right = len;
+                <span class="hljs-keyword">while</span> (left &lt;= right)
                 {
-                    int mid = (left + right)/2;
-                    if (a[i] &gt;= ans[mid]) left = mid + 1;
-                    else right = mid - 1;
+                    <span class="hljs-type">int</span> mid = (left + right)/<span class="hljs-number">2</span>;
+                    <span class="hljs-keyword">if</span> (a[i] &gt;= ans[mid]) left = mid + <span class="hljs-number">1</span>;
+                    <span class="hljs-keyword">else</span> right = mid - <span class="hljs-number">1</span>;
                 }
                 ans [left] = a[i];
             }
         }
-        printf(&quot;%d\n&quot;,len);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,len);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

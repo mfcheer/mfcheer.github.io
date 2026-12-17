@@ -90,61 +90,61 @@
 <p>并查集：种类并查集：</p>
 <p>分为1~N，N~2N两类；</p>
 <p>a,b第一次出现时是p[a]=a,p[b]=b;</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int p[200010];
+<span class="hljs-type">int</span> p[<span class="hljs-number">200010</span>];
 
-int findd(int x)
-{
-    if (p[x] &lt; 0 )
-        return x;
-    else
-        return p[x] = findd(p[x]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findd</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (p[x] &lt; <span class="hljs-number">0</span> )
+        <span class="hljs-keyword">return</span> x;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> p[x] = <span class="hljs-built_in">findd</span>(p[x]);
 }
 
-int main ()
-{
-    int t;
-    scanf (&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        int n,m;
-        char b[5];
-        int c,d;
-        scanf (&quot;%d%d&quot;,&amp;n,&amp;m);
-        memset(p,-1,sizeof(p));
+        <span class="hljs-type">int</span> n,m;
+        <span class="hljs-type">char</span> b[<span class="hljs-number">5</span>];
+        <span class="hljs-type">int</span> c,d;
+        <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m);
+        <span class="hljs-built_in">memset</span>(p,<span class="hljs-number">-1</span>,<span class="hljs-keyword">sizeof</span>(p));
 
-        for (int i=1;i&lt;=m;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=m;i++)
         {
-            scanf (&quot;%s&quot;,b);
-            scanf (&quot;%d %d&quot;,&amp;c,&amp;d);
-            if (!strcmp(b,&quot;A&quot;))
+            <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%s&quot;</span>,b);
+            <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;c,&amp;d);
+            <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">strcmp</span>(b,<span class="hljs-string">&quot;A&quot;</span>))
             {
-                if (n==2)
-                    printf(&quot;In different gangs.\n&quot;);
-                else if (findd(c) != findd(d) &amp;&amp; findd(c)!=findd(d+n))
-                    printf(&quot;Not sure yet.\n&quot;);
-                else if (findd (c) == findd(d))
-                    printf(&quot;In the same gang.\n&quot;);
-                else
-                    printf(&quot;In different gangs.\n&quot;);
+                <span class="hljs-keyword">if</span> (n==<span class="hljs-number">2</span>)
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;In different gangs.\n&quot;</span>);
+                <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-built_in">findd</span>(c) != <span class="hljs-built_in">findd</span>(d) &amp;&amp; <span class="hljs-built_in">findd</span>(c)!=<span class="hljs-built_in">findd</span>(d+n))
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Not sure yet.\n&quot;</span>);
+                <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-built_in">findd</span> (c) == <span class="hljs-built_in">findd</span>(d))
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;In the same gang.\n&quot;</span>);
+                <span class="hljs-keyword">else</span>
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;In different gangs.\n&quot;</span>);
             }
-            else
+            <span class="hljs-keyword">else</span>
             {
-                if (findd (c)!= findd (d+n))
+                <span class="hljs-keyword">if</span> (<span class="hljs-built_in">findd</span> (c)!= <span class="hljs-built_in">findd</span> (d+n))
                 {
-                    p[findd (c)] = findd (d+n);
-                    p[findd (d)] = findd (c+n);
+                    p[<span class="hljs-built_in">findd</span> (c)] = <span class="hljs-built_in">findd</span> (d+n);
+                    p[<span class="hljs-built_in">findd</span> (d)] = <span class="hljs-built_in">findd</span> (c+n);
                 }
             }
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

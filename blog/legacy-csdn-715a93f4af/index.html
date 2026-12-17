@@ -98,31 +98,31 @@
 <p>（5）如果一个服务器要处理多个服务或多个协议，一般要使用I/O复用。</p>
 <p>与多进程和多线程技术相比，I/O多路复用技术的最大优势是系统开销小，系统不必创建进程/线程，也不必维护这些进程/线程，从而大大减小了系统的开销。</p>
 <h2 id="select" tabindex="-1">select</h2>
-<pre><code>#include &lt;sys/select.h&gt;
-#include &lt;sys/time.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/select.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/time.h&gt;</span></span>
 
-int select(int maxfdp1,fd_set *readset,fd_set *writeset,fd_set *exceptset,const struct timeval *timeout)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">select</span><span class="hljs-params">(<span class="hljs-type">int</span> maxfdp1,fd_set *readset,fd_set *writeset,fd_set *exceptset,<span class="hljs-type">const</span> <span class="hljs-keyword">struct</span> timeval *timeout)</span>
 返回值：就绪描述符的数目，超时返回0，出错返回-1
-</code></pre>
+</span></code></pre>
 <p>函数参数介绍如下：</p>
 <p>（1）第一个参数maxfdp1指定待测试的描述字个数，它的值是待测试的最大描述字加1（因此把该参数命名为maxfdp1），描述字0、1、2…maxfdp1-1均将被测试。</p>
 <p>因为文件描述符是从0开始的。</p>
 <p>（2）中间的三个参数readset、writeset和exceptset指定我们要让内核测试读、写和异常条件的描述字。如果对某一个的条件不感兴趣，就可以把它设为空指针。struct
 fd_set可以理解为一个集合，这个集合中存放的是文件描述符，可通过以下四个宏进行设置：</p>
-<pre><code>      void FD_ZERO(fd_set *fdset);           //清空集合
+<pre><code class="hljs language-cpp">      <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">FD_ZERO</span><span class="hljs-params">(fd_set *fdset)</span></span>;           <span class="hljs-comment">//清空集合</span>
 
-      void FD_SET(int fd, fd_set *fdset);   //将一个给定的文件描述符加入集合之中
+      <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">FD_SET</span><span class="hljs-params">(<span class="hljs-type">int</span> fd, fd_set *fdset)</span></span>;   <span class="hljs-comment">//将一个给定的文件描述符加入集合之中</span>
 
-      void FD_CLR(int fd, fd_set *fdset);   //将一个给定的文件描述符从集合中删除
+      <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">FD_CLR</span><span class="hljs-params">(<span class="hljs-type">int</span> fd, fd_set *fdset)</span></span>;   <span class="hljs-comment">//将一个给定的文件描述符从集合中删除</span>
 
-      int FD_ISSET(int fd, fd_set *fdset);   // 检查集合中指定的文件描述符是否可以读写 
+      <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">FD_ISSET</span><span class="hljs-params">(<span class="hljs-type">int</span> fd, fd_set *fdset)</span></span>;   <span class="hljs-comment">// 检查集合中指定的文件描述符是否可以读写 </span>
 </code></pre>
 <p>（3）timeout告知内核等待所指定描述字中的任何一个就绪可花多少时间。其timeval结构用于指定这段时间的秒数和微秒数。</p>
-<pre><code>     struct timeval{
+<pre><code class="hljs language-cpp">     <span class="hljs-keyword">struct</span> <span class="hljs-title class_">timeval</span>{
 
-               long tv_sec;   //seconds
+               <span class="hljs-type">long</span> tv_sec;   <span class="hljs-comment">//seconds</span>
 
-               long tv_usec;  //microseconds
+               <span class="hljs-type">long</span> tv_usec;  <span class="hljs-comment">//microseconds</span>
 
    };
 </code></pre>
@@ -134,24 +134,24 @@ fd_set可以理解为一个集合，这个集合中存放的是文件描述符�
 <img src="https://img-blog.csdn.net/20160919135411278" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <h2 id="poll" tabindex="-1">poll</h2>
 <p>poll的机制与select类似，与select在本质上没有多大差别，管理多个描述符也是进行轮询，根据描述符的状态进行处理，但是poll没有最大文件描述符数量的限制。poll和select同样存在一个缺点就是，包含大量文件描述符的数组被整体复制于用户态和内核的地址空间之间，而不论这些文件描述符是否就绪，它的开销随着文件描述符数量的增加而线性增大。</p>
-<pre><code># include &lt;poll.h&gt;
-int poll ( struct pollfd * fds, unsigned int nfds, int timeout);
+<pre><code class="hljs language-cpp"><span class="hljs-meta"># <span class="hljs-keyword">include</span> <span class="hljs-string">&lt;poll.h&gt;</span></span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">poll</span> <span class="hljs-params">( <span class="hljs-keyword">struct</span> pollfd * fds, <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> nfds, <span class="hljs-type">int</span> timeout)</span></span>;
 
-//pollfd结构体定义如下：
+<span class="hljs-comment">//pollfd结构体定义如下：</span>
 
-struct pollfd {
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">pollfd</span> {
 
-int fd;         /* 文件描述符 */
-short events;         /* 等待的事件 */
-short revents;       /* 实际发生了的事件 */
+<span class="hljs-type">int</span> fd;         <span class="hljs-comment">/* 文件描述符 */</span>
+<span class="hljs-type">short</span> events;         <span class="hljs-comment">/* 等待的事件 */</span>
+<span class="hljs-type">short</span> revents;       <span class="hljs-comment">/* 实际发生了的事件 */</span>
 } ; 
 </code></pre>
 <h2 id="epoll" tabindex="-1">epoll</h2>
 <p>epoll是在2.6内核中提出的，是之前的select和poll的增强版本。相对于select和poll来说，epoll更加灵活，没有描述符限制。epoll使用一个文件描述符管理多个描述符，将用户关系的文件描述符的事件存放到内核的一个事件表中，这样在用户空间和内核空间的copy只需一次。</p>
-<pre><code>#include &lt;sys/epoll.h&gt;
-int epoll_create(int size);
-int epoll_ctl(int epfd, int op, int fd, struct epoll_event *event);
-int epoll_wait(int epfd, struct epoll_event * events, int maxevents, int timeout);
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/epoll.h&gt;</span></span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">epoll_create</span><span class="hljs-params">(<span class="hljs-type">int</span> size)</span></span>;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">epoll_ctl</span><span class="hljs-params">(<span class="hljs-type">int</span> epfd, <span class="hljs-type">int</span> op, <span class="hljs-type">int</span> fd, <span class="hljs-keyword">struct</span> epoll_event *event)</span></span>;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">epoll_wait</span><span class="hljs-params">(<span class="hljs-type">int</span> epfd, <span class="hljs-keyword">struct</span> epoll_event * events, <span class="hljs-type">int</span> maxevents, <span class="hljs-type">int</span> timeout)</span></span>;
 </code></pre>
 <p>（1） int epoll_create(int size);<br>
 创建一个epoll的句柄，size用来告诉内核这个监听的数目一共有多大。这个参数不同于select()中的第一个参数，给出最大监听的fd+1的值。需要注意的是，当创建好epoll句柄后，它就是会占用一个fd值，在linux下如果查看/proc/进程id/fd/，是能够看到这个fd的，所以在使用完epoll后，必须调用close()关闭，否则可能导致fd被耗尽。</p>
@@ -161,9 +161,9 @@ EPOLL_CTL_ADD：注册新的fd到epfd中；<br>
 EPOLL_CTL_MOD：修改已经注册的fd的监听事件；<br>
 EPOLL_CTL_DEL：从epfd中删除一个fd；<br>
 第三个参数是需要监听的fd，第四个参数是告诉内核需要监听什么事，struct epoll_event结构如下：</p>
-<pre><code>struct epoll_event {
-  __uint32_t events;  /* Epoll events */
-  epoll_data_t data;  /* User data variable */
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">epoll_event</span> {
+  <span class="hljs-type">__uint32_t</span> events;  <span class="hljs-comment">/* Epoll events */</span>
+  <span class="hljs-type">epoll_data_t</span> data;  <span class="hljs-comment">/* User data variable */</span>
 };
 </code></pre>
 <p>工作模式</p>

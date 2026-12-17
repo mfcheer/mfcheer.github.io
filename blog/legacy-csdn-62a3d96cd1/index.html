@@ -90,89 +90,89 @@
 <p>树状数组求逆序数
 看了这位大牛的题解才茅塞顿开：<a href="http://www.cnblogs.com/shenshuyang/archive/2012/07/14/2591859.html" target="_blank" rel="noreferrer">http://www.cnblogs.com/shenshuyang/archive/2012/07/14/2591859.html</a></p>
 <p>首先离散化，再求逆序数.</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include &lt;malloc.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-struct qq
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">qq</span>
 {
-	int x;
-	int pos;
-}a[500005];
+	<span class="hljs-type">int</span> x;
+	<span class="hljs-type">int</span> pos;
+}a[<span class="hljs-number">500005</span>];
 
-int c[500005];
-int b[500005];
-int n;
+<span class="hljs-type">int</span> c[<span class="hljs-number">500005</span>];
+<span class="hljs-type">int</span> b[<span class="hljs-number">500005</span>];
+<span class="hljs-type">int</span> n;
 
-bool cmp(qq a ,qq b)
-{
-	return a.x &lt; b.x;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(qq a ,qq b)</span>
+</span>{
+	<span class="hljs-keyword">return</span> a.x &lt; b.x;
 }
 
-int lowbit(int i)
-{
-	return i&amp;-i;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">lowbit</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span>
+</span>{
+	<span class="hljs-keyword">return</span> i&amp;-i;
 }
 
-int sum (int i)
-{
-	int ans = 0;
-	while (i&gt;0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sum</span> <span class="hljs-params">(<span class="hljs-type">int</span> i)</span>
+</span>{
+	<span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">while</span> (i&gt;<span class="hljs-number">0</span>)
 	{
 		ans += b[i];
-		i-=lowbit(i);
+		i-=<span class="hljs-built_in">lowbit</span>(i);
 	}
-	return ans;
+	<span class="hljs-keyword">return</span> ans;
 }
 
-void updown(int i)
-{
-	while (i&lt;=n)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">updown</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span>
+</span>{
+	<span class="hljs-keyword">while</span> (i&lt;=n)
 	{
-		b[i] += 1;
-		i+=lowbit(i);
+		b[i] += <span class="hljs-number">1</span>;
+		i+=<span class="hljs-built_in">lowbit</span>(i);
 	}
 }
 
-int main ()
-{
-	while (scanf (&quot;%d&quot;,&amp;n)!=EOF &amp;&amp; n!=0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF &amp;&amp; n!=<span class="hljs-number">0</span>)
 	{
 		
-		for (int i=1 ;i&lt;=n;i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span> ;i&lt;=n;i++)
 		   {
-			   scanf (&quot;%d&quot;,&amp;a[i].x);
+			   <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i].x);
 			   a[i].pos=i;
 		   }
 
-		 sort (a+1,a+1+n,cmp);
+		 <span class="hljs-built_in">sort</span> (a<span class="hljs-number">+1</span>,a<span class="hljs-number">+1</span>+n,cmp);
 
-		 for (int i=1 ;i&lt;=n;i++)
+		 <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span> ;i&lt;=n;i++)
 			c[a[i].pos]=i;
 		
-		memset (b,0,sizeof (b));
+		<span class="hljs-built_in">memset</span> (b,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span> (b));
 
-		long long  ans = 0;
-		for (int i =1 ;i&lt;=n;i++)
+		<span class="hljs-type">long</span> <span class="hljs-type">long</span>  ans = <span class="hljs-number">0</span>;
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i =<span class="hljs-number">1</span> ;i&lt;=n;i++)
 		{
-			updown(c[i]);
-			ans += i-sum(c[i]);
+			<span class="hljs-built_in">updown</span>(c[i]);
+			ans += i-<span class="hljs-built_in">sum</span>(c[i]);
 		}
 
-		printf(&quot;%I64d\n&quot;,ans);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,ans);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

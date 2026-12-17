@@ -102,55 +102,55 @@ dp[i][j]的j对也可能不含有第i个物品，此时有<br>
 dp[i][j]=dp[i-1][j]<br>
 状态转移方程<br>
 dp[i][j]=min{dp[i-2][j-1]+(val[i]-val[i-1])</em>(val[i]-val[i-1]),dp[i-1][j]</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;malloc.h&gt;
-#include&lt;string.h&gt;
-#include&lt;string.h&gt;
-#include&lt;algorithm&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,k;
-long long  dp[2005][1005];
-long long  p[2005];
+<span class="hljs-type">int</span> n,k;
+<span class="hljs-type">long</span> <span class="hljs-type">long</span>  dp[<span class="hljs-number">2005</span>][<span class="hljs-number">1005</span>];
+<span class="hljs-type">long</span> <span class="hljs-type">long</span>  p[<span class="hljs-number">2005</span>];
 
-long long  min (long long  a ,long long  b )
-{
-	return a&lt;b?a:b;
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span>  <span class="hljs-title">min</span> <span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span>  a ,<span class="hljs-type">long</span> <span class="hljs-type">long</span>  b )</span>
+</span>{
+	<span class="hljs-keyword">return</span> a&lt;b?a:b;
 }
 
-int cmp(const void* a,const void* b)  
-{  
-  return *(int*)a-*(int*)b;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">cmp</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">void</span>* a,<span class="hljs-type">const</span> <span class="hljs-type">void</span>* b)</span>  
+</span>{  
+  <span class="hljs-keyword">return</span> *(<span class="hljs-type">int</span>*)a-*(<span class="hljs-type">int</span>*)b;  
 }  
 
-int main()
-{
-	while (scanf (&quot;%d%d&quot;,&amp;n,&amp;k) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;k) != EOF)
 	{
-		for (int i =1 ;i&lt;=n;i++)
-			scanf (&quot;%I64d&quot;,&amp;p[i]);
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i =<span class="hljs-number">1</span> ;i&lt;=n;i++)
+			<span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%I64d&quot;</span>,&amp;p[i]);
 
-		qsort (p+1,n,sizeof (p[0]),cmp);
+		<span class="hljs-built_in">qsort</span> (p<span class="hljs-number">+1</span>,n,<span class="hljs-keyword">sizeof</span> (p[<span class="hljs-number">0</span>]),cmp);
 
-		for (int i =1 ;i&lt;=n;i++)
-			for (int j=1 ;j&lt;=k;j++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i =<span class="hljs-number">1</span> ;i&lt;=n;i++)
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span> ;j&lt;=k;j++)
 			{
-				dp[i][j]=2147483646 ;
+				dp[i][j]=<span class="hljs-number">2147483646</span> ;
 			}
 
-		for (int i = 2 ;i&lt;=n;i++ )
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span> ;i&lt;=n;i++ )
 		{
-			for (int j=1 ;j*2&lt;=i;j++)
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span> ;j*<span class="hljs-number">2</span>&lt;=i;j++)
 			{
-				dp[i][j] = min ( dp[i-1][j],dp[i-2][j-1] + (p[i]-p[i-1])*(p[i]-p[i-1]) );
+				dp[i][j] = <span class="hljs-built_in">min</span> ( dp[i<span class="hljs-number">-1</span>][j],dp[i<span class="hljs-number">-2</span>][j<span class="hljs-number">-1</span>] + (p[i]-p[i<span class="hljs-number">-1</span>])*(p[i]-p[i<span class="hljs-number">-1</span>]) );
 			}
 
 		}
-		printf(&quot;%I64d\n&quot;,dp[n][k]);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,dp[n][k]);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

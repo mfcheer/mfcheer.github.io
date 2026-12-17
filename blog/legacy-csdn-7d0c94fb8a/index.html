@@ -119,94 +119,94 @@
 <p>Output</p>
 <p>对输入的每组测试数据，输出一个整数，Jimmy到底地面时可能的最早时间。</p>
 <p>Sample Input</p>
-<pre><code>1
+<pre><code class="hljs">1
 3 8 17 20
 0 10 8
 0 10 13
 4 14 3
 </code></pre>
 <p>Sample Output</p>
-<pre><code>23
+<pre><code class="hljs language-cpp"><span class="hljs-number">23</span>
 
 
 
 
 
-#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, x, y, MAX, t, i, j, ok;
+<span class="hljs-type">int</span> n, x, y, MAX, t, i, j, ok;
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-	int l, r, h;
-}p[1010];
+	<span class="hljs-type">int</span> l, r, h;
+}p[<span class="hljs-number">1010</span>];
 
-bool cmp(node a, node b)//低到高排序
-{
-	return a.h &lt;= b.h;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(node a, node b)</span><span class="hljs-comment">//低到高排序</span>
+</span>{
+	<span class="hljs-keyword">return</span> a.h &lt;= b.h;
 }
 
-int dp[1010][2];
+<span class="hljs-type">int</span> dp[<span class="hljs-number">1010</span>][<span class="hljs-number">2</span>];
 
-int main()
-{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
 	cin &gt;&gt; t;
-	while (t--)
+	<span class="hljs-keyword">while</span> (t--)
 	{
 		cin &gt;&gt; n &gt;&gt; x &gt;&gt; y &gt;&gt; MAX;
-		for (i = 0; i &lt; n; i++)
+		<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; n; i++)
 			cin &gt;&gt; p[i].l &gt;&gt; p[i].r &gt;&gt; p[i].h;
-		sort(p,p+n,cmp);
+		<span class="hljs-built_in">sort</span>(p,p+n,cmp);
 		p[n].l = x; p[n].r = x; p[n].h = y;
-		dp[0][0] = dp[0][1] =  p[0].h;
-		//从下向上DP,dp[i][0] 左侧最短时间 / dp[i][1] 右侧最短时间
-		for (i = 1; i &lt;= n; i++)
+		dp[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = dp[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] =  p[<span class="hljs-number">0</span>].h;
+		<span class="hljs-comment">//从下向上DP,dp[i][0] 左侧最短时间 / dp[i][1] 右侧最短时间</span>
+		<span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; i &lt;= n; i++)
 		{
-			dp[i][0] = dp[i][1] = 100000000;
-			ok = 0;
-			for (j = i-1; j &gt;=0 ; j--)
-				if (p[i].l &gt;= p[j].l &amp;&amp; p[i].l &lt;= p[j].r)//左	
+			dp[i][<span class="hljs-number">0</span>] = dp[i][<span class="hljs-number">1</span>] = <span class="hljs-number">100000000</span>;
+			ok = <span class="hljs-number">0</span>;
+			<span class="hljs-keyword">for</span> (j = i<span class="hljs-number">-1</span>; j &gt;=<span class="hljs-number">0</span> ; j--)
+				<span class="hljs-keyword">if</span> (p[i].l &gt;= p[j].l &amp;&amp; p[i].l &lt;= p[j].r)<span class="hljs-comment">//左	</span>
 				{
-					ok = 1; break;
+					ok = <span class="hljs-number">1</span>; <span class="hljs-keyword">break</span>;
 				}
-			if (ok)
+			<span class="hljs-keyword">if</span> (ok)
 			{
-				if (p[i].h - p[j].h &lt;= MAX)
-					dp[i][0] = min(dp[j][0] + p[i].l - p[j].l, dp[j][1] + p[j].r - p[i].l) + p[i].h - p[j].h;
+				<span class="hljs-keyword">if</span> (p[i].h - p[j].h &lt;= MAX)
+					dp[i][<span class="hljs-number">0</span>] = <span class="hljs-built_in">min</span>(dp[j][<span class="hljs-number">0</span>] + p[i].l - p[j].l, dp[j][<span class="hljs-number">1</span>] + p[j].r - p[i].l) + p[i].h - p[j].h;
 			}
-			else if (p[i].h &lt;= MAX)
-					dp[i][0]  = p[i].h;
-			ok = 0;
-			for (j = i-1; j &gt;=0 ; j--)
-				if (p[i].r &gt;= p[j].l &amp;&amp; p[i].r &lt;= p[j].r)//右
+			<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (p[i].h &lt;= MAX)
+					dp[i][<span class="hljs-number">0</span>]  = p[i].h;
+			ok = <span class="hljs-number">0</span>;
+			<span class="hljs-keyword">for</span> (j = i<span class="hljs-number">-1</span>; j &gt;=<span class="hljs-number">0</span> ; j--)
+				<span class="hljs-keyword">if</span> (p[i].r &gt;= p[j].l &amp;&amp; p[i].r &lt;= p[j].r)<span class="hljs-comment">//右</span>
 				{
-					ok = 1;
-					break;
+					ok = <span class="hljs-number">1</span>;
+					<span class="hljs-keyword">break</span>;
 				}
-			if (ok)
+			<span class="hljs-keyword">if</span> (ok)
 			{
-				if (p[i].h - p[j].h &lt;= MAX)
-					dp[i][1] = min(dp[j][0] + p[i].r - p[j].l, dp[j][1] + p[j].r - p[i].r) + p[i].h - p[j].h;
+				<span class="hljs-keyword">if</span> (p[i].h - p[j].h &lt;= MAX)
+					dp[i][<span class="hljs-number">1</span>] = <span class="hljs-built_in">min</span>(dp[j][<span class="hljs-number">0</span>] + p[i].r - p[j].l, dp[j][<span class="hljs-number">1</span>] + p[j].r - p[i].r) + p[i].h - p[j].h;
 			}
-			else if(p[i].h &lt;= MAX)
-				dp[i][1] = p[i].h;	
+			<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(p[i].h &lt;= MAX)
+				dp[i][<span class="hljs-number">1</span>] = p[i].h;	
 		}
-		cout &lt;&lt; dp[n][0] &lt;&lt; endl;
+		cout &lt;&lt; dp[n][<span class="hljs-number">0</span>] &lt;&lt; endl;
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

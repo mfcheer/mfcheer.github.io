@@ -102,32 +102,32 @@ using namespace std;</p>
 <p>int main() {<br>
 //-- Declare a pair variable.<br>
 pair&lt;string, int&gt; pr1;</p>
-<pre><code>//-- Declare and initialize with constructor.  
-pair&lt;string, int&gt; pr2(&quot;heaven&quot;, 7);  
-cout &lt;&lt; pr2.first &lt;&lt; &quot;=&quot; &lt;&lt; pr2.second &lt;&lt; endl;  
-// Prints heaven=7  
+<pre><code class="hljs language-cpp"><span class="hljs-comment">//-- Declare and initialize with constructor.  </span>
+<span class="hljs-function">pair&lt;string, <span class="hljs-type">int</span>&gt; <span class="hljs-title">pr2</span><span class="hljs-params">(<span class="hljs-string">&quot;heaven&quot;</span>, <span class="hljs-number">7</span>)</span></span>;  
+cout &lt;&lt; pr2.first &lt;&lt; <span class="hljs-string">&quot;=&quot;</span> &lt;&lt; pr2.second &lt;&lt; endl;  
+<span class="hljs-comment">// Prints heaven=7  </span>
   
-//-- Declare and initialize pair pointer.  
-pair&lt;string, int&gt;* prp = new pair&lt;string, int&gt;(&quot;yards&quot;, 9);  
-cout &lt;&lt; prp-&gt;first &lt;&lt; &quot;=&quot; &lt;&lt; prp-&gt;second &lt;&lt; endl;  
-// Prints yards=9  
+<span class="hljs-comment">//-- Declare and initialize pair pointer.  </span>
+pair&lt;string, <span class="hljs-type">int</span>&gt;* prp = <span class="hljs-keyword">new</span> <span class="hljs-built_in">pair</span>&lt;string, <span class="hljs-type">int</span>&gt;(<span class="hljs-string">&quot;yards&quot;</span>, <span class="hljs-number">9</span>);  
+cout &lt;&lt; prp-&gt;first &lt;&lt; <span class="hljs-string">&quot;=&quot;</span> &lt;&lt; prp-&gt;second &lt;&lt; endl;  
+<span class="hljs-comment">// Prints yards=9  </span>
   
-//-- Declare map and assign value to keys.  
+<span class="hljs-comment">//-- Declare map and assign value to keys.  </span>
 map&lt;string, string&gt; engGerDict;  
-engGerDict[&quot;shoe&quot;] = &quot;Schuh&quot;;  
-engGerDict[&quot;head&quot;] = &quot;Kopf&quot;;  
+engGerDict[<span class="hljs-string">&quot;shoe&quot;</span>] = <span class="hljs-string">&quot;Schuh&quot;</span>;  
+engGerDict[<span class="hljs-string">&quot;head&quot;</span>] = <span class="hljs-string">&quot;Kopf&quot;</span>;  
   
-//-- Iterate over map.  Iterator value is a key-value pair.  
-//   Iteration in map is in sorted order.  
+<span class="hljs-comment">//-- Iterate over map.  Iterator value is a key-value pair.  </span>
+<span class="hljs-comment">//   Iteration in map is in sorted order.  </span>
 map&lt;string, string&gt;::const_iterator it;  
-for (it=engGerDict.begin(); it != engGerDict.end(); ++it) {  
-    cout &lt;&lt; it-&gt;first &lt;&lt; &quot;=&quot; &lt;&lt; it-&gt;second &lt;&lt; endl;  
+<span class="hljs-keyword">for</span> (it=engGerDict.<span class="hljs-built_in">begin</span>(); it != engGerDict.<span class="hljs-built_in">end</span>(); ++it) {  
+    cout &lt;&lt; it-&gt;first &lt;&lt; <span class="hljs-string">&quot;=&quot;</span> &lt;&lt; it-&gt;second &lt;&lt; endl;  
 }  
-// Prints head=kopf  
-//        shoe=Schuh  
+<span class="hljs-comment">// Prints head=kopf  </span>
+<span class="hljs-comment">//        shoe=Schuh  </span>
   
-system(&quot;PAUSE&quot;);  
-return 0;  
+<span class="hljs-built_in">system</span>(<span class="hljs-string">&quot;PAUSE&quot;</span>);  
+<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
 </code></pre>
 <p>}</p>
 </li>
@@ -137,32 +137,32 @@ return 0;
 <li>例子程序：</li>
 <li></li>
 </ul>
-<pre><code>// mkpair.cpp  
-// compile with: /EHsc  
-// Illustrates how to use the make_pair function.  
-//  
-// Functions: make_pair - creates an object pair containing two data  
-//                        elements of any type.  
+<pre><code class="hljs language-cpp"><span class="hljs-comment">// mkpair.cpp  </span>
+<span class="hljs-comment">// compile with: /EHsc  </span>
+<span class="hljs-comment">// Illustrates how to use the make_pair function.  </span>
+<span class="hljs-comment">//  </span>
+<span class="hljs-comment">// Functions: make_pair - creates an object pair containing two data  </span>
+<span class="hljs-comment">//                        elements of any type.  </span>
   
 ========make_pair  
-#include &lt;utility&gt;  
-#include &lt;iostream&gt;  
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
   
-using namespace std;  
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;  
   
-/* STL pair data type containing int and float 
-*/  
+<span class="hljs-comment">/* STL pair data type containing int and float 
+*/</span>  
   
-typedef struct pair&lt;int,float&gt; PAIR_IF;  
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">pair</span>&lt;<span class="hljs-type">int</span>,<span class="hljs-type">float</span>&gt; PAIR_IF;  
   
-int main(void)  
-{  
-  PAIR_IF pair1=make_pair(18,3.14f);  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>  
+</span>{  
+  PAIR_IF pair1=<span class="hljs-built_in">make_pair</span>(<span class="hljs-number">18</span>,<span class="hljs-number">3.14f</span>);  
   
-  cout &lt;&lt; pair1.first &lt;&lt; &quot;  &quot; &lt;&lt; pair1.second &lt;&lt; endl;  
-  pair1.first=10;  
-  pair1.second=1.0f;  
-  cout &lt;&lt; pair1.first &lt;&lt; &quot;  &quot; &lt;&lt; pair1.second &lt;&lt; endl;  
+  cout &lt;&lt; pair1.first &lt;&lt; <span class="hljs-string">&quot;  &quot;</span> &lt;&lt; pair1.second &lt;&lt; endl;  
+  pair1.first=<span class="hljs-number">10</span>;  
+  pair1.second=<span class="hljs-number">1.0f</span>;  
+  cout &lt;&lt; pair1.first &lt;&lt; <span class="hljs-string">&quot;  &quot;</span> &lt;&lt; pair1.second &lt;&lt; endl;  
 }  
 </code></pre>
 

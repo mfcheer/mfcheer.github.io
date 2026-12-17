@@ -96,104 +96,104 @@
 <p>stars那题是问左下角有多少个点，而这题是问左上角，而且点不是有序排好的，所以有些不同，特殊处理一下就可以。</p>
 <p>如果正常做，那个y是递增的，所以sum和update那个方向就会相反了，这个其实没什么所谓，一样的，排序的时候先y由大到小排，y相同时x由小到大排，这样小小的处理，就变成stars那题了！！！</p>
 <p>难点在于处理相同区间，对于相同区间，只是把答案直接拷贝过来，并把其加入树状数组，不可以直接在树状数组中求和。</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;string.h&gt;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-struct q
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">q</span>
 {
-	int s;
-	int e ;
-	int id;
-}p[100005];
+	<span class="hljs-type">int</span> s;
+	<span class="hljs-type">int</span> e ;
+	<span class="hljs-type">int</span> id;
+}p[<span class="hljs-number">100005</span>];
 
-int a[100005];
-int b[100005];
-int n;
-int maxnum;
+<span class="hljs-type">int</span> a[<span class="hljs-number">100005</span>];
+<span class="hljs-type">int</span> b[<span class="hljs-number">100005</span>];
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> maxnum;
 
-bool cmp (q a ,q b)
-{
-	if (a.e == b.e )
-		return a.s &lt; b.s;
-	else 
-		return a.e &gt; b.e;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span> <span class="hljs-params">(q a ,q b)</span>
+</span>{
+	<span class="hljs-keyword">if</span> (a.e == b.e )
+		<span class="hljs-keyword">return</span> a.s &lt; b.s;
+	<span class="hljs-keyword">else</span> 
+		<span class="hljs-keyword">return</span> a.e &gt; b.e;
 }
 
-int lowbit(int i)
-{
-	return i &amp; (-i);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">lowbit</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span>
+</span>{
+	<span class="hljs-keyword">return</span> i &amp; (-i);
 }
 
-int sum(int i)
-{
-	int ans = 0;
-	while (i&gt;0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sum</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span>
+</span>{
+	<span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">while</span> (i&gt;<span class="hljs-number">0</span>)
 	{
 		ans += b[i];
-		i-=lowbit(i);
+		i-=<span class="hljs-built_in">lowbit</span>(i);
 	}
-	return ans;
+	<span class="hljs-keyword">return</span> ans;
 }
 
-void update (int i,int v)
-{
-	while (i &lt;= maxnum + 1)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span> <span class="hljs-params">(<span class="hljs-type">int</span> i,<span class="hljs-type">int</span> v)</span>
+</span>{
+	<span class="hljs-keyword">while</span> (i &lt;= maxnum + <span class="hljs-number">1</span>)
 	{
 		b[i]+=v;
-		i+=lowbit(i);
+		i+=<span class="hljs-built_in">lowbit</span>(i);
 	}
 }
 
-int main ()
-{
-	while (scanf (&quot;%d&quot;,&amp;n), n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;n), n)
 	{
-		maxnum = -1;
-		memset (b,0,sizeof (b));
-		memset (a,0,sizeof (a));
+		maxnum = <span class="hljs-number">-1</span>;
+		<span class="hljs-built_in">memset</span> (b,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span> (b));
+		<span class="hljs-built_in">memset</span> (a,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span> (a));
 
-		for (int i=0;i&lt;n;i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
 		{
-			scanf(&quot;%d %d&quot;,&amp;p[i].s,&amp;p[i].e);
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;p[i].s,&amp;p[i].e);
 			p[i].e++;
 			p[i].s++;
 
 			p[i].id=i;
-			maxnum = max (maxnum,p[i].s);
+			maxnum = <span class="hljs-built_in">max</span> (maxnum,p[i].s);
 		}
 		
-		sort (p,p+n,cmp);
+		<span class="hljs-built_in">sort</span> (p,p+n,cmp);
 
-		a[p[0].id]=sum(p[0].s);
-		update(p[0].s,1);
+		a[p[<span class="hljs-number">0</span>].id]=<span class="hljs-built_in">sum</span>(p[<span class="hljs-number">0</span>].s);
+		<span class="hljs-built_in">update</span>(p[<span class="hljs-number">0</span>].s,<span class="hljs-number">1</span>);
 
-		for (int i=1;i&lt;n;i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;n;i++)
 		{
-			if (p[i].e == p[i-1].e &amp;&amp; p[i].s == p[i-1].s )
+			<span class="hljs-keyword">if</span> (p[i].e == p[i<span class="hljs-number">-1</span>].e &amp;&amp; p[i].s == p[i<span class="hljs-number">-1</span>].s )
 			{
-				a[p[i].id] = a[p[i-1].id];
+				a[p[i].id] = a[p[i<span class="hljs-number">-1</span>].id];
 			}
-			else 
+			<span class="hljs-keyword">else</span> 
 			{
-				a[p[i].id] = sum(p[i].s );
+				a[p[i].id] = <span class="hljs-built_in">sum</span>(p[i].s );
 			}
-			update(p[i].s ,1);
+			<span class="hljs-built_in">update</span>(p[i].s ,<span class="hljs-number">1</span>);
 		}
 
-		printf (&quot;%d&quot;,a[0]);
-		for (int i=1 ;i&lt;n;i++)
-			printf(&quot; %d&quot;,a[i]);
-		printf(&quot;\n&quot;);
+		<span class="hljs-built_in">printf</span> (<span class="hljs-string">&quot;%d&quot;</span>,a[<span class="hljs-number">0</span>]);
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span> ;i&lt;n;i++)
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot; %d&quot;</span>,a[i]);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
 
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

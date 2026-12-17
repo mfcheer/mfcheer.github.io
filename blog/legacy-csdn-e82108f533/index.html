@@ -90,28 +90,28 @@
 <p>1002<br>
 <a href="http://acm.hdu.edu.cn/showproblem.php?pid=1002" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=1002
 </a></p>
-<pre><code>import java.io.*;
-import java.util.Scanner;
-import java.math.BigInteger;
+<pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.io.*;
+<span class="hljs-keyword">import</span> java.util.Scanner;
+<span class="hljs-keyword">import</span> java.math.BigInteger;
 
-public class Main
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Main</span>
 {    
-    public static void main(String[] args) 
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> 
     {
-         Scanner cin = new Scanner(System.in);
-         while (cin.hasNextInt())
+         <span class="hljs-type">Scanner</span> <span class="hljs-variable">cin</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Scanner</span>(System.in);
+         <span class="hljs-keyword">while</span> (cin.hasNextInt())
          {
              BigInteger a,b,c;
-             int t;
+             <span class="hljs-type">int</span> t;
              t = cin.nextInt();
-             for(int i=1;i&lt;=t;i++)
+             <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> <span class="hljs-variable">i</span><span class="hljs-operator">=</span><span class="hljs-number">1</span>;i&lt;=t;i++)
              {
                  a = cin.nextBigInteger();
                  b = cin.nextBigInteger();
                  c = a.add(b);
-                 System.out.println(&quot;Case &quot;+ i +&quot;:&quot;);
-                 System.out.println(a+&quot; + &quot;+b+&quot; = &quot;+c);
-                 if(i&lt;t) System.out.println(&quot;&quot;);
+                 System.out.println(<span class="hljs-string">&quot;Case &quot;</span>+ i +<span class="hljs-string">&quot;:&quot;</span>);
+                 System.out.println(a+<span class="hljs-string">&quot; + &quot;</span>+b+<span class="hljs-string">&quot; = &quot;</span>+c);
+                 <span class="hljs-keyword">if</span>(i&lt;t) System.out.println(<span class="hljs-string">&quot;&quot;</span>);
              }
          }
     }
@@ -120,21 +120,21 @@ public class Main
 <p>1042<br>
 <a href="http://acm.hdu.edu.cn/submit.php?pid=1042" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/submit.php?pid=1042
 </a></p>
-<pre><code>import java.io.*;
-import java.util.Scanner;
-import java.math.BigInteger;
+<pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.io.*;
+<span class="hljs-keyword">import</span> java.util.Scanner;
+<span class="hljs-keyword">import</span> java.math.BigInteger;
 
-public class Main
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Main</span>
 {   
-    public static void main(String[] args) 
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> 
     {
-         Scanner cin = new Scanner(System.in);
-         while (cin.hasNextInt())
+         <span class="hljs-type">Scanner</span> <span class="hljs-variable">cin</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Scanner</span>(System.in);
+         <span class="hljs-keyword">while</span> (cin.hasNextInt())
          {
-            int t;
+            <span class="hljs-type">int</span> t;
             t = cin.nextInt();
-            BigInteger sum = BigInteger.ONE;
-            for(int i=1;i&lt;=t;i++)
+            <span class="hljs-type">BigInteger</span> <span class="hljs-variable">sum</span> <span class="hljs-operator">=</span> BigInteger.ONE;
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> <span class="hljs-variable">i</span><span class="hljs-operator">=</span><span class="hljs-number">1</span>;i&lt;=t;i++)
                 sum = sum.multiply(BigInteger.valueOf(i));
             System.out.println(sum);
          }
@@ -144,33 +144,33 @@ public class Main
 <p>1047<br>
 <a href="http://acm.hdu.edu.cn/showproblem.php?pid=1047" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=1047
 </a></p>
-<pre><code>import java.io.*;
-import java.util.Scanner;
-import java.math.BigInteger;
+<pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.io.*;
+<span class="hljs-keyword">import</span> java.util.Scanner;
+<span class="hljs-keyword">import</span> java.math.BigInteger;
 
-public class Main
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Main</span>
 {    
-    public static void main(String[] args) 
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> 
     {
-         Scanner cin = new Scanner(System.in);
-         while (cin.hasNextInt())
+         <span class="hljs-type">Scanner</span> <span class="hljs-variable">cin</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Scanner</span>(System.in);
+         <span class="hljs-keyword">while</span> (cin.hasNextInt())
          {
-            int t;
+            <span class="hljs-type">int</span> t;
             BigInteger sum,tmp;
             t = cin.nextInt();
-            for(int i=1;i&lt;=t;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> <span class="hljs-variable">i</span><span class="hljs-operator">=</span><span class="hljs-number">1</span>;i&lt;=t;i++)
             {
                 sum = BigInteger.ZERO;
-                boolean ok = true;
-                while (ok)
+                <span class="hljs-type">boolean</span> <span class="hljs-variable">ok</span> <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>;
+                <span class="hljs-keyword">while</span> (ok)
                 {
                     tmp = cin.nextBigInteger();
-                    if (tmp.compareTo(BigInteger.ZERO) == 0)
-                        ok= false;
+                    <span class="hljs-keyword">if</span> (tmp.compareTo(BigInteger.ZERO) == <span class="hljs-number">0</span>)
+                        ok= <span class="hljs-literal">false</span>;
                     sum = sum.add(tmp);
                 }
                 System.out.println(sum.toString());
-                if (i &lt; t) System.out.println(&quot;&quot;);
+                <span class="hljs-keyword">if</span> (i &lt; t) System.out.println(<span class="hljs-string">&quot;&quot;</span>);
             }
          }
     }
@@ -179,32 +179,32 @@ public class Main
 <p>1063<br>
 <a href="http://acm.hdu.edu.cn/showproblem.php?pid=1063" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=1063
 </a></p>
-<pre><code>import java.io.*;
-import java.util.Scanner;
-import java.math.BigInteger;
-import java.math.BigDecimal;  
+<pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.io.*;
+<span class="hljs-keyword">import</span> java.util.Scanner;
+<span class="hljs-keyword">import</span> java.math.BigInteger;
+<span class="hljs-keyword">import</span> java.math.BigDecimal;  
 
-public class Main
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Main</span>
 {    
-    public static void main(String[] args) 
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> 
     {
-         Scanner cin = new Scanner(System.in);
-         while (cin.hasNextBigDecimal())
+         <span class="hljs-type">Scanner</span> <span class="hljs-variable">cin</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Scanner</span>(System.in);
+         <span class="hljs-keyword">while</span> (cin.hasNextBigDecimal())
          {
             BigDecimal r, ans;
-            int n;
+            <span class="hljs-type">int</span> n;
             r = cin.nextBigDecimal();
             n = cin.nextInt();
 
             ans = BigDecimal.ONE;
-            for(int i=1;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> <span class="hljs-variable">i</span><span class="hljs-operator">=</span><span class="hljs-number">1</span>;i&lt;=n;i++)
             {
                 ans = ans.multiply(r);
             }
             ans = ans.stripTrailingZeros();
-            String str = ans.toPlainString();
-            if (str.startsWith(&quot;0.&quot;))
-                str = str.substring(1);
+            <span class="hljs-type">String</span> <span class="hljs-variable">str</span> <span class="hljs-operator">=</span> ans.toPlainString();
+            <span class="hljs-keyword">if</span> (str.startsWith(<span class="hljs-string">&quot;0.&quot;</span>))
+                str = str.substring(<span class="hljs-number">1</span>);
             System.out.println(str);
          }
     }
@@ -213,39 +213,39 @@ public class Main
 <p>1316<br>
 <a href="http://acm.hdu.edu.cn/showproblem.php?pid=1316" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=1316
 </a></p>
-<pre><code>import java.io.*;
-import java.util.Scanner;
-import java.math.BigInteger;
-import java.math.BigDecimal;  
+<pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.io.*;
+<span class="hljs-keyword">import</span> java.util.Scanner;
+<span class="hljs-keyword">import</span> java.math.BigInteger;
+<span class="hljs-keyword">import</span> java.math.BigDecimal;  
 
-public class Main
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Main</span>
 {   
-    public static void main(String[] args) 
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> 
     {
-         Scanner cin = new Scanner(System.in);
+         <span class="hljs-type">Scanner</span> <span class="hljs-variable">cin</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Scanner</span>(System.in);
 
-         BigInteger f[] = new BigInteger [505];
-         f[1] = new BigInteger(&quot;1&quot;);
-         f[2] = new BigInteger(&quot;2&quot;);
-         for(int i=3;i&lt;=500;i++)
-             f[i] = f[i-1].add(f[i-2]);
+         <span class="hljs-type">BigInteger</span> <span class="hljs-variable">f</span>[] <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BigInteger</span> [<span class="hljs-number">505</span>];
+         f[<span class="hljs-number">1</span>] = <span class="hljs-keyword">new</span> <span class="hljs-title class_">BigInteger</span>(<span class="hljs-string">&quot;1&quot;</span>);
+         f[<span class="hljs-number">2</span>] = <span class="hljs-keyword">new</span> <span class="hljs-title class_">BigInteger</span>(<span class="hljs-string">&quot;2&quot;</span>);
+         <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> <span class="hljs-variable">i</span><span class="hljs-operator">=</span><span class="hljs-number">3</span>;i&lt;=<span class="hljs-number">500</span>;i++)
+             f[i] = f[i-<span class="hljs-number">1</span>].add(f[i-<span class="hljs-number">2</span>]);
 
-         while (cin.hasNextBigInteger())
+         <span class="hljs-keyword">while</span> (cin.hasNextBigInteger())
          {
             BigInteger a, b;
             a = cin.nextBigInteger();
             b = cin.nextBigInteger();
 
-            if (a.compareTo(BigInteger.ZERO) == 0 &amp;&amp; b.compareTo(BigInteger.ZERO) == 0)
-                break;
+            <span class="hljs-keyword">if</span> (a.compareTo(BigInteger.ZERO) == <span class="hljs-number">0</span> &amp;&amp; b.compareTo(BigInteger.ZERO) == <span class="hljs-number">0</span>)
+                <span class="hljs-keyword">break</span>;
 
-            int ans = 0;
-            for(int i=1;i&lt;=500;i++)
+            <span class="hljs-type">int</span> <span class="hljs-variable">ans</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> <span class="hljs-variable">i</span><span class="hljs-operator">=</span><span class="hljs-number">1</span>;i&lt;=<span class="hljs-number">500</span>;i++)
             {
-                if (a.compareTo(f[i]) &lt;= 0 &amp;&amp; b.compareTo(f[i]) &gt;= 0)
+                <span class="hljs-keyword">if</span> (a.compareTo(f[i]) &lt;= <span class="hljs-number">0</span> &amp;&amp; b.compareTo(f[i]) &gt;= <span class="hljs-number">0</span>)
                     ans++;
-                if(b.compareTo(f[i]) &lt; 0) 
-                    break;
+                <span class="hljs-keyword">if</span>(b.compareTo(f[i]) &lt; <span class="hljs-number">0</span>) 
+                    <span class="hljs-keyword">break</span>;
             }
             System.out.println(ans);
          }
@@ -255,29 +255,29 @@ public class Main
 <p>1715<br>
 <a href="http://acm.hdu.edu.cn/showproblem.php?pid=1715" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=1715
 </a></p>
-<pre><code>import java.io.*;
-import java.util.Scanner;
-import java.math.BigInteger;
-import java.math.BigDecimal;  
+<pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.io.*;
+<span class="hljs-keyword">import</span> java.util.Scanner;
+<span class="hljs-keyword">import</span> java.math.BigInteger;
+<span class="hljs-keyword">import</span> java.math.BigDecimal;  
 
-public class Main
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Main</span>
 {    
-    public static void main(String[] args) 
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> 
     {
-         Scanner cin = new Scanner(System.in);
+         <span class="hljs-type">Scanner</span> <span class="hljs-variable">cin</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Scanner</span>(System.in);
 
-         BigInteger f[] = new BigInteger [10010];
-         f[1] = new BigInteger(&quot;1&quot;);
-         f[2] = new BigInteger(&quot;1&quot;);
+         <span class="hljs-type">BigInteger</span> <span class="hljs-variable">f</span>[] <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BigInteger</span> [<span class="hljs-number">10010</span>];
+         f[<span class="hljs-number">1</span>] = <span class="hljs-keyword">new</span> <span class="hljs-title class_">BigInteger</span>(<span class="hljs-string">&quot;1&quot;</span>);
+         f[<span class="hljs-number">2</span>] = <span class="hljs-keyword">new</span> <span class="hljs-title class_">BigInteger</span>(<span class="hljs-string">&quot;1&quot;</span>);
 
-         for(int i=3;i&lt;=1005;i++)
-             f[i] = f[i-1].add(f[i-2]);
+         <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> <span class="hljs-variable">i</span><span class="hljs-operator">=</span><span class="hljs-number">3</span>;i&lt;=<span class="hljs-number">1005</span>;i++)
+             f[i] = f[i-<span class="hljs-number">1</span>].add(f[i-<span class="hljs-number">2</span>]);
 
-         while (cin.hasNextInt())
+         <span class="hljs-keyword">while</span> (cin.hasNextInt())
          {
-            int t,id;
+            <span class="hljs-type">int</span> t,id;
             t = cin.nextInt();
-            for(int i=1;i&lt;=t;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> <span class="hljs-variable">i</span><span class="hljs-operator">=</span><span class="hljs-number">1</span>;i&lt;=t;i++)
             {
                 id = cin.nextInt();
                 System.out.println(f[id]);
@@ -289,29 +289,29 @@ public class Main
 <p>1753<br>
 <a href="http://acm.hdu.edu.cn/showproblem.php?pid=1753" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=1753
 </a></p>
-<pre><code>import java.io.*;
-import java.util.Scanner;
-import java.math.BigInteger;
-import java.math.BigDecimal;  
+<pre><code class="hljs language-java"><span class="hljs-keyword">import</span> java.io.*;
+<span class="hljs-keyword">import</span> java.util.Scanner;
+<span class="hljs-keyword">import</span> java.math.BigInteger;
+<span class="hljs-keyword">import</span> java.math.BigDecimal;  
 
-public class Main
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Main</span>
 {   
-    public static void main(String[] args) 
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> 
     {
-         Scanner cin = new Scanner(System.in);
+         <span class="hljs-type">Scanner</span> <span class="hljs-variable">cin</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Scanner</span>(System.in);
 
          BigDecimal a,b,c;
 
-         while (cin.hasNextBigDecimal())
+         <span class="hljs-keyword">while</span> (cin.hasNextBigDecimal())
          {
             a = cin.nextBigDecimal();
             b = cin.nextBigDecimal();
 
             c = a.add(b);
             c = c.stripTrailingZeros();
-            String str = c.toPlainString();
-               if (str.startsWith(&quot;0.&quot;))
-                   str = str.substring(1);
+            <span class="hljs-type">String</span> <span class="hljs-variable">str</span> <span class="hljs-operator">=</span> c.toPlainString();
+               <span class="hljs-keyword">if</span> (str.startsWith(<span class="hljs-string">&quot;0.&quot;</span>))
+                   str = str.substring(<span class="hljs-number">1</span>);
             System.out.println(str);
          }
     }

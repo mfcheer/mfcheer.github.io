@@ -88,76 +88,76 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40357285" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40357285</a></p>
 <p>层序利用队列：</p>
-<pre><code>void PrintFromTopToBottom(BinaryTreeNode *pTreeRoot)
-{
-    if(!pTreeRoot)
-        return;
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">PrintFromTopToBottom</span><span class="hljs-params">(BinaryTreeNode *pTreeRoot)</span>
+</span>{
+    <span class="hljs-keyword">if</span>(!pTreeRoot)
+        <span class="hljs-keyword">return</span>;
  
     std::queue&lt;BinaryTreeNode*&gt; queTreeNode;
  
-    dequeTreeNode.push_back(pTreeRoot);
+    dequeTreeNode.<span class="hljs-built_in">push_back</span>(pTreeRoot);
  
-    while(!queTreeNode.empty())
+    <span class="hljs-keyword">while</span>(!queTreeNode.<span class="hljs-built_in">empty</span>())
     {
-        BinaryTreeNode *pNode = queTreeNode.front();
-        queTreeNode.pop_front();
+        BinaryTreeNode *pNode = queTreeNode.<span class="hljs-built_in">front</span>();
+        queTreeNode.<span class="hljs-built_in">pop_front</span>();
  
-        printf(&quot;%d &quot; , pNode-&gt;m_nValue);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d &quot;</span> , pNode-&gt;m_nValue);
  
-        if(pNode-&gt;m_pLeft)
-            queTreeNode.push_back(pNode-&gt;m_pLeft);
+        <span class="hljs-keyword">if</span>(pNode-&gt;m_pLeft)
+            queTreeNode.<span class="hljs-built_in">push_back</span>(pNode-&gt;m_pLeft);
  
-        if(pNode-&gt;m_pRight)
-            queTreeNode.push_back(pNode-&gt;m_pRight);
+        <span class="hljs-keyword">if</span>(pNode-&gt;m_pRight)
+            queTreeNode.<span class="hljs-built_in">push_back</span>(pNode-&gt;m_pRight);
     }
 }
 </code></pre>
 <p>前中后序遍历：</p>
-<pre><code>void vis(char a)  
-{  
-    printf(&quot;%c  &quot;,a);  
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">vis</span><span class="hljs-params">(<span class="hljs-type">char</span> a)</span>  
+</span>{  
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c  &quot;</span>,a);  
 }  
   
-void pinor(binode *curr,void vis(char a ))//前序遍历  
-{  
-    if (curr!=NULL)  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pinor</span><span class="hljs-params">(binode *curr,<span class="hljs-type">void</span> vis(<span class="hljs-type">char</span> a ))</span><span class="hljs-comment">//前序遍历  </span>
+</span>{  
+    <span class="hljs-keyword">if</span> (curr!=<span class="hljs-literal">NULL</span>)  
     {  
-        vis(curr-&gt;data);  
-        pinor(curr-&gt;left,vis);  
-        pinor(curr-&gt;right,vis);  
+        <span class="hljs-built_in">vis</span>(curr-&gt;data);  
+        <span class="hljs-built_in">pinor</span>(curr-&gt;left,vis);  
+        <span class="hljs-built_in">pinor</span>(curr-&gt;right,vis);  
     }  
 }  
   
-void inor(binode *curr,void vis(char a ))//中序遍历  
-{  
-    if (curr!=NULL)  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">inor</span><span class="hljs-params">(binode *curr,<span class="hljs-type">void</span> vis(<span class="hljs-type">char</span> a ))</span><span class="hljs-comment">//中序遍历  </span>
+</span>{  
+    <span class="hljs-keyword">if</span> (curr!=<span class="hljs-literal">NULL</span>)  
     {  
-        inor(curr-&gt;left,vis);  
-        vis(curr-&gt;data);  
-        inor(curr-&gt;right,vis);  
+        <span class="hljs-built_in">inor</span>(curr-&gt;left,vis);  
+        <span class="hljs-built_in">vis</span>(curr-&gt;data);  
+        <span class="hljs-built_in">inor</span>(curr-&gt;right,vis);  
     }  
 }  
   
-void poinor(binode *curr,void vis(char a ))//后序遍历  
-{  
-    if (curr!=NULL)  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">poinor</span><span class="hljs-params">(binode *curr,<span class="hljs-type">void</span> vis(<span class="hljs-type">char</span> a ))</span><span class="hljs-comment">//后序遍历  </span>
+</span>{  
+    <span class="hljs-keyword">if</span> (curr!=<span class="hljs-literal">NULL</span>)  
     {  
-        poinor(curr-&gt;left,vis);  
-        poinor(curr-&gt;right,vis);  
-        vis(curr-&gt;data);  
+        <span class="hljs-built_in">poinor</span>(curr-&gt;left,vis);  
+        <span class="hljs-built_in">poinor</span>(curr-&gt;right,vis);  
+        <span class="hljs-built_in">vis</span>(curr-&gt;data);  
     }  
 }  
 </code></pre>
 <p>深度：</p>
-<pre><code>int GetDepth(tagBiNode *pRoot)  
+<pre><code class="hljs language-rust">int <span class="hljs-title function_ invoke__">GetDepth</span>(tagBiNode *pRoot)  
 {  
-    if (pRoot == NULL)  
+    <span class="hljs-keyword">if</span> (pRoot == NULL)  
     {  
-        return 0;  
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
     }  
   
-    return GetDepth(pRoot-&gt;left) &gt; GetDepth(pRoot-&gt;right) ?   
-        (GetDepth(pRoot-&gt;left) + 1) : (GetDepth(pRoot-&gt;right) + 1);  
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">GetDepth</span>(pRoot<span class="hljs-punctuation">-&gt;</span>left) &gt; <span class="hljs-title function_ invoke__">GetDepth</span>(pRoot<span class="hljs-punctuation">-&gt;</span>right) ?   
+        (<span class="hljs-title function_ invoke__">GetDepth</span>(pRoot<span class="hljs-punctuation">-&gt;</span>left) + <span class="hljs-number">1</span>) : (<span class="hljs-title function_ invoke__">GetDepth</span>(pRoot<span class="hljs-punctuation">-&gt;</span>right) + <span class="hljs-number">1</span>);  
 }  
 </code></pre>
 

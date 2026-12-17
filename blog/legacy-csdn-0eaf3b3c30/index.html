@@ -90,100 +90,100 @@
 <p><a href="http://poj.org/problem?id=3264" target="_blank" rel="noreferrer"> http://poj.org/problem?id=3264 </a></p>
 <p>基础线段树</p>
 <p>求区间最大值与最小值的差</p>
-<pre><code>//poj 3264
-#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;string&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdlib&gt;
-#include &lt;algorithm&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-comment">//poj 3264</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-#define ll(ind) (ind&lt;&lt;1)
-#define rr(ind) (ind&lt;&lt;1|1)
-#define Mid(a,b) (a+((b-a)&gt;&gt;1))
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> ll(ind) (ind&lt;&lt;1)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> rr(ind) (ind&lt;&lt;1|1)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> Mid(a,b) (a+((b-a)&gt;&gt;1))</span>
 
-const int N = 50100;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">50100</span>;
 
-int a[N];
-int MAX,MIN;
+<span class="hljs-type">int</span> a[N];
+<span class="hljs-type">int</span> MAX,MIN;
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-	int left, right;
-	int Max, Min;
- 	int mid()
-	{
-		return Mid(left, right);
+	<span class="hljs-type">int</span> left, right;
+	<span class="hljs-type">int</span> Max, Min;
+ 	<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">mid</span><span class="hljs-params">()</span>
+	</span>{
+		<span class="hljs-keyword">return</span> <span class="hljs-built_in">Mid</span>(left, right);
 	}
 };
 
-struct segtree
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">segtree</span>
 {
-	node tree[N*4];
+	node tree[N*<span class="hljs-number">4</span>];
 
-	void build(int left ,int right,int ind)
-	{
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> left ,<span class="hljs-type">int</span> right,<span class="hljs-type">int</span> ind)</span>
+	</span>{
 	    tree[ind].left = left;
 	    tree[ind].right = right;
-	    if (left == right)
+	    <span class="hljs-keyword">if</span> (left == right)
         {
             tree[ind].Max = tree[ind].Min = a[left];
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
-            int mid = tree[ind].mid();
-            build(left,mid,ll(ind));
-            build(mid+1,right,rr(ind));
-            tree[ind].Max = max(tree[ll(ind)].Max,tree[rr(ind)].Max);
-            tree[ind].Min = min(tree[ll(ind)].Min,tree[rr(ind)].Min);
+            <span class="hljs-type">int</span> mid = tree[ind].<span class="hljs-built_in">mid</span>();
+            <span class="hljs-built_in">build</span>(left,mid,<span class="hljs-built_in">ll</span>(ind));
+            <span class="hljs-built_in">build</span>(mid<span class="hljs-number">+1</span>,right,<span class="hljs-built_in">rr</span>(ind));
+            tree[ind].Max = <span class="hljs-built_in">max</span>(tree[<span class="hljs-built_in">ll</span>(ind)].Max,tree[<span class="hljs-built_in">rr</span>(ind)].Max);
+            tree[ind].Min = <span class="hljs-built_in">min</span>(tree[<span class="hljs-built_in">ll</span>(ind)].Min,tree[<span class="hljs-built_in">rr</span>(ind)].Min);
         }
 	}
-	void query(int st,int ed,int ind)
-	{
-	    int left = tree[ind].left;
-	    int right = tree[ind].right;
-	    int mid = tree[ind].mid();
-	    if (st == left &amp;&amp; ed == right)
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> st,<span class="hljs-type">int</span> ed,<span class="hljs-type">int</span> ind)</span>
+	</span>{
+	    <span class="hljs-type">int</span> left = tree[ind].left;
+	    <span class="hljs-type">int</span> right = tree[ind].right;
+	    <span class="hljs-type">int</span> mid = tree[ind].<span class="hljs-built_in">mid</span>();
+	    <span class="hljs-keyword">if</span> (st == left &amp;&amp; ed == right)
         {
-            MAX = max(MAX,tree[ind].Max);
-            MIN = min(MIN,tree[ind].Min);
+            MAX = <span class="hljs-built_in">max</span>(MAX,tree[ind].Max);
+            MIN = <span class="hljs-built_in">min</span>(MIN,tree[ind].Min);
         }
-        else if (ed&lt;=mid)
-            query(st,ed,ll(ind));
-        else if (st&gt;mid)
-            query(st,ed,rr(ind));
-        else
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (ed&lt;=mid)
+            <span class="hljs-built_in">query</span>(st,ed,<span class="hljs-built_in">ll</span>(ind));
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (st&gt;mid)
+            <span class="hljs-built_in">query</span>(st,ed,<span class="hljs-built_in">rr</span>(ind));
+        <span class="hljs-keyword">else</span>
         {
-            query(st,mid,ll(ind));
-            query(mid+1,ed,rr(ind));
+            <span class="hljs-built_in">query</span>(st,mid,<span class="hljs-built_in">ll</span>(ind));
+            <span class="hljs-built_in">query</span>(mid<span class="hljs-number">+1</span>,ed,<span class="hljs-built_in">rr</span>(ind));
         }
 
 	}
 }seg;
 
-int main()
-{
-	int n, q, b, c;
-	while (scanf(&quot;%d %d&quot;, &amp;n, &amp;q) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> n, q, b, c;
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>, &amp;n, &amp;q) != EOF)
 	{
-		for (int i = 1; i &lt;= n; i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
 		{
-			scanf(&quot;%d&quot;,&amp;a[i]);
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i]);
 		}
-		seg.build(1,n,1);
-		while (q--)
+		seg.<span class="hljs-built_in">build</span>(<span class="hljs-number">1</span>,n,<span class="hljs-number">1</span>);
+		<span class="hljs-keyword">while</span> (q--)
 		{
-			MAX = -1000000000;
-			MIN = 1000000000;
-			scanf(&quot;%d %d&quot;,&amp;b,&amp;c);
-			seg.query(b, c, 1);
-			printf(&quot;%d\n&quot;,MAX - MIN);
+			MAX = <span class="hljs-number">-1000000000</span>;
+			MIN = <span class="hljs-number">1000000000</span>;
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;b,&amp;c);
+			seg.<span class="hljs-built_in">query</span>(b, c, <span class="hljs-number">1</span>);
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,MAX - MIN);
 		}
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

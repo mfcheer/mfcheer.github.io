@@ -111,41 +111,41 @@ dp[i+1][j+1]发现一个bug属于新的一种bug和新的一个子系统<br>
 <p>(1-i<em>j/n/s) _dp[i][j] = (n-i)/n</em>j/s<em>dp[i+1][j] + i/n_ (s-j)/s</em>dp[i][j+1] +
 (n-i)/n*(s-j)/s*dp[i+1][j+1] +1</p>
 <p>代码：</p>
-<pre><code> #include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#include &lt;vector&gt;  
-#include &lt;string&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;iostream&gt;
-#include &lt;iterator&gt;
-#include &lt;fstream&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;math.h&gt;
+<pre><code class="hljs language-cpp"> <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-double dp[1010][1010];
-int n, s;
+<span class="hljs-type">double</span> dp[<span class="hljs-number">1010</span>][<span class="hljs-number">1010</span>];
+<span class="hljs-type">int</span> n, s;
 
-int main()
-{
-    while (cin &gt;&gt; n &gt;&gt; s)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; n &gt;&gt; s)
     {
-        memset(dp,0,sizeof(dp));
+        <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
 
-        for (int i = n; i &gt;= 0; i--)
-            for (int j = s; j &gt;= 0; j--)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n; i &gt;= <span class="hljs-number">0</span>; i--)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = s; j &gt;= <span class="hljs-number">0</span>; j--)
             {
-                if (i == n &amp;&amp; j == s) continue;
-                double ans1 = (double (n - i)*j)/n/s* dp[i + 1][j];
-                double ans2 = (double (s - j)*i)/n/s* dp[i][j + 1];
-                double ans3 = (double (n - i)*(s - j))/n/s* dp[i + 1][j + 1];
-                dp[i][j] = (ans1 + ans2 + ans3 + 1) / (1.0 - (double (i)*j/n/s));
+                <span class="hljs-keyword">if</span> (i == n &amp;&amp; j == s) <span class="hljs-keyword">continue</span>;
+                <span class="hljs-type">double</span> ans1 = (<span class="hljs-type">double</span> (n - i)*j)/n/s* dp[i + <span class="hljs-number">1</span>][j];
+                <span class="hljs-type">double</span> ans2 = (<span class="hljs-type">double</span> (s - j)*i)/n/s* dp[i][j + <span class="hljs-number">1</span>];
+                <span class="hljs-type">double</span> ans3 = (<span class="hljs-type">double</span> (n - i)*(s - j))/n/s* dp[i + <span class="hljs-number">1</span>][j + <span class="hljs-number">1</span>];
+                dp[i][j] = (ans1 + ans2 + ans3 + <span class="hljs-number">1</span>) / (<span class="hljs-number">1.0</span> - (<span class="hljs-type">double</span> (i)*j/n/s));
             }
-        printf(&quot;%.4lf&quot;,dp[0][0]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%.4lf&quot;</span>,dp[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

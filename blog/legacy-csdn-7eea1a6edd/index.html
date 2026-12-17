@@ -88,19 +88,19 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40358581" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40358581</a></p>
 <p>遍历数组，遇到第i个元素时，产生一个i到n-1之间的随机数，然后两个位子的数互换。</p>
-<pre><code>void shuff(int *ap, int n)
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">shuff</span><span class="hljs-params">(<span class="hljs-type">int</span> *ap, <span class="hljs-type">int</span> n)</span>
 
-{
+</span>{
 
-    int i;
+    <span class="hljs-type">int</span> i;
 
-    for (i=0; i&lt;n; i++)
+    <span class="hljs-keyword">for</span> (i=<span class="hljs-number">0</span>; i&lt;n; i++)
 
     {
 
-           int t = rand()%(n-i)+i;
+           <span class="hljs-type">int</span> t = <span class="hljs-built_in">rand</span>()%(n-i)+i;
 
-           swap(a[i],a[t]);
+           <span class="hljs-built_in">swap</span>(a[i],a[t]);
 
     }
 

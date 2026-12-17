@@ -90,19 +90,19 @@
 <p>单例模式也称为单件模式、单子模式，可能是使用最广泛的设计模式。其意图是保证一个类仅有一个实例，并提供一个访问它的全局访问点，该实例被所有程序模块共享。</p>
 <p>单例模式通过类本身来管理其唯一实例，这种特性提供了解决问题的方法。唯一的实例是类的一个普通对象，但设计这个类时，让它只能创建一个实例并提供对此实例的全局访问。唯一实例类Singleton在静态成员函数中隐藏创建实例的操作。习惯上把这个成员函数叫做Instance()，它的返回值是唯一实例的指针。</p>
 <p>定义：</p>
-<pre><code>class CSingleton
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CSingleton</span>
 {
-private:
-	CSingleton()   //构造函数是私有的
+<span class="hljs-keyword">private</span>:
+	<span class="hljs-built_in">CSingleton</span>()   <span class="hljs-comment">//构造函数是私有的</span>
 	{
 	}
-	static CSingleton *m_pInstance;
-public:
-	static CSingleton * GetInstance()
-	{
-		if(m_pInstance == NULL)  //判断是否第一次调用
-			m_pInstance = new CSingleton();
-		return m_pInstance;
+	<span class="hljs-type">static</span> CSingleton *m_pInstance;
+<span class="hljs-keyword">public</span>:
+	<span class="hljs-function"><span class="hljs-type">static</span> CSingleton * <span class="hljs-title">GetInstance</span><span class="hljs-params">()</span>
+	</span>{
+		<span class="hljs-keyword">if</span>(m_pInstance == <span class="hljs-literal">NULL</span>)  <span class="hljs-comment">//判断是否第一次调用</span>
+			m_pInstance = <span class="hljs-keyword">new</span> <span class="hljs-built_in">CSingleton</span>();
+		<span class="hljs-keyword">return</span> m_pInstance;
 	}
 };
 </code></pre>
@@ -120,29 +120,29 @@ public:
 我们知道，  程序在结束的时候，系统会自动析构所有的全局变量  。事实上，  系统也会析构所有的类的静态成员变量，就像这些静态成员也是全局变量一样
 。利用这个特征，我们可以在单例类中定义一个这样的  静态成员变量  ，而它的  唯一工作
 就是在析构函数中删除单例类的实例。如下面的代码中的CGarbo类（Garbo意为垃圾工人）：</p>
-<pre><code>class CSingleton
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CSingleton</span>
 {
-private:
-	CSingleton()
+<span class="hljs-keyword">private</span>:
+	<span class="hljs-built_in">CSingleton</span>()
 	{
 	}
-	static CSingleton *m_pInstance;
-	class CGarbo   //它的唯一工作就是在析构函数中删除CSingleton的实例
+	<span class="hljs-type">static</span> CSingleton *m_pInstance;
+	<span class="hljs-keyword">class</span> <span class="hljs-title class_">CGarbo</span>   <span class="hljs-comment">//它的唯一工作就是在析构函数中删除CSingleton的实例</span>
 	{
-	public:
-		~CGarbo()
+	<span class="hljs-keyword">public</span>:
+		~<span class="hljs-built_in">CGarbo</span>()
 		{
-			if(CSingleton::m_pInstance)
-				delete CSingleton::m_pInstance;
+			<span class="hljs-keyword">if</span>(CSingleton::m_pInstance)
+				<span class="hljs-keyword">delete</span> CSingleton::m_pInstance;
 		}
 	};
-	static CGarbo Garbo;  //定义一个静态成员变量，程序结束时，系统会自动调用它的析构函数
-public:
-	static CSingleton * GetInstance()
-	{
-		if(m_pInstance == NULL)  //判断是否第一次调用
-			m_pInstance = new CSingleton();
-		return m_pInstance;
+	<span class="hljs-type">static</span> CGarbo Garbo;  <span class="hljs-comment">//定义一个静态成员变量，程序结束时，系统会自动调用它的析构函数</span>
+<span class="hljs-keyword">public</span>:
+	<span class="hljs-function"><span class="hljs-type">static</span> CSingleton * <span class="hljs-title">GetInstance</span><span class="hljs-params">()</span>
+	</span>{
+		<span class="hljs-keyword">if</span>(m_pInstance == <span class="hljs-literal">NULL</span>)  <span class="hljs-comment">//判断是否第一次调用</span>
+			m_pInstance = <span class="hljs-keyword">new</span> <span class="hljs-built_in">CSingleton</span>();
+		<span class="hljs-keyword">return</span> m_pInstance;
 	}
 };
 </code></pre>
@@ -155,17 +155,17 @@ public:
 使用单例的代码不需要任何操作，不必关心对象的释放。</p>
 <p>进一步的讨论</p>
 <p>但是添加一个类的静态对象，总是让人不太满意，所以有人用如下方法来重新实现单例和解决它相应的问题，代码如下：</p>
-<pre><code>class CSingleton
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CSingleton</span>
 {
-private:
-	CSingleton()   //构造函数是私有的
+<span class="hljs-keyword">private</span>:
+	<span class="hljs-built_in">CSingleton</span>()   <span class="hljs-comment">//构造函数是私有的</span>
 	{
 	}
-public:
-	static CSingleton &amp; GetInstance()
-	{
-		static CSingleton instance;   //局部静态变量
-		return instance;
+<span class="hljs-keyword">public</span>:
+	<span class="hljs-function"><span class="hljs-type">static</span> CSingleton &amp; <span class="hljs-title">GetInstance</span><span class="hljs-params">()</span>
+	</span>{
+		<span class="hljs-type">static</span> CSingleton instance;   <span class="hljs-comment">//局部静态变量</span>
+		<span class="hljs-keyword">return</span> instance;
 	}
 };
 </code></pre>
@@ -174,34 +174,34 @@ public:
 Singleton singleton = Singleton :: GetInstance();<br>
 这么做就出现了一个  类拷贝的问题  ，这就违背了单例的特性。产生这个问题  原因在于  ：编译器会为类生成一个默认的构造函数，来支持类的拷贝。</p>
 <p>最后没有办法，我们要禁止类拷贝和类赋值，禁止程序员用这种方式来使用单例，当时领导的意思是GetInstance()函数返回一个指针而不是返回一个引用，函数的代码改为如下：</p>
-<pre><code>class CSingleton
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CSingleton</span>
 {
-private:
-	CSingleton()   //构造函数是私有的
+<span class="hljs-keyword">private</span>:
+	<span class="hljs-built_in">CSingleton</span>()   <span class="hljs-comment">//构造函数是私有的</span>
 	{
 	}
-public:
-	static CSingleton * GetInstance()
-	{
-		static CSingleton instance;   //局部静态变量
-		return &amp;instance;
+<span class="hljs-keyword">public</span>:
+	<span class="hljs-function"><span class="hljs-type">static</span> CSingleton * <span class="hljs-title">GetInstance</span><span class="hljs-params">()</span>
+	</span>{
+		<span class="hljs-type">static</span> CSingleton instance;   <span class="hljs-comment">//局部静态变量</span>
+		<span class="hljs-keyword">return</span> &amp;instance;
 	}
 };
 </code></pre>
 <p>但我总觉的不好，为什么不让编译器不这么干呢。这时我才想起可以显示的声明类拷贝的构造函数，和重载 = 操作符，新的单例类如下：</p>
-<pre><code>class CSingleton
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CSingleton</span>
 {
-private:
-	CSingleton()   //构造函数是私有的
+<span class="hljs-keyword">private</span>:
+	<span class="hljs-built_in">CSingleton</span>()   <span class="hljs-comment">//构造函数是私有的</span>
 	{
 	}
-	CSingleton(const CSingleton &amp;);
-	CSingleton &amp; operator = (const CSingleton &amp;);
-public:
-	static CSingleton &amp; GetInstance()
-	{
-		static CSingleton instance;   //局部静态变量
-		return instance;
+	<span class="hljs-built_in">CSingleton</span>(<span class="hljs-type">const</span> CSingleton &amp;);
+	CSingleton &amp; <span class="hljs-keyword">operator</span> = (<span class="hljs-type">const</span> CSingleton &amp;);
+<span class="hljs-keyword">public</span>:
+	<span class="hljs-function"><span class="hljs-type">static</span> CSingleton &amp; <span class="hljs-title">GetInstance</span><span class="hljs-params">()</span>
+	</span>{
+		<span class="hljs-type">static</span> CSingleton instance;   <span class="hljs-comment">//局部静态变量</span>
+		<span class="hljs-keyword">return</span> instance;
 	}
 };
 </code></pre>
@@ -209,48 +209,48 @@ public:
 Singleton&amp;);函数，需要声明成私有的，并且只声明不实现。这样，如  果用上面的方式来使用单例时，不管是在友元类中还是其他的，编译器都是报错。<br>
 不知道这样的单例类是否还会有问题，但在程序中这样子使用已经基本没有问题了。</p>
 <p>线程安全、异常安全，可以做以下扩展：</p>
-<pre><code>class Lock
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Lock</span>
 {
-private:       
+<span class="hljs-keyword">private</span>:       
 	CCriticalSection m_cs;
-public:
-	Lock(CCriticalSection  cs) : m_cs(cs)
+<span class="hljs-keyword">public</span>:
+	<span class="hljs-built_in">Lock</span>(CCriticalSection  cs) : <span class="hljs-built_in">m_cs</span>(cs)
 	{
-		m_cs.Lock();
+		m_cs.<span class="hljs-built_in">Lock</span>();
 	}
-	~Lock()
+	~<span class="hljs-built_in">Lock</span>()
 	{
-		m_cs.Unlock();
+		m_cs.<span class="hljs-built_in">Unlock</span>();
 	}
 };
 
-class Singleton
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Singleton</span>
 {
-private:
-	Singleton();
-	Singleton(const Singleton &amp;);
-	Singleton&amp; operator = (const Singleton &amp;);
+<span class="hljs-keyword">private</span>:
+	<span class="hljs-built_in">Singleton</span>();
+	<span class="hljs-built_in">Singleton</span>(<span class="hljs-type">const</span> Singleton &amp;);
+	Singleton&amp; <span class="hljs-keyword">operator</span> = (<span class="hljs-type">const</span> Singleton &amp;);
 
-public:
-	static Singleton *Instantialize();
-	static Singleton *pInstance;
-	static CCriticalSection cs;
+<span class="hljs-keyword">public</span>:
+	<span class="hljs-function"><span class="hljs-type">static</span> Singleton *<span class="hljs-title">Instantialize</span><span class="hljs-params">()</span></span>;
+	<span class="hljs-type">static</span> Singleton *pInstance;
+	<span class="hljs-type">static</span> CCriticalSection cs;
 };
 
-Singleton* Singleton::pInstance = 0;
+Singleton* Singleton::pInstance = <span class="hljs-number">0</span>;
 
-Singleton* Singleton::Instantialize()
-{
-	if(pInstance == NULL)
-	{   //double check
-		Lock lock(cs);           //用lock实现线程安全，用资源管理类，实现异常安全
-		//使用资源管理类，在抛出异常的时候，资源管理类对象会被析构，析构总是发生的无论是因为异常抛出还是语句块结束。
-		if(pInstance == NULL)
+<span class="hljs-function">Singleton* <span class="hljs-title">Singleton::Instantialize</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">if</span>(pInstance == <span class="hljs-literal">NULL</span>)
+	{   <span class="hljs-comment">//double check</span>
+		<span class="hljs-function">Lock <span class="hljs-title">lock</span><span class="hljs-params">(cs)</span></span>;           <span class="hljs-comment">//用lock实现线程安全，用资源管理类，实现异常安全</span>
+		<span class="hljs-comment">//使用资源管理类，在抛出异常的时候，资源管理类对象会被析构，析构总是发生的无论是因为异常抛出还是语句块结束。</span>
+		<span class="hljs-keyword">if</span>(pInstance == <span class="hljs-literal">NULL</span>)
 		{
-			pInstance = new Singleton();
+			pInstance = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Singleton</span>();
 		}
 	}
-	return pInstance;
+	<span class="hljs-keyword">return</span> pInstance;
 }
 </code></pre>
 <p>之所以在Instantialize函数里面对pInstance 是否为空做了两次判断，因为该方法调用一次就产生了对象，pInstance == NULL

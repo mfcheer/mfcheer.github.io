@@ -95,73 +95,73 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 m条路，每条路上必须维持速度v，现在有一辆车，启动能量和结束能量为a,
 b，途中消耗能量为经过路径最大速度减去最小速度，现在每次循环给定起点终点，问最小能量花费</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;math.h&gt;
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 410000;//点
-const int MAXM = 410000;//边
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">410000</span>;<span class="hljs-comment">//点</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXM = <span class="hljs-number">410000</span>;<span class="hljs-comment">//边</span>
 
-struct Edge
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Edge</span>
 {
-    int u, v;
-    int w;
-    friend bool operator &lt; (Edge a, Edge b)
+    <span class="hljs-type">int</span> u, v;
+    <span class="hljs-type">int</span> w;
+    <span class="hljs-keyword">friend</span> <span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> &lt; (Edge a, Edge b)
     {
-        return a.w &lt; b.w;
+        <span class="hljs-keyword">return</span> a.w &lt; b.w;
     }
 }edge[MAXM];
 
-int f[MAXN];
-int find(int x)
-{
-    if (f[x] == x) return x;
-    else return f[x] = find(f[x]);
+<span class="hljs-type">int</span> f[MAXN];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (f[x] == x) <span class="hljs-keyword">return</span> x;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> f[x] = <span class="hljs-built_in">find</span>(f[x]);
 }
 
-int main()
-{
-    int n, m, k;
-    while (scanf(&quot;%d%d&quot;, &amp;n, &amp;m) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n, m, k;
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m) != EOF)
     {
-        int x, y, z;
-        for (int i = 0; i &lt; m; i++)
+        <span class="hljs-type">int</span> x, y, z;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++)
         {
-            scanf(&quot;%d%d%d&quot;, &amp;edge[i].u, &amp;edge[i].v, &amp;edge[i].w);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;edge[i].u, &amp;edge[i].v, &amp;edge[i].w);
         }
-        sort(edge, edge + m);
-        scanf(&quot;%d%d&quot;, &amp;x, &amp;y); int ans = x + y;
-        scanf(&quot;%d&quot;,&amp;k);
-        while (k--)
+        <span class="hljs-built_in">sort</span>(edge, edge + m);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;x, &amp;y); <span class="hljs-type">int</span> ans = x + y;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;k);
+        <span class="hljs-keyword">while</span> (k--)
         {
-            scanf(&quot;%d%d&quot;, &amp;x, &amp;y);
-            int tmp = 1000000000;
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;x, &amp;y);
+            <span class="hljs-type">int</span> tmp = <span class="hljs-number">1000000000</span>;
 
-            for (int i = 0; i &lt; m; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++)
             {
-                for (int j = 1; j &lt;= n; j++) f[j] = j;
-                for (int j = i; j &lt; m; j++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++) f[j] = j;
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i; j &lt; m; j++)
                 {
-                    int t1 = find(edge[j].u);
-                    int t2 = find(edge[j].v);
-                    if (t1 != t2) f[t1] = t2;
-                    if (find(x) == find(y))
+                    <span class="hljs-type">int</span> t1 = <span class="hljs-built_in">find</span>(edge[j].u);
+                    <span class="hljs-type">int</span> t2 = <span class="hljs-built_in">find</span>(edge[j].v);
+                    <span class="hljs-keyword">if</span> (t1 != t2) f[t1] = t2;
+                    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">find</span>(x) == <span class="hljs-built_in">find</span>(y))
                     {
-                        tmp = min(tmp, edge[j].w - edge[i].w);
-                        break;
+                        tmp = <span class="hljs-built_in">min</span>(tmp, edge[j].w - edge[i].w);
+                        <span class="hljs-keyword">break</span>;
                     }
                 }
             }
-            printf(&quot;%d\n&quot;, ans + tmp);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, ans + tmp);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -97,79 +97,79 @@
 应该是在左上角。。这样，什么都通了 = =。。。</p>
 <p>提供坐标的图。。</p>
 <p><img src="http://hi.csdn.net/attachment/201103/21/6627258_1300679141f1mR.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int t ;
-int n,m;
-int a[1010][1010];
-char b;
+<span class="hljs-type">int</span> t ;
+<span class="hljs-type">int</span> n,m;
+<span class="hljs-type">int</span> a[<span class="hljs-number">1010</span>][<span class="hljs-number">1010</span>];
+<span class="hljs-type">char</span> b;
 
-int w,x,y,z;
+<span class="hljs-type">int</span> w,x,y,z;
 
-int low(int i)
-{
-    return i &amp; (-i);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">low</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span>
+</span>{
+    <span class="hljs-keyword">return</span> i &amp; (-i);
 }
 
-void add (int i ,int j,int v)
-{
-    for (int k=i;k&lt;=n;k+=low(k))
-        for (int w=j;w&lt;=n;w+=low(w))
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">add</span> <span class="hljs-params">(<span class="hljs-type">int</span> i ,<span class="hljs-type">int</span> j,<span class="hljs-type">int</span> v)</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k=i;k&lt;=n;k+=<span class="hljs-built_in">low</span>(k))
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> w=j;w&lt;=n;w+=<span class="hljs-built_in">low</span>(w))
     {
         a[k][w]+=v;
     }
 }
 
-int sum(int i,int j)
-{
-    int ans = 0;
-    for (int k = i;k&gt;0;k-=low(k))
-        for (int w =j;w&gt;0;w-=low(w))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sum</span><span class="hljs-params">(<span class="hljs-type">int</span> i,<span class="hljs-type">int</span> j)</span>
+</span>{
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = i;k&gt;<span class="hljs-number">0</span>;k-=<span class="hljs-built_in">low</span>(k))
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> w =j;w&gt;<span class="hljs-number">0</span>;w-=<span class="hljs-built_in">low</span>(w))
     {
         ans+=a[k][w];
     }
-    return ans ;
+    <span class="hljs-keyword">return</span> ans ;
 }
 
 
-int main()
-{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
 
-    scanf (&quot;%d&quot;,&amp;t);
-    while (t--)
+    <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        memset (a,0,sizeof(a));
-        scanf (&quot;%d %d&quot;,&amp;n,&amp;m);
-        getchar();
-        while (m--)
+        <span class="hljs-built_in">memset</span> (a,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(a));
+        <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;n,&amp;m);
+        <span class="hljs-built_in">getchar</span>();
+        <span class="hljs-keyword">while</span> (m--)
         {
-            scanf (&quot;%c&quot;,&amp;b);
-            if (b == 'C')
+            <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%c&quot;</span>,&amp;b);
+            <span class="hljs-keyword">if</span> (b == <span class="hljs-string">&#x27;C&#x27;</span>)
             {
-                int x1,y1,x2,y2;
-                scanf (&quot;%d %d %d %d&quot;,&amp;x1,&amp;y1,&amp;x2,&amp;y2);
-                getchar();
-                add(x1,y1,1);
-				add(x1,y2+1,1);
-				add(x2+1,y1,1);
-				add(x2+1,y2+1,1);
+                <span class="hljs-type">int</span> x1,y1,x2,y2;
+                <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d %d %d %d&quot;</span>,&amp;x1,&amp;y1,&amp;x2,&amp;y2);
+                <span class="hljs-built_in">getchar</span>();
+                <span class="hljs-built_in">add</span>(x1,y1,<span class="hljs-number">1</span>);
+				<span class="hljs-built_in">add</span>(x1,y2<span class="hljs-number">+1</span>,<span class="hljs-number">1</span>);
+				<span class="hljs-built_in">add</span>(x2<span class="hljs-number">+1</span>,y1,<span class="hljs-number">1</span>);
+				<span class="hljs-built_in">add</span>(x2<span class="hljs-number">+1</span>,y2<span class="hljs-number">+1</span>,<span class="hljs-number">1</span>);
 
             }
 
-            else if ( b == 'Q' )
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> ( b == <span class="hljs-string">&#x27;Q&#x27;</span> )
             {
-                scanf (&quot;%d %d&quot;,&amp;x,&amp;y);
-                getchar();
-                printf(&quot;%d\n&quot;, sum(x,y) % 2 );
+                <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;x,&amp;y);
+                <span class="hljs-built_in">getchar</span>();
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, <span class="hljs-built_in">sum</span>(x,y) % <span class="hljs-number">2</span> );
             }
         }
-        printf(&quot;\n&quot;);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -88,69 +88,69 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/41452773" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/41452773</a></p>
 <p>最小生成树</p>
-<pre><code>//prim 求最小生成树
-#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;string.h&gt;
-#define MAXN 105
-#define UPPERDIS 999999
-double lowcost[MAXN],vist[MAXN];
-double cost[MAXN][MAXN];
-int n;
-double prim(int v0)
-{
-    int i, j, minone;
-	double mindis;
-    double ans = 0;/*用来记录最小生成树的总长度*/
-	memset(vist, 0, sizeof(vist));
-    /*各点距离初始化*/
-    for(i = 0;i &lt; n;i++)
+<pre><code class="hljs language-cpp"><span class="hljs-comment">//prim 求最小生成树</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> MAXN 105</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> UPPERDIS 999999</span>
+<span class="hljs-type">double</span> lowcost[MAXN],vist[MAXN];
+<span class="hljs-type">double</span> cost[MAXN][MAXN];
+<span class="hljs-type">int</span> n;
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">prim</span><span class="hljs-params">(<span class="hljs-type">int</span> v0)</span>
+</span>{
+    <span class="hljs-type">int</span> i, j, minone;
+	<span class="hljs-type">double</span> mindis;
+    <span class="hljs-type">double</span> ans = <span class="hljs-number">0</span>;<span class="hljs-comment">/*用来记录最小生成树的总长度*/</span>
+	<span class="hljs-built_in">memset</span>(vist, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(vist));
+    <span class="hljs-comment">/*各点距离初始化*/</span>
+    <span class="hljs-keyword">for</span>(i = <span class="hljs-number">0</span>;i &lt; n;i++)
     {
         lowcost[i] = cost[v0][i];
     }
-	vist[v0] = 1;
-    for(i = 0;i &lt; n-1;i++)
+	vist[v0] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span>(i = <span class="hljs-number">0</span>;i &lt; n<span class="hljs-number">-1</span>;i++)
     {
         mindis = UPPERDIS;
-        for(j = 0;j &lt; n;j++)
-          if(!vist[j] &amp;&amp; mindis &gt; lowcost[j])
+        <span class="hljs-keyword">for</span>(j = <span class="hljs-number">0</span>;j &lt; n;j++)
+          <span class="hljs-keyword">if</span>(!vist[j] &amp;&amp; mindis &gt; lowcost[j])
           {
               mindis = lowcost[j];
               minone = j;
           }
-        /*将找到的最近点加入最小生成树*/
+        <span class="hljs-comment">/*将找到的最近点加入最小生成树*/</span>
         ans += mindis;
-        vist[minone] = 1;
-        /*修正其他点到最小生成树的距离*/
-        for(j = 0;j &lt; n;j++)
-          if(!vist[j] &amp;&amp; cost[minone][j] &lt; lowcost[j])
+        vist[minone] = <span class="hljs-number">1</span>;
+        <span class="hljs-comment">/*修正其他点到最小生成树的距离*/</span>
+        <span class="hljs-keyword">for</span>(j = <span class="hljs-number">0</span>;j &lt; n;j++)
+          <span class="hljs-keyword">if</span>(!vist[j] &amp;&amp; cost[minone][j] &lt; lowcost[j])
           {
               lowcost[j] = cost[minone][j];
           }
     }
-    return ans;
+    <span class="hljs-keyword">return</span> ans;
 }
-struct point {
-	double x, y;
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">point</span> {
+	<span class="hljs-type">double</span> x, y;
 }p[MAXN];
-double dis(point p1, point p2)
-{
-	return sqrt((p1.x - p2.x) * (p1.x - p2.x) + (p1.y - p2.y) * (p1.y - p2.y));
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">dis</span><span class="hljs-params">(point p1, point p2)</span>
+</span>{
+	<span class="hljs-keyword">return</span> <span class="hljs-built_in">sqrt</span>((p1.x - p2.x) * (p1.x - p2.x) + (p1.y - p2.y) * (p1.y - p2.y));
 }
-int main()
-{
-	int i, j;
-	while (~scanf(&quot;%d&quot;, &amp;n))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> i, j;
+	<span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n))
 	{
-		for(i = 0; i &lt; n; i++)
-			scanf(&quot;%lf%lf&quot;, &amp;p[i].x, &amp;p[i].y);
-		for(i = 0; i &lt; n; i++)
-			for(j = i; j &lt; n; j++)
-				if(j == i)
-					cost[i][i] = 1000000.0;
-				else
-					cost[i][j] = cost[j][i] = dis(p[i], p[j]);
-		printf(&quot;%.2lf\n&quot;,prim(0));
+		<span class="hljs-keyword">for</span>(i = <span class="hljs-number">0</span>; i &lt; n; i++)
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lf%lf&quot;</span>, &amp;p[i].x, &amp;p[i].y);
+		<span class="hljs-keyword">for</span>(i = <span class="hljs-number">0</span>; i &lt; n; i++)
+			<span class="hljs-keyword">for</span>(j = i; j &lt; n; j++)
+				<span class="hljs-keyword">if</span>(j == i)
+					cost[i][i] = <span class="hljs-number">1000000.0</span>;
+				<span class="hljs-keyword">else</span>
+					cost[i][j] = cost[j][i] = <span class="hljs-built_in">dis</span>(p[i], p[j]);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%.2lf\n&quot;</span>,<span class="hljs-built_in">prim</span>(<span class="hljs-number">0</span>));
 	}
 }
 </code></pre>

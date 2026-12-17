@@ -91,40 +91,40 @@
 </a><br>
 题意：基础概率题。<br>
 代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#include &lt;vector&gt;  
-#include &lt;string&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;iostream&gt;
-#include &lt;iterator&gt;
-#include &lt;fstream&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;math.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-double dp[1010];
+<span class="hljs-type">double</span> dp[<span class="hljs-number">1010</span>];
 
-int main()
-{
-    int i, j, t, n, ca = 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> i, j, t, n, ca = <span class="hljs-number">0</span>;
     cin &gt;&gt; t;
-    while (t--)
+    <span class="hljs-keyword">while</span> (t--)
     {
-        memset(dp, 0,sizeof(dp));
+        <span class="hljs-built_in">memset</span>(dp, <span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
         cin &gt;&gt; n;
-        for (int i = 1; i &lt;= n;i++)
-            scanf(&quot;%lf&quot;, &amp;dp[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lf&quot;</span>, &amp;dp[i]);
 
-        for (int i = n-1; i &gt;= 1; i--)
-            for (int j = 1; j &lt;= 6; j++)
-                dp[i] += dp[i+j] / min(6, n - i);
-        printf(&quot;Case %d: %.6lf\n&quot;, ++ca, dp[1]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n<span class="hljs-number">-1</span>; i &gt;= <span class="hljs-number">1</span>; i--)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= <span class="hljs-number">6</span>; j++)
+                dp[i] += dp[i+j] / <span class="hljs-built_in">min</span>(<span class="hljs-number">6</span>, n - i);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: %.6lf\n&quot;</span>, ++ca, dp[<span class="hljs-number">1</span>]);
 
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

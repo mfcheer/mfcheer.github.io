@@ -113,82 +113,82 @@
 <p>Output</p>
 <p>输出碰面所需要的跳跃次数，如果永远不可能碰面则输出一行&quot;Impossible&quot;</p>
 <p>Sample Input</p>
-<pre><code>1 2 3 4 5
+<pre><code class="hljs">1 2 3 4 5
 </code></pre>
 <p>Sample Output</p>
-<pre><code>4
+<pre><code class="hljs">4
 </code></pre>
 <p>Source</p>
 <p><a href="http://poj.org/searchproblem?field=source&amp;key=%E6%B5%99%E6%B1%9F" target="_blank" rel="noreferrer"> 浙江 </a></p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;iterator&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-long long X, x, Y, y, m, n, l, d;
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> X, x, Y, y, m, n, l, d;
 
-void exgcd(long long  a, long long b, long long &amp; d, long long&amp; x, long long&amp; y)
-{
-	if (!b)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">exgcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span>  a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b, <span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp; d, <span class="hljs-type">long</span> <span class="hljs-type">long</span>&amp; x, <span class="hljs-type">long</span> <span class="hljs-type">long</span>&amp; y)</span>
+</span>{
+	<span class="hljs-keyword">if</span> (!b)
 	{
 		d = a;
-		x = 1;
-		y = 0;
+		x = <span class="hljs-number">1</span>;
+		y = <span class="hljs-number">0</span>;
 	}
-	else
+	<span class="hljs-keyword">else</span>
 	{
-		exgcd(b,a%b,d,y,x);
+		<span class="hljs-built_in">exgcd</span>(b,a%b,d,y,x);
 		y -= x *(a/b);
 	}
 }
 
-long long gcd(long long a, long long b)
-{
-	if (b == 0)
-		return a;
-	else
-		return gcd(b,a%b);
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">gcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b)</span>
+</span>{
+	<span class="hljs-keyword">if</span> (b == <span class="hljs-number">0</span>)
+		<span class="hljs-keyword">return</span> a;
+	<span class="hljs-keyword">else</span>
+		<span class="hljs-keyword">return</span> <span class="hljs-built_in">gcd</span>(b,a%b);
 }
 
-int main()
-{
-	long long a, b, c, t;
-	while (scanf(&quot;%lld%lld%lld%lld%lld&quot;, &amp;X, &amp;Y, &amp;m, &amp;n, &amp;l) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, b, c, t;
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lld%lld%lld%lld%lld&quot;</span>, &amp;X, &amp;Y, &amp;m, &amp;n, &amp;l) != EOF)
 	{
 		a = n - m;
 		b = l;
 		c = X - Y;
-		exgcd(a, b, d, x, y);
-		long long t = gcd(a,b);
-		if (c % t != 0)
+		<span class="hljs-built_in">exgcd</span>(a, b, d, x, y);
+		<span class="hljs-type">long</span> <span class="hljs-type">long</span> t = <span class="hljs-built_in">gcd</span>(a,b);
+		<span class="hljs-keyword">if</span> (c % t != <span class="hljs-number">0</span>)
 		{
-			printf(&quot;Impossible\n&quot;);
-			continue;
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Impossible\n&quot;</span>);
+			<span class="hljs-keyword">continue</span>;
 		}
-		/*
+		<span class="hljs-comment">/*
 		通解：x = x0 + b/t * k;
 			　y = y0 - a/t * k;
-		*/
-		x = x *(c / t);//一组解
+		*/</span>
+		x = x *(c / t);<span class="hljs-comment">//一组解</span>
 		y = y *(c / t);
 		
-		//x0 = x + b / t * k; 任意解
-		//找到k 使得 x0 最小
+		<span class="hljs-comment">//x0 = x + b / t * k; 任意解</span>
+		<span class="hljs-comment">//找到k 使得 x0 最小</span>
 		
-		long long ans = x*t / b;
+		<span class="hljs-type">long</span> <span class="hljs-type">long</span> ans = x*t / b;
 		ans = x - ans*b / t;
-		if (ans &lt; 0)
+		<span class="hljs-keyword">if</span> (ans &lt; <span class="hljs-number">0</span>)
 			ans += b / t;
-		printf(&quot;%lld\n&quot;,ans);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld\n&quot;</span>,ans);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

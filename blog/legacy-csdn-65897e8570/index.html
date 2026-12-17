@@ -88,57 +88,57 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/44834185" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/44834185</a></p>
 <p>1 等待键盘输入，输出读入的字节数和读入的内容</p>
-<pre><code>#include &lt;sys/types.h&gt;
-#include &lt;sys/time.h&gt;
-#include &lt;stdio.h&gt;
-#include &lt;fcntl.h&gt;
-#include &lt;sys/ioctl.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;stdlib.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fcntl.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/ioctl.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
 
-int main()
-{
-    char buffer[11111];
-    int result,nread;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">char</span> buffer[<span class="hljs-number">11111</span>];
+    <span class="hljs-type">int</span> result,nread;
     fd_set inputs, testfds;
-    struct timeval timeout;
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">timeval</span> timeout;
 
-    FD_ZERO(&amp;inputs);
-    FD_SET(0,&amp;inputs);
+    <span class="hljs-built_in">FD_ZERO</span>(&amp;inputs);
+    <span class="hljs-built_in">FD_SET</span>(<span class="hljs-number">0</span>,&amp;inputs);
 
-    while (true)
+    <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>)
     {
         testfds = inputs;
-        timeout.tv_sec = 2;
-        timeout.tv_usec = 5000;
+        timeout.tv_sec = <span class="hljs-number">2</span>;
+        timeout.tv_usec = <span class="hljs-number">5000</span>;
 
-        result = select(FD_SETSIZE,&amp;testfds,(fd_set *)0,(fd_set *)0,&amp;timeout);
-        switch(result)
+        result = <span class="hljs-built_in">select</span>(FD_SETSIZE,&amp;testfds,(fd_set *)<span class="hljs-number">0</span>,(fd_set *)<span class="hljs-number">0</span>,&amp;timeout);
+        <span class="hljs-keyword">switch</span>(result)
         {
-            case 0:
-                printf(&quot;timeout\n&quot;);
-                break;
-            case -1:
-                perror(&quot;select&quot;);
-                break;
-            default:
-                if (FD_ISSET(0,&amp;testfds))
+            <span class="hljs-keyword">case</span> <span class="hljs-number">0</span>:
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;timeout\n&quot;</span>);
+                <span class="hljs-keyword">break</span>;
+            <span class="hljs-keyword">case</span> <span class="hljs-number">-1</span>:
+                <span class="hljs-built_in">perror</span>(<span class="hljs-string">&quot;select&quot;</span>);
+                <span class="hljs-keyword">break</span>;
+            <span class="hljs-keyword">default</span>:
+                <span class="hljs-keyword">if</span> (<span class="hljs-built_in">FD_ISSET</span>(<span class="hljs-number">0</span>,&amp;testfds))
                 {
-                    ioctl(0, FIONREAD, &amp;nread);
-                    if (nread == 0)
+                    <span class="hljs-built_in">ioctl</span>(<span class="hljs-number">0</span>, FIONREAD, &amp;nread);
+                    <span class="hljs-keyword">if</span> (nread == <span class="hljs-number">0</span>)
                     {
-                        printf(&quot;done\n&quot;);
-                        exit(0);
+                        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;done\n&quot;</span>);
+                        <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>);
                     }
-                    nread = read(0,buffer,nread);
-                    buffer[nread] = 0;
-                    printf(&quot;read %d from keyboard: %s\n&quot;,nread,buffer);
+                    nread = <span class="hljs-built_in">read</span>(<span class="hljs-number">0</span>,buffer,nread);
+                    buffer[nread] = <span class="hljs-number">0</span>;
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;read %d from keyboard: %s\n&quot;</span>,nread,buffer);
                 }
-                break;
+                <span class="hljs-keyword">break</span>;
         }
     }
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

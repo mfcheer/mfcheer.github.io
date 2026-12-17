@@ -94,70 +94,70 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 <p>题意：<br>
 给定一堆的操作，问这个数据结构是什么</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n;
-int a, b;
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> a, b;
 
-queue&lt;int&gt; que;
-stack&lt;int&gt; st;
-priority_queue&lt;int&gt;que1;
+queue&lt;<span class="hljs-type">int</span>&gt; que;
+stack&lt;<span class="hljs-type">int</span>&gt; st;
+priority_queue&lt;<span class="hljs-type">int</span>&gt;que1;
 
-int main()
-{
-    while (~scanf(&quot;%d&quot;, &amp;n))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n))
     {
-        while (!que.empty()) que.pop();
-        while (!st.empty()) st.pop();
-        while (!que1.empty()) que1.pop();
+        <span class="hljs-keyword">while</span> (!que.<span class="hljs-built_in">empty</span>()) que.<span class="hljs-built_in">pop</span>();
+        <span class="hljs-keyword">while</span> (!st.<span class="hljs-built_in">empty</span>()) st.<span class="hljs-built_in">pop</span>();
+        <span class="hljs-keyword">while</span> (!que1.<span class="hljs-built_in">empty</span>()) que1.<span class="hljs-built_in">pop</span>();
 
-        int ok1 = 1, ok2 = 1, ok3 = 1;
-        int cnt = 3;
+        <span class="hljs-type">int</span> ok1 = <span class="hljs-number">1</span>, ok2 = <span class="hljs-number">1</span>, ok3 = <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> cnt = <span class="hljs-number">3</span>;
 
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            scanf(&quot;%d%d&quot;, &amp;a, &amp;b);
-            if (a == 1)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;a, &amp;b);
+            <span class="hljs-keyword">if</span> (a == <span class="hljs-number">1</span>)
             {
-                que.push(b);
-                st.push(b);
-                que1.push(b);
+                que.<span class="hljs-built_in">push</span>(b);
+                st.<span class="hljs-built_in">push</span>(b);
+                que1.<span class="hljs-built_in">push</span>(b);
             }
-            else
+            <span class="hljs-keyword">else</span>
             {
-                if ((que.empty() || b != que.front()) &amp;&amp; ok1) {
-                    ok1 = 0; cnt--;
+                <span class="hljs-keyword">if</span> ((que.<span class="hljs-built_in">empty</span>() || b != que.<span class="hljs-built_in">front</span>()) &amp;&amp; ok1) {
+                    ok1 = <span class="hljs-number">0</span>; cnt--;
                 }
-                if ((st.empty() || b != st.top()) &amp;&amp; ok2) {
-                    ok2 = 0; cnt--;
+                <span class="hljs-keyword">if</span> ((st.<span class="hljs-built_in">empty</span>() || b != st.<span class="hljs-built_in">top</span>()) &amp;&amp; ok2) {
+                    ok2 = <span class="hljs-number">0</span>; cnt--;
                 }
-                if ((que1.empty() || b != que1.top()) &amp;&amp; ok3) {
-                    ok3 = 0; cnt--;
+                <span class="hljs-keyword">if</span> ((que1.<span class="hljs-built_in">empty</span>() || b != que1.<span class="hljs-built_in">top</span>()) &amp;&amp; ok3) {
+                    ok3 = <span class="hljs-number">0</span>; cnt--;
                 }
 
-                if (!que.empty()) que.pop();
-                if (!st.empty()) st.pop();
-                if (!que1.empty()) que1.pop();
+                <span class="hljs-keyword">if</span> (!que.<span class="hljs-built_in">empty</span>()) que.<span class="hljs-built_in">pop</span>();
+                <span class="hljs-keyword">if</span> (!st.<span class="hljs-built_in">empty</span>()) st.<span class="hljs-built_in">pop</span>();
+                <span class="hljs-keyword">if</span> (!que1.<span class="hljs-built_in">empty</span>()) que1.<span class="hljs-built_in">pop</span>();
             }
         }
 
-        if (cnt == 0) printf(&quot;impossible\n&quot;);
-        else if (cnt &gt; 1) printf(&quot;not sure\n&quot;);
-        else
+        <span class="hljs-keyword">if</span> (cnt == <span class="hljs-number">0</span>) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;impossible\n&quot;</span>);
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (cnt &gt; <span class="hljs-number">1</span>) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;not sure\n&quot;</span>);
+        <span class="hljs-keyword">else</span>
         {
-            if (ok1) printf(&quot;queue\n&quot;);
-            else if(ok2) printf(&quot;stack\n&quot;);
-            else printf(&quot;priority queue\n&quot;);
+            <span class="hljs-keyword">if</span> (ok1) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;queue\n&quot;</span>);
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(ok2) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;stack\n&quot;</span>);
+            <span class="hljs-keyword">else</span> <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;priority queue\n&quot;</span>);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

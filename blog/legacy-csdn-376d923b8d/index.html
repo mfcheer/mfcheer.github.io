@@ -88,36 +88,36 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40412759" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40412759</a></p>
 <p>转换思想  两只蚂蚁碰头反转时  相当于直接从对方身上走过去 直接前进</p>
-<pre><code>#include &quot;stdio.h&quot;
-#include &quot;string.h&quot;
-#include &quot;math.h&quot;
-#include &quot;stdlib.h&quot;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;string.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;math.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdlib.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int t;
-int main()
-{
+<span class="hljs-type">int</span> t;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
     cin&gt;&gt;t;
-    while (t--)
+    <span class="hljs-keyword">while</span> (t--)
     {
-        int n,m,tt;
+        <span class="hljs-type">int</span> n,m,tt;
         cin&gt;&gt;n&gt;&gt;tt;
-        int p;
-        int an1=-1000000,an2=-1000000;
-        for (int i=1;i&lt;=tt;i++)
+        <span class="hljs-type">int</span> p;
+        <span class="hljs-type">int</span> an1=<span class="hljs-number">-1000000</span>,an2=<span class="hljs-number">-1000000</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=tt;i++)
             {
                 cin&gt;&gt;m;
-                an1=max( an1,min( (n-m) ,(n-(n-m)) ) );
-                an2=max( an2,max( (n-m) ,(n-(n-m)) ) );
+                an1=<span class="hljs-built_in">max</span>( an1,<span class="hljs-built_in">min</span>( (n-m) ,(n-(n-m)) ) );
+                an2=<span class="hljs-built_in">max</span>( an2,<span class="hljs-built_in">max</span>( (n-m) ,(n-(n-m)) ) );
             }
-        cout&lt;&lt;an1&lt;&lt;&quot; &quot;&lt;&lt;an2&lt;&lt;endl;
+        cout&lt;&lt;an1&lt;&lt;<span class="hljs-string">&quot; &quot;</span>&lt;&lt;an2&lt;&lt;endl;
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

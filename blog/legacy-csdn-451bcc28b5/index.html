@@ -113,89 +113,89 @@ numbers satisfying conditions required exist, print the pair of numbers &quot;  
 -1  &quot; (without the quotes).</p>
 <p>Sample test(s)</p>
 <p>input</p>
-<pre><code>2 15
+<pre><code class="hljs">2 15
 </code></pre>
 <p>output</p>
-<pre><code>69 96
+<pre><code class="hljs">69 96
 </code></pre>
 <p>input</p>
-<pre><code>3 0
+<pre><code class="hljs">3 0
 </code></pre>
 <p>output</p>
-<pre><code>-1 -1
+<pre><code class="hljs language-cpp"><span class="hljs-number">-1</span> <span class="hljs-number">-1</span>
 
 
-#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;malloc.h&gt;
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,m;
-int a[110];
+<span class="hljs-type">int</span> n,m;
+<span class="hljs-type">int</span> a[<span class="hljs-number">110</span>];
 
-int main ()
-{
-    while (scanf(&quot;%d %d&quot;,&amp;n,&amp;m)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;n,&amp;m)!=EOF)
     {
-        if ( m == 0 )
+        <span class="hljs-keyword">if</span> ( m == <span class="hljs-number">0</span> )
         {
-            if ( n == 1)
-                printf(&quot;0 0\n&quot;);
-            else
-                printf(&quot;-1 -1\n&quot;);
+            <span class="hljs-keyword">if</span> ( n == <span class="hljs-number">1</span>)
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;0 0\n&quot;</span>);
+            <span class="hljs-keyword">else</span>
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;-1 -1\n&quot;</span>);
         }
-        else if ( n*9 &lt; m)
-            printf(&quot;-1 -1\n&quot;);
-        else
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> ( n*<span class="hljs-number">9</span> &lt; m)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;-1 -1\n&quot;</span>);
+        <span class="hljs-keyword">else</span>
         {
             {
-                memset(a,0,sizeof(a));
-                a[n-1] = 1;
-                int ans = m-1;
-                for(int i=0 ;ans &amp;&amp; i&lt;n;i++)
+                <span class="hljs-built_in">memset</span>(a,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(a));
+                a[n<span class="hljs-number">-1</span>] = <span class="hljs-number">1</span>;
+                <span class="hljs-type">int</span> ans = m<span class="hljs-number">-1</span>;
+                <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span> ;ans &amp;&amp; i&lt;n;i++)
                 {
-                    while (ans != 0 &amp;&amp; a[i]&lt;9)
+                    <span class="hljs-keyword">while</span> (ans != <span class="hljs-number">0</span> &amp;&amp; a[i]&lt;<span class="hljs-number">9</span>)
                     {
                         ans--;
                         a[i]++;
                     }
                 }
-                for(int i=n-1;i&gt;=0;i--)
-                    printf(&quot;%d&quot;,a[i]);
-                printf(&quot; &quot;);
+                <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=n<span class="hljs-number">-1</span>;i&gt;=<span class="hljs-number">0</span>;i--)
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>,a[i]);
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot; &quot;</span>);
             }
             {
-                memset(a,0,sizeof(a));
-                a[0]= 1 ;
-                int ans = m-1;
-                for(int i=0;ans &amp;&amp; i&lt;n;i++)
+                <span class="hljs-built_in">memset</span>(a,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(a));
+                a[<span class="hljs-number">0</span>]= <span class="hljs-number">1</span> ;
+                <span class="hljs-type">int</span> ans = m<span class="hljs-number">-1</span>;
+                <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;ans &amp;&amp; i&lt;n;i++)
                 {
-                    while (ans !=0 &amp;&amp; a[i]&lt;9)
+                    <span class="hljs-keyword">while</span> (ans !=<span class="hljs-number">0</span> &amp;&amp; a[i]&lt;<span class="hljs-number">9</span>)
                     {
                         ans --;
                         a[i]++;
                     }
                 }
-                for(int i=0 ;i&lt;n;i++)
-                    printf(&quot;%d&quot;,a[i]);
-                printf(&quot;\n&quot;);
+                <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span> ;i&lt;n;i++)
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>,a[i]);
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
             }
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

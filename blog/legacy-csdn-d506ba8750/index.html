@@ -134,50 +134,50 @@ buying the bamboos. See the samples for details.</p>
 <p>Case 1: 22 Xukha</p>
 <p>Case 2: 88 Xukha</p>
 <p>Case 3: 4 Xukha</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;iterator&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 1000100;
-int n, m, t;
-int prime[MAXN], ph[MAXN], p[MAXN], q[MAXN];
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1000100</span>;
+<span class="hljs-type">int</span> n, m, t;
+<span class="hljs-type">int</span> prime[MAXN], ph[MAXN], p[MAXN], q[MAXN];
 
-void solve(int n)
-{
-	memset(prime,0,sizeof(prime));
-	memset(p,0,sizeof(p));
-	memset(ph,0,sizeof(ph));
-	int t = 0;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span>
+</span>{
+	<span class="hljs-built_in">memset</span>(prime,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(prime));
+	<span class="hljs-built_in">memset</span>(p,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(p));
+	<span class="hljs-built_in">memset</span>(ph,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(ph));
+	<span class="hljs-type">int</span> t = <span class="hljs-number">0</span>;
 
-	for (int i = 2; i &lt;= n; i++)
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
 	{
-		if (p[i] == 0)
+		<span class="hljs-keyword">if</span> (p[i] == <span class="hljs-number">0</span>)
 			prime[++t] = i;
-		for (int j = i * 2; j &lt;= n; j+=i)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i * <span class="hljs-number">2</span>; j &lt;= n; j+=i)
 		{
-			p[j] = 1;
+			p[j] = <span class="hljs-number">1</span>;
 		}
 	}
-	t = 1;
-	for (int i = 1; i &lt;= n; i++)
+	t = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
 	{
-		while (i &gt;= prime[t])
+		<span class="hljs-keyword">while</span> (i &gt;= prime[t])
 		{
 			t++;
 		}
-		if (i &lt; prime[t])
+		<span class="hljs-keyword">if</span> (i &lt; prime[t])
 			ph[i] = prime[t];
 	}
 }
-/*
+<span class="hljs-comment">/*
 int phi[MAXN];
 
 void Phi(int n)
@@ -197,26 +197,26 @@ void Phi(int n)
 		}
 	}
 }
-*/
-int main()
-{
-	int cases = 1;
-	solve(1001000);
-	scanf(&quot;%d&quot;,&amp;t);
-	while (t--)
+*/</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> cases = <span class="hljs-number">1</span>;
+	<span class="hljs-built_in">solve</span>(<span class="hljs-number">1001000</span>);
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+	<span class="hljs-keyword">while</span> (t--)
 	{
-		long long ans = 0;
-		scanf(&quot;%d&quot;,&amp;n);
-		for (int i = 0; i &lt; n; i++)
-			scanf(&quot;%d&quot;, &amp;q[i]);
+		<span class="hljs-type">long</span> <span class="hljs-type">long</span> ans = <span class="hljs-number">0</span>;
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;q[i]);
 
-		sort(q,q+n);
+		<span class="hljs-built_in">sort</span>(q,q+n);
 
-		for (int i = 0; i &lt; n; i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
 			ans += ph[q[i]];
-		printf(&quot;Case %d: %lld Xukha\n&quot;,cases++,ans);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: %lld Xukha\n&quot;</span>,cases++,ans);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

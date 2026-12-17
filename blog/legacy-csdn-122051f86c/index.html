@@ -90,39 +90,39 @@
 <p><a href="http://acm.hdu.edu.cn/showproblem.php?pid=1115" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=1115
 </a></p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;set&gt;
-#include &lt;string&gt;
-#include &lt;cstdio&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-double x0, y0, x1, y1, x2, y2;
-double s0, s1, s2;
-double x, y;
+<span class="hljs-type">double</span> x0, y0, x1, y1, x2, y2;
+<span class="hljs-type">double</span> s0, s1, s2;
+<span class="hljs-type">double</span> x, y;
 
-int n;
+<span class="hljs-type">int</span> n;
 
-int main()
-{
-    int t;
-    scanf(&quot;%d&quot;,&amp;t);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
 
-    while (t--)
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf (&quot;%d&quot;,&amp;n);
-        s0 = s1 = s2 = 0;
+        <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);
+        s0 = s1 = s2 = <span class="hljs-number">0</span>;
         cin &gt;&gt; x0 &gt;&gt; y0 &gt;&gt; x1 &gt;&gt; y1;
-        for (int i = 2;i &lt; n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>;i &lt; n;i++)
         {
             cin &gt;&gt; x2 &gt;&gt; y2;
             x = (x0 + x1 + x2);
             y = (y0 + y1 + y2);
 
-            double tmp = (x0*y1 + x1 * y2 + x2*y0 - x1*y0 - x2 * y1 - x0*y2);
+            <span class="hljs-type">double</span> tmp = (x0*y1 + x1 * y2 + x2*y0 - x1*y0 - x2 * y1 - x0*y2);
 
             s0 += tmp;
             s1 += x*tmp;
@@ -132,13 +132,13 @@ int main()
             y1 = y2;
 
         }
-        //cout&lt;&lt;s0&lt;&lt;endl;
-        if (s0 == 0)
-            printf(&quot;0.00 0.00\n&quot;);
-        else
-            printf(&quot;%.2lf %.2lf\n&quot;, s1 / s0 / 3, s2 / s0 / 3);
+        <span class="hljs-comment">//cout&lt;&lt;s0&lt;&lt;endl;</span>
+        <span class="hljs-keyword">if</span> (s0 == <span class="hljs-number">0</span>)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;0.00 0.00\n&quot;</span>);
+        <span class="hljs-keyword">else</span>
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%.2lf %.2lf\n&quot;</span>, s1 / s0 / <span class="hljs-number">3</span>, s2 / s0 / <span class="hljs-number">3</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -90,61 +90,61 @@
 <p><a href="http://acm.hdu.edu.cn/showproblem.php?pid=5112" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=5112
 </a></p>
 <p>排序之后计算就好 开始用cin超时了</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;utility&gt;
-#include&lt;malloc.h&gt;
-#include&lt;stdexcept&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-struct q
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">q</span>
 {
-	int t ;
-	int dis;
-}p[10005];
+	<span class="hljs-type">int</span> t ;
+	<span class="hljs-type">int</span> dis;
+}p[<span class="hljs-number">10005</span>];
 
-int t ;
-int n;
+<span class="hljs-type">int</span> t ;
+<span class="hljs-type">int</span> n;
 
-bool cmp (q a,q b)
-{
-	return a.t &lt; b.t;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span> <span class="hljs-params">(q a,q b)</span>
+</span>{
+	<span class="hljs-keyword">return</span> a.t &lt; b.t;
 }
 
-int k=1;
+<span class="hljs-type">int</span> k=<span class="hljs-number">1</span>;
 
-int main()
-{
-    scanf(&quot;%d&quot;,&amp;t);
-	while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+	<span class="hljs-keyword">while</span> (t--)
 	{
-		scanf(&quot;%d&quot;,&amp;n);
-		for(int i=1;i&lt;=n;i++)
-			scanf(&quot;%d %d&quot;,&amp;p[i].t,&amp;p[i].dis);
-		sort(p+1,p+1+n,cmp);
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;p[i].t,&amp;p[i].dis);
+		<span class="hljs-built_in">sort</span>(p<span class="hljs-number">+1</span>,p<span class="hljs-number">+1</span>+n,cmp);
 
-		double ans = (p[2].dis - p[1].dis) * 1.0 / ( p[2].t - p[1].t);
+		<span class="hljs-type">double</span> ans = (p[<span class="hljs-number">2</span>].dis - p[<span class="hljs-number">1</span>].dis) * <span class="hljs-number">1.0</span> / ( p[<span class="hljs-number">2</span>].t - p[<span class="hljs-number">1</span>].t);
 
-		for(int i=3;i&lt;=n;i++)
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">3</span>;i&lt;=n;i++)
 		{
-			ans = max (ans ,double ( abs( (p[i].dis-p[i-1].dis) )*1.0 / (p[i].t - p[i-1].t) ) );
+			ans = <span class="hljs-built_in">max</span> (ans ,<span class="hljs-type">double</span> ( <span class="hljs-built_in">abs</span>( (p[i].dis-p[i<span class="hljs-number">-1</span>].dis) )*<span class="hljs-number">1.0</span> / (p[i].t - p[i<span class="hljs-number">-1</span>].t) ) );
 		}
-		printf(&quot;Case #%d: %.2lf\n&quot;,k++,ans);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case #%d: %.2lf\n&quot;</span>,k++,ans);
 	}
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

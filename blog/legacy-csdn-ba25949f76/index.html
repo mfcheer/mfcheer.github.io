@@ -93,66 +93,66 @@
 <p>题意：初始时候在一个破碎的冰块上，每次只能走到临近的四个未破碎冰块上。未破碎的冰块被踩后变为破碎。且不能在冰块上停留。踩上破碎的冰块就会掉入此坐标。问
 是否可以在掉进给定的坐标。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;math.h&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
-#include &lt;algorithm&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;stdlib.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m, ok;
-char p[510][510];
-int sx, sy, ex, ey;
-int dir[4][2] = { { 1, 0 }, { 0, 1 }, { -1, 0 }, { 0, -1 } };
+<span class="hljs-type">int</span> n, m, ok;
+<span class="hljs-type">char</span> p[<span class="hljs-number">510</span>][<span class="hljs-number">510</span>];
+<span class="hljs-type">int</span> sx, sy, ex, ey;
+<span class="hljs-type">int</span> dir[<span class="hljs-number">4</span>][<span class="hljs-number">2</span>] = { { <span class="hljs-number">1</span>, <span class="hljs-number">0</span> }, { <span class="hljs-number">0</span>, <span class="hljs-number">1</span> }, { <span class="hljs-number">-1</span>, <span class="hljs-number">0</span> }, { <span class="hljs-number">0</span>, <span class="hljs-number">-1</span> } };
 
-int check(int x, int y)
-{
-    if (x &lt; 1 || x &gt; n || y &lt; 1 || y &gt; m) return 0;
-    if (p[x][y] == 'X')
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">check</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (x &lt; <span class="hljs-number">1</span> || x &gt; n || y &lt; <span class="hljs-number">1</span> || y &gt; m) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span> (p[x][y] == <span class="hljs-string">&#x27;X&#x27;</span>)
     {
-        if (x == ex &amp;&amp; y == ey )
-            ok = 1;
-        return 0;
+        <span class="hljs-keyword">if</span> (x == ex &amp;&amp; y == ey )
+            ok = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
     }
-    return 1;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
 }
 
-void dfs(int x,int y)
-{
-    p[x][y] = 'X';
-    for (int i = 0; i &lt; 4; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> x,<span class="hljs-type">int</span> y)</span>
+</span>{
+    p[x][y] = <span class="hljs-string">&#x27;X&#x27;</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++)
     {
-        int xx = x + dir[i][0];
-        int yy = y + dir[i][1];
-        if (check(xx, yy)) dfs(xx, yy);
+        <span class="hljs-type">int</span> xx = x + dir[i][<span class="hljs-number">0</span>];
+        <span class="hljs-type">int</span> yy = y + dir[i][<span class="hljs-number">1</span>];
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">check</span>(xx, yy)) <span class="hljs-built_in">dfs</span>(xx, yy);
     }                                
 }
 
-int main()
-{
-    while (scanf(&quot;%d%d&quot;, &amp;n, &amp;m) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m) != EOF)
     {
-        for (int i = 1; i &lt;= n; i++)
-            scanf(&quot;%s&quot;,p[i]+1);
-        //cout &lt;&lt; endl;
-        //for (int i = 1; i &lt;= n; i++)
-        //  puts(p[i]+1);
-        scanf(&quot;%d%d%d%d&quot;,&amp;sx,&amp;sy,&amp;ex,&amp;ey);
-        ok = 0;
-        dfs(sx,sy);
-        if (ok)
-            puts(&quot;YES&quot;);
-        else
-            puts(&quot;NO&quot;);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,p[i]<span class="hljs-number">+1</span>);
+        <span class="hljs-comment">//cout &lt;&lt; endl;</span>
+        <span class="hljs-comment">//for (int i = 1; i &lt;= n; i++)</span>
+        <span class="hljs-comment">//  puts(p[i]+1);</span>
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d%d&quot;</span>,&amp;sx,&amp;sy,&amp;ex,&amp;ey);
+        ok = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">dfs</span>(sx,sy);
+        <span class="hljs-keyword">if</span> (ok)
+            <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;YES&quot;</span>);
+        <span class="hljs-keyword">else</span>
+            <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;NO&quot;</span>);
     }
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

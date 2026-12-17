@@ -95,56 +95,56 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 n个点，m条路径，每条路径最多通过人数最多为value人，求把v个游客从a点运送到b点，需要几辆车，注意导游自己也算一个人。<br>
 思路：floyd找出两点间最大运送量，然后计算需要几躺即可</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;stack&gt;
-#include &lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,r;
+<span class="hljs-type">int</span> n,r;
 
-int p[110][110];
+<span class="hljs-type">int</span> p[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
 
-int main()
-{
-    int cases=1;
-    while(~scanf(&quot;%d%d&quot;,&amp;n,&amp;r) &amp;&amp;n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> cases=<span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span>(~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;r) &amp;&amp;n)
     {
-        int a,b,c;
-        for(int i=1;i&lt;=n;i++)
-            for(int j=1;j&lt;=n;j++)
+        <span class="hljs-type">int</span> a,b,c;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
         {
-            if (i == j) p[i][j] = 0;
-            else p[i][j] = -1;
+            <span class="hljs-keyword">if</span> (i == j) p[i][j] = <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">else</span> p[i][j] = <span class="hljs-number">-1</span>;
         }
-        for(int i=1;i&lt;=r;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=r;i++)
         {
-            scanf(&quot;%d%d%d&quot;,&amp;a,&amp;b,&amp;c);
-            if (p[a][b] &lt; c)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>,&amp;a,&amp;b,&amp;c);
+            <span class="hljs-keyword">if</span> (p[a][b] &lt; c)
             {
                 p[a][b] = p[b][a] = c;
             }
         }
-        for(int k=1;k&lt;=n;k++)
-            for(int i=1;i&lt;=n;i++)
-                for(int j=1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k=<span class="hljs-number">1</span>;k&lt;=n;k++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+                <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
                 {
-                    if(p[i][k]!=-1 &amp;&amp; p[k][j]!=-1)
-                        p[i][j] = max(p[i][j],min(p[i][k],p[k][j]));
+                    <span class="hljs-keyword">if</span>(p[i][k]!=<span class="hljs-number">-1</span> &amp;&amp; p[k][j]!=<span class="hljs-number">-1</span>)
+                        p[i][j] = <span class="hljs-built_in">max</span>(p[i][j],<span class="hljs-built_in">min</span>(p[i][k],p[k][j]));
                 }
-        scanf(&quot;%d%d%d&quot;,&amp;a,&amp;b,&amp;c);
-       // printf(&quot;           %d\n&quot;,p[a][b]);
-        int tmp=p[a][b];
-        int ans = c / (tmp-1);
-        if (c % (tmp-1)) ans+=1;
-        printf(&quot;Scenario #%d\n&quot;,cases++);
-        printf(&quot;Minimum Number of Trips = %d\n\n&quot;,ans);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>,&amp;a,&amp;b,&amp;c);
+       <span class="hljs-comment">// printf(&quot;           %d\n&quot;,p[a][b]);</span>
+        <span class="hljs-type">int</span> tmp=p[a][b];
+        <span class="hljs-type">int</span> ans = c / (tmp<span class="hljs-number">-1</span>);
+        <span class="hljs-keyword">if</span> (c % (tmp<span class="hljs-number">-1</span>)) ans+=<span class="hljs-number">1</span>;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Scenario #%d\n&quot;</span>,cases++);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Minimum Number of Trips = %d\n\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

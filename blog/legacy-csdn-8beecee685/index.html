@@ -89,52 +89,52 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/44280737" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/44280737</a></p>
 <p>一般的快速模幂可能会产生整数溢出的情况 ，可以用快速乘法解决此问题 。</p>
 <p>模板如下：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;cstring&gt;
-#include &lt;algorithm&gt;
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-long long mult_mod(long long a, long long b, long long c)
-{
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">mult_mod</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b, <span class="hljs-type">long</span> <span class="hljs-type">long</span> c)</span>
+</span>{
 	a %= c;
 	b %= c;
-	long long ret = 0;
-	long long tmp = a;
-	while (b)
+	<span class="hljs-type">long</span> <span class="hljs-type">long</span> ret = <span class="hljs-number">0</span>;
+	<span class="hljs-type">long</span> <span class="hljs-type">long</span> tmp = a;
+	<span class="hljs-keyword">while</span> (b)
 	{
-		if (b &amp; 1)
+		<span class="hljs-keyword">if</span> (b &amp; <span class="hljs-number">1</span>)
 		{
 			ret += tmp;
-			if (ret &gt; c)ret -= c;//直接取模慢很多
+			<span class="hljs-keyword">if</span> (ret &gt; c)ret -= c;<span class="hljs-comment">//直接取模慢很多</span>
 		}
-		tmp &lt;&lt;= 1;
-		if (tmp &gt; c)tmp -= c;
-		b &gt;&gt;= 1;
+		tmp &lt;&lt;= <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">if</span> (tmp &gt; c)tmp -= c;
+		b &gt;&gt;= <span class="hljs-number">1</span>;
 	}
-	return ret;
+	<span class="hljs-keyword">return</span> ret;
 }
-long long pow_mod(long long a, long long n, long long mod)
-{
-	long long ret = 1;
-	long long temp = a%mod;
-	while (n)
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">pow_mod</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> n, <span class="hljs-type">long</span> <span class="hljs-type">long</span> mod)</span>
+</span>{
+	<span class="hljs-type">long</span> <span class="hljs-type">long</span> ret = <span class="hljs-number">1</span>;
+	<span class="hljs-type">long</span> <span class="hljs-type">long</span> temp = a%mod;
+	<span class="hljs-keyword">while</span> (n)
 	{
-		if (n &amp; 1)ret = mult_mod(ret, temp, mod);
-		temp = mult_mod(temp, temp, mod);
-		n &gt;&gt;= 1;
+		<span class="hljs-keyword">if</span> (n &amp; <span class="hljs-number">1</span>)ret = <span class="hljs-built_in">mult_mod</span>(ret, temp, mod);
+		temp = <span class="hljs-built_in">mult_mod</span>(temp, temp, mod);
+		n &gt;&gt;= <span class="hljs-number">1</span>;
 	}
-	return ret;
+	<span class="hljs-keyword">return</span> ret;
 }
 
-int main()
-{
-	long long a, n, mod;
-	while (scanf(&quot;%lld%lld%lld&quot;, &amp;a, &amp;n, &amp;mod) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, n, mod;
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lld%lld%lld&quot;</span>, &amp;a, &amp;n, &amp;mod) != EOF)
 	{
-		printf(&quot;%lld\n&quot;,pow_mod(a,n,mod));//a^n%mod
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld\n&quot;</span>,<span class="hljs-built_in">pow_mod</span>(a,n,mod));<span class="hljs-comment">//a^n%mod</span>
 	}
 }
 </code></pre>

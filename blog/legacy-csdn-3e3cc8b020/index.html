@@ -87,28 +87,28 @@
                 </header>
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/42806307" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/42806307</a></p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;string.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;unistd.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;unistd.h&gt;</span></span>
 
-void main()
-{
-    char str[6]=&quot;hello&quot;;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">char</span> str[<span class="hljs-number">6</span>]=<span class="hljs-string">&quot;hello&quot;</span>;
 
-    pid_t pid=fork();
+    <span class="hljs-type">pid_t</span> pid=fork();
 
-    if(pid==0)
+    <span class="hljs-keyword">if</span>(pid==<span class="hljs-number">0</span>)
 	{
-        str[0]='b';
-        printf(&quot;子进程中str=%s\n&quot;,str);
-        printf(&quot;子进程中str指向的首地址:%x\n&quot;,(unsigned int)str);
+        str[<span class="hljs-number">0</span>]=<span class="hljs-string">&#x27;b&#x27;</span>;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;子进程中str=%s\n&quot;</span>,str);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;子进程中str指向的首地址:%x\n&quot;</span>,(<span class="hljs-type">unsigned</span> <span class="hljs-type">int</span>)str);
     }
-    else
+    <span class="hljs-keyword">else</span>
 	{
-        sleep(1);
-        printf(&quot;父进程中str=%s\n&quot;,str);
-        printf(&quot;父进程中str指向的首地址:%x\n&quot;,(unsigned int)str);
+        <span class="hljs-built_in">sleep</span>(<span class="hljs-number">1</span>);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;父进程中str=%s\n&quot;</span>,str);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;父进程中str指向的首地址:%x\n&quot;</span>,(<span class="hljs-type">unsigned</span> <span class="hljs-type">int</span>)str);
     }
 }
 </code></pre>

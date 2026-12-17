@@ -104,94 +104,94 @@ V的变种都支持套接字。</p>
 <p>子进程写，父进程读。<br>
 pipe(fd[2])<br>
 fd[1]写，fd[0]读</p>
-<pre><code>#include &lt;unistd.h&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
 
-#define MAXSIZE 100
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> MAXSIZE 100</span>
 
-int main() 
-{   
-    int fd[2],pid,line;
-    char message[100];
-    if (pipe(fd) == -1)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> 
+</span>{   
+    <span class="hljs-type">int</span> fd[<span class="hljs-number">2</span>],pid,line;
+    <span class="hljs-type">char</span> message[<span class="hljs-number">100</span>];
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">pipe</span>(fd) == <span class="hljs-number">-1</span>)
     {
-        printf(&quot;create failed!\n&quot;);
-        return 1;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;create failed!\n&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
-    else if ((pid =fork()) &lt; 0)
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> ((pid =fork()) &lt; <span class="hljs-number">0</span>)
     {
-        printf(&quot;child process failed\n!&quot;);
-        return 1;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;child process failed\n!&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
-    else if (pid == 0)
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>)
     {
-        close(fd[0]);
-        printf(&quot;child send!\n&quot;);
-        write(fd[1],&quot;hello father!&quot;,14);
+        <span class="hljs-built_in">close</span>(fd[<span class="hljs-number">0</span>]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;child send!\n&quot;</span>);
+        <span class="hljs-built_in">write</span>(fd[<span class="hljs-number">1</span>],<span class="hljs-string">&quot;hello father!&quot;</span>,<span class="hljs-number">14</span>);
     }
-    else
+    <span class="hljs-keyword">else</span>
     {
-        close(fd[1]);
-        printf(&quot;father receive!\n&quot;);
-        line = read(fd[0],message,MAXSIZE);
-        write(STDOUT_FILENO,message,line);
-        printf(&quot;\n&quot;);
+        <span class="hljs-built_in">close</span>(fd[<span class="hljs-number">1</span>]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;father receive!\n&quot;</span>);
+        line = <span class="hljs-built_in">read</span>(fd[<span class="hljs-number">0</span>],message,MAXSIZE);
+        <span class="hljs-built_in">write</span>(STDOUT_FILENO,message,line);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
 
-        _exit(0);
+        _exit(<span class="hljs-number">0</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>运行结果：<br>
 <img src="https://img-blog.csdn.net/20160512125301427" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <h3 id="2-命名管道：" tabindex="-1">2 命名管道：</h3>
 <p>mkfifo(“路径名”,文件权限)</p>
-<pre><code>#include &lt;unistd.h&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#include &lt;sys/types.h&gt;
-#include &lt;sys/stat.h&gt;
-#include &lt;fcntl.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/stat.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fcntl.h&gt;</span></span>
 
-#define FIFO &quot;/home/fifo&quot;
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> FIFO <span class="hljs-string">&quot;/home/fifo&quot;</span></span>
 
-int main() 
-{   
-    int fd,pid,line;
-    char r_msg[BUFSIZ];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> 
+</span>{   
+    <span class="hljs-type">int</span> fd,pid,line;
+    <span class="hljs-type">char</span> r_msg[BUFSIZ];
 
-    if ((pid = mkfifo(FIFO,0777)) == -1)
+    <span class="hljs-keyword">if</span> ((pid = <span class="hljs-built_in">mkfifo</span>(FIFO,<span class="hljs-number">0777</span>)) == <span class="hljs-number">-1</span>)
     {
-        printf(&quot;fifo failed\n!&quot;);
-        return 1;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;fifo failed\n!&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
-    else 
-        printf(&quot;create success!&quot;);
-    fd = open(FIFO,O_RDWR);
-    if(fd == -1)
+    <span class="hljs-keyword">else</span> 
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;create success!&quot;</span>);
+    fd = <span class="hljs-built_in">open</span>(FIFO,O_RDWR);
+    <span class="hljs-keyword">if</span>(fd == <span class="hljs-number">-1</span>)
     {
-        printf(&quot;fifo failed!\n&quot;);
-        return 1;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;fifo failed!\n&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
-    if(write(fd,&quot;hello world&quot;,12) == -1)
+    <span class="hljs-keyword">if</span>(<span class="hljs-built_in">write</span>(fd,<span class="hljs-string">&quot;hello world&quot;</span>,<span class="hljs-number">12</span>) == <span class="hljs-number">-1</span>)
     {
-        perror(&quot;write error&quot;);
-        return 1;
+        <span class="hljs-built_in">perror</span>(<span class="hljs-string">&quot;write error&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
-    else 
-        printf(&quot;write success!\n&quot;);
+    <span class="hljs-keyword">else</span> 
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;write success!\n&quot;</span>);
 
-    if(read(fd,r_msg,BUFSIZ) == -1)
+    <span class="hljs-keyword">if</span>(<span class="hljs-built_in">read</span>(fd,r_msg,BUFSIZ) == <span class="hljs-number">-1</span>)
     {
-        perror(&quot;read error&quot;);
-        return 1;
+        <span class="hljs-built_in">perror</span>(<span class="hljs-string">&quot;read error&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
-    else 
-        printf(&quot;receive data id %s !\n&quot;,r_msg);
-    close(fd);
+    <span class="hljs-keyword">else</span> 
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;receive data id %s !\n&quot;</span>,r_msg);
+    <span class="hljs-built_in">close</span>(fd);
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>运行结果：<br>
@@ -201,71 +201,71 @@ int main()
 shmat() 函数将共享内存添加到进程地址中<br>
 shmdt() 进程退出共享内存<br>
 shmctl() 对内存区域的操作</p>
-<pre><code>#include &lt;unistd.h&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#include &lt;sys/types.h&gt;
-#include &lt;sys/stat.h&gt;
-#include &lt;fcntl.h&gt;
-#include &lt;sys/ipc.h&gt;
-#include &lt;sys/shm.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/stat.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fcntl.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/ipc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/shm.h&gt;</span></span>
 
 
-int main() 
-{   
-    int shmid;
-    int proj_id;
-    key_t key;
-    int size;
-    char *addr;
-    pid_t pid;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> 
+</span>{   
+    <span class="hljs-type">int</span> shmid;
+    <span class="hljs-type">int</span> proj_id;
+    <span class="hljs-type">key_t</span> key;
+    <span class="hljs-type">int</span> size;
+    <span class="hljs-type">char</span> *addr;
+    <span class="hljs-type">pid_t</span> pid;
     key = IPC_PRIVATE;
 
-    shmid = shmget(key,1024,IPC_CREAT|0660);
-    if (shmid == -1)
+    shmid = <span class="hljs-built_in">shmget</span>(key,<span class="hljs-number">1024</span>,IPC_CREAT|<span class="hljs-number">0660</span>);
+    <span class="hljs-keyword">if</span> (shmid == <span class="hljs-number">-1</span>)
     {
-        perror(&quot;create share memory failed&quot;);
-        return 1;
+        <span class="hljs-built_in">perror</span>(<span class="hljs-string">&quot;create share memory failed&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
 
-    addr = (char *)shmat(shmid,NULL,0);
-    if (addr == (char *)(-1))
+    addr = (<span class="hljs-type">char</span> *)<span class="hljs-built_in">shmat</span>(shmid,<span class="hljs-literal">NULL</span>,<span class="hljs-number">0</span>);
+    <span class="hljs-keyword">if</span> (addr == (<span class="hljs-type">char</span> *)(<span class="hljs-number">-1</span>))
     {
-        perror(&quot;error!!!&quot;);
-        return 1;
+        <span class="hljs-built_in">perror</span>(<span class="hljs-string">&quot;error!!!&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
-    printf(&quot;share memory address %s\n&quot;,addr);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;share memory address %s\n&quot;</span>,addr);
 
-    strcpy(addr,&quot;welcome to mfcheer&quot;);
+    <span class="hljs-built_in">strcpy</span>(addr,<span class="hljs-string">&quot;welcome to mfcheer&quot;</span>);
 
     pid = fork();
 
-    if (pid == -1)
+    <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">-1</span>)
     {
-        printf(&quot;error!\n&quot;);
-        return 1;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;error!\n&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
-    else if (pid == 0)
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>)
     {
-        printf(&quot;chind process string is %s\n&quot;,addr);
-        _exit(0);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;chind process string is %s\n&quot;</span>,addr);
+        _exit(<span class="hljs-number">0</span>);
     }
-    else 
+    <span class="hljs-keyword">else</span> 
     {
-        printf(&quot;parent process string is %s\n&quot;,addr);
-        if(shmdt (addr) == -1)
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;parent process string is %s\n&quot;</span>,addr);
+        <span class="hljs-keyword">if</span>(<span class="hljs-built_in">shmdt</span> (addr) == <span class="hljs-number">-1</span>)
         {
-            printf(&quot;release failed!\n&quot;);
-            return 1;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;release failed!\n&quot;</span>);
+            <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
         }
-        if (shmctl(shmid,IPC_RMID,NULL) == -1)
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">shmctl</span>(shmid,IPC_RMID,<span class="hljs-literal">NULL</span>) == <span class="hljs-number">-1</span>)
         {
-            printf(&quot;erroe!\n&quot;);
-            return 1;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;erroe!\n&quot;</span>);
+            <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
         }
     }
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>运行结果：<br>

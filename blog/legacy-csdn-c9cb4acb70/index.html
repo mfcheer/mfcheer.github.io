@@ -92,20 +92,20 @@
 <p>volatile告诉编译器编译不对该对象进行优化，volatile
 变量是随时可能发生变化的，与volatile变量有关的运算，不要进行编译优化，以免出错，（VC++
 在产生release版可执行码时会进行编译优化，加volatile关键字的变量有关的运算，将不进行编译优化。）。</p>
-<pre><code>#include &lt;stdio.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
 
-void main()
-{
-	volatile int i = 10;
-	int a = i;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">volatile</span> <span class="hljs-type">int</span> i = <span class="hljs-number">10</span>;
+	<span class="hljs-type">int</span> a = i;
 
-	printf(&quot;i = %d\n&quot;, a);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;i = %d\n&quot;</span>, a);
 	__asm {
-		mov dword ptr[ebp - 4], 20h
+		mov dword ptr[ebp - <span class="hljs-number">4</span>], <span class="hljs-number">20</span>h
 	}
 
-	int b = i;
-	printf(&quot;i = %d\n&quot;, b);
+	<span class="hljs-type">int</span> b = i;
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;i = %d\n&quot;</span>, b);
 }
 </code></pre>
 <p>输出：10,32</p>

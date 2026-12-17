@@ -88,63 +88,63 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40454323" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40454323</a></p>
 <p>第二次做这个题了...</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;cmath&gt;
-#include &lt;stdio.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-long long gcd(long long a, long long b)
-{
-    long long r = a%b;
-    while (r)
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">gcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b)</span>
+</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> r = a%b;
+    <span class="hljs-keyword">while</span> (r)
     {
         a = b;
         b = r;
         r = a%b;
     }
-    return b;
+    <span class="hljs-keyword">return</span> b;
 }
 
-long long arr[200010] = { 0 };
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> arr[<span class="hljs-number">200010</span>] = { <span class="hljs-number">0</span> };
 
-int main()
-{
-    int t;
-    scanf (&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        long long a, b;
-        long long  c;
-        scanf(&quot;%I64d%I64d%I64d&quot;,&amp;a,&amp;b,&amp;c);
-        long long d = gcd(a, b);
-        int counter = 0;
-        long long  i;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> a, b;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span>  c;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%I64d%I64d%I64d&quot;</span>,&amp;a,&amp;b,&amp;c);
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> d = <span class="hljs-built_in">gcd</span>(a, b);
+        <span class="hljs-type">int</span> counter = <span class="hljs-number">0</span>;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span>  i;
 
-        for (i = 1; i*i &lt;=d ; ++i)
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; i*i &lt;=d ; ++i)
         {
-            if (d%i == 0)
+            <span class="hljs-keyword">if</span> (d%i == <span class="hljs-number">0</span>)
             {
                 arr[counter++] = i;
-                if (i*i!=d)
+                <span class="hljs-keyword">if</span> (i*i!=d)
                 {
                     arr[counter++] = d / i;
                 }
             }
         }
-        sort(arr, arr + counter);
+        <span class="hljs-built_in">sort</span>(arr, arr + counter);
 
-        if (c &gt; counter)
+        <span class="hljs-keyword">if</span> (c &gt; counter)
         {
-            printf(&quot;-1\n&quot;);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;-1\n&quot;</span>);
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
-            printf(&quot;%I64d\n&quot;,arr[counter - c]);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,arr[counter - c]);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -100,167 +100,167 @@
 <p>果与给出的序列进行比较）。</p>
 <p>【测试数据】<br>
 前序序列为ABDEGCFHIJ，中序序列为DBGEAHFIJC。</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;malloc.h&gt;
-#include&lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
 
-typedef struct Node
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>
 {
-    char data;
-    struct Node *leftChild;
-    struct Node *rightChild;
+    <span class="hljs-type">char</span> data;
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> *leftChild;
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> *rightChild;
 }BiTreeNode;
 
-void Initiate(BiTreeNode **root)
-{
-	*root=(BiTreeNode *)malloc(sizeof(BiTreeNode));
-	(*root)-&gt;leftChild=NULL;
-	(*root)-&gt;rightChild=NULL;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Initiate</span><span class="hljs-params">(BiTreeNode **root)</span>
+</span>{
+	*root=(BiTreeNode *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(BiTreeNode));
+	(*root)-&gt;leftChild=<span class="hljs-literal">NULL</span>;
+	(*root)-&gt;rightChild=<span class="hljs-literal">NULL</span>;
 }
-BiTreeNode *InsertLeftNode(BiTreeNode *curr,char x)
-{
+<span class="hljs-function">BiTreeNode *<span class="hljs-title">InsertLeftNode</span><span class="hljs-params">(BiTreeNode *curr,<span class="hljs-type">char</span> x)</span>
+</span>{
 	BiTreeNode *s,*t;
-	if(curr==NULL) return NULL;
+	<span class="hljs-keyword">if</span>(curr==<span class="hljs-literal">NULL</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;
 	t=curr-&gt;leftChild;
-	s=(BiTreeNode *)malloc(sizeof(BiTreeNode));
+	s=(BiTreeNode *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(BiTreeNode));
 	s-&gt;data=x;
 	s-&gt;leftChild=t;
-	s-&gt;rightChild=NULL;
+	s-&gt;rightChild=<span class="hljs-literal">NULL</span>;
 	curr-&gt;leftChild=s;
-	return curr-&gt;leftChild;
+	<span class="hljs-keyword">return</span> curr-&gt;leftChild;
 }
-BiTreeNode *InsertRightNode(BiTreeNode *curr,char x)
-{
+<span class="hljs-function">BiTreeNode *<span class="hljs-title">InsertRightNode</span><span class="hljs-params">(BiTreeNode *curr,<span class="hljs-type">char</span> x)</span>
+</span>{
 	BiTreeNode *s,*t;
-	if(curr==NULL) return NULL;
+	<span class="hljs-keyword">if</span>(curr==<span class="hljs-literal">NULL</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>;
 	t=curr-&gt;rightChild;
-	s=(BiTreeNode *)malloc(sizeof(BiTreeNode));
+	s=(BiTreeNode *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(BiTreeNode));
 	s-&gt;data=x;
 	s-&gt;rightChild=t;
-	s-&gt;leftChild=NULL;
+	s-&gt;leftChild=<span class="hljs-literal">NULL</span>;
 	curr-&gt;rightChild=s;
-	return curr-&gt;rightChild;
+	<span class="hljs-keyword">return</span> curr-&gt;rightChild;
 }
-void PrintBiTree(BiTreeNode *bt,int n)
-{
-	int i;
-	if(bt==NULL) return;
-	PrintBiTree(bt-&gt;rightChild,n+1);
-	for(i=0;i&lt;n-1;i++) printf(&quot;   &quot;);
-	if(n&gt;0)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">PrintBiTree</span><span class="hljs-params">(BiTreeNode *bt,<span class="hljs-type">int</span> n)</span>
+</span>{
+	<span class="hljs-type">int</span> i;
+	<span class="hljs-keyword">if</span>(bt==<span class="hljs-literal">NULL</span>) <span class="hljs-keyword">return</span>;
+	<span class="hljs-built_in">PrintBiTree</span>(bt-&gt;rightChild,n<span class="hljs-number">+1</span>);
+	<span class="hljs-keyword">for</span>(i=<span class="hljs-number">0</span>;i&lt;n<span class="hljs-number">-1</span>;i++) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;   &quot;</span>);
+	<span class="hljs-keyword">if</span>(n&gt;<span class="hljs-number">0</span>)
 	{
-		printf(&quot;---&quot;);
-		printf(&quot;%c\n&quot;,bt-&gt;data);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;---&quot;</span>);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c\n&quot;</span>,bt-&gt;data);
 	}
-	PrintBiTree(bt-&gt;leftChild,n+1);
+	<span class="hljs-built_in">PrintBiTree</span>(bt-&gt;leftChild,n<span class="hljs-number">+1</span>);
 }
-void Visit(char item)
-{
-	printf(&quot;%c   &quot;,item);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Visit</span><span class="hljs-params">(<span class="hljs-type">char</span> item)</span>
+</span>{
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c   &quot;</span>,item);
 }
-void PreOrder(BiTreeNode *t,void Visit(char item))
-{
-	if(t!=NULL)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">PreOrder</span><span class="hljs-params">(BiTreeNode *t,<span class="hljs-type">void</span> Visit(<span class="hljs-type">char</span> item))</span>
+</span>{
+	<span class="hljs-keyword">if</span>(t!=<span class="hljs-literal">NULL</span>)
 	{
-		Visit(t-&gt;data);
-		PreOrder(t-&gt;leftChild,Visit);
-		PreOrder(t-&gt;rightChild,Visit);
-	}
-}
-void InOrder(BiTreeNode *t,void Visit(char item))
-{
-	if(t!=NULL)
-	{
-		InOrder(t-&gt;leftChild,Visit);
-		Visit(t-&gt;data);
-		InOrder(t-&gt;rightChild,Visit);
+		<span class="hljs-built_in">Visit</span>(t-&gt;data);
+		<span class="hljs-built_in">PreOrder</span>(t-&gt;leftChild,Visit);
+		<span class="hljs-built_in">PreOrder</span>(t-&gt;rightChild,Visit);
 	}
 }
-int Search(char str[],char t)
-{
-	int i=0;
-	while(str[i]!=t)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">InOrder</span><span class="hljs-params">(BiTreeNode *t,<span class="hljs-type">void</span> Visit(<span class="hljs-type">char</span> item))</span>
+</span>{
+	<span class="hljs-keyword">if</span>(t!=<span class="hljs-literal">NULL</span>)
+	{
+		<span class="hljs-built_in">InOrder</span>(t-&gt;leftChild,Visit);
+		<span class="hljs-built_in">Visit</span>(t-&gt;data);
+		<span class="hljs-built_in">InOrder</span>(t-&gt;rightChild,Visit);
+	}
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">Search</span><span class="hljs-params">(<span class="hljs-type">char</span> str[],<span class="hljs-type">char</span> t)</span>
+</span>{
+	<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;
+	<span class="hljs-keyword">while</span>(str[i]!=t)
 		i++;
-	return i;
+	<span class="hljs-keyword">return</span> i;
 }
-int SearchLeft(int Num[],int t)
-{
-	int i;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">SearchLeft</span><span class="hljs-params">(<span class="hljs-type">int</span> Num[],<span class="hljs-type">int</span> t)</span>
+</span>{
+	<span class="hljs-type">int</span> i;
 	i=t;
-	while(Num[i]!=1&amp;&amp;i&gt;=0)
+	<span class="hljs-keyword">while</span>(Num[i]!=<span class="hljs-number">1</span>&amp;&amp;i&gt;=<span class="hljs-number">0</span>)
 		i--;
-	if(Num[i]==1)
-		return i;
-	else return -1;
+	<span class="hljs-keyword">if</span>(Num[i]==<span class="hljs-number">1</span>)
+		<span class="hljs-keyword">return</span> i;
+	<span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
 }
-int SearchRight(int Num[],int t)
-{
-	int i;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">SearchRight</span><span class="hljs-params">(<span class="hljs-type">int</span> Num[],<span class="hljs-type">int</span> t)</span>
+</span>{
+	<span class="hljs-type">int</span> i;
 	i=t;
-	while(Num[i]!=1&amp;&amp;i&lt;=10000)
+	<span class="hljs-keyword">while</span>(Num[i]!=<span class="hljs-number">1</span>&amp;&amp;i&lt;=<span class="hljs-number">10000</span>)
 		i++;
-	if(Num[i]==1)
-		return i;
-	else return -1;
+	<span class="hljs-keyword">if</span>(Num[i]==<span class="hljs-number">1</span>)
+		<span class="hljs-keyword">return</span> i;
+	<span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
 }
 
-int main()
-{
-    int i;
-	BiTreeNode *q[10000];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> i;
+	BiTreeNode *q[<span class="hljs-number">10000</span>];
 	BiTreeNode *root;
-	int left,right,temp;
+	<span class="hljs-type">int</span> left,right,temp;
 
-	int Num[10000]={0};
-	char strA[10000];
-	char strB[10000];
-	char point;
-	int n;
+	<span class="hljs-type">int</span> Num[<span class="hljs-number">10000</span>]={<span class="hljs-number">0</span>};
+	<span class="hljs-type">char</span> strA[<span class="hljs-number">10000</span>];
+	<span class="hljs-type">char</span> strB[<span class="hljs-number">10000</span>];
+	<span class="hljs-type">char</span> point;
+	<span class="hljs-type">int</span> n;
 
-	printf(&quot;请输入前序遍历:&quot;);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;请输入前序遍历:&quot;</span>);
 
-	scanf(&quot;%s&quot;,strA);
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,strA);
 
-	printf(&quot;请输入中序遍历:&quot;);
-	scanf(&quot;%s&quot;,strB);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;请输入中序遍历:&quot;</span>);
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,strB);
 
-	n=strlen(strA);
-	Initiate(&amp;root);
+	n=<span class="hljs-built_in">strlen</span>(strA);
+	<span class="hljs-built_in">Initiate</span>(&amp;root);
 
-	for(i=0;i&lt;n;i++)
+	<span class="hljs-keyword">for</span>(i=<span class="hljs-number">0</span>;i&lt;n;i++)
 	{
 		point=strA[i];
-		temp=Search(strB,point);
-		left=SearchLeft(Num,temp);
-		right=SearchRight(Num,temp);
-		if(left==-1&amp;&amp;right==-1)
+		temp=<span class="hljs-built_in">Search</span>(strB,point);
+		left=<span class="hljs-built_in">SearchLeft</span>(Num,temp);
+		right=<span class="hljs-built_in">SearchRight</span>(Num,temp);
+		<span class="hljs-keyword">if</span>(left==<span class="hljs-number">-1</span>&amp;&amp;right==<span class="hljs-number">-1</span>)
 		{
-			q[temp]=InsertLeftNode(root,point);
-			Num[temp]=1;
+			q[temp]=<span class="hljs-built_in">InsertLeftNode</span>(root,point);
+			Num[temp]=<span class="hljs-number">1</span>;
 		}
-		else if(left!=-1&amp;&amp;q[left]-&gt;rightChild==NULL)
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(left!=<span class="hljs-number">-1</span>&amp;&amp;q[left]-&gt;rightChild==<span class="hljs-literal">NULL</span>)
 		{
-			q[temp]=InsertRightNode(q[left],point);
-			Num[temp]=1;
+			q[temp]=<span class="hljs-built_in">InsertRightNode</span>(q[left],point);
+			Num[temp]=<span class="hljs-number">1</span>;
 		}
-		else if(right!=-1&amp;&amp;q[right]-&gt;leftChild==NULL)
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(right!=<span class="hljs-number">-1</span>&amp;&amp;q[right]-&gt;leftChild==<span class="hljs-literal">NULL</span>)
 		{
-			q[temp]=InsertLeftNode(q[right],point);
-			Num[temp]=1;
+			q[temp]=<span class="hljs-built_in">InsertLeftNode</span>(q[right],point);
+			Num[temp]=<span class="hljs-number">1</span>;
 		}
 	}
-	PrintBiTree(root,0);
+	<span class="hljs-built_in">PrintBiTree</span>(root,<span class="hljs-number">0</span>);
 
-	printf(&quot;前序遍历: \n\n&quot;);
-	PreOrder(root-&gt;leftChild,Visit);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;前序遍历: \n\n&quot;</span>);
+	<span class="hljs-built_in">PreOrder</span>(root-&gt;leftChild,Visit);
 
-	printf(&quot;\n中序遍历:\n&quot;);
-	InOrder(root-&gt;leftChild,Visit);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n中序遍历:\n&quot;</span>);
+	<span class="hljs-built_in">InOrder</span>(root-&gt;leftChild,Visit);
 
-	printf(&quot;\n\n                  by :192132 孟凡强\n&quot;);
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n\n                  by :192132 孟凡强\n&quot;</span>);
 
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 
 
 }

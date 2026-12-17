@@ -94,93 +94,93 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 <p>题意：给定一个海面，数字分别代表海流方向，顺着海流不用费能量，逆海流要费1点能量，每次询问给一个起点一个终点，问起点到终点耗费的最小能量</p>
 <p>思路：广搜，队列用优先队列，每次取能量最低的点。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;math.h&gt;
-#include &lt;map&gt;
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int dir[10][2] = { { -1, 0 },{ -1, 1 },{ 0, 1 },{ 1, 1 },{ 1, 0 },{ 1, -1 },{ 0, -1 },{ -1, -1 } };
+<span class="hljs-type">int</span> dir[<span class="hljs-number">10</span>][<span class="hljs-number">2</span>] = { { <span class="hljs-number">-1</span>, <span class="hljs-number">0</span> },{ <span class="hljs-number">-1</span>, <span class="hljs-number">1</span> },{ <span class="hljs-number">0</span>, <span class="hljs-number">1</span> },{ <span class="hljs-number">1</span>, <span class="hljs-number">1</span> },{ <span class="hljs-number">1</span>, <span class="hljs-number">0</span> },{ <span class="hljs-number">1</span>, <span class="hljs-number">-1</span> },{ <span class="hljs-number">0</span>, <span class="hljs-number">-1</span> },{ <span class="hljs-number">-1</span>, <span class="hljs-number">-1</span> } };
 
-int r, c;
-char p[1010][1010];
-int vis[1010][1010];
-int x1, y11, x2, y2;
+<span class="hljs-type">int</span> r, c;
+<span class="hljs-type">char</span> p[<span class="hljs-number">1010</span>][<span class="hljs-number">1010</span>];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">1010</span>][<span class="hljs-number">1010</span>];
+<span class="hljs-type">int</span> x1, y11, x2, y2;
 
-bool is_ok(int x, int y)
-{
-    if (x &gt;= 1 &amp;&amp; x &lt;= r &amp;&amp; y &gt;= 1 &amp;&amp; y &lt;= c) return true;
-    return false;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">is_ok</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (x &gt;= <span class="hljs-number">1</span> &amp;&amp; x &lt;= r &amp;&amp; y &gt;= <span class="hljs-number">1</span> &amp;&amp; y &lt;= c) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    int x, y;
-    int t;
-    node() {}
-    friend bool operator &lt; (node a,node b) 
+    <span class="hljs-type">int</span> x, y;
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">node</span>() {}
+    <span class="hljs-keyword">friend</span> <span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> &lt; (node a,node b) 
     {
-        return a.t &gt; b.t;
+        <span class="hljs-keyword">return</span> a.t &gt; b.t;
     }
 };
 
-int main()
-{
-    while (scanf(&quot;%d%d&quot;,&amp;r,&amp;c) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;r,&amp;c) != EOF)
     {
-        for (int i = 1; i &lt;= r; i++)
-            scanf(&quot;%s&quot;, p[i] + 1);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= r; i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, p[i] + <span class="hljs-number">1</span>);
 
-        int n;
+        <span class="hljs-type">int</span> n;
         cin &gt;&gt; n;
-        while(n--)
+        <span class="hljs-keyword">while</span>(n--)
         {
-            int ans = 0;
+            <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
             cin &gt;&gt; x1 &gt;&gt; y11 &gt;&gt; x2 &gt;&gt; y2;
             priority_queue&lt;node&gt; que;
-            while (!que.empty()) que.pop();
-            memset(vis, -1, sizeof(vis));
+            <span class="hljs-keyword">while</span> (!que.<span class="hljs-built_in">empty</span>()) que.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-built_in">memset</span>(vis, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(vis));
 
-            vis[x1][y11] = 0;
+            vis[x1][y11] = <span class="hljs-number">0</span>;
             node a;
-            a.x = x1, a.y = y11, a.t = 0;
-            que.push(a);
+            a.x = x1, a.y = y11, a.t = <span class="hljs-number">0</span>;
+            que.<span class="hljs-built_in">push</span>(a);
 
-            while (!que.empty())
+            <span class="hljs-keyword">while</span> (!que.<span class="hljs-built_in">empty</span>())
             {
-                node tmp = que.top(); que.pop();
-                if (tmp.x == x2 &amp;&amp; tmp.y == y2)
+                node tmp = que.<span class="hljs-built_in">top</span>(); que.<span class="hljs-built_in">pop</span>();
+                <span class="hljs-keyword">if</span> (tmp.x == x2 &amp;&amp; tmp.y == y2)
                 {
                     ans = tmp.t;
-                    break;
+                    <span class="hljs-keyword">break</span>;
                 }
                 node res;
-                for (int i = 0; i &lt; 8; i++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">8</span>; i++)
                 {
-                    int x = tmp.x + dir[i][0];
-                    int y = tmp.y + dir[i][1];
-                    if (!is_ok(x, y)) continue;
-                    //if (!is_ok(x, y) &amp;&amp; vis[x][y] != -1) continue;
+                    <span class="hljs-type">int</span> x = tmp.x + dir[i][<span class="hljs-number">0</span>];
+                    <span class="hljs-type">int</span> y = tmp.y + dir[i][<span class="hljs-number">1</span>];
+                    <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">is_ok</span>(x, y)) <span class="hljs-keyword">continue</span>;
+                    <span class="hljs-comment">//if (!is_ok(x, y) &amp;&amp; vis[x][y] != -1) continue;</span>
                     res.x = x; res.y = y; 
-                    if (p[tmp.x][tmp.y]-'0' == i) res.t = tmp.t;
-                    else  res.t = tmp.t + 1;
+                    <span class="hljs-keyword">if</span> (p[tmp.x][tmp.y]-<span class="hljs-string">&#x27;0&#x27;</span> == i) res.t = tmp.t;
+                    <span class="hljs-keyword">else</span>  res.t = tmp.t + <span class="hljs-number">1</span>;
 
-                    if (vis[x][y] == -1 || res.t &lt; vis[x][y])
+                    <span class="hljs-keyword">if</span> (vis[x][y] == <span class="hljs-number">-1</span> || res.t &lt; vis[x][y])
                     {
                         vis[x][y] = res.t;
-                        que.push(res);
+                        que.<span class="hljs-built_in">push</span>(res);
                     }
                 }
             }
-            printf(&quot;%d\n&quot;,ans);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

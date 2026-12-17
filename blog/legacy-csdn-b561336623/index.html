@@ -87,67 +87,67 @@
                 </header>
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/49434947" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/49434947</a></p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;cmath&gt;
-#include &lt;string&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;vector&gt;
-#include &lt;time.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-long long gcd(long long a, long long b)
-{
-    if (b == 0) return a;
-    else return gcd(b, a%b);
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">gcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (b == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> a;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-built_in">gcd</span>(b, a%b);
 }
 
-long long ext_gcd(long long a, long long b, long long &amp;x, long long &amp;y)
-{
-    if (a == 0 &amp;&amp; b == 0) return -1;
-    if (b == 0)
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">ext_gcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b, <span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp;x, <span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp;y)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (a == <span class="hljs-number">0</span> &amp;&amp; b == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">if</span> (b == <span class="hljs-number">0</span>)
     {
-        x = 1;
-        y = 0;
-        return a;
+        x = <span class="hljs-number">1</span>;
+        y = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">return</span> a;
     }
-    long long d = ext_gcd(b, a%b, y, x);
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> d = <span class="hljs-built_in">ext_gcd</span>(b, a%b, y, x);
     y -= a / b*x;
-    return d;
+    <span class="hljs-keyword">return</span> d;
 }
 
-long long mod_reverse(long long a, long long n)
-{
-    long long x, y;
-    long long d = ext_gcd(a, n, x, y);
-    if (d == 1)
-        return (x%n + n) % n;
-    else
-        return -1;
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">mod_reverse</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> n)</span>
+</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> x, y;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> d = <span class="hljs-built_in">ext_gcd</span>(a, n, x, y);
+    <span class="hljs-keyword">if</span> (d == <span class="hljs-number">1</span>)
+        <span class="hljs-keyword">return</span> (x%n + n) % n;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
 }
 
-struct Hellman
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Hellman</span>
 {
-    int n;
-    int a[100010];
-    int b[100010];
-    int c[100010];
-    void solve()
-    {
-        cout &lt;&lt; &quot;*******************************&quot; &lt;&lt; endl;
-        printf(&quot;本数据假定递增序列（1,3,5,10）\nM=20，W=7\n明文为13的加密解秘过程\n&quot;);
-        cout &lt;&lt; &quot;*******************************&quot; &lt;&lt; endl&lt;&lt;endl&lt;&lt;endl;
+    <span class="hljs-type">int</span> n;
+    <span class="hljs-type">int</span> a[<span class="hljs-number">100010</span>];
+    <span class="hljs-type">int</span> b[<span class="hljs-number">100010</span>];
+    <span class="hljs-type">int</span> c[<span class="hljs-number">100010</span>];
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span>
+    </span>{
+        cout &lt;&lt; <span class="hljs-string">&quot;*******************************&quot;</span> &lt;&lt; endl;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;本数据假定递增序列（1,3,5,10）\nM=20，W=7\n明文为13的加密解秘过程\n&quot;</span>);
+        cout &lt;&lt; <span class="hljs-string">&quot;*******************************&quot;</span> &lt;&lt; endl&lt;&lt;endl&lt;&lt;endl;
 
-        //scanf(&quot;%d&quot;, &amp;n);//输入长度n
-        int sum = 0;
-        int pos = 1;
-        n = 4;
+        <span class="hljs-comment">//scanf(&quot;%d&quot;, &amp;n);//输入长度n</span>
+        <span class="hljs-type">int</span> sum = <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> pos = <span class="hljs-number">1</span>;
+        n = <span class="hljs-number">4</span>;
 
-        //随机生成超递增序列
-        /*
+        <span class="hljs-comment">//随机生成超递增序列</span>
+        <span class="hljs-comment">/*
         while (1)
         {
             srand(time(NULL));
@@ -159,18 +159,18 @@ struct Hellman
             }
             if (pos == n + 1) break;
         }
-        */
+        */</span>
 
-        sum = 19;
-        a[1] = 1;
-        a[2] = 3;
-        a[3] = 5;
-        a[4] = 10;
+        sum = <span class="hljs-number">19</span>;
+        a[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;
+        a[<span class="hljs-number">2</span>] = <span class="hljs-number">3</span>;
+        a[<span class="hljs-number">3</span>] = <span class="hljs-number">5</span>;
+        a[<span class="hljs-number">4</span>] = <span class="hljs-number">10</span>;
 
-        //随机生成M W
-        int M = double(rand() / RAND_MAX)* (sum + 1001 - sum + 1) + sum + 1;
-        int W = M - 1;
-        /*
+        <span class="hljs-comment">//随机生成M W</span>
+        <span class="hljs-type">int</span> M = <span class="hljs-type">double</span>(<span class="hljs-built_in">rand</span>() / RAND_MAX)* (sum + <span class="hljs-number">1001</span> - sum + <span class="hljs-number">1</span>) + sum + <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> W = M - <span class="hljs-number">1</span>;
+        <span class="hljs-comment">/*
         while (gcd(M, W) != 1)
         {
             srand(time(0));
@@ -178,78 +178,78 @@ struct Hellman
             int bb = M - 1;
             W = rand() / RAND_MAX * (bb - aa) + aa;
         }
-        */
+        */</span>
 
-        M = 20;
-        W = 7;
+        M = <span class="hljs-number">20</span>;
+        W = <span class="hljs-number">7</span>;
 
-        //公钥
-        for (int i = 1;i &lt;= n;i++)
+        <span class="hljs-comment">//公钥</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
         {
             b[i] = W * a[i] % M;
         }
 
-        ///////取明文
-        cout &lt;&lt; &quot;请输入明文：&quot; &lt;&lt; endl;
-        int clear;
-        scanf(&quot;%d&quot;, &amp;clear);
-        int len = 1;
-        int num[100010];
-        int tmp = clear;
-        cout &lt;&lt; &quot;加密：&quot; &lt;&lt; endl;
-        cout &lt;&lt; &quot;start&quot; &lt;&lt; endl;
-        cout &lt;&lt; &quot;..............&quot; &lt;&lt; endl;
-        cout &lt;&lt; &quot;end&quot; &lt;&lt; endl;
-        //获得比特流
-        while (tmp)
+        <span class="hljs-comment">///////取明文</span>
+        cout &lt;&lt; <span class="hljs-string">&quot;请输入明文：&quot;</span> &lt;&lt; endl;
+        <span class="hljs-type">int</span> clear;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;clear);
+        <span class="hljs-type">int</span> len = <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> num[<span class="hljs-number">100010</span>];
+        <span class="hljs-type">int</span> tmp = clear;
+        cout &lt;&lt; <span class="hljs-string">&quot;加密：&quot;</span> &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;start&quot;</span> &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;..............&quot;</span> &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;end&quot;</span> &lt;&lt; endl;
+        <span class="hljs-comment">//获得比特流</span>
+        <span class="hljs-keyword">while</span> (tmp)
         {
-            if (tmp &amp; 1)
-                num[len++] = 1;
-            else
-                num[len++] = 0;
-            tmp &gt;&gt;= 1;
+            <span class="hljs-keyword">if</span> (tmp &amp; <span class="hljs-number">1</span>)
+                num[len++] = <span class="hljs-number">1</span>;
+            <span class="hljs-keyword">else</span>
+                num[len++] = <span class="hljs-number">0</span>;
+            tmp &gt;&gt;= <span class="hljs-number">1</span>;
         }
 
 
-        //加密c
-        int c = 0;
-        for (int i = 1;i &lt; len;i++)
+        <span class="hljs-comment">//加密c</span>
+        <span class="hljs-type">int</span> c = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt; len;i++)
             c += num[len - i] * b[i];
 
-        cout &lt;&lt; &quot;加密得到的数字c为：&quot; &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;加密得到的数字c为：&quot;</span> &lt;&lt; endl;
             cout &lt;&lt; c &lt;&lt; endl;
 
-        //int d = mod_reverse(W, M) * c % M;
-        int d = 3;
+        <span class="hljs-comment">//int d = mod_reverse(W, M) * c % M;</span>
+        <span class="hljs-type">int</span> d = <span class="hljs-number">3</span>;
         c = c*d%M;
-        cout &lt;&lt; &quot;加密得到的转换的c为：&quot; &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;加密得到的转换的c为：&quot;</span> &lt;&lt; endl;
         cout &lt;&lt; c &lt;&lt; endl;
-        int ans[10010];
-        memset(ans, 0, sizeof(ans));
+        <span class="hljs-type">int</span> ans[<span class="hljs-number">10010</span>];
+        <span class="hljs-built_in">memset</span>(ans, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(ans));
 
-        for (int i = n;i &gt;= 1;i--)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n;i &gt;= <span class="hljs-number">1</span>;i--)
         {
-            if (c &gt;= a[i])
+            <span class="hljs-keyword">if</span> (c &gt;= a[i])
             {
-                ans[i] = 1;
+                ans[i] = <span class="hljs-number">1</span>;
                 c = c - a[i];
             }
         }
-        cout &lt;&lt; &quot;解密：&quot;&lt;&lt; endl;
-        int tt = 0;
-        for (int i = 1;i &lt;= n;i++)
+        cout &lt;&lt; <span class="hljs-string">&quot;解密：&quot;</span>&lt;&lt; endl;
+        <span class="hljs-type">int</span> tt = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
         {
-            printf(&quot;%d&quot;, ans[i]);
-            if (ans[i]) tt += pow(2,n-i);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, ans[i]);
+            <span class="hljs-keyword">if</span> (ans[i]) tt += <span class="hljs-built_in">pow</span>(<span class="hljs-number">2</span>,n-i);
         }
-        cout &lt;&lt; &quot;----&quot; &lt;&lt; tt &lt;&lt; endl;
+        cout &lt;&lt; <span class="hljs-string">&quot;----&quot;</span> &lt;&lt; tt &lt;&lt; endl;
     }
 }hellman;
 
-int main()
-{
-    hellman.solve();
-    return 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    hellman.<span class="hljs-built_in">solve</span>();
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

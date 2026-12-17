@@ -122,17 +122,17 @@
 (4) 比较 85， 比 85 大，从后面找<br>
 (5) 比较 117， 等于 117， 找到了节点。</p>
 <p>具体的搜索算法如下：</p>
-<pre><code>/* 如果存在 x, 返回 x 所在的节点， 
- * 否则返回 x 的后继节点 */  
-find(x)   
+<pre><code class="hljs language-rust"><span class="hljs-comment">/* 如果存在 x, 返回 x 所在的节点， 
+ * 否则返回 x 的后继节点 */</span>  
+<span class="hljs-title function_ invoke__">find</span>(x)   
 {  
     p = top;  
-    while (1) {  
-        while (p-&gt;next-&gt;key &lt; x)  
-            p = p-&gt;next;  
-        if (p-&gt;down == NULL)   
-            return p-&gt;next;  
-        p = p-&gt;down;  
+    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>) {  
+        <span class="hljs-keyword">while</span> (p<span class="hljs-punctuation">-&gt;</span>next<span class="hljs-punctuation">-&gt;</span>key &lt; x)  
+            p = p<span class="hljs-punctuation">-&gt;</span>next;  
+        <span class="hljs-keyword">if</span> (p<span class="hljs-punctuation">-&gt;</span>down == NULL)   
+            <span class="hljs-keyword">return</span> p<span class="hljs-punctuation">-&gt;</span>next;  
+        p = p<span class="hljs-punctuation">-&gt;</span>down;  
     }  
 }  
 </code></pre>
@@ -146,14 +146,14 @@ find(x)
 <p><img src="https://img-blog.csdn.net/20160906222836993" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <p>丢硬币决定 K<br>
 插入元素的时候，元素所占有的层数完全是随机的，通过一下随机算法产生：</p>
-<pre><code>int random_level()  
+<pre><code class="hljs language-javascript">int <span class="hljs-title function_">random_level</span>(<span class="hljs-params"></span>)  
 {  
-    K = 1;  
+    K = <span class="hljs-number">1</span>;  
 
-    while (random(0,1))  
+    <span class="hljs-keyword">while</span> (<span class="hljs-title function_">random</span>(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>))  
         K++;  
 
-    return K;  
+    <span class="hljs-keyword">return</span> K;  
 }  
 </code></pre>
 <p>相当与做一次丢硬币的实验，如果遇到正面，继续丢，遇到反面，则停止，<br>

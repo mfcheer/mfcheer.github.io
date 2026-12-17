@@ -88,285 +88,285 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/46383595" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/46383595</a></p>
 <p>香农：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;bitset&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;map&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bitset&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 11000;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">11000</span>;
 
-double p[MAXN], sump[MAXN], li[MAXN];
-int n, LI[MAXN];
-char code[MAXN][100];
-bool cmp(double a, double b)
-{
-    return a &gt; b;
+<span class="hljs-type">double</span> p[MAXN], sump[MAXN], li[MAXN];
+<span class="hljs-type">int</span> n, LI[MAXN];
+<span class="hljs-type">char</span> code[MAXN][<span class="hljs-number">100</span>];
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(<span class="hljs-type">double</span> a, <span class="hljs-type">double</span> b)</span>
+</span>{
+    <span class="hljs-keyword">return</span> a &gt; b;
 }
-void init()
-{
-    cout &lt;&lt; &quot;请依次输入信源符号的概率：&quot;;
-    memset(p, 0, sizeof(p));
-    memset(sump, 0, sizeof(sump));
-    for (int i = 1; i &lt;= n; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+    cout &lt;&lt; <span class="hljs-string">&quot;请依次输入信源符号的概率：&quot;</span>;
+    <span class="hljs-built_in">memset</span>(p, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(p));
+    <span class="hljs-built_in">memset</span>(sump, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(sump));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         cin &gt;&gt; p[i];
-    sort(p + 1, p + 1 + n, cmp);
-    for (int i = 2; i &lt;= n; i++)
-        sump[i] = sump[i - 1] + p[i - 1];
+    <span class="hljs-built_in">sort</span>(p + <span class="hljs-number">1</span>, p + <span class="hljs-number">1</span> + n, cmp);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
+        sump[i] = sump[i - <span class="hljs-number">1</span>] + p[i - <span class="hljs-number">1</span>];
 }
 
-void solve()
-{
-    for (int i = 1; i &lt;= n; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
     {
-        li[i] = (-1)*(log10(p[i]) / log10(2));
-        LI[i] = ceil(li[i]);
+        li[i] = (<span class="hljs-number">-1</span>)*(<span class="hljs-built_in">log10</span>(p[i]) / <span class="hljs-built_in">log10</span>(<span class="hljs-number">2</span>));
+        LI[i] = <span class="hljs-built_in">ceil</span>(li[i]);
     }
 
-    for (int i = 1; i &lt;= n; i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
     {
-        for (int j = 0; j &lt; LI[i]; j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; LI[i]; j++)
         {
-            sump[i] *= 2;
+            sump[i] *= <span class="hljs-number">2</span>;
 
-            if (sump[i] - 1 &gt;= 0)
+            <span class="hljs-keyword">if</span> (sump[i] - <span class="hljs-number">1</span> &gt;= <span class="hljs-number">0</span>)
             {
-                code[i][j] = '1';
-                sump[i] -= 1;
+                code[i][j] = <span class="hljs-string">&#x27;1&#x27;</span>;
+                sump[i] -= <span class="hljs-number">1</span>;
             }
-            else
-                code[i][j] = '0';
+            <span class="hljs-keyword">else</span>
+                code[i][j] = <span class="hljs-string">&#x27;0&#x27;</span>;
         }
     }
-    cout &lt;&lt; &quot;编码为：&quot; &lt;&lt; endl;
-    for (int i = 1; i &lt;= n; i++)
-        cout &lt;&lt; code[i] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; <span class="hljs-string">&quot;编码为：&quot;</span> &lt;&lt; endl;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        cout &lt;&lt; code[i] &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;
     cout &lt;&lt; endl;
 }
 
-int main()
-{
-    cout &lt;&lt; &quot;请输入信源符号个数n：&quot;;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    cout &lt;&lt; <span class="hljs-string">&quot;请输入信源符号个数n：&quot;</span>;
     cin &gt;&gt; n;
     {
-        init();
-        solve();
+        <span class="hljs-built_in">init</span>();
+        <span class="hljs-built_in">solve</span>();
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
-/*
+<span class="hljs-comment">/*
 测试数据：
 7
 0.20 0.19 0.18 0.17 015 0.10 0.01
-*/
+*/</span>
 </code></pre>
 <p>费诺：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;bitset&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;map&gt;
-#include &lt;set&gt;
-#include &lt;iomanip&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bitset&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n;
-double p[10000];
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">double</span> p[<span class="hljs-number">10000</span>];
 string *code;
 
-void fano(int a, int b)     
-{
-    if ((b - a) &gt;= 1)       
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">fano</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span>     
+</span>{
+    <span class="hljs-keyword">if</span> ((b - a) &gt;= <span class="hljs-number">1</span>)       
     {
-        double sum = 0;
-        for (int i = a; i &lt;= b; i++)
+        <span class="hljs-type">double</span> sum = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = a; i &lt;= b; i++)
             sum += p[i];
-        double s1 = 0, *s = new double[10];
-        for (int i = a; i &lt;= b; i++)
+        <span class="hljs-type">double</span> s1 = <span class="hljs-number">0</span>, *s = <span class="hljs-keyword">new</span> <span class="hljs-type">double</span>[<span class="hljs-number">10</span>];
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = a; i &lt;= b; i++)
         {
-            s1 += p[i]; s[i] = fabs(2 * s1 - sum) / sum;
+            s1 += p[i]; s[i] = <span class="hljs-built_in">fabs</span>(<span class="hljs-number">2</span> * s1 - sum) / sum;
         }
-        double min = s[a];  int c;
-        for (int i = a; i &lt;= b; i++)
-            if (s[i] &lt;= min)
+        <span class="hljs-type">double</span> min = s[a];  <span class="hljs-type">int</span> c;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = a; i &lt;= b; i++)
+            <span class="hljs-keyword">if</span> (s[i] &lt;= min)
             {
                 min = s[i];     c = i;      
             }
-        for (int i = a; i &lt;= b; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = a; i &lt;= b; i++)
         {
-            if (i &lt;= c) code[i] += &quot;0&quot;; 
-            else code[i] += &quot;1&quot;;        
+            <span class="hljs-keyword">if</span> (i &lt;= c) code[i] += <span class="hljs-string">&quot;0&quot;</span>; 
+            <span class="hljs-keyword">else</span> code[i] += <span class="hljs-string">&quot;1&quot;</span>;        
         }
 
-        if (c == a)
-            fano(c + 1, b);
-        else if (c == b - 1)
-            fano(a, c);
-        else
+        <span class="hljs-keyword">if</span> (c == a)
+            <span class="hljs-built_in">fano</span>(c + <span class="hljs-number">1</span>, b);
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (c == b - <span class="hljs-number">1</span>)
+            <span class="hljs-built_in">fano</span>(a, c);
+        <span class="hljs-keyword">else</span>
         {
-            fano(a, c); fano(c + 1, b);
+            <span class="hljs-built_in">fano</span>(a, c); <span class="hljs-built_in">fano</span>(c + <span class="hljs-number">1</span>, b);
         }
     }
 }
-void init()
-{
-    cout &lt;&lt; &quot;请输入信源符号个数n：&quot;;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+    cout &lt;&lt; <span class="hljs-string">&quot;请输入信源符号个数n：&quot;</span>;
     cin &gt;&gt; n;
-    code = new string[n];
-    cout &lt;&lt; &quot;请依次输入信源符号的概率：&quot;;
-    for (int i = 0; i&lt;n; i++) cin &gt;&gt; p[i];
-    for (int i = 0; i&lt;n - 1; i++)
-        for (int j = i + 1; j&lt;n; j++)
-            if (p[i] &lt; p[j])
+    code = <span class="hljs-keyword">new</span> string[n];
+    cout &lt;&lt; <span class="hljs-string">&quot;请依次输入信源符号的概率：&quot;</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;n; i++) cin &gt;&gt; p[i];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;n - <span class="hljs-number">1</span>; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>; j&lt;n; j++)
+            <span class="hljs-keyword">if</span> (p[i] &lt; p[j])
             {
-                double temp = p[i]; p[i] = p[j]; p[j] = temp;
+                <span class="hljs-type">double</span> temp = p[i]; p[i] = p[j]; p[j] = temp;
             }
 }
 
-void solve()
-{
-    fano(0, n - 1);
-    cout &lt;&lt; endl &lt;&lt; endl &lt;&lt; setw(8) &lt;&lt; &quot;概率&quot; &lt;&lt; setw(8) &lt;&lt; &quot;码字&quot;  &lt;&lt; endl;
-    for (int i = 0; i&lt;n; i++)
-        cout &lt;&lt; setw(8) &lt;&lt; p[i] &lt;&lt; setw(8) &lt;&lt; code[i] &lt;&lt; setw(8) &lt;&lt; endl;
-    delete[]code;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">fano</span>(<span class="hljs-number">0</span>, n - <span class="hljs-number">1</span>);
+    cout &lt;&lt; endl &lt;&lt; endl &lt;&lt; <span class="hljs-built_in">setw</span>(<span class="hljs-number">8</span>) &lt;&lt; <span class="hljs-string">&quot;概率&quot;</span> &lt;&lt; <span class="hljs-built_in">setw</span>(<span class="hljs-number">8</span>) &lt;&lt; <span class="hljs-string">&quot;码字&quot;</span>  &lt;&lt; endl;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;n; i++)
+        cout &lt;&lt; <span class="hljs-built_in">setw</span>(<span class="hljs-number">8</span>) &lt;&lt; p[i] &lt;&lt; <span class="hljs-built_in">setw</span>(<span class="hljs-number">8</span>) &lt;&lt; code[i] &lt;&lt; <span class="hljs-built_in">setw</span>(<span class="hljs-number">8</span>) &lt;&lt; endl;
+    <span class="hljs-keyword">delete</span>[]code;
 }
 
-int main()
-{
-    init();
-    solve();
-    return 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">init</span>();
+    <span class="hljs-built_in">solve</span>();
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 
-/*
+<span class="hljs-comment">/*
 测试数据：
 6
 0.32 0.22 0.18 0.16 0.08 0.04
 8
 0.25 0.25 0.125 0.125 0.0625 0.0625 0.0625 0.0625
-*/
+*/</span>
 </code></pre>
 <p>尾随后缀：</p>
-<pre><code>//代码：
-#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;sstream&gt;
-#include &lt;time.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-comment">//代码：</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, ok, num;
-char s[100000][100], tmp[100];
-char F[100000][100];
+<span class="hljs-type">int</span> n, ok, num;
+<span class="hljs-type">char</span> s[<span class="hljs-number">100000</span>][<span class="hljs-number">100</span>], tmp[<span class="hljs-number">100</span>];
+<span class="hljs-type">char</span> F[<span class="hljs-number">100000</span>][<span class="hljs-number">100</span>];
 set&lt;string&gt; Ftmp;
 
-void input()
-{
-    puts(&quot;请输入码字的个数：&quot;);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">input</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;请输入码字的个数：&quot;</span>);
     cin &gt;&gt; n;
-    puts(&quot;请输入码字：&quot;);
-    for (int i = 1; i &lt;= n; i++)
-        scanf(&quot;%s&quot;, s[i]);
+    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;请输入码字：&quot;</span>);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, s[i]);
 }
 
-void Sort()
-{
-    for (int i = 1; i &lt;= n; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Sort</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
     {
-        for (int j = i; j &lt;= n; j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i; j &lt;= n; j++)
         {
-            int len1 = strlen(s[i]);
-            int len2 = strlen(s[j]);
-            if (len1 &gt; len2)
+            <span class="hljs-type">int</span> len1 = <span class="hljs-built_in">strlen</span>(s[i]);
+            <span class="hljs-type">int</span> len2 = <span class="hljs-built_in">strlen</span>(s[j]);
+            <span class="hljs-keyword">if</span> (len1 &gt; len2)
             {
-                strcpy(tmp, s[i]);
-                strcpy(s[i], s[j]);
-                strcpy(s[j], tmp);
+                <span class="hljs-built_in">strcpy</span>(tmp, s[i]);
+                <span class="hljs-built_in">strcpy</span>(s[i], s[j]);
+                <span class="hljs-built_in">strcpy</span>(s[j], tmp);
             }
         }
     }
 }
 
-bool isok(char a[], char b[])
-{
-    int len1 = strlen(a);
-    int len2 = strlen(b);
-    for (int i = 0; i &lt; len1; i++)
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">isok</span><span class="hljs-params">(<span class="hljs-type">char</span> a[], <span class="hljs-type">char</span> b[])</span>
+</span>{
+    <span class="hljs-type">int</span> len1 = <span class="hljs-built_in">strlen</span>(a);
+    <span class="hljs-type">int</span> len2 = <span class="hljs-built_in">strlen</span>(b);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; len1; i++)
     {
-        if (a[i] != b[i])
-            return false;
+        <span class="hljs-keyword">if</span> (a[i] != b[i])
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     }
-    return true;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
 
-void init()
-{
-    Ftmp.clear();
-    ok = 0;
-    num = 0;
-    for (int i = 1; i &lt; n; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+    Ftmp.<span class="hljs-built_in">clear</span>();
+    ok = <span class="hljs-number">0</span>;
+    num = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++)
     {
-        for (int j = i + 1; j &lt;= n; j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>; j &lt;= n; j++)
         {
-            int len1 = strlen(s[i]);
-            int len2 = strlen(s[j]);
-            if (isok(s[i], s[j]))
+            <span class="hljs-type">int</span> len1 = <span class="hljs-built_in">strlen</span>(s[i]);
+            <span class="hljs-type">int</span> len2 = <span class="hljs-built_in">strlen</span>(s[j]);
+            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">isok</span>(s[i], s[j]))
             {
-                strcpy(tmp, s[j] + len1);
-                strcpy(F[num++], tmp);
+                <span class="hljs-built_in">strcpy</span>(tmp, s[j] + len1);
+                <span class="hljs-built_in">strcpy</span>(F[num++], tmp);
             }
         }
     }
-    for (int i = 0; i &lt; num; i++)
-        Ftmp.insert(F[i]);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; num; i++)
+        Ftmp.<span class="hljs-built_in">insert</span>(F[i]);
 }
 
-void solve()
-{
-    int pos = 0;
-    for (int i = 0; i &lt; num; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> pos = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; num; i++)
     {
-        for (int j = 1; j &lt;= n; j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
         {
-            int len1 = strlen(F[i]);
-            int len2 = strlen(s[j]);
-            if (len1 &lt; len2)
+            <span class="hljs-type">int</span> len1 = <span class="hljs-built_in">strlen</span>(F[i]);
+            <span class="hljs-type">int</span> len2 = <span class="hljs-built_in">strlen</span>(s[j]);
+            <span class="hljs-keyword">if</span> (len1 &lt; len2)
             {
-                if (isok(F[i], s[j]))
+                <span class="hljs-keyword">if</span> (<span class="hljs-built_in">isok</span>(F[i], s[j]))
                 {
-                    strcpy(tmp, s[j] + len1);
-                    strcpy(F[num++], tmp);
+                    <span class="hljs-built_in">strcpy</span>(tmp, s[j] + len1);
+                    <span class="hljs-built_in">strcpy</span>(F[num++], tmp);
 
-                    int size = Ftmp.size();
-                    Ftmp.insert(tmp);
-                    if (Ftmp.size() == size)
-                        num -= 1;
+                    <span class="hljs-type">int</span> size = Ftmp.<span class="hljs-built_in">size</span>();
+                    Ftmp.<span class="hljs-built_in">insert</span>(tmp);
+                    <span class="hljs-keyword">if</span> (Ftmp.<span class="hljs-built_in">size</span>() == size)
+                        num -= <span class="hljs-number">1</span>;
                 }
 
             }
@@ -374,53 +374,53 @@ void solve()
     }
 }
 
-void test()
-{
-    puts(&quot;检验结果：&quot;);
-    int ok = 0;
-    for (int i = 0; i &lt; num; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">test</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;检验结果：&quot;</span>);
+    <span class="hljs-type">int</span> ok = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; num; i++)
     {
-        if (ok) break;
-        for (int j = 1; j &lt;= n; j++)
+        <span class="hljs-keyword">if</span> (ok) <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
         {
-            if (!strcmp(F[i], s[j]))
+            <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">strcmp</span>(F[i], s[j]))
             {
-                puts(&quot;非唯一可译码&quot;);
-                ok = 1;
-                break;
+                <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;非唯一可译码&quot;</span>);
+                ok = <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">break</span>;
             }
         }
     }
-    if (!ok) puts(&quot;是唯一可译码&quot;);
-    printf(&quot;\n&quot;);
-    puts(&quot;尾随后缀集合是：&quot;);
-    for (int i = 0; i &lt; num; i++)
-        Ftmp.insert(F[i]);
+    <span class="hljs-keyword">if</span> (!ok) <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;是唯一可译码&quot;</span>);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
+    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;尾随后缀集合是：&quot;</span>);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; num; i++)
+        Ftmp.<span class="hljs-built_in">insert</span>(F[i]);
     set&lt;string&gt; ::iterator it;
-    for (it = Ftmp.begin(); it != Ftmp.end(); it++)
-        cout &lt;&lt; *it &lt;&lt; &quot; &quot;; cout &lt;&lt; endl;
+    <span class="hljs-keyword">for</span> (it = Ftmp.<span class="hljs-built_in">begin</span>(); it != Ftmp.<span class="hljs-built_in">end</span>(); it++)
+        cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&quot; &quot;</span>; cout &lt;&lt; endl;
 
 }
 
-int main()
-{
-    input();
-    Sort();
-    init();
-    solve();
-    test();
-    return 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">input</span>();
+    <span class="hljs-built_in">Sort</span>();
+    <span class="hljs-built_in">init</span>();
+    <span class="hljs-built_in">solve</span>();
+    <span class="hljs-built_in">test</span>();
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 
 
-//测试数据
-/*
+<span class="hljs-comment">//测试数据</span>
+<span class="hljs-comment">/*
 6
 0 10 1100 1110 1011 1101
 
 5
 110 11 100 00 10
-*/
+*/</span>
 </code></pre>
 
                 </div>

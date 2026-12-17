@@ -92,7 +92,7 @@
 Collapse）。</p>
 <p>纳格算法的工作方式是合并（coalescing）一定数量的输出数据后一次提交。特别的是，只要有已提交的数据包尚未确认，发送者会持续缓冲数据包，直到累积一定数量的数据才提交。</p>
 <p>算法过程：</p>
-<pre><code>if有新資料要傳送
+<pre><code class="hljs">if有新資料要傳送
    if訊窗大小&gt;= MSS and可傳送的資料&gt;= MSS
      立刻傳送完整MSS大小的segment
    else

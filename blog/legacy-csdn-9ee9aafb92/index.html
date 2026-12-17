@@ -89,46 +89,46 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/42835663" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/42835663</a></p>
 <p><a href="http://poj.org/problem?id=1611" target="_blank" rel="noreferrer"> http://poj.org/problem?id=1611 </a></p>
 <p>简单并查集，假设学号是0 的学生已经是感染者，问与他同集合的人有多少个。</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;string&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdlib&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;iomanip&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m, k, t, tt;
-int fa[30010];
-int b[510];
-int num[30010];
+<span class="hljs-type">int</span> n, m, k, t, tt;
+<span class="hljs-type">int</span> fa[<span class="hljs-number">30010</span>];
+<span class="hljs-type">int</span> b[<span class="hljs-number">510</span>];
+<span class="hljs-type">int</span> num[<span class="hljs-number">30010</span>];
 
-int findd(int x)
-{
-	if (x == fa[x])
-		return x;
-	else
-		return findd(fa[x]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findd</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+	<span class="hljs-keyword">if</span> (x == fa[x])
+		<span class="hljs-keyword">return</span> x;
+	<span class="hljs-keyword">else</span>
+		<span class="hljs-keyword">return</span> <span class="hljs-built_in">findd</span>(fa[x]);
 }
 
-void un(int x,int y )
-{
-	int fx = findd(x);
-	int fy = findd(y);
-	if (fx == fy)
-		return;
-	else
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">un</span><span class="hljs-params">(<span class="hljs-type">int</span> x,<span class="hljs-type">int</span> y )</span>
+</span>{
+	<span class="hljs-type">int</span> fx = <span class="hljs-built_in">findd</span>(x);
+	<span class="hljs-type">int</span> fy = <span class="hljs-built_in">findd</span>(y);
+	<span class="hljs-keyword">if</span> (fx == fy)
+		<span class="hljs-keyword">return</span>;
+	<span class="hljs-keyword">else</span>
 	{
-		if (fy &gt; fx)
+		<span class="hljs-keyword">if</span> (fy &gt; fx)
 		{
 			num[fx] += num[fy];
 			fa[fy] = fx;
 		}
-		else
+		<span class="hljs-keyword">else</span>
 		{
 			num[fy] += num[fx];
 			fa[fx] = fy;
@@ -136,34 +136,34 @@ void un(int x,int y )
 	}
 }
 
-int main()
-{
-	while (cin &gt;&gt; n &gt;&gt; m)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (cin &gt;&gt; n &gt;&gt; m)
 	{
-		if (n == 0 &amp;&amp; m == 0)
-			return 0;
+		<span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span> &amp;&amp; m == <span class="hljs-number">0</span>)
+			<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 
-		for (int i = 0; i &lt;= n; i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= n; i++)
 		{
 			fa[i] = i;
-			num[i] = 1;
+			num[i] = <span class="hljs-number">1</span>;
 		}
-		while (m--)
+		<span class="hljs-keyword">while</span> (m--)
 		{
 			cin &gt;&gt; k;
-			if (k)
+			<span class="hljs-keyword">if</span> (k)
 				cin &gt;&gt; tt;
 			
 			k--;
-			while (k --)
+			<span class="hljs-keyword">while</span> (k --)
 			{
 				cin &gt;&gt; t;
-				un(t,tt);
+				<span class="hljs-built_in">un</span>(t,tt);
 			}
 		}
-		cout &lt;&lt; num[0] &lt;&lt; endl;
+		cout &lt;&lt; num[<span class="hljs-number">0</span>] &lt;&lt; endl;
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

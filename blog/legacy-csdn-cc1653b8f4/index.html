@@ -92,57 +92,57 @@
 题意：棋子，从0到n，置骰子，置到几就往前走几步，前进中会有捷径，比如2和5连到一起了，那你走到2时可以直接跳到5，如果5和8连到一起了，那你还可以继续跳到8，最后问跳到n时平均置几次骰子。也就是求期望。<br>
 解法：普通概率ＤＰ，dp[n] == 0 ;向前递推。<br>
 代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#include &lt;vector&gt;  
-#include &lt;string&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;iostream&gt;
-#include &lt;iterator&gt;
-#include &lt;fstream&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;math.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 100010;
-int p[MAXN];
-int m, n, x, y;
-int ex[MAXN];
-double dp[MAXN];
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">100010</span>;
+<span class="hljs-type">int</span> p[MAXN];
+<span class="hljs-type">int</span> m, n, x, y;
+<span class="hljs-type">int</span> ex[MAXN];
+<span class="hljs-type">double</span> dp[MAXN];
 
-int main()
-{
-    while (cin &gt;&gt; n &gt;&gt; m)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; n &gt;&gt; m)
     {
-        if (n == 0 &amp;&amp; m == 0) break;
-        memset(dp,0,sizeof(dp));
-        memset(ex,-1,sizeof(ex));
-        for (int i = 1; i &lt;= m; i++)
+        <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span> &amp;&amp; m == <span class="hljs-number">0</span>) <span class="hljs-keyword">break</span>;
+        <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
+        <span class="hljs-built_in">memset</span>(ex,<span class="hljs-number">-1</span>,<span class="hljs-keyword">sizeof</span>(ex));
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++)
         {
             cin &gt;&gt; x &gt;&gt; y;
             ex[x] = y;
         }
 
-        for (int i = n - 1; i &gt;= 0; i--)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--)
         {
-            if (ex[i] != -1) dp[i] = dp[ex[i]];
-            else
+            <span class="hljs-keyword">if</span> (ex[i] != <span class="hljs-number">-1</span>) dp[i] = dp[ex[i]];
+            <span class="hljs-keyword">else</span>
             {
-                for (int j = 1; j &lt;= 6; j++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= <span class="hljs-number">6</span>; j++)
                 {
-                    if (i + j &gt;= n)
-                        dp[i] += (1.0 / 6) * dp[n];
-                    else 
-                        dp[i] += (1.0/6) * dp[i + j];
+                    <span class="hljs-keyword">if</span> (i + j &gt;= n)
+                        dp[i] += (<span class="hljs-number">1.0</span> / <span class="hljs-number">6</span>) * dp[n];
+                    <span class="hljs-keyword">else</span> 
+                        dp[i] += (<span class="hljs-number">1.0</span>/<span class="hljs-number">6</span>) * dp[i + j];
                 }
-                dp[i] +=  1;
+                dp[i] +=  <span class="hljs-number">1</span>;
             }
         }
-        printf(&quot;%.4lf\n&quot;,dp[0]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%.4lf\n&quot;</span>,dp[<span class="hljs-number">0</span>]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

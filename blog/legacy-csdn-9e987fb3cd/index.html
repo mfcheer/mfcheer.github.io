@@ -92,58 +92,58 @@
 <p><strong>思路：动态规划</strong></p>
 <p><strong>对于一行来说，相邻的数不可同时取，</strong> <strong>容易得到状态转移方程：</strong></p>
 <p>dp[i]=max(dp[i-2]+a[i],dp[i-1]); <strong>然后取每一行的最大得b[i] ,又可看作一行相同处理</strong></p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;utility&gt;
-#include&lt;malloc.h&gt;
-#include&lt;stdexcept&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,m;
+<span class="hljs-type">int</span> n,m;
 
-int p[200010];
-int q[200010];
-int dp[200010];
+<span class="hljs-type">int</span> p[<span class="hljs-number">200010</span>];
+<span class="hljs-type">int</span> q[<span class="hljs-number">200010</span>];
+<span class="hljs-type">int</span> dp[<span class="hljs-number">200010</span>];
 
-int main()
-{
-    while (scanf (&quot;%d %d&quot;,&amp;n,&amp;m)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;n,&amp;m)!=EOF)
     {
-        for(int i=1 ;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span> ;i&lt;=n;i++)
         {
-            memset(dp,0,sizeof(dp));
-            for(int j=1 ;j&lt;=m;j++)
-                scanf(&quot;%d&quot;,&amp;p[j]);
+            <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span> ;j&lt;=m;j++)
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;p[j]);
 
-            dp[0]=p[0]=0;
-            dp[1] = p[1];
-            for(int j=2 ;j&lt;=m;j++)
-                dp[j] = max ( dp[j-2] + p[j] ,dp[j-1]);
+            dp[<span class="hljs-number">0</span>]=p[<span class="hljs-number">0</span>]=<span class="hljs-number">0</span>;
+            dp[<span class="hljs-number">1</span>] = p[<span class="hljs-number">1</span>];
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">2</span> ;j&lt;=m;j++)
+                dp[j] = <span class="hljs-built_in">max</span> ( dp[j<span class="hljs-number">-2</span>] + p[j] ,dp[j<span class="hljs-number">-1</span>]);
 
             q[i]= dp[m];
         }
 
-        dp[0] = q[0] =0;
-        dp[1] = q[1];
-        for(int i=2 ;i&lt;=n;i++)
-            dp[i]=max(dp[i-2] + q[i] ,dp[i-1]);
+        dp[<span class="hljs-number">0</span>] = q[<span class="hljs-number">0</span>] =<span class="hljs-number">0</span>;
+        dp[<span class="hljs-number">1</span>] = q[<span class="hljs-number">1</span>];
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">2</span> ;i&lt;=n;i++)
+            dp[i]=<span class="hljs-built_in">max</span>(dp[i<span class="hljs-number">-2</span>] + q[i] ,dp[i<span class="hljs-number">-1</span>]);
 
-        printf(&quot;%d\n&quot;,dp[n]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,dp[n]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -116,51 +116,51 @@ A<br>
 J<br>
 AA</p>
 <p>进制转换？</p>
-<pre><code>#include &lt;stdio.h&gt;    
-#include &lt;iostream&gt;    
-#include &lt;math.h&gt;    
-#include &lt;stdlib.h&gt;    
-#include &lt;ctype.h&gt;    
-#include &lt;algorithm&gt;    
-#include &lt;vector&gt;    
-#include &lt;string.h&gt;    
-#include &lt;queue&gt;    
-#include &lt;stack&gt;    
-#include &lt;set&gt;     
-#include &lt;sstream&gt;    
-#include &lt;time.h&gt;    
-#include &lt;utility&gt;    
-#include &lt;malloc.h&gt;    
-#include &lt;stdexcept&gt;    
-#include &lt;iomanip&gt;    
-#include &lt;iterator&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdexcept&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int main()
-{
-    int n,t;
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n,t;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%d&quot;,&amp;n);
-        if (n &lt;= 26)
-            printf(&quot;%c\n&quot;, 'A' + n - 1);
-        else if (n &lt;= 26 * 26 + 26)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);
+        <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">26</span>)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c\n&quot;</span>, <span class="hljs-string">&#x27;A&#x27;</span> + n - <span class="hljs-number">1</span>);
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">26</span> * <span class="hljs-number">26</span> + <span class="hljs-number">26</span>)
         {
-            n -= 27;
-            int t = n / 26;
-            printf(&quot;%c&quot;, 'A' + t);
-            n = n % 26;
-            printf(&quot;%c\n&quot;, 'A' + n);
+            n -= <span class="hljs-number">27</span>;
+            <span class="hljs-type">int</span> t = n / <span class="hljs-number">26</span>;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c&quot;</span>, <span class="hljs-string">&#x27;A&#x27;</span> + t);
+            n = n % <span class="hljs-number">26</span>;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c\n&quot;</span>, <span class="hljs-string">&#x27;A&#x27;</span> + n);
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
-            n -= 27 + 26 * 26;
-            printf(&quot;%c%c%c\n&quot;, 'A' + char(n / 26 / 26), 'A' + char((n / 26) % 26), 'A' + char(n % 26));
+            n -= <span class="hljs-number">27</span> + <span class="hljs-number">26</span> * <span class="hljs-number">26</span>;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c%c%c\n&quot;</span>, <span class="hljs-string">&#x27;A&#x27;</span> + <span class="hljs-built_in">char</span>(n / <span class="hljs-number">26</span> / <span class="hljs-number">26</span>), <span class="hljs-string">&#x27;A&#x27;</span> + <span class="hljs-built_in">char</span>((n / <span class="hljs-number">26</span>) % <span class="hljs-number">26</span>), <span class="hljs-string">&#x27;A&#x27;</span> + <span class="hljs-built_in">char</span>(n % <span class="hljs-number">26</span>));
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

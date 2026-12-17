@@ -92,36 +92,36 @@
 <p>数组指针：a pointer to an array，即指向数组的指针</p>
 <p>还要注意的是他们用法的区别，下面举例说明。</p>
 <p>int* a[4] 指针数组</p>
-<pre><code>         表示：数组a中的元素都为int型指针    
+<pre><code class="hljs language-css">         表示：数组<span class="hljs-selector-tag">a</span>中的元素都为int型指针    
 
-         元素表示：*a[i]   *(a[i])是一样的，因为[]优先级高于*
+         元素表示：*<span class="hljs-selector-tag">a</span><span class="hljs-selector-attr">[i]</span>   *(<span class="hljs-selector-tag">a</span><span class="hljs-selector-attr">[i]</span>)是一样的，因为<span class="hljs-selector-attr">[]</span>优先级高于*
 </code></pre>
 <p>int (*a)[4] 数组指针</p>
-<pre><code>         表示：指向数组a的指针
+<pre><code class="hljs language-cpp">         表示：指向数组a的指针
 
          元素表示：(*a)[i]
 
 
 
-#include &lt;iostream&gt;
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int main()
-{
-int c[4]={1,2,3,4};
-int *a[4]; //指针数组
-int (*b)[4]; //数组指针
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+<span class="hljs-type">int</span> c[<span class="hljs-number">4</span>]={<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>};
+<span class="hljs-type">int</span> *a[<span class="hljs-number">4</span>]; <span class="hljs-comment">//指针数组</span>
+<span class="hljs-built_in">int</span> (*b)[<span class="hljs-number">4</span>]; <span class="hljs-comment">//数组指针</span>
 b=&amp;c;
-//将数组c中元素赋给数组a
-for(int i=0;i&lt;4;i++)
+<span class="hljs-comment">//将数组c中元素赋给数组a</span>
+<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">4</span>;i++)
 {
 a[i]=&amp;c[i];
 }
-//输出看下结果
-cout&lt;&lt;*a[1]&lt;&lt;endl; //输出2就对
-cout&lt;&lt;(*b)[2]&lt;&lt;endl; //输出3就对
-return 0;
+<span class="hljs-comment">//输出看下结果</span>
+cout&lt;&lt;*a[<span class="hljs-number">1</span>]&lt;&lt;endl; <span class="hljs-comment">//输出2就对</span>
+cout&lt;&lt;(*b)[<span class="hljs-number">2</span>]&lt;&lt;endl; <span class="hljs-comment">//输出3就对</span>
+<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>注意：定义了数组指针，该指针指向这个数组的首地址，必须给指针指定一个地址，容易犯的错得就是，不给b地址，直接用(<em>b)[i]=c[i]给数组b中元素赋值，这时数组指针不知道指向哪里，调试时可能没错，但运行时肯定出现问题，使用指针时要注意这个问题。但为什么a就不用给他地址呢，a的元素是指针，实际上for循环内已经给数组a中元素指定地址了。但若在for循环内写</em>a[i]=c[i]，这同样会出问题。总之一句话，定义了指针一定要知道指针指向哪里，不然要悲剧。</p>

@@ -91,60 +91,60 @@
 <a href="http://acm.hdu.edu.cn/showproblem.php?pid=3037" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=3037
 </a></p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cmath&gt;
-#include &lt;cstdio&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-long long pow(long long a, long long b, long long c)
-{
-    long long tmp = 1;
-    while (b)
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">pow</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b, <span class="hljs-type">long</span> <span class="hljs-type">long</span> c)</span>
+</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> tmp = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (b)
     {
-        if (b &amp; 1) tmp = (tmp*a) % c;
+        <span class="hljs-keyword">if</span> (b &amp; <span class="hljs-number">1</span>) tmp = (tmp*a) % c;
         a = (a*a) % c;
-        b &gt;&gt;= 1;
+        b &gt;&gt;= <span class="hljs-number">1</span>;
     }
-    return tmp;
+    <span class="hljs-keyword">return</span> tmp;
 }
 
-long long fac[100005];
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> fac[<span class="hljs-number">100005</span>];
 
-void get_fac(long long p)
-{
-    fac[0] = 1;
-    for (int i = 1;i &lt;= p;i++)
-        fac[i] = (fac[i-1] * i) % p;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">get_fac</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> p)</span>
+</span>{
+    fac[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= p;i++)
+        fac[i] = (fac[i<span class="hljs-number">-1</span>] * i) % p;
 }
 
-long long Lucas(long long n, long long m, long long p)
-{
-    long long tmp = 1;
-    while (n &amp;&amp; m)
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">Lucas</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> n, <span class="hljs-type">long</span> <span class="hljs-type">long</span> m, <span class="hljs-type">long</span> <span class="hljs-type">long</span> p)</span>
+</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> tmp = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (n &amp;&amp; m)
     {
-        long long a = n%p,b = m%p;
-        if (a &lt; b) return 0;
-        tmp = (tmp * fac[a] * pow(fac[b] * fac[a - b] % p, p - 2, p)) % p;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> a = n%p,b = m%p;
+        <span class="hljs-keyword">if</span> (a &lt; b) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+        tmp = (tmp * fac[a] * <span class="hljs-built_in">pow</span>(fac[b] * fac[a - b] % p, p - <span class="hljs-number">2</span>, p)) % p;
 
         n /= p;
         m /= p;
     }
-    return tmp;
+    <span class="hljs-keyword">return</span> tmp;
 }
 
-int main()
-{
-    long long n, m, p;
-    int T;
-    scanf(&quot;%d&quot;, &amp;T);
-    while (T--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> n, m, p;
+    <span class="hljs-type">int</span> T;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;T);
+    <span class="hljs-keyword">while</span> (T--)
     {
-        scanf(&quot;%lld%lld%lld&quot;, &amp;n, &amp;m, &amp;p);
-        get_fac(p);
-        printf(&quot;%lld\n&quot;, Lucas(n + m, m, p));
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lld%lld%lld&quot;</span>, &amp;n, &amp;m, &amp;p);
+        <span class="hljs-built_in">get_fac</span>(p);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld\n&quot;</span>, <span class="hljs-built_in">Lucas</span>(n + m, m, p));
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

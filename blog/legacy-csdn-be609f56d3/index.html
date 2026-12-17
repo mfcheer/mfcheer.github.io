@@ -95,402 +95,402 @@
 指示迷宫中的一个坐标，  d  表示走到下一坐标的方向。</p>
 <p>（  2  ）测试几组数据，数据的规模由小变大，即网格越来越小，障碍越来越复杂。</p>
 <p>（  3  ）  实现该问题的可视化界面。</p>
-<pre><code>#include&lt;stdio.h&gt;     
-#include&lt;iostream&gt;     
-#include&lt;math.h&gt;     
-#include&lt;stdlib.h&gt;     
-#include&lt;ctype.h&gt;     
-#include&lt;algorithm&gt;     
-#include&lt;vector&gt;     
-#include&lt;string.h&gt;     
-#include&lt;stack&gt;     
-#include&lt;set&gt;     
-#include&lt;map&gt;     
-#include&lt;sstream&gt;     
-#include&lt;time.h&gt;     
-#include&lt;utility&gt;     
-#include&lt;malloc.h&gt;     
-#include&lt;stdexcept&gt;     
-#include&lt;iomanip&gt;     
-#include&lt;iterator&gt;     
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iomanip&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iterator&gt;</span>     </span>
 
-using namespace std;  
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;  
 
-int n, m, sx, sy, ex, ey, t;  
-int p[110][110];  
-char MAP[110][110];
-int vis[110][110];  
-int dir[4][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };  
+<span class="hljs-type">int</span> n, m, sx, sy, ex, ey, t;  
+<span class="hljs-type">int</span> p[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];  
+<span class="hljs-type">char</span> MAP[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];  
+<span class="hljs-type">int</span> dir[<span class="hljs-number">4</span>][<span class="hljs-number">2</span>] = { { <span class="hljs-number">1</span>, <span class="hljs-number">0</span> }, { <span class="hljs-number">-1</span>, <span class="hljs-number">0</span> }, { <span class="hljs-number">0</span>, <span class="hljs-number">1</span> }, { <span class="hljs-number">0</span>, <span class="hljs-number">-1</span> } };  
 
-struct node  
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>  
 {  
-	int x;  
-	int y;  
+	<span class="hljs-type">int</span> x;  
+	<span class="hljs-type">int</span> y;  
 };  
 
-struct node pre[30][30];//存储节点前一个位置   
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span> pre[<span class="hljs-number">30</span>][<span class="hljs-number">30</span>];<span class="hljs-comment">//存储节点前一个位置   </span>
 
 
-//////////////////////////  栈   
-#define DataType node                  
+<span class="hljs-comment">//////////////////////////  栈   </span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> DataType node                  </span>
 
-struct Node;                         
-typedef struct Node *PNode;           
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>;                         
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> *PNode;           
 
-typedef struct Node                   
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>                   
 {  
 	DataType info;                  
 	PNode link;                     
 }Node;  
 
-typedef struct LinkStack             
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">LinkStack</span>             
 {  
 	PNode top;          
 }LinkStack;  
 
-typedef struct LinkStack * PLinkStack;     
-PLinkStack createEmptyStack(void);  
-int isEmptyStack(PLinkStack stack);  
-int push(PLinkStack stack, DataType x);  
-int pop(PLinkStack stack);  
-DataType getTop(PLinkStack stack);  
-void showStack(PLinkStack stack);  
-void setEmpty(PLinkStack stack);  
-void destroyStack(PLinkStack stack);  
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">LinkStack</span> * PLinkStack;     
+<span class="hljs-function">PLinkStack <span class="hljs-title">createEmptyStack</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">isEmptyStack</span><span class="hljs-params">(PLinkStack stack)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">push</span><span class="hljs-params">(PLinkStack stack, DataType x)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">pop</span><span class="hljs-params">(PLinkStack stack)</span></span>;  
+<span class="hljs-function">DataType <span class="hljs-title">getTop</span><span class="hljs-params">(PLinkStack stack)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">showStack</span><span class="hljs-params">(PLinkStack stack)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setEmpty</span><span class="hljs-params">(PLinkStack stack)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">destroyStack</span><span class="hljs-params">(PLinkStack stack)</span></span>;  
 
-PLinkStack createEmptyStack(void)  
-{  
-	PLinkStack stack = (PLinkStack)malloc(sizeof(struct LinkStack));  
-	if (stack == NULL)  
-		printf(&quot;存储分配失败，请重建栈！\n&quot;);  
-	else  
-		stack-&gt;top = NULL;  
-	return stack;  
+<span class="hljs-function">PLinkStack <span class="hljs-title">createEmptyStack</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>  
+</span>{  
+	PLinkStack stack = (PLinkStack)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-keyword">struct</span> LinkStack));  
+	<span class="hljs-keyword">if</span> (stack == <span class="hljs-literal">NULL</span>)  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;存储分配失败，请重建栈！\n&quot;</span>);  
+	<span class="hljs-keyword">else</span>  
+		stack-&gt;top = <span class="hljs-literal">NULL</span>;  
+	<span class="hljs-keyword">return</span> stack;  
 }  
 
-int isEmptyStack(PLinkStack stack)  
-{  
-	return (stack-&gt;top == NULL);  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">isEmptyStack</span><span class="hljs-params">(PLinkStack stack)</span>  
+</span>{  
+	<span class="hljs-keyword">return</span> (stack-&gt;top == <span class="hljs-literal">NULL</span>);  
 }  
 
-int push(PLinkStack stack, DataType x)  
-{  
-	PNode p = (PNode)malloc(sizeof(struct Node));  
-	if (p == NULL)  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">push</span><span class="hljs-params">(PLinkStack stack, DataType x)</span>  
+</span>{  
+	PNode p = (PNode)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-keyword">struct</span> Node));  
+	<span class="hljs-keyword">if</span> (p == <span class="hljs-literal">NULL</span>)  
 	{  
-		printf(&quot;新结点分配内存失败，进栈失败，请重试！\n&quot;);  
-		return 0;  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;新结点分配内存失败，进栈失败，请重试！\n&quot;</span>);  
+		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
 	}  
-	else  
+	<span class="hljs-keyword">else</span>  
 	{  
 		p-&gt;info = x;  
 		p-&gt;link = stack-&gt;top;       
 		stack-&gt;top = p;  
-		return 1;  
+		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;  
 	}  
 }  
 
-int pop(PLinkStack stack)  
-{  
-	if (isEmptyStack(stack))  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">pop</span><span class="hljs-params">(PLinkStack stack)</span>  
+</span>{  
+	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">isEmptyStack</span>(stack))  
 	{  
-		printf(&quot;栈为空！\n&quot;);  
-		return 0;  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;栈为空！\n&quot;</span>);  
+		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
 	}  
-	else  
+	<span class="hljs-keyword">else</span>  
 	{  
 		PNode p;  
-		p = stack-&gt;top;   //删除最后一个结点     
+		p = stack-&gt;top;   <span class="hljs-comment">//删除最后一个结点     </span>
 		stack-&gt;top = stack-&gt;top-&gt;link;  
-		free(p);  
-		return 1;  
+		<span class="hljs-built_in">free</span>(p);  
+		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;  
 	}  
 }  
 
-DataType getTop(PLinkStack stack)  
-{  
-	if (isEmptyStack(stack))  
+<span class="hljs-function">DataType <span class="hljs-title">getTop</span><span class="hljs-params">(PLinkStack stack)</span>  
+</span>{  
+	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">isEmptyStack</span>(stack))  
 	{  
-		printf(&quot;栈为空！取栈顶元素失败！\n&quot;);  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;栈为空！取栈顶元素失败！\n&quot;</span>);  
 	}  
-	return (stack-&gt;top-&gt;info);  
+	<span class="hljs-keyword">return</span> (stack-&gt;top-&gt;info);  
 }  
 
-void showStack(PLinkStack stack)  
-{  
-	if (isEmptyStack(stack))  
-		printf(&quot;当前栈为空！无内容可显示。\n&quot;);  
-	else  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">showStack</span><span class="hljs-params">(PLinkStack stack)</span>  
+</span>{  
+	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">isEmptyStack</span>(stack))  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;当前栈为空！无内容可显示。\n&quot;</span>);  
+	<span class="hljs-keyword">else</span>  
 	{  
 		PNode p;  
 		p = stack-&gt;top;  
-		printf(&quot;顶--&gt; &quot;);  
-		while (p-&gt;link != NULL)  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;顶--&gt; &quot;</span>);  
+		<span class="hljs-keyword">while</span> (p-&gt;link != <span class="hljs-literal">NULL</span>)  
 		{  
-			printf(&quot;%d &quot;, p-&gt;info);  
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d &quot;</span>, p-&gt;info);  
 			p = p-&gt;link;  
 		}  
-		printf(&quot;%d &quot;, p-&gt;info);     
-		printf(&quot;--&gt;底\n&quot;);  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d &quot;</span>, p-&gt;info);     
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;--&gt;底\n&quot;</span>);  
 	}  
 }  
 
-void setEmpty(PLinkStack stack)  
-{  
-	stack-&gt;top = NULL;  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setEmpty</span><span class="hljs-params">(PLinkStack stack)</span>  
+</span>{  
+	stack-&gt;top = <span class="hljs-literal">NULL</span>;  
 }  
 
-void destroyStack(PLinkStack stack)  
-{  
-	if (stack)  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">destroyStack</span><span class="hljs-params">(PLinkStack stack)</span>  
+</span>{  
+	<span class="hljs-keyword">if</span> (stack)  
 	{  
-		stack-&gt;top = NULL;  
-		free(stack);  
+		stack-&gt;top = <span class="hljs-literal">NULL</span>;  
+		<span class="hljs-built_in">free</span>(stack);  
 	}  
 }  
-///////////////////////////   
+<span class="hljs-comment">///////////////////////////   </span>
 
-int check(int x, int y)  
-{  
-	if (x &gt;= 0 &amp;&amp; x &lt; m &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; n)  
-		return 1;  
-	return 0;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">check</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span>  
+</span>{  
+	<span class="hljs-keyword">if</span> (x &gt;= <span class="hljs-number">0</span> &amp;&amp; x &lt; m &amp;&amp; y &gt;= <span class="hljs-number">0</span> &amp;&amp; y &lt; n)  
+		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;  
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
 }  
 
-void printf_path()  
-{  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">printf_path</span><span class="hljs-params">()</span>  
+</span>{  
 	node ss,sss;  
 
 	DataType data;  
 	PLinkStack stack;  
 
-	stack = createEmptyStack();  
+	stack = <span class="hljs-built_in">createEmptyStack</span>();  
 
 	ss.x = ex;  
 	ss.y = ey;  
 
-	while (1)  
+	<span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)  
 	{  
-		push(stack, ss);  
-		if (ss.x == sx &amp;&amp; ss.y == sy)  
-			break;  
+		<span class="hljs-built_in">push</span>(stack, ss);  
+		<span class="hljs-keyword">if</span> (ss.x == sx &amp;&amp; ss.y == sy)  
+			<span class="hljs-keyword">break</span>;  
 		ss = pre[ss.x][ss.y];  
 	}  
 
-	int pres, presy;  
-	printf (&quot;           行走路径 文字描述如下：\n\n\n&quot;);
-	while (!(isEmptyStack(stack)))  
+	<span class="hljs-type">int</span> pres, presy;  
+	<span class="hljs-built_in">printf</span> (<span class="hljs-string">&quot;           行走路径 文字描述如下：\n\n\n&quot;</span>);
+	<span class="hljs-keyword">while</span> (!(<span class="hljs-built_in">isEmptyStack</span>(stack)))  
 	{  
-		ss = getTop(stack);  
-		pop(stack);  
-		MAP[ss.x+1][ss.y+1] = '*';
-		if (!(isEmptyStack(stack)))  
-			sss = getTop(stack);  
-		printf(&quot;           &quot;);printf(&quot;此刻坐标(%d, %d)  &quot;, ss.x, ss.y);  
+		ss = <span class="hljs-built_in">getTop</span>(stack);  
+		<span class="hljs-built_in">pop</span>(stack);  
+		MAP[ss.x<span class="hljs-number">+1</span>][ss.y<span class="hljs-number">+1</span>] = <span class="hljs-string">&#x27;*&#x27;</span>;
+		<span class="hljs-keyword">if</span> (!(<span class="hljs-built_in">isEmptyStack</span>(stack)))  
+			sss = <span class="hljs-built_in">getTop</span>(stack);  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;           &quot;</span>);<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;此刻坐标(%d, %d)  &quot;</span>, ss.x, ss.y);  
 
-		if (!(isEmptyStack(stack)))  
+		<span class="hljs-keyword">if</span> (!(<span class="hljs-built_in">isEmptyStack</span>(stack)))  
 		{  
-			if (sss.x == ss.x &amp;&amp; sss.y == ss.y + 1)  
-					printf(&quot;向右走\n&quot;); 
-			if (sss.x == ss.x &amp;&amp; sss.y == sss.y - 1)  
-					printf(&quot;向左走\n&quot;);  
+			<span class="hljs-keyword">if</span> (sss.x == ss.x &amp;&amp; sss.y == ss.y + <span class="hljs-number">1</span>)  
+					<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;向右走\n&quot;</span>); 
+			<span class="hljs-keyword">if</span> (sss.x == ss.x &amp;&amp; sss.y == sss.y - <span class="hljs-number">1</span>)  
+					<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;向左走\n&quot;</span>);  
 					
-			if (sss.x == ss.x + 1 &amp;&amp; sss.y == sss.y)  
-					printf(&quot;向下走\n&quot;);
-			if (sss.x == ss.x - 1 &amp;&amp; sss.y == sss.y)  
-					printf(&quot;向上走\n&quot;); 
+			<span class="hljs-keyword">if</span> (sss.x == ss.x + <span class="hljs-number">1</span> &amp;&amp; sss.y == sss.y)  
+					<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;向下走\n&quot;</span>);
+			<span class="hljs-keyword">if</span> (sss.x == ss.x - <span class="hljs-number">1</span> &amp;&amp; sss.y == sss.y)  
+					<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;向上走\n&quot;</span>); 
 		}  
-	}printf(&quot;到达终点!\n\n\n\n&quot;);  
-	printf (&quot;           行走路径图如下：\n&quot;);
+	}<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;到达终点!\n\n\n\n&quot;</span>);  
+	<span class="hljs-built_in">printf</span> (<span class="hljs-string">&quot;           行走路径图如下：\n&quot;</span>);
 	
-	for(int i=0;i&lt;=m+1;i++)
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;=m<span class="hljs-number">+1</span>;i++)
 	{
-		printf(&quot;           &quot;);
-		for(int j=0;j&lt;=n+1;j++)
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;           &quot;</span>);
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;=n<span class="hljs-number">+1</span>;j++)
 		{
-			if (j==0 || j== n+1)
-				printf(&quot;| &quot;);
-			else if (i == 0 || i == m+1)
-				printf(&quot;—&quot;);
-			else 
-				printf(&quot;%c &quot;,MAP[i][j]);
+			<span class="hljs-keyword">if</span> (j==<span class="hljs-number">0</span> || j== n<span class="hljs-number">+1</span>)
+				<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;| &quot;</span>);
+			<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (i == <span class="hljs-number">0</span> || i == m<span class="hljs-number">+1</span>)
+				<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;—&quot;</span>);
+			<span class="hljs-keyword">else</span> 
+				<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c &quot;</span>,MAP[i][j]);
 		}
-		printf(&quot;\n&quot;);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
 	}
 }  
 
-////////////////////////队列   
+<span class="hljs-comment">////////////////////////队列   </span>
 
-#define Error( str )        FatalError( str )   
-#define FatalError( str )   fprintf( stderr, &quot;%s\n&quot;, str ), exit( 1 )   
-#define  ElementType node   
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> Error( str )        FatalError( str )   </span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> FatalError( str )   fprintf( stderr, <span class="hljs-string">&quot;%s\n&quot;</span>, str ), exit( 1 )   </span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span>  ElementType node   </span>
 
-#define MAXQUEUE 100   
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> MAXQUEUE 100   </span>
 
-typedef struct NODE  
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">NODE</span>  
 {  
 	ElementType data;  
-	struct NODE* nextNode;  
+	<span class="hljs-keyword">struct</span> <span class="hljs-title class_">NODE</span>* nextNode;  
 } NODE;  
-typedef struct queue  
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">queue</span>  
 {  
-	NODE* front;    // 对首指针   
-	NODE* rear;     // 队尾指针   
-	int items;      // 队列中项目个数   
+	NODE* front;    <span class="hljs-comment">// 对首指针   </span>
+	NODE* rear;     <span class="hljs-comment">// 队尾指针   </span>
+	<span class="hljs-type">int</span> items;      <span class="hljs-comment">// 队列中项目个数   </span>
 
 } *ptrQueue;  
-typedef ptrQueue Queue;  
-int IsEmpty(Queue q);  
-int IsFull(Queue q);  
-Queue CreateQueue(void);  
-void DisposeQueue(Queue q);  
-void MakeEmpty(Queue q);  
-void Enqueue(ElementType x, Queue q);  
-ElementType Front(Queue q);  
-void Dequeue(Queue q);  
+<span class="hljs-keyword">typedef</span> ptrQueue Queue;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">IsEmpty</span><span class="hljs-params">(Queue q)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">IsFull</span><span class="hljs-params">(Queue q)</span></span>;  
+<span class="hljs-function">Queue <span class="hljs-title">CreateQueue</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">DisposeQueue</span><span class="hljs-params">(Queue q)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">MakeEmpty</span><span class="hljs-params">(Queue q)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Enqueue</span><span class="hljs-params">(ElementType x, Queue q)</span></span>;  
+<span class="hljs-function">ElementType <span class="hljs-title">Front</span><span class="hljs-params">(Queue q)</span></span>;  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Dequeue</span><span class="hljs-params">(Queue q)</span></span>;  
 
-int IsFull(Queue q)  
-{  
-	return q-&gt;items == MAXQUEUE;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">IsFull</span><span class="hljs-params">(Queue q)</span>  
+</span>{  
+	<span class="hljs-keyword">return</span> q-&gt;items == MAXQUEUE;  
 }  
 
-int IsEmpty(Queue q)  
-{  
-	return q-&gt;items == 0;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">IsEmpty</span><span class="hljs-params">(Queue q)</span>  
+</span>{  
+	<span class="hljs-keyword">return</span> q-&gt;items == <span class="hljs-number">0</span>;  
 }  
-Queue CreateQueue(void)  
-{  
+<span class="hljs-function">Queue <span class="hljs-title">CreateQueue</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>  
+</span>{  
 	Queue q;  
 
-	q = (Queue)malloc(sizeof(struct NODE));  
-	if (NULL == q)  
-		Error(&quot;空间不足，队列内存分配失败！&quot;);  
+	q = (Queue)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-keyword">struct</span> NODE));  
+	<span class="hljs-keyword">if</span> (<span class="hljs-literal">NULL</span> == q)  
+		<span class="hljs-built_in">Error</span>(<span class="hljs-string">&quot;空间不足，队列内存分配失败！&quot;</span>);  
 
-	q-&gt;front = (NODE*)malloc(sizeof(NODE));  
-	if (NULL == q-&gt;front)  
-		Error(&quot;空间不足，队列首节点内存分配失败！&quot;);  
+	q-&gt;front = (NODE*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(NODE));  
+	<span class="hljs-keyword">if</span> (<span class="hljs-literal">NULL</span> == q-&gt;front)  
+		<span class="hljs-built_in">Error</span>(<span class="hljs-string">&quot;空间不足，队列首节点内存分配失败！&quot;</span>);  
 
-	q-&gt;rear = (NODE*)malloc(sizeof(NODE));  
-	if (NULL == q-&gt;rear)  
-		Error(&quot;空间不足，队列尾节点内存分配失败！&quot;);  
+	q-&gt;rear = (NODE*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(NODE));  
+	<span class="hljs-keyword">if</span> (<span class="hljs-literal">NULL</span> == q-&gt;rear)  
+		<span class="hljs-built_in">Error</span>(<span class="hljs-string">&quot;空间不足，队列尾节点内存分配失败！&quot;</span>);  
 
-	q-&gt;items = 0;  
+	q-&gt;items = <span class="hljs-number">0</span>;  
 
-	return q;  
+	<span class="hljs-keyword">return</span> q;  
 }  
 
-void DisposeQueue(Queue q)  
-{  
-	MakeEmpty(q);  
-	free(q);  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">DisposeQueue</span><span class="hljs-params">(Queue q)</span>  
+</span>{  
+	<span class="hljs-built_in">MakeEmpty</span>(q);  
+	<span class="hljs-built_in">free</span>(q);  
 }  
 
-void MakeEmpty(Queue q)  
-{  
-	if (q == NULL)  
-		Error(&quot;必须先使用CreateQueue创建队列！&quot;);  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">MakeEmpty</span><span class="hljs-params">(Queue q)</span>  
+</span>{  
+	<span class="hljs-keyword">if</span> (q == <span class="hljs-literal">NULL</span>)  
+		<span class="hljs-built_in">Error</span>(<span class="hljs-string">&quot;必须先使用CreateQueue创建队列！&quot;</span>);  
 
-	while (IsEmpty(q))  
-		Dequeue(q);  
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">IsEmpty</span>(q))  
+		<span class="hljs-built_in">Dequeue</span>(q);  
 }  
 
-void Enqueue(ElementType x, Queue q)  
-{  
-	if (IsFull(q))  
-		Error(&quot;队列已满！&quot;);  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Enqueue</span><span class="hljs-params">(ElementType x, Queue q)</span>  
+</span>{  
+	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">IsFull</span>(q))  
+		<span class="hljs-built_in">Error</span>(<span class="hljs-string">&quot;队列已满！&quot;</span>);  
 
 	NODE* pnode;  
-	pnode = (NODE*)malloc(sizeof(NODE));  
-	if (NULL == pnode)  
-		Error(&quot;新节点分配内存失败！&quot;);  
+	pnode = (NODE*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(NODE));  
+	<span class="hljs-keyword">if</span> (<span class="hljs-literal">NULL</span> == pnode)  
+		<span class="hljs-built_in">Error</span>(<span class="hljs-string">&quot;新节点分配内存失败！&quot;</span>);  
 
 	pnode-&gt;data = x;  
-	pnode-&gt;nextNode = NULL;  
-	if (IsEmpty(q))  
-		q-&gt;front = pnode;           // 项目位于首端   
-	else  
-		q-&gt;rear-&gt;nextNode = pnode;  // 链接到队列尾端   
-	q-&gt;rear = pnode;                    // 记录队列尾端的位置   
-	q-&gt;items++;                     // 项目数加1   
+	pnode-&gt;nextNode = <span class="hljs-literal">NULL</span>;  
+	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">IsEmpty</span>(q))  
+		q-&gt;front = pnode;           <span class="hljs-comment">// 项目位于首端   </span>
+	<span class="hljs-keyword">else</span>  
+		q-&gt;rear-&gt;nextNode = pnode;  <span class="hljs-comment">// 链接到队列尾端   </span>
+	q-&gt;rear = pnode;                    <span class="hljs-comment">// 记录队列尾端的位置   </span>
+	q-&gt;items++;                     <span class="hljs-comment">// 项目数加1   </span>
 
-	return;  
+	<span class="hljs-keyword">return</span>;  
 }  
 
-void Dequeue(Queue q)  
-{  
-	if (IsEmpty(q))  
-		Error(&quot;队列本身为空！&quot;);  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Dequeue</span><span class="hljs-params">(Queue q)</span>  
+</span>{  
+	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">IsEmpty</span>(q))  
+		<span class="hljs-built_in">Error</span>(<span class="hljs-string">&quot;队列本身为空！&quot;</span>);  
 
 	NODE* pnode;  
 	pnode = q-&gt;front;  
 	q-&gt;front = q-&gt;front-&gt;nextNode;  
-	free(pnode);  
+	<span class="hljs-built_in">free</span>(pnode);  
 
 	q-&gt;items--;  
-	if (q-&gt;items == 0)  
-		q-&gt;rear = NULL;  
+	<span class="hljs-keyword">if</span> (q-&gt;items == <span class="hljs-number">0</span>)  
+		q-&gt;rear = <span class="hljs-literal">NULL</span>;  
 
-	return;  
+	<span class="hljs-keyword">return</span>;  
 }  
 
-ElementType Front(Queue q)  
-{  
-	if (!IsEmpty(q))  
-		return q-&gt;front-&gt;data;  
-	Error(&quot;队列为空\n&quot;);  
+<span class="hljs-function">ElementType <span class="hljs-title">Front</span><span class="hljs-params">(Queue q)</span>  
+</span>{  
+	<span class="hljs-keyword">if</span> (!<span class="hljs-built_in">IsEmpty</span>(q))  
+		<span class="hljs-keyword">return</span> q-&gt;front-&gt;data;  
+	<span class="hljs-built_in">Error</span>(<span class="hljs-string">&quot;队列为空\n&quot;</span>);  
 }  
 
-ElementType FrontAndDequeue(Queue q)  
-{  
+<span class="hljs-function">ElementType <span class="hljs-title">FrontAndDequeue</span><span class="hljs-params">(Queue q)</span>  
+</span>{  
 	ElementType x;  
 
-	if (IsEmpty(q))  
-		Error(&quot;队列为空！&quot;);  
-	else  
+	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">IsEmpty</span>(q))  
+		<span class="hljs-built_in">Error</span>(<span class="hljs-string">&quot;队列为空！&quot;</span>);  
+	<span class="hljs-keyword">else</span>  
 	{  
 		q-&gt;items--;  
 		x = q-&gt;front-&gt;data;  
 		q-&gt;front = q-&gt;front-&gt;nextNode;  
 	}  
 
-	return x;  
+	<span class="hljs-keyword">return</span> x;  
 }  
 
-///////////////////////   
+<span class="hljs-comment">///////////////////////   </span>
 
-int bfs()  
-{  
-	memset(vis, 0, sizeof(vis));  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">bfs</span><span class="hljs-params">()</span>  
+</span>{  
+	<span class="hljs-built_in">memset</span>(vis, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(vis));  
 
 	Queue sqQueue;  
-	sqQueue = CreateQueue();  
+	sqQueue = <span class="hljs-built_in">CreateQueue</span>();  
 
 	node qq, qqq;  
 
 	qq.x = sx;  
 	qq.y = sy;  
-	vis[sx][sy] = 1;  
+	vis[sx][sy] = <span class="hljs-number">1</span>;  
 
-	Enqueue(qq, sqQueue);  
+	<span class="hljs-built_in">Enqueue</span>(qq, sqQueue);  
 
-	while (!IsEmpty(sqQueue))  
+	<span class="hljs-keyword">while</span> (!<span class="hljs-built_in">IsEmpty</span>(sqQueue))  
 	{  
-		qq = Front(sqQueue);  
-		Dequeue(sqQueue);  
+		qq = <span class="hljs-built_in">Front</span>(sqQueue);  
+		<span class="hljs-built_in">Dequeue</span>(sqQueue);  
 
-		if (qq.x == ex &amp;&amp; qq.y == ey)  
+		<span class="hljs-keyword">if</span> (qq.x == ex &amp;&amp; qq.y == ey)  
 		{  
-			printf_path();  
-			return 1;  
+			<span class="hljs-built_in">printf_path</span>();  
+			<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;  
 		}  
 
-		for (int i = 0; i &lt; 4; i++)  
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++)  
 		{  
-			int x = qq.x + dir[i][0];  
-			int y = qq.y + dir[i][1];  
+			<span class="hljs-type">int</span> x = qq.x + dir[i][<span class="hljs-number">0</span>];  
+			<span class="hljs-type">int</span> y = qq.y + dir[i][<span class="hljs-number">1</span>];  
 
-			if (!check(x, y) || vis[x][y] || p[x][y] == 1)  
-				continue;  
+			<span class="hljs-keyword">if</span> (!<span class="hljs-built_in">check</span>(x, y) || vis[x][y] || p[x][y] == <span class="hljs-number">1</span>)  
+				<span class="hljs-keyword">continue</span>;  
 
 			qqq = qq;  
 			qqq.x = x;  
@@ -498,41 +498,41 @@ int bfs()
 
 			pre[qqq.x][qqq.y] = qq;  
 
-			vis[x][y] = 1;  
-			Enqueue(qqq, sqQueue);  
+			vis[x][y] = <span class="hljs-number">1</span>;  
+			<span class="hljs-built_in">Enqueue</span>(qqq, sqQueue);  
 		}  
 	}  
-	return 0;  
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
 }  
 
 
-int main()  
-{  
-	printf(&quot;请输入迷宫长和宽\n&quot;);  
-	while (cin &gt;&gt; m &gt;&gt; n)  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>  
+</span>{  
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;请输入迷宫长和宽\n&quot;</span>);  
+	<span class="hljs-keyword">while</span> (cin &gt;&gt; m &gt;&gt; n)  
 	{  
-		printf(&quot;输入起点坐标和终点坐标\n&quot;);  
-		scanf(&quot;%d%d%d%d&quot;,&amp;sx,&amp;sy,&amp;ex,&amp;ey);  
-		printf(&quot;请输入迷宫\n&quot;);  
-		for (int i = 0; i &lt; m; i++)  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;输入起点坐标和终点坐标\n&quot;</span>);  
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d%d&quot;</span>,&amp;sx,&amp;sy,&amp;ex,&amp;ey);  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;请输入迷宫\n&quot;</span>);  
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++)  
 		{  
-			for (int j = 0; j &lt; n; j++)  
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++)  
 			{  
 				cin &gt;&gt; p[i][j];  
-				MAP[i+1][j+1] = p[i][j] + '0';
+				MAP[i<span class="hljs-number">+1</span>][j<span class="hljs-number">+1</span>] = p[i][j] + <span class="hljs-string">&#x27;0&#x27;</span>;
 			}  
 		}  
-		int ans = bfs();  
-		if (ans == 0)  
-			printf(&quot;不存在起点到终点的通路\n\n\n\n&quot;);  
-		printf(&quot;\n\n\n\n&quot;);  
-		printf(&quot;是否继续 1.yes 2.no\n &quot;);  
-		scanf(&quot;%d&quot;,&amp;t);  
-		if (t == 2) { printf(&quot;          再见   ,谢谢使用本系统！\n\n\n&quot;); return 0; }  
-		printf(&quot;\n\n\n\n&quot;);  
-		printf(&quot;请输入迷宫长和宽\n&quot;);  
+		<span class="hljs-type">int</span> ans = <span class="hljs-built_in">bfs</span>();  
+		<span class="hljs-keyword">if</span> (ans == <span class="hljs-number">0</span>)  
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;不存在起点到终点的通路\n\n\n\n&quot;</span>);  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n\n\n\n&quot;</span>);  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;是否继续 1.yes 2.no\n &quot;</span>);  
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);  
+		<span class="hljs-keyword">if</span> (t == <span class="hljs-number">2</span>) { <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;          再见   ,谢谢使用本系统！\n\n\n&quot;</span>); <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n\n\n\n&quot;</span>);  
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;请输入迷宫长和宽\n&quot;</span>);  
 	}  
-	return 0;  
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
 }  
 </code></pre>
 <p>测试数据：</p>

@@ -99,14 +99,14 @@ redis里实现用到了两种算法：</p>
 1111 1111 ： 8</p>
 <h2 id="swar算法" tabindex="-1">SWAR算法</h2>
 <p>代码：</p>
-<pre><code>// 计算32位二进制的汉明重量
-int32_t swar(int32_t i)
-{    
-    i = (i &amp; 0x55555555) + ((i &gt;&gt; 1) &amp; 0x55555555);
-    i = (i &amp; 0x33333333) + ((i &gt;&gt; 2) &amp; 0x33333333);
-    i = (i &amp; 0x0F0F0F0F) + ((i &gt;&gt; 4) &amp; 0x0F0F0F0F);
-    i = (i * (0x01010101) &gt;&gt; 24);
-    return i
+<pre><code class="hljs language-cpp"><span class="hljs-comment">// 计算32位二进制的汉明重量</span>
+<span class="hljs-function"><span class="hljs-type">int32_t</span> <span class="hljs-title">swar</span><span class="hljs-params">(<span class="hljs-type">int32_t</span> i)</span>
+</span>{    
+    i = (i &amp; <span class="hljs-number">0x55555555</span>) + ((i &gt;&gt; <span class="hljs-number">1</span>) &amp; <span class="hljs-number">0x55555555</span>);
+    i = (i &amp; <span class="hljs-number">0x33333333</span>) + ((i &gt;&gt; <span class="hljs-number">2</span>) &amp; <span class="hljs-number">0x33333333</span>);
+    i = (i &amp; <span class="hljs-number">0x0F0F0F0F</span>) + ((i &gt;&gt; <span class="hljs-number">4</span>) &amp; <span class="hljs-number">0x0F0F0F0F</span>);
+    i = (i * (<span class="hljs-number">0x01010101</span>) &gt;&gt; <span class="hljs-number">24</span>);
+    <span class="hljs-keyword">return</span> i
 }
 </code></pre>
 <p>第一步：<br>

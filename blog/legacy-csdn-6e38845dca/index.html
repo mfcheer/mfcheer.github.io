@@ -94,84 +94,84 @@
 <p><img src="https://img-blog.csdn.net/20160911155045785" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <p>算法实现应该采用怎样的数据结构</p>
 <p>队列,FIFO，LRU算法最为精典的实现，HashMap+Double LinkedList，时间复杂度为O(1)</p>
-<pre><code>struct Node
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>
 {
-    Node(int _key,int _value){key = _key;value = _value;pre = next = NULL;}
-    int key;
-    int value;
+    <span class="hljs-built_in">Node</span>(<span class="hljs-type">int</span> _key,<span class="hljs-type">int</span> _value){key = _key;value = _value;pre = next = <span class="hljs-literal">NULL</span>;}
+    <span class="hljs-type">int</span> key;
+    <span class="hljs-type">int</span> value;
     Node*pre;
     Node*next;
 };
-class LRUCache{
-public:
-    // @param capacity, an integer
-    LRUCache(int capacity) {
-        // write your code here
-        this-&gt;capacity = capacity;
-        size = 0;
-        head = NULL;
-        tail = NULL;
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LRUCache</span>{
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-comment">// @param capacity, an integer</span>
+    <span class="hljs-built_in">LRUCache</span>(<span class="hljs-type">int</span> capacity) {
+        <span class="hljs-comment">// write your code here</span>
+        <span class="hljs-keyword">this</span>-&gt;capacity = capacity;
+        size = <span class="hljs-number">0</span>;
+        head = <span class="hljs-literal">NULL</span>;
+        tail = <span class="hljs-literal">NULL</span>;
     }
 
-    // @return an integer
-    int get(int key) {
-        // write your code here
-        if(m.find(key)==m.end())
+    <span class="hljs-comment">// @return an integer</span>
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> key)</span> </span>{
+        <span class="hljs-comment">// write your code here</span>
+        <span class="hljs-keyword">if</span>(m.<span class="hljs-built_in">find</span>(key)==m.<span class="hljs-built_in">end</span>())
         {
-            return -1;
+            <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
             Node* n = m[key];
-            int ret = n-&gt;value;
-            if(head!=n)
+            <span class="hljs-type">int</span> ret = n-&gt;value;
+            <span class="hljs-keyword">if</span>(head!=n)
             {
-                if(n==tail)
+                <span class="hljs-keyword">if</span>(n==tail)
                     tail = tail-&gt;pre;
                 Node*pre = n-&gt;pre;
-                if(n-&gt;next!=NULL)
+                <span class="hljs-keyword">if</span>(n-&gt;next!=<span class="hljs-literal">NULL</span>)
                     n-&gt;next-&gt;pre = pre;
                 pre-&gt;next = n-&gt;next;
                 n-&gt;next = head;
                 head-&gt;pre = n;
                 head = n;
             }
-            return ret;
+            <span class="hljs-keyword">return</span> ret;
         }
     }
 
-    // @param key, an integer
-    // @param value, an integer
-    // @return nothing
-    void set(int key, int value) {
-        // write your code here
-        if(head==NULL)
+    <span class="hljs-comment">// @param key, an integer</span>
+    <span class="hljs-comment">// @param value, an integer</span>
+    <span class="hljs-comment">// @return nothing</span>
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">set</span><span class="hljs-params">(<span class="hljs-type">int</span> key, <span class="hljs-type">int</span> value)</span> </span>{
+        <span class="hljs-comment">// write your code here</span>
+        <span class="hljs-keyword">if</span>(head==<span class="hljs-literal">NULL</span>)
         {
-            head = new Node(key,value);
+            head = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>(key,value);
             tail = head;
             size++;
             m[key] = head;
-            return;
+            <span class="hljs-keyword">return</span>;
         }
-        if(m.find(key)==m.end())
+        <span class="hljs-keyword">if</span>(m.<span class="hljs-built_in">find</span>(key)==m.<span class="hljs-built_in">end</span>())
         {
-            Node*n = new Node(key,value);
+            Node*n = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>(key,value);
             n-&gt;next = head;
             head-&gt;pre = n;
             head = n;
             m[key] = n;
             size++;
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
             Node*n = m[key];
-            if(head!=n)
+            <span class="hljs-keyword">if</span>(head!=n)
             {
-                if(n==tail)
+                <span class="hljs-keyword">if</span>(n==tail)
                     tail = tail-&gt;pre;
                 Node*pre = n-&gt;pre;
                 pre-&gt;next = n-&gt;next;
-                if(n-&gt;next!=NULL)
+                <span class="hljs-keyword">if</span>(n-&gt;next!=<span class="hljs-literal">NULL</span>)
                     n-&gt;next-&gt;pre = pre;
                 n-&gt;next = head;
                 head-&gt;pre = n;
@@ -180,25 +180,25 @@ public:
             }
             head-&gt;value = value;
         }
-        if(size&gt;capacity)
+        <span class="hljs-keyword">if</span>(size&gt;capacity)
         {
             Node*todel = tail;
-            int keyToDel = todel-&gt;key;
+            <span class="hljs-type">int</span> keyToDel = todel-&gt;key;
             tail = tail-&gt;pre;
-            tail-&gt;next = NULL;
-            delete todel;
-            m.erase(m.find(keyToDel));
+            tail-&gt;next = <span class="hljs-literal">NULL</span>;
+            <span class="hljs-keyword">delete</span> todel;
+            m.<span class="hljs-built_in">erase</span>(m.<span class="hljs-built_in">find</span>(keyToDel));
             size--;
         }
 
     }
 
-    private:
-        int capacity;
-        int size;
+    <span class="hljs-keyword">private</span>:
+        <span class="hljs-type">int</span> capacity;
+        <span class="hljs-type">int</span> size;
         Node*head;
         Node*tail;
-        unordered_map&lt;int,Node*&gt; m;
+        unordered_map&lt;<span class="hljs-type">int</span>,Node*&gt; m;
 };
 </code></pre>
 

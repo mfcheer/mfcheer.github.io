@@ -100,7 +100,7 @@
 <p>standard output</p>
 <p>Our good friend Mole is trying to code a big message. He is typing on an
 unusual keyboard with characters arranged in following way:</p>
-<pre><code>qwertyuiop
+<pre><code class="hljs">qwertyuiop
 asdfghjkl;
 zxcvbnm,./
 </code></pre>
@@ -123,80 +123,80 @@ buttons on keyboard and not hitting outside it.</p>
 <p>Print a line that contains the original message.</p>
 <p>Sample test(s)</p>
 <p>input</p>
-<pre><code>R
+<pre><code class="hljs">R
 s;;upimrrfod;pbr
 </code></pre>
 <p>output</p>
-<pre><code>allyouneedislove
+<pre><code class="hljs language-cpp">allyouneedislove
 
 
 
 
 
-#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;utility&gt;
-#include&lt;malloc.h&gt;
-#include&lt;stdexcept&gt;
-#include&lt;iomanip&gt;
-#include&lt;iterator&gt;
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iomanip&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iterator&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,m;
-char a[3];
-char b[10000];
+<span class="hljs-type">int</span> n,m;
+<span class="hljs-type">char</span> a[<span class="hljs-number">3</span>];
+<span class="hljs-type">char</span> b[<span class="hljs-number">10000</span>];
 
-char p[10000] = {&quot;qwertyuiopasdfghjkl;zxcvbnm,./&quot;};
+<span class="hljs-type">char</span> p[<span class="hljs-number">10000</span>] = {<span class="hljs-string">&quot;qwertyuiopasdfghjkl;zxcvbnm,./&quot;</span>};
 
-int main ()
-{
-    scanf(&quot;%s&quot;,a);
-    scanf(&quot;%s&quot;,b);
-    int l = strlen(b);
-    if (a[0] == 'L')
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,a);
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,b);
+    <span class="hljs-type">int</span> l = <span class="hljs-built_in">strlen</span>(b);
+    <span class="hljs-keyword">if</span> (a[<span class="hljs-number">0</span>] == <span class="hljs-string">&#x27;L&#x27;</span>)
     {
-        for(int i=0;i&lt;l;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;l;i++)
         {
-            for(int j=0;j&lt;30;j++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;<span class="hljs-number">30</span>;j++)
             {
-                if (p[j] == b[i])
+                <span class="hljs-keyword">if</span> (p[j] == b[i])
                 {
-                    printf(&quot;%c&quot;,p[j+1]);
-                    continue;
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c&quot;</span>,p[j<span class="hljs-number">+1</span>]);
+                    <span class="hljs-keyword">continue</span>;
                 }
             }
         }
-        printf(&quot;\n&quot;);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
     }
-    else if (a[0] == 'R')
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (a[<span class="hljs-number">0</span>] == <span class="hljs-string">&#x27;R&#x27;</span>)
     {
-        for(int i=0;i&lt;l;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;l;i++)
         {
-            for(int j=0;j&lt;30;j++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">0</span>;j&lt;<span class="hljs-number">30</span>;j++)
             {
-                if (p[j] == b[i])
+                <span class="hljs-keyword">if</span> (p[j] == b[i])
                 {
-                    printf(&quot;%c&quot;,p[j-1]);
-                    continue;
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%c&quot;</span>,p[j<span class="hljs-number">-1</span>]);
+                    <span class="hljs-keyword">continue</span>;
                 }
             }
         }
-        printf(&quot;\n&quot;);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>B. Worms</p>
@@ -237,13 +237,13 @@ integer, representing the number of the pile where the worm labeled with the
 number  <em>q</em> <em>i</em> is.</p>
 <p>Sample test(s)</p>
 <p>input</p>
-<pre><code>5
+<pre><code class="hljs">5
 2 7 3 4 9
 3
 1 25 11
 </code></pre>
 <p>output</p>
-<pre><code>1
+<pre><code class="hljs">1
 5
 3
 </code></pre>
@@ -294,24 +294,24 @@ while (scanf(&quot;%d&quot;,&amp;n)!=EOF)
 {
 for(int i=0;i&lt;n;i++)
 scanf(&quot;%I64d&quot;,&amp;a[i]);</p>
-<pre><code>    long long  sum = 0;
-    for(int i=0;i&lt;n;i++)
+<pre><code class="hljs language-cpp">    <span class="hljs-type">long</span> <span class="hljs-type">long</span>  sum = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
     {
-        for(int j = sum ;j&lt;sum + a[i];j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j = sum ;j&lt;sum + a[i];j++)
             p[j] = i;
 
         sum+=a[i];
     }
 
-    scanf(&quot;%d&quot;,&amp;m);
-    while (m--)
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;m);
+    <span class="hljs-keyword">while</span> (m--)
     {
-        scanf(&quot;%d&quot;,&amp;b);
-        printf(&quot;%I64d\n&quot;,p[b-1]+1);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;b);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,p[b<span class="hljs-number">-1</span>]<span class="hljs-number">+1</span>);
     }
 
 }
-return 0;
+<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 </code></pre>
 <p>}</p>
 </li>
@@ -347,13 +347,13 @@ number of ways in which Marmot can eat between  <em>a</em> <em>i</em> and  <em>b
 at dinner modulo  1000000007  (  10  9  + 7  ).</p>
 <p>Sample test(s)</p>
 <p>input</p>
-<pre><code>3 2
+<pre><code class="hljs">3 2
 1 3
 2 3
 4 4
 </code></pre>
 <p>output</p>
-<pre><code>6
+<pre><code class="hljs">6
 5
 5
 </code></pre>
@@ -365,60 +365,60 @@ at dinner modulo  1000000007  (  10  9  + 7  ).</p>
 <li>For  <em>K</em> =  2  and length  4  Marmot can eat, for example, (  <em>WWWW</em> ) or (  <em>RWWR</em> ), but for example he can't eat (  <em>WWWR</em> ).</li>
 <li></li>
 </ul>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;utility&gt;
-#include&lt;malloc.h&gt;
-#include&lt;stdexcept&gt;
-#include&lt;iomanip&gt;
-#include&lt;iterator&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iomanip&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iterator&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,m;
-int k,t;
+<span class="hljs-type">int</span> n,m;
+<span class="hljs-type">int</span> k,t;
 
-int a,b;
-int mod = 1000000007;
-long long ans[100010];
+<span class="hljs-type">int</span> a,b;
+<span class="hljs-type">int</span> mod = <span class="hljs-number">1000000007</span>;
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> ans[<span class="hljs-number">100010</span>];
 
-int main ()
-{
-    while (scanf(&quot;%d %d&quot;,&amp;t,&amp;k)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;t,&amp;k)!=EOF)
     {
-        for(int i=1;i&lt;k;i++)
-            ans[i] = 1;
-        ans[k] = 2;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;k;i++)
+            ans[i] = <span class="hljs-number">1</span>;
+        ans[k] = <span class="hljs-number">2</span>;
 
-        for(int i=k+1;i&lt;=100002;i++)
-            ans[i] = (ans[i-1] + ans[i-k]) % mod;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=k<span class="hljs-number">+1</span>;i&lt;=<span class="hljs-number">100002</span>;i++)
+            ans[i] = (ans[i<span class="hljs-number">-1</span>] + ans[i-k]) % mod;
 
-        for(int i=2;i&lt;=100002;i++)
-            ans[i] = (ans[i] + ans[i-1]) % mod;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">2</span>;i&lt;=<span class="hljs-number">100002</span>;i++)
+            ans[i] = (ans[i] + ans[i<span class="hljs-number">-1</span>]) % mod;
 
-        for(int i=0;i&lt;t;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;t;i++)
         {
-            scanf(&quot;%d %d&quot;,&amp;a,&amp;b);
-            long long  anss = (ans[b] - ans[a-1])%mod;
-            if (anss &lt; 0)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;a,&amp;b);
+            <span class="hljs-type">long</span> <span class="hljs-type">long</span>  anss = (ans[b] - ans[a<span class="hljs-number">-1</span>])%mod;
+            <span class="hljs-keyword">if</span> (anss &lt; <span class="hljs-number">0</span>)
                     anss += mod;
-            printf(&quot;%I64d\n&quot;,anss);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,anss);
         }
 
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

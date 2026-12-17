@@ -90,104 +90,104 @@
 <p>搜索做着做着成最短路径了。。</p>
 <p>dij</p>
 <p>本层可以直接到达的层数距离为1 否则为无穷大</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;utility&gt;
-#include&lt;malloc.h&gt;
-#include&lt;stdexcept&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,a,b,m;
-int p[210][210];
-int q[210];
-int d[210];
-int vis[210];
-int k;
+<span class="hljs-type">int</span> n,a,b,m;
+<span class="hljs-type">int</span> p[<span class="hljs-number">210</span>][<span class="hljs-number">210</span>];
+<span class="hljs-type">int</span> q[<span class="hljs-number">210</span>];
+<span class="hljs-type">int</span> d[<span class="hljs-number">210</span>];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">210</span>];
+<span class="hljs-type">int</span> k;
 
-void dij(int s)
-{
-    for(int i=1;i&lt;=n;i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dij</span><span class="hljs-params">(<span class="hljs-type">int</span> s)</span>
+</span>{
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
     {
         d[i] = p[s][i];
-        vis[i] = 0;
+        vis[i] = <span class="hljs-number">0</span>;
     }
 
-    d[s] = 0;
-    vis[s] = 1;
+    d[s] = <span class="hljs-number">0</span>;
+    vis[s] = <span class="hljs-number">1</span>;
 
-    for(int i=1;i&lt;=n;i++)
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
     {
-        int minn = 10000000;
+        <span class="hljs-type">int</span> minn = <span class="hljs-number">10000000</span>;
         k=s;
-        for(int j =1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j =<span class="hljs-number">1</span>;j&lt;=n;j++)
         {
-            if (!vis[j] &amp;&amp; d[j] &lt; minn)
+            <span class="hljs-keyword">if</span> (!vis[j] &amp;&amp; d[j] &lt; minn)
             {
                 minn = d[j];
                 k=j;
             }
         }
-        if (minn == 10000000)
-            return ;
-        vis[k] = 1;
+        <span class="hljs-keyword">if</span> (minn == <span class="hljs-number">10000000</span>)
+            <span class="hljs-keyword">return</span> ;
+        vis[k] = <span class="hljs-number">1</span>;
 
-        for(int j=1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
         {
-            if (!vis[j] &amp;&amp; (minn+p[k][j]) &lt; d[j])
+            <span class="hljs-keyword">if</span> (!vis[j] &amp;&amp; (minn+p[k][j]) &lt; d[j])
                 d[j] = minn + p[k][j];
         }
     }
 }
 
-int main ()
-{
-    while (scanf(&quot;%d %d %d&quot;,&amp;n,&amp;a,&amp;b)!=EOF &amp;&amp; n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d %d&quot;</span>,&amp;n,&amp;a,&amp;b)!=EOF &amp;&amp; n)
     {
-        for(int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
-            for(int j=1;j&lt;=n;j++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
             {
-                if (i!=j)
-                    p[i][j] = p[j][i] = 10000000;
-                else
-                    p[i][j] = 0;
+                <span class="hljs-keyword">if</span> (i!=j)
+                    p[i][j] = p[j][i] = <span class="hljs-number">10000000</span>;
+                <span class="hljs-keyword">else</span>
+                    p[i][j] = <span class="hljs-number">0</span>;
             }
         }
 
-        for(int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
-            scanf(&quot;%d&quot;,&amp;q[i]);
-            if (i + q[i] &lt;=n)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;q[i]);
+            <span class="hljs-keyword">if</span> (i + q[i] &lt;=n)
             {
-                p[i][q[i]+i] = 1;
+                p[i][q[i]+i] = <span class="hljs-number">1</span>;
             }
-            if (i-q[i] &gt;=1)
+            <span class="hljs-keyword">if</span> (i-q[i] &gt;=<span class="hljs-number">1</span>)
             {
-                p[i][i-q[i]] = 1;
+                p[i][i-q[i]] = <span class="hljs-number">1</span>;
             }
         }
-        dij(a);
+        <span class="hljs-built_in">dij</span>(a);
 
-        int anss = d[b];
-        if (anss&lt;10000000)
+        <span class="hljs-type">int</span> anss = d[b];
+        <span class="hljs-keyword">if</span> (anss&lt;<span class="hljs-number">10000000</span>)
             cout&lt;&lt;anss&lt;&lt;endl;
-        else
-            printf(&quot;-1\n&quot;);
+        <span class="hljs-keyword">else</span>
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;-1\n&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

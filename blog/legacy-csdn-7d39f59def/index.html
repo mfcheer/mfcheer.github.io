@@ -95,80 +95,80 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 给你a（1~a）个村子 b(a+1 ~ b)个城堡 ,m条路, 问你回家（a+b 到
 1）花费的最少能量.你有魔法鞋子，每次最多可以走L长的距离且不花费能量，最多使用K次，魔法鞋子不能穿越城堡。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;stack&gt;
-#include &lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int INF = 100000000;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">100000000</span>;
 
-int is[110][110];
-int p[110][110];
-int dp[110][20];// dp[i][j]  使用了 j 次魔法鞋到 i 点的最短距离
-int a, b, l, m, k;
+<span class="hljs-type">int</span> is[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
+<span class="hljs-type">int</span> p[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
+<span class="hljs-type">int</span> dp[<span class="hljs-number">110</span>][<span class="hljs-number">20</span>];<span class="hljs-comment">// dp[i][j]  使用了 j 次魔法鞋到 i 点的最短距离</span>
+<span class="hljs-type">int</span> a, b, l, m, k;
 
-void dijkstra()
-{
-    memset(dp,0,sizeof(dp));
-    for (int i = 1;i &lt;= a + b;i++)
-        dp[i][0] = p[1][i];
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dijkstra</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= a + b;i++)
+        dp[i][<span class="hljs-number">0</span>] = p[<span class="hljs-number">1</span>][i];
 
-    for (int i = 2;i &lt;= a + b;i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>;i &lt;= a + b;i++)
     {
-        for (int kk = 1;kk &lt;= k;kk++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> kk = <span class="hljs-number">1</span>;kk &lt;= k;kk++)
         {
-            int MIN = INF;
-            for (int j = 1;j &lt; i;j++)
+            <span class="hljs-type">int</span> MIN = INF;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt; i;j++)
             {
-                if (is[i][j])
-                    MIN = min(MIN,dp[j][kk-1]);
-                MIN = min(MIN,dp[j][kk] + p[i][j]);
+                <span class="hljs-keyword">if</span> (is[i][j])
+                    MIN = <span class="hljs-built_in">min</span>(MIN,dp[j][kk<span class="hljs-number">-1</span>]);
+                MIN = <span class="hljs-built_in">min</span>(MIN,dp[j][kk] + p[i][j]);
             }
             dp[i][kk] = MIN;
         }
     }
 }
 
-int main()
-{
-    int t;
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%d%d%d%d%d&quot;, &amp;a, &amp;b, &amp;m, &amp;l, &amp;k);
-        int u, v, w;
-        memset(is, 0, sizeof(is));
-        for (int i = 1;i &lt;= a + b;i++)
-            for (int j = 1;j &lt;= a + b;j++)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d%d%d&quot;</span>, &amp;a, &amp;b, &amp;m, &amp;l, &amp;k);
+        <span class="hljs-type">int</span> u, v, w;
+        <span class="hljs-built_in">memset</span>(is, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(is));
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= a + b;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= a + b;j++)
             {
-                if (i == j) p[i][j] = 0;
-                else p[i][j] = INF;
+                <span class="hljs-keyword">if</span> (i == j) p[i][j] = <span class="hljs-number">0</span>;
+                <span class="hljs-keyword">else</span> p[i][j] = INF;
             }
-        while (m--)
+        <span class="hljs-keyword">while</span> (m--)
         {
-            scanf(&quot;%d%d%d&quot;,&amp;u,&amp;v,&amp;w);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>,&amp;u,&amp;v,&amp;w);
             p[u][v] = p[v][u] = w;
-            if (w &lt;= l) is[u][v] = is[v][u] = 1;
+            <span class="hljs-keyword">if</span> (w &lt;= l) is[u][v] = is[v][u] = <span class="hljs-number">1</span>;
         }
-        for (int kk = 1;kk &lt;= a + b;kk++)
-            for (int i = 1;i &lt;= a + b;i++)
-                for (int j = 1;j &lt;= a + b;j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> kk = <span class="hljs-number">1</span>;kk &lt;= a + b;kk++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= a + b;i++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= a + b;j++)
                 {
-                    if (p[i][kk] + p[kk][j] &lt; p[i][j])
+                    <span class="hljs-keyword">if</span> (p[i][kk] + p[kk][j] &lt; p[i][j])
                     {
                         p[i][j] = p[i][kk] + p[kk][j];
-                        if (p[i][j] &lt;= l &amp;&amp; kk &lt;= a) is[i][j] = is[j][i] = 1;
+                        <span class="hljs-keyword">if</span> (p[i][j] &lt;= l &amp;&amp; kk &lt;= a) is[i][j] = is[j][i] = <span class="hljs-number">1</span>;
                     }
                 }
-        dijkstra();
-        printf(&quot;%d\n&quot;,dp[a+b][k]);
+        <span class="hljs-built_in">dijkstra</span>();
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,dp[a+b][k]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

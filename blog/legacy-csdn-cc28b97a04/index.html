@@ -91,74 +91,74 @@
 </a><br>
 题意：给你一个字符串，其中‘？’可替换为任何字符，问你是否可以替换？为字母使得字符串非回文。输出字典序最小的解。<br>
 代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;math.h&gt;
-#include &lt;stack&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n;
-char s[1010];
-int vis[1010];
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">char</span> s[<span class="hljs-number">1010</span>];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">1010</span>];
 
-int solve()
-{
-    memset(vis,0,sizeof(vis));
-    if (s[n/2] =='?' &amp;&amp; n%2 ==1)
-        s[n/2] = 'a';
-    for(int i=0;i&lt;n;i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(vis,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(vis));
+    <span class="hljs-keyword">if</span> (s[n/<span class="hljs-number">2</span>] ==<span class="hljs-string">&#x27;?&#x27;</span> &amp;&amp; n%<span class="hljs-number">2</span> ==<span class="hljs-number">1</span>)
+        s[n/<span class="hljs-number">2</span>] = <span class="hljs-string">&#x27;a&#x27;</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
     {
-        if (s[i] == '?')
-            vis[i]=1;
+        <span class="hljs-keyword">if</span> (s[i] == <span class="hljs-string">&#x27;?&#x27;</span>)
+            vis[i]=<span class="hljs-number">1</span>;
     }
-    for(int i=0;i&lt;n;i++)
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
     {
-        if (s[i]== '?')
-            s[i]='a';
+        <span class="hljs-keyword">if</span> (s[i]== <span class="hljs-string">&#x27;?&#x27;</span>)
+            s[i]=<span class="hljs-string">&#x27;a&#x27;</span>;
     }
-    int ok=1;
-    for(int i=0;i&lt;=n/2;i++)
+    <span class="hljs-type">int</span> ok=<span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;=n/<span class="hljs-number">2</span>;i++)
     {
-        if (s[i] != s[n-i-1])
+        <span class="hljs-keyword">if</span> (s[i] != s[n-i<span class="hljs-number">-1</span>])
         {
-            ok=0;
-            break;
+            ok=<span class="hljs-number">0</span>;
+            <span class="hljs-keyword">break</span>;
         }
     }
-    if (ok)
+    <span class="hljs-keyword">if</span> (ok)
     {
-        for(int i=n-1;i&gt;=1;i--)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=n<span class="hljs-number">-1</span>;i&gt;=<span class="hljs-number">1</span>;i--)
         {
-            if (vis[i]==1)
+            <span class="hljs-keyword">if</span> (vis[i]==<span class="hljs-number">1</span>)
             {
-                s[i]+=1;
-                ok=0;
-                break;
+                s[i]+=<span class="hljs-number">1</span>;
+                ok=<span class="hljs-number">0</span>;
+                <span class="hljs-keyword">break</span>;
             }
         }
     }
-    if (ok)
-        return 0;
-    puts(s);
-    return 1;
+    <span class="hljs-keyword">if</span> (ok)
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">puts</span>(s);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
 }
 
-int main()
-{
-    while (scanf(&quot;%d&quot;,&amp;n)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF)
     {
-        scanf(&quot;%s&quot;,s);
-        if (!solve())
-            puts(&quot;QwQ&quot;);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,s);
+        <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">solve</span>())
+            <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;QwQ&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -88,63 +88,63 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40649851" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40649851</a></p>
 <p>广搜简单题</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;stack&gt;
-#include &lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,m;
-int vis[100010];
+<span class="hljs-type">int</span> n,m;
+<span class="hljs-type">int</span> vis[<span class="hljs-number">100010</span>];
 
-int main ()
-{
-    while (scanf(&quot;%d%d&quot;,&amp;n,&amp;m)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m)!=EOF)
     {
-        for (int i =0 ;i&lt;=100003;i++)
-            vis[i]=0;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i =<span class="hljs-number">0</span> ;i&lt;=<span class="hljs-number">100003</span>;i++)
+            vis[i]=<span class="hljs-number">0</span>;
 
-        queue&lt;int&gt; q ;
+        queue&lt;<span class="hljs-type">int</span>&gt; q ;
 
-        q.push(n);
-        vis[n]=1;
+        q.<span class="hljs-built_in">push</span>(n);
+        vis[n]=<span class="hljs-number">1</span>;
 
-        int p;
+        <span class="hljs-type">int</span> p;
 
-        while (!q.empty())
+        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>())
         {
-            p=q.front();
-            q.pop();
+            p=q.<span class="hljs-built_in">front</span>();
+            q.<span class="hljs-built_in">pop</span>();
 
-            if (p == m )
-                break;
-            else
+            <span class="hljs-keyword">if</span> (p == m )
+                <span class="hljs-keyword">break</span>;
+            <span class="hljs-keyword">else</span>
             {
-                int ans1 = p-1;
-                int ans2 = p+1;
-                int ans3 = p*2;
-                if (ans1 &gt;=0 &amp;&amp; ans1 &lt;= 100000 &amp;&amp; !vis[ans1])
+                <span class="hljs-type">int</span> ans1 = p<span class="hljs-number">-1</span>;
+                <span class="hljs-type">int</span> ans2 = p<span class="hljs-number">+1</span>;
+                <span class="hljs-type">int</span> ans3 = p*<span class="hljs-number">2</span>;
+                <span class="hljs-keyword">if</span> (ans1 &gt;=<span class="hljs-number">0</span> &amp;&amp; ans1 &lt;= <span class="hljs-number">100000</span> &amp;&amp; !vis[ans1])
                 {
-                    vis[ans1]=vis[p]+1;
-                    q.push(ans1);
+                    vis[ans1]=vis[p]<span class="hljs-number">+1</span>;
+                    q.<span class="hljs-built_in">push</span>(ans1);
                 }
-                if (ans2 &gt;=0 &amp;&amp; ans2 &lt;= 100000 &amp;&amp; !vis[ans2])
+                <span class="hljs-keyword">if</span> (ans2 &gt;=<span class="hljs-number">0</span> &amp;&amp; ans2 &lt;= <span class="hljs-number">100000</span> &amp;&amp; !vis[ans2])
                 {
-                    vis[ans2]=vis[p]+1;
-                    q.push(ans2);
+                    vis[ans2]=vis[p]<span class="hljs-number">+1</span>;
+                    q.<span class="hljs-built_in">push</span>(ans2);
                 }
-                if (ans3 &gt;=0 &amp;&amp; ans3 &lt;= 100000 &amp;&amp; !vis[ans3])
+                <span class="hljs-keyword">if</span> (ans3 &gt;=<span class="hljs-number">0</span> &amp;&amp; ans3 &lt;= <span class="hljs-number">100000</span> &amp;&amp; !vis[ans3])
                 {
-                    vis[ans3]=vis[p]+1;
-                    q.push(ans3);
+                    vis[ans3]=vis[p]<span class="hljs-number">+1</span>;
+                    q.<span class="hljs-built_in">push</span>(ans3);
                 }
             }
         }
-        printf(&quot;%d\n&quot;,vis[m]-1);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,vis[m]<span class="hljs-number">-1</span>);
     }
 }
 </code></pre>

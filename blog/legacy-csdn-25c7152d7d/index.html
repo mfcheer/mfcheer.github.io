@@ -92,71 +92,71 @@
 <p>题意：为了使原串变为回文串，可任意添加字符，求变为回文串之后字符的长度。</p>
 <p>解法：求字符串与其反串的最大公共长度len，则最后回文字符串的长度为:原串长度*2-len;</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;  
-#include &lt;iostream&gt;  
-#include &lt;math.h&gt;  
-#include &lt;stdlib.h&gt;  
-#include &lt;ctype.h&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;vector&gt;  
-#include &lt;string.h&gt;  
-#include &lt;queue&gt;  
-#include &lt;stack&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
-#include &lt;sstream&gt;  
-#include &lt;time.h&gt;  
-#include &lt;malloc.h&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span>  </span>
 
-using namespace std;
-#define LL  long long
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> LL  long long</span>
 
-void get_next(char x[], LL m, LL Next[])
-{
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">get_next</span><span class="hljs-params">(<span class="hljs-type">char</span> x[], LL m, LL Next[])</span>
+</span>{
     LL i, j;
-    j = Next[0] = -1;
-    i = 0;
-    while (i &lt; m)
+    j = Next[<span class="hljs-number">0</span>] = <span class="hljs-number">-1</span>;
+    i = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (i &lt; m)
     {
-        while (-1 != j &amp;&amp; x[i] != x[j]) j = Next[j];
+        <span class="hljs-keyword">while</span> (<span class="hljs-number">-1</span> != j &amp;&amp; x[i] != x[j]) j = Next[j];
         Next[++i] = ++j;
     }
 }
 
-LL Next[1001000];
-long long KMP(char x[], LL m, char y[], LL n)//x模式串 y主串 
-{
-    LL i, j, ans = 0;
-    i = j = 0;
-    get_next(x, m, Next);
-    while (i &lt; m &amp;&amp; j &lt; n)
+LL Next[<span class="hljs-number">1001000</span>];
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">KMP</span><span class="hljs-params">(<span class="hljs-type">char</span> x[], LL m, <span class="hljs-type">char</span> y[], LL n)</span><span class="hljs-comment">//x模式串 y主串 </span>
+</span>{
+    LL i, j, ans = <span class="hljs-number">0</span>;
+    i = j = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">get_next</span>(x, m, Next);
+    <span class="hljs-keyword">while</span> (i &lt; m &amp;&amp; j &lt; n)
     {
-        if (j ==-1 || x[j] == y[i])
+        <span class="hljs-keyword">if</span> (j ==<span class="hljs-number">-1</span> || x[j] == y[i])
         {
             i++;
             j++;
         }
-        else
+        <span class="hljs-keyword">else</span>
             j = Next[j];
     }
-    return n + m - j;
+    <span class="hljs-keyword">return</span> n + m - j;
 }
-char a[1000100], b[1000100];
+<span class="hljs-type">char</span> a[<span class="hljs-number">1000100</span>], b[<span class="hljs-number">1000100</span>];
 
-int main()
-{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
     LL t;
-    scanf(&quot;%lld&quot;,&amp;t);
-    for (LL i = 1; i &lt;= t;i++)
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lld&quot;</span>,&amp;t);
+    <span class="hljs-keyword">for</span> (LL i = <span class="hljs-number">1</span>; i &lt;= t;i++)
     { 
-        scanf(&quot;%s&quot;, a);
-        LL n = strlen(a);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, a);
+        LL n = <span class="hljs-built_in">strlen</span>(a);
 
-        for (LL k = 0; k &lt; n; k++)
-            b[n - k -1] = a[k];
-        long long tmp = KMP(b, n, a, n);
-        printf(&quot;Case %lld: &quot;,i);
-        printf(&quot;%lld\n&quot;,tmp);
+        <span class="hljs-keyword">for</span> (LL k = <span class="hljs-number">0</span>; k &lt; n; k++)
+            b[n - k <span class="hljs-number">-1</span>] = a[k];
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> tmp = <span class="hljs-built_in">KMP</span>(b, n, a, n);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %lld: &quot;</span>,i);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld\n&quot;</span>,tmp);
     }
 }
 </code></pre>

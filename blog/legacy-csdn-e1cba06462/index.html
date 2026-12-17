@@ -94,66 +94,66 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 <p>题意：给定k个数组，每个数组k个数字，要求每个数字选出一个数字，构成和，这样一共有kk种情况，要求输出最小的k个和<br>
 其实只要能求出2组的前k个值，然后不断两两合并就可以了</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;vector&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-struct Item
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Item</span>
 {
-    int s, b;
-    Item(int s, int b) :s(s), b(b) {}
-    bool operator &lt; (const Item&amp; rhs) const
+    <span class="hljs-type">int</span> s, b;
+    <span class="hljs-built_in">Item</span>(<span class="hljs-type">int</span> s, <span class="hljs-type">int</span> b) :<span class="hljs-built_in">s</span>(s), <span class="hljs-built_in">b</span>(b) {}
+    <span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> &lt; (<span class="hljs-type">const</span> Item&amp; rhs) <span class="hljs-type">const</span>
     {
-        return s &gt; rhs.s;
+        <span class="hljs-keyword">return</span> s &gt; rhs.s;
     }
 };
 
-const int MAXN = 1100;
-int a[MAXN][MAXN];
-int b[MAXN];
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1100</span>;
+<span class="hljs-type">int</span> a[MAXN][MAXN];
+<span class="hljs-type">int</span> b[MAXN];
 
-void merge(int* A, int* B, int* C, int n)
-{
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">merge</span><span class="hljs-params">(<span class="hljs-type">int</span>* A, <span class="hljs-type">int</span>* B, <span class="hljs-type">int</span>* C, <span class="hljs-type">int</span> n)</span>
+</span>{
     priority_queue&lt;Item&gt; q;
-    for (int i = 0; i &lt; n; i++)
-        q.push(Item (A[i] + B[0], 0));
-    for (int i = 0; i &lt; n; i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
+        q.<span class="hljs-built_in">push</span>(<span class="hljs-built_in">Item</span> (A[i] + B[<span class="hljs-number">0</span>], <span class="hljs-number">0</span>));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
     {
-        Item item = q.top(); q.pop();
+        Item item = q.<span class="hljs-built_in">top</span>(); q.<span class="hljs-built_in">pop</span>();
         C[i] = item.s;
-        int b = item.b;
-        if (b + 1 &lt; n) q.push(Item(C[i] - B[b] + B[b+1], b + 1));
+        <span class="hljs-type">int</span> b = item.b;
+        <span class="hljs-keyword">if</span> (b + <span class="hljs-number">1</span> &lt; n) q.<span class="hljs-built_in">push</span>(<span class="hljs-built_in">Item</span>(C[i] - B[b] + B[b<span class="hljs-number">+1</span>], b + <span class="hljs-number">1</span>));
     }
 }
 
-int main()
-{
-    int n;
-    while (scanf(&quot;%d&quot;, &amp;n) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n;
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n) != EOF)
     {
-        for (int i = 0; i &lt; n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
         {
-            for (int j = 0; j &lt; n; j++)
-                scanf(&quot;%d&quot;, &amp;a[i][j]);
-            sort(a[i], a[i] + n);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++)
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i][j]);
+            <span class="hljs-built_in">sort</span>(a[i], a[i] + n);
         }
-        for (int i = 1; i &lt; n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++)
         {
-            merge(a[0], a[i], b, n);
-            for (int ii = 0; ii &lt; n; ii++)
-                a[0][ii] = b[ii];
+            <span class="hljs-built_in">merge</span>(a[<span class="hljs-number">0</span>], a[i], b, n);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> ii = <span class="hljs-number">0</span>; ii &lt; n; ii++)
+                a[<span class="hljs-number">0</span>][ii] = b[ii];
         }
-        printf(&quot;%d&quot;,a[0][0]);
-        for (int i = 1; i &lt; n; i++) printf(&quot; %d&quot;,a[0][i]);
-        printf(&quot;\n&quot;);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>,a[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot; %d&quot;</span>,a[<span class="hljs-number">0</span>][i]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

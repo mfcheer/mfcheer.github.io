@@ -91,52 +91,52 @@
 </a></p>
 <p>解法：考虑角度的关系 二分r</p>
 <p>代码:</p>
-<pre><code>#include &lt;iostream&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
-#include &lt;string.h&gt;  
-#include &lt;queue&gt;  
-#include &lt;sstream&gt;  
-#include &lt;stdio.h&gt;  
-#include &lt;math.h&gt;  
-#include &lt;stdlib.h&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const double PI = acos(-1);
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> PI = <span class="hljs-built_in">acos</span>(<span class="hljs-number">-1</span>);
 
-double R;
-int n;
+<span class="hljs-type">double</span> R;
+<span class="hljs-type">int</span> n;
 
-bool is_ok(double mid)
-{
-    double y = R - mid;
-    double tmp = asin(mid/y);
-    int tn = (PI / tmp);
-    if (tn &gt;= n) return true;
-    else return false;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">is_ok</span><span class="hljs-params">(<span class="hljs-type">double</span> mid)</span>
+</span>{
+    <span class="hljs-type">double</span> y = R - mid;
+    <span class="hljs-type">double</span> tmp = <span class="hljs-built_in">asin</span>(mid/y);
+    <span class="hljs-type">int</span> tn = (PI / tmp);
+    <span class="hljs-keyword">if</span> (tn &gt;= n) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
 
-int main()
-{
-    int cases = 1;
-    int t;
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> cases = <span class="hljs-number">1</span>;
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%lf %d&quot;, &amp;R, &amp;n);
-        double left = 0, right = R;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lf %d&quot;</span>, &amp;R, &amp;n);
+        <span class="hljs-type">double</span> left = <span class="hljs-number">0</span>, right = R;
 
-        while (right - left &gt; 1e-8)
+        <span class="hljs-keyword">while</span> (right - left &gt; <span class="hljs-number">1e-8</span>)
         {
-            double mid = (left + right) / 2;
-            if (is_ok(mid)) left = mid;
-            else right = mid;
+            <span class="hljs-type">double</span> mid = (left + right) / <span class="hljs-number">2</span>;
+            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">is_ok</span>(mid)) left = mid;
+            <span class="hljs-keyword">else</span> right = mid;
         }
-        printf(&quot;Case %d: %.8lf\n&quot;, cases++, right);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: %.8lf\n&quot;</span>, cases++, right);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

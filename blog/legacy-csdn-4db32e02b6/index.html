@@ -119,40 +119,40 @@ minimum.</p>
 <p>3 0 990 692 990 0 179 692 179 0 1 1 2</p>
 <p>Sample Output</p>
 <p>179</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,m;
-int p[1005][1005];
-int low [1005];
-int vis[1005];
+<span class="hljs-type">int</span> n,m;
+<span class="hljs-type">int</span> p[<span class="hljs-number">1005</span>][<span class="hljs-number">1005</span>];
+<span class="hljs-type">int</span> low [<span class="hljs-number">1005</span>];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">1005</span>];
 
-int prim ()
-{
-    int vis[1000];
-    memset(vis,0,sizeof(vis));
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">prim</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> vis[<span class="hljs-number">1000</span>];
+    <span class="hljs-built_in">memset</span>(vis,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(vis));
 
-    int low [1000],res=0,minn;
-    int pos=1;
-    vis[1]=1;
+    <span class="hljs-type">int</span> low [<span class="hljs-number">1000</span>],res=<span class="hljs-number">0</span>,minn;
+    <span class="hljs-type">int</span> pos=<span class="hljs-number">1</span>;
+    vis[<span class="hljs-number">1</span>]=<span class="hljs-number">1</span>;
 
-    for (int i=1;i&lt;=n;i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
     {
-        if (i!=pos)
+        <span class="hljs-keyword">if</span> (i!=pos)
             low [i]=p[pos][i];
     }
 
-    for (int j=1;j&lt;n;j++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;n;j++)
     {
-        minn=1000000;
-        for (int i=1;i&lt;=n;i++)
+        minn=<span class="hljs-number">1000000</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
-            if ( !vis[i] &amp;&amp; minn&gt;low[i] )
+            <span class="hljs-keyword">if</span> ( !vis[i] &amp;&amp; minn&gt;low[i] )
             {
                 pos=i;
                 minn=low[i];
@@ -160,44 +160,44 @@ int prim ()
         }
 
         res+=minn;
-        vis[pos]=1;
+        vis[pos]=<span class="hljs-number">1</span>;
 
-        for (int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
-            if ( !vis[i] &amp;&amp; low[i]&gt;p[pos][i]  )
+            <span class="hljs-keyword">if</span> ( !vis[i] &amp;&amp; low[i]&gt;p[pos][i]  )
             {
                 low[i]=p[pos][i];
             }
         }
     }
-    return res;
+    <span class="hljs-keyword">return</span> res;
 }
-int main ()
-{
-    int kkk;
-    while (scanf(&quot;%d&quot;,&amp;n)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> kkk;
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF)
     {
-        memset(p,100000,sizeof(p));
+        <span class="hljs-built_in">memset</span>(p,<span class="hljs-number">100000</span>,<span class="hljs-keyword">sizeof</span>(p));
 
-        for (int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
-                for (int j=1;j&lt;=n;j++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
             {
-                scanf (&quot;%d&quot;,&amp;kkk);
+                <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;kkk);
                     p[i][j]=kkk;
             }
         }
-        int c,d;
-        scanf (&quot;%d&quot;,&amp;m);
-        while (m--)
+        <span class="hljs-type">int</span> c,d;
+        <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d&quot;</span>,&amp;m);
+        <span class="hljs-keyword">while</span> (m--)
         {
-            scanf (&quot;%d%d&quot;,&amp;c,&amp;d);
-            p[c][d]=p[d][c]=0;
+            <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;c,&amp;d);
+            p[c][d]=p[d][c]=<span class="hljs-number">0</span>;
         }
-        int tt=prim();
-        printf(&quot;%d\n&quot;,tt);
+        <span class="hljs-type">int</span> tt=<span class="hljs-built_in">prim</span>();
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,tt);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>﻿﻿</p>

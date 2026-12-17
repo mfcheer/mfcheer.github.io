@@ -91,72 +91,72 @@
 <p>思路：</p>
 <p>设k的集合是S ，使得平均值最大，即 Vs/Ws 最大。枚举答案x，Vs/Ws&gt;=x，即 Vs – Ws*x&gt;=0 成立。二分x即可。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;iterator&gt;
-#include &lt;vector&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 100000;
-const double INF = 1e9;
-int n, k;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">100000</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> INF = <span class="hljs-number">1e9</span>;
+<span class="hljs-type">int</span> n, k;
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    double w;
-    double v;   
+    <span class="hljs-type">double</span> w;
+    <span class="hljs-type">double</span> v;   
 }p[MAXN];
 
-bool cmp2(double a, double b)
-{
-    return a &gt; b;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp2</span><span class="hljs-params">(<span class="hljs-type">double</span> a, <span class="hljs-type">double</span> b)</span>
+</span>{
+    <span class="hljs-keyword">return</span> a &gt; b;
 }
 
-double tmp[MAXN];
+<span class="hljs-type">double</span> tmp[MAXN];
 
-int c(double x)
-{
-    for (int i = 0; i &lt; n; i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">c</span><span class="hljs-params">(<span class="hljs-type">double</span> x)</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
     {
         tmp[i] = p[i].v - x*p[i].w;
     }
-    sort(tmp,tmp+n,cmp2);
-    double sum = 0;
-    for (int i = 0; i &lt; k; i++)
+    <span class="hljs-built_in">sort</span>(tmp,tmp+n,cmp2);
+    <span class="hljs-type">double</span> sum = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; k; i++)
         sum += tmp[i];
-    if (sum &gt;= 0) return 1;
-    return 0;
+    <span class="hljs-keyword">if</span> (sum &gt;= <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 
-void solve()
-{
-    double down = 0, up = INF;
-    for (int i = 0; i &lt; 100; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">double</span> down = <span class="hljs-number">0</span>, up = INF;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100</span>; i++)
     {
-        double mid = (up + down)/2;
-        if (c(mid)) down = mid;
-        else up = mid;
+        <span class="hljs-type">double</span> mid = (up + down)/<span class="hljs-number">2</span>;
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">c</span>(mid)) down = mid;
+        <span class="hljs-keyword">else</span> up = mid;
     }
-    printf(&quot;%.3lf&quot;,down);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%.3lf&quot;</span>,down);
 }
 
-int main()
-{
-    while (cin &gt;&gt; n &gt;&gt; k)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; n &gt;&gt; k)
     {
-        for (int i = 0; i&lt;n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;n; i++)
             cin &gt;&gt; p[i].w &gt;&gt; p[i].v;
-        solve();
+        <span class="hljs-built_in">solve</span>();
     }
-    return 0;   
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;   
 }
 </code></pre>
 

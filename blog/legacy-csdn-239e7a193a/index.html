@@ -95,74 +95,74 @@
 按坐标排序。<br>
 dp[i][j] 表示刷到i用j次最优解，用num[i]记录i位置最多能刷多少个。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;string&gt;
-#include &lt;sstream&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, w, k;
-int dp[110][110];
+<span class="hljs-type">int</span> n, w, k;
+<span class="hljs-type">int</span> dp[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
 
-struct Node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>
 {
-    int x;
-    int y;
-}a[100010];
+    <span class="hljs-type">int</span> x;
+    <span class="hljs-type">int</span> y;
+}a[<span class="hljs-number">100010</span>];
 
-bool cmp(Node a, Node b)
-{
-    return a.y &lt; b.y;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(Node a, Node b)</span>
+</span>{
+    <span class="hljs-keyword">return</span> a.y &lt; b.y;
 }
 
-int num[110];
+<span class="hljs-type">int</span> num[<span class="hljs-number">110</span>];
 
-int main()
-{
-    int t, cases = 1;
-    scanf(&quot;%d&quot;, &amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t, cases = <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        memset(num, 0, sizeof(num));
-        scanf(&quot;%d%d%d&quot;, &amp;n, &amp;w, &amp;k);
-        for (int i = 1;i &lt;= n;i++)
-            scanf(&quot;%d%d&quot;, &amp;a[i].x, &amp;a[i].y);
-        sort(a + 1, a + 1 + n, cmp);
+        <span class="hljs-built_in">memset</span>(num, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(num));
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;n, &amp;w, &amp;k);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;a[i].x, &amp;a[i].y);
+        <span class="hljs-built_in">sort</span>(a + <span class="hljs-number">1</span>, a + <span class="hljs-number">1</span> + n, cmp);
 
-        for (int i = 1;i &lt;= n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
         {
-            int tmp = 0;
-            for (int j = 1;j &lt;= i;j++)
+            <span class="hljs-type">int</span> tmp = <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= i;j++)
             {
-                if ((long long)(a[i].y - a[j].y) &lt;= w)
+                <span class="hljs-keyword">if</span> ((<span class="hljs-type">long</span> <span class="hljs-type">long</span>)(a[i].y - a[j].y) &lt;= w)
                     tmp++;
             }
             num[i] = tmp;
         }
-        memset(dp, 0, sizeof(dp));
+        <span class="hljs-built_in">memset</span>(dp, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(dp));
 
-        for (int i = 1;i &lt;= n;i++)
-            for (int j = 1;j &lt;= k;j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= k;j++)
             {
-                dp[i][j] = 1;
-                if (i &lt; num[i])
+                dp[i][j] = <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span> (i &lt; num[i])
                     dp[i][j] = num[i];
-                else
-                    dp[i][j] = max(dp[i - 1][j], dp[i-num[i]][j-1] + num[i]);
+                <span class="hljs-keyword">else</span>
+                    dp[i][j] = <span class="hljs-built_in">max</span>(dp[i - <span class="hljs-number">1</span>][j], dp[i-num[i]][j<span class="hljs-number">-1</span>] + num[i]);
             }
-        printf(&quot;Case %d: %d\n&quot;, cases++, dp[n][k]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: %d\n&quot;</span>, cases++, dp[n][k]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

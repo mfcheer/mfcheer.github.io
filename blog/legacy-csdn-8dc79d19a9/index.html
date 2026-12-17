@@ -180,62 +180,62 @@ no path<br>
 80</p>
 <p>求路径中最大值最小的边；<br>
 floyd 传递闭包；</p>
-<pre><code>#include &lt;stdio.h&gt;  
-#include &lt;iostream&gt;  
-#include &lt;string.h&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;math.h&gt;  
-#include &lt;stack&gt;  
-#include &lt;queue&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 1010;
-const int inf = 1e9;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1010</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> inf = <span class="hljs-number">1e9</span>;
 
-int c, s, q;
-int dp[MAXN][MAXN];
-int u, v, w, cases = 1;
+<span class="hljs-type">int</span> c, s, q;
+<span class="hljs-type">int</span> dp[MAXN][MAXN];
+<span class="hljs-type">int</span> u, v, w, cases = <span class="hljs-number">1</span>;
 
-int main()
-{
-    while (scanf(&quot;%d%d%d&quot;, &amp;c, &amp;s, &amp;q) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;c, &amp;s, &amp;q) != EOF)
     {
-        if (c == 0 &amp;&amp; s == 0 &amp;&amp; q == 0)
-            break;
-        for (int i = 1; i &lt;= c; i++)
-            for (int j = 1; j &lt;= c; j++)
+        <span class="hljs-keyword">if</span> (c == <span class="hljs-number">0</span> &amp;&amp; s == <span class="hljs-number">0</span> &amp;&amp; q == <span class="hljs-number">0</span>)
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= c; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= c; j++)
             {
-                if (i == j)
-                    dp[i][j] = 0;
-                else
+                <span class="hljs-keyword">if</span> (i == j)
+                    dp[i][j] = <span class="hljs-number">0</span>;
+                <span class="hljs-keyword">else</span>
                     dp[i][j] = inf;
             }
-        while (s--)
+        <span class="hljs-keyword">while</span> (s--)
         {
-            scanf(&quot;%d%d%d&quot;, &amp;u, &amp;v, &amp;w);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;u, &amp;v, &amp;w);
                 dp[u][v] = dp[v][u] = w;
         }
 
-        for (int k = 1; k &lt;= c; k++)
-            for (int i = 1; i &lt;= c; i++)
-                for (int j = 1; j &lt;= c; j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">1</span>; k &lt;= c; k++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= c; i++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= c; j++)
                 {
-                    if (dp[i][k]!=-1 &amp;&amp; dp[k][j]!=-1)
-                        dp[i][j] = min(dp[i][j],max(dp[i][k],dp[k][j]));
+                    <span class="hljs-keyword">if</span> (dp[i][k]!=<span class="hljs-number">-1</span> &amp;&amp; dp[k][j]!=<span class="hljs-number">-1</span>)
+                        dp[i][j] = <span class="hljs-built_in">min</span>(dp[i][j],<span class="hljs-built_in">max</span>(dp[i][k],dp[k][j]));
                 }
-        if (cases != 1) printf(&quot;\n&quot;);
-        printf(&quot;Case #%d\n&quot;, cases++);
-        while (q--)
+        <span class="hljs-keyword">if</span> (cases != <span class="hljs-number">1</span>) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case #%d\n&quot;</span>, cases++);
+        <span class="hljs-keyword">while</span> (q--)
         {
-            scanf(&quot;%d%d&quot;,&amp;u,&amp;v);
-            if (dp[u][v] != inf)
-                printf(&quot;%d\n&quot;,dp[u][v]);
-            else
-                printf(&quot;no path\n&quot;);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;u,&amp;v);
+            <span class="hljs-keyword">if</span> (dp[u][v] != inf)
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,dp[u][v]);
+            <span class="hljs-keyword">else</span>
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;no path\n&quot;</span>);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -89,13 +89,13 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40357517" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40357517</a></p>
 <h2 id="" tabindex="-1"></h2>
 <h2 id="必须是等概率的。" tabindex="-1">必须是等概率的。</h2>
-<pre><code>int rand10()
-{
-    int i = rand7() - 1;
-    int j = rand7() - 1;
-    int num = rand7()*i + j;
-    if ( num &gt;= 40 ) return rand10();
-    else return num%10 + 1;
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">rand10</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> i = <span class="hljs-built_in">rand7</span>() - <span class="hljs-number">1</span>;
+    <span class="hljs-type">int</span> j = <span class="hljs-built_in">rand7</span>() - <span class="hljs-number">1</span>;
+    <span class="hljs-type">int</span> num = <span class="hljs-built_in">rand7</span>()*i + j;
+    <span class="hljs-keyword">if</span> ( num &gt;= <span class="hljs-number">40</span> ) <span class="hljs-keyword">return</span> <span class="hljs-built_in">rand10</span>();
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> num%<span class="hljs-number">10</span> + <span class="hljs-number">1</span>;
 }
 </code></pre>
 <h3 id="[" tabindex="-1">[</h3>

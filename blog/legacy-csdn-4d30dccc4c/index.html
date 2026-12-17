@@ -111,68 +111,68 @@ Total Submission(s): 9282    Accepted Submission(s): 3194<br>
 <p>[ 2009 Multi-University Training Contest 16 - Host by NIT
 ](<a href="http://acm.hdu.edu.cn/search.php?field=problem&amp;key=2009+Multi-" target="_blank" rel="noreferrer">http://acm.hdu.edu.cn/search.php?field=problem&amp;key=2009+Multi-</a>
 University+Training+Contest+16+-+Host+by+NIT&amp;source=1&amp;searchmode=source)</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int N = 110055;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">110055</span>;
 
-int p[2 * N];//记录回文半径
-char str0[N];//原始串
-char str[2 * N];//转换后的串
+<span class="hljs-type">int</span> p[<span class="hljs-number">2</span> * N];<span class="hljs-comment">//记录回文半径</span>
+<span class="hljs-type">char</span> str0[N];<span class="hljs-comment">//原始串</span>
+<span class="hljs-type">char</span> str[<span class="hljs-number">2</span> * N];<span class="hljs-comment">//转换后的串</span>
 
-void init()
-{
-	int i, l;
-	str[0] = '@'; str[1] = '#';
-	for (i = 0, l = 2; str0[i]; i++, l += 2)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> i, l;
+	str[<span class="hljs-number">0</span>] = <span class="hljs-string">&#x27;@&#x27;</span>; str[<span class="hljs-number">1</span>] = <span class="hljs-string">&#x27;#&#x27;</span>;
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>, l = <span class="hljs-number">2</span>; str0[i]; i++, l += <span class="hljs-number">2</span>)
 	{
 		str[l] = str0[i];
-		str[l + 1] = '#';
+		str[l + <span class="hljs-number">1</span>] = <span class="hljs-string">&#x27;#&#x27;</span>;
 	}
-	str[l] = 0;
+	str[l] = <span class="hljs-number">0</span>;
 }
-int solve()
-{
-	int ans = 0;
-	int i, mx, id;
-	mx = 0;//mx即为当前计算回文串最右边字符的最大值  
-	for (i = 1; str[i]; i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+	<span class="hljs-type">int</span> i, mx, id;
+	mx = <span class="hljs-number">0</span>;<span class="hljs-comment">//mx即为当前计算回文串最右边字符的最大值  </span>
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; str[i]; i++)
 	{
-		if (mx&gt;i) 
-			p[i] = p[2 * id - i]&gt;(mx - i) ? (mx - i) : p[2 * id - i];
-		else	
-			p[i] = 1;//如果i&gt;=mx，要从头开始匹配  
-		while (str[i + p[i]] == str[i - p[i]])	
+		<span class="hljs-keyword">if</span> (mx&gt;i) 
+			p[i] = p[<span class="hljs-number">2</span> * id - i]&gt;(mx - i) ? (mx - i) : p[<span class="hljs-number">2</span> * id - i];
+		<span class="hljs-keyword">else</span>	
+			p[i] = <span class="hljs-number">1</span>;<span class="hljs-comment">//如果i&gt;=mx，要从头开始匹配  </span>
+		<span class="hljs-keyword">while</span> (str[i + p[i]] == str[i - p[i]])	
 			p[i]++;
-		if (i + p[i]&gt;mx)//若新计算的回文串右端点位置大于mx，要更新po和mx的值
+		<span class="hljs-keyword">if</span> (i + p[i]&gt;mx)<span class="hljs-comment">//若新计算的回文串右端点位置大于mx，要更新po和mx的值</span>
 		{
 			mx = i + p[i];
 			id = i;
 		}
-		ans = max(ans,p[i]);
+		ans = <span class="hljs-built_in">max</span>(ans,p[i]);
 	}
-	return ans - 1;
+	<span class="hljs-keyword">return</span> ans - <span class="hljs-number">1</span>;
 }
-int main()
-{
-	while (scanf(&quot;%s&quot;, str0) != -1)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, str0) != <span class="hljs-number">-1</span>)
 	{
-		init();
-		printf(&quot;%d\n&quot;, solve());
+		<span class="hljs-built_in">init</span>();
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, <span class="hljs-built_in">solve</span>());
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

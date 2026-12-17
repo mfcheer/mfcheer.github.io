@@ -131,72 +131,72 @@ amount of milk that Bessie can produce in the <em>N</em> hours.</p>
 <li>Line 1: The maximum number of gallons of milk that Bessie can product in the <em>N</em> hours</li>
 </ul>
 <p>Sample Input</p>
-<pre><code>12 4 2
+<pre><code class="hljs">12 4 2
 1 2 8
 10 12 19
 3 6 24
 7 10 31
 </code></pre>
 <p>Sample Output</p>
-<pre><code>43
+<pre><code class="hljs">43
 </code></pre>
 <p>按照结束时间先后排序，因为需要休息实际结束时间为结束时间加上休息时间。</p>
 <p>然后DP。</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m, r, dp[1000100];
+<span class="hljs-type">int</span> n, m, r, dp[<span class="hljs-number">1000100</span>];
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-	int s, e, f;
-}p[1000100];
+	<span class="hljs-type">int</span> s, e, f;
+}p[<span class="hljs-number">1000100</span>];
 
-bool cmp(node a, node b)
-{
-	return a.e &lt; b.e;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(node a, node b)</span>
+</span>{
+	<span class="hljs-keyword">return</span> a.e &lt; b.e;
 }
 
-int main()
-{
-	while (cin &gt;&gt; n &gt;&gt; m &gt;&gt; r)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (cin &gt;&gt; n &gt;&gt; m &gt;&gt; r)
 	{
-		for (int i = 0; i &lt; m; i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++)
 		{
 			
 			cin &gt;&gt; p[i].s &gt;&gt; p[i].e &gt;&gt; p[i].f;
 			p[i].e += r;
 		}
 
-		sort(p,p+m,cmp);
+		<span class="hljs-built_in">sort</span>(p,p+m,cmp);
 
-		for (int i = 0; i &lt; m; i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++)
 		{
 			dp[i] = p[i].f;
-			for (int j = 0; j &lt; i; j++)
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; i; j++)
 			{
-				if (p[i].s &gt;= p[j].e)
-					dp[i] = max(dp[i] , dp[j] + p[i].f);
+				<span class="hljs-keyword">if</span> (p[i].s &gt;= p[j].e)
+					dp[i] = <span class="hljs-built_in">max</span>(dp[i] , dp[j] + p[i].f);
 			}
 		}
-		int ans = -1;
-		for (int i = 0; i &lt; m; i++)
-			ans = max(ans,dp[i]);
+		<span class="hljs-type">int</span> ans = <span class="hljs-number">-1</span>;
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++)
+			ans = <span class="hljs-built_in">max</span>(ans,dp[i]);
 		cout &lt;&lt; ans &lt;&lt; endl;
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

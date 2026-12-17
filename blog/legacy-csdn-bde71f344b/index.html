@@ -90,42 +90,42 @@
 <p>题目： <a href="https://leetcode.com/problems/reverse-words-in-a-string/" target="_blank" rel="noreferrer"> https://leetcode.com/problems/reverse-words-in-a-string/
 </a></p>
 <p>代码：</p>
-<pre><code>class Solution 
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> 
 {
-public:
-    void reverseWords(string &amp;s)
-    {
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">reverseWords</span><span class="hljs-params">(string &amp;s)</span>
+    </span>{
         string ans;
-        ans.clear();
-        for (int i = 0;i != s.size() / 2;i++)
-            swap(s[i], s[s.size() - i - 1]);
+        ans.<span class="hljs-built_in">clear</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i != s.<span class="hljs-built_in">size</span>() / <span class="hljs-number">2</span>;i++)
+            <span class="hljs-built_in">swap</span>(s[i], s[s.<span class="hljs-built_in">size</span>() - i - <span class="hljs-number">1</span>]);
         string tmp;
 
-        for (int i = 0;i &lt; s.size();i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; s.<span class="hljs-built_in">size</span>();i++)
         {
-            if (s[i] != ' ')
-                tmp.push_back(s[i]);
+            <span class="hljs-keyword">if</span> (s[i] != <span class="hljs-string">&#x27; &#x27;</span>)
+                tmp.<span class="hljs-built_in">push_back</span>(s[i]);
 
-            else if (tmp.size() != 0)
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (tmp.<span class="hljs-built_in">size</span>() != <span class="hljs-number">0</span>)
             {
-                for (int j = 0;j != tmp.size() / 2;j++)
-                    swap(tmp[j], tmp[tmp.size() - j - 1]);
-                if (ans.size() != 0)
-                    ans.append(&quot; &quot;);
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>;j != tmp.<span class="hljs-built_in">size</span>() / <span class="hljs-number">2</span>;j++)
+                    <span class="hljs-built_in">swap</span>(tmp[j], tmp[tmp.<span class="hljs-built_in">size</span>() - j - <span class="hljs-number">1</span>]);
+                <span class="hljs-keyword">if</span> (ans.<span class="hljs-built_in">size</span>() != <span class="hljs-number">0</span>)
+                    ans.<span class="hljs-built_in">append</span>(<span class="hljs-string">&quot; &quot;</span>);
                 ans += tmp;
-                tmp.clear();
+                tmp.<span class="hljs-built_in">clear</span>();
             }
         }
 
-        if (tmp.size() != 0)
+        <span class="hljs-keyword">if</span> (tmp.<span class="hljs-built_in">size</span>() != <span class="hljs-number">0</span>)
         {
-            if (ans.size() != 0)
-                ans.append(&quot; &quot;);
-            for (int j = 0;j != tmp.size() / 2;j++)
-                swap(tmp[j], tmp[tmp.size() - j - 1]);
+            <span class="hljs-keyword">if</span> (ans.<span class="hljs-built_in">size</span>() != <span class="hljs-number">0</span>)
+                ans.<span class="hljs-built_in">append</span>(<span class="hljs-string">&quot; &quot;</span>);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>;j != tmp.<span class="hljs-built_in">size</span>() / <span class="hljs-number">2</span>;j++)
+                <span class="hljs-built_in">swap</span>(tmp[j], tmp[tmp.<span class="hljs-built_in">size</span>() - j - <span class="hljs-number">1</span>]);
             ans += tmp;
         }
-        s.clear();
+        s.<span class="hljs-built_in">clear</span>();
         s = ans;
     }
 };

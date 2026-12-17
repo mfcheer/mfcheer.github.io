@@ -89,7 +89,7 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/47179983" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/47179983</a></p>
 <p>距离即为节点间的边数。</p>
 <p>code:</p>
-<pre><code>struct Node
+<pre><code class="hljs language-rust"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>
 {
     Node* left;
     Node* right;
@@ -98,35 +98,35 @@
     int vhvalue;
 };
 
-int ans;//答案
+int ans;<span class="hljs-comment">//答案</span>
 
-int findmaxval(Node* root)
+int <span class="hljs-title function_ invoke__">findmaxval</span>(Node* root)
 {
-    if (root == NULL) return;
-    if (root-&gt;left == NULL) return root-&gt;nmaxleft = 0;
-    if (root-&gt;right == NULL) return root-&gt;nmaxright = 0;
-    if (root-&gt;left != NULL) findmaxval(root-&gt;left);
-    if (root-&gt;right != NULL) findmaxval(root-&gt;right);
-    if (root-&gt;left != NULL)
+    <span class="hljs-keyword">if</span> (root == NULL) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">if</span> (root<span class="hljs-punctuation">-&gt;</span>left == NULL) <span class="hljs-keyword">return</span> root<span class="hljs-punctuation">-&gt;</span>nmaxleft = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span> (root<span class="hljs-punctuation">-&gt;</span>right == NULL) <span class="hljs-keyword">return</span> root<span class="hljs-punctuation">-&gt;</span>nmaxright = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span> (root<span class="hljs-punctuation">-&gt;</span>left != NULL) <span class="hljs-title function_ invoke__">findmaxval</span>(root<span class="hljs-punctuation">-&gt;</span>left);
+    <span class="hljs-keyword">if</span> (root<span class="hljs-punctuation">-&gt;</span>right != NULL) <span class="hljs-title function_ invoke__">findmaxval</span>(root<span class="hljs-punctuation">-&gt;</span>right);
+    <span class="hljs-keyword">if</span> (root<span class="hljs-punctuation">-&gt;</span>left != NULL)
     {
-        int tmp = 0;
-        if (root-&gt;left-&gt;nmaxleft &gt; root-&gt;left-&gt;nmaxright)
-            tmp = root-&gt;left-&gt;nmaxleft;
-        else
-            tmp = root-&gt;left-&gt;nmaxright;
-        root-&gt;nmaxleft = tmp + 1;
+        int tmp = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">if</span> (root<span class="hljs-punctuation">-&gt;</span>left<span class="hljs-punctuation">-&gt;</span>nmaxleft &gt; root<span class="hljs-punctuation">-&gt;</span>left<span class="hljs-punctuation">-&gt;</span>nmaxright)
+            tmp = root<span class="hljs-punctuation">-&gt;</span>left<span class="hljs-punctuation">-&gt;</span>nmaxleft;
+        <span class="hljs-keyword">else</span>
+            tmp = root<span class="hljs-punctuation">-&gt;</span>left<span class="hljs-punctuation">-&gt;</span>nmaxright;
+        root<span class="hljs-punctuation">-&gt;</span>nmaxleft = tmp + <span class="hljs-number">1</span>;
     }
-    if (root-&gt;right != NULL)
+    <span class="hljs-keyword">if</span> (root<span class="hljs-punctuation">-&gt;</span>right != NULL)
     {
-        int tmp = 0;
-        if (root-&gt;right-&gt;nmaxleft &gt; root-&gt;right-&gt;nmaxright)
-            tmp = root-&gt;right-&gt;nmaxleft;
-        else
-            tmp = root-&gt;right-&gt;nmaxright;
-        root-&gt;nmaxright = tmp + 1;
+        int tmp = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">if</span> (root<span class="hljs-punctuation">-&gt;</span>right<span class="hljs-punctuation">-&gt;</span>nmaxleft &gt; root<span class="hljs-punctuation">-&gt;</span>right<span class="hljs-punctuation">-&gt;</span>nmaxright)
+            tmp = root<span class="hljs-punctuation">-&gt;</span>right<span class="hljs-punctuation">-&gt;</span>nmaxleft;
+        <span class="hljs-keyword">else</span>
+            tmp = root<span class="hljs-punctuation">-&gt;</span>right<span class="hljs-punctuation">-&gt;</span>nmaxright;
+        root<span class="hljs-punctuation">-&gt;</span>nmaxright = tmp + <span class="hljs-number">1</span>;
     }
 
-    ans = max(ans, root-&gt;nmaxleft + root-&gt;nmaxright);
+    ans = <span class="hljs-title function_ invoke__">max</span>(ans, root<span class="hljs-punctuation">-&gt;</span>nmaxleft + root<span class="hljs-punctuation">-&gt;</span>nmaxright);
 }
 </code></pre>
 

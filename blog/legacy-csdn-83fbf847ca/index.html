@@ -87,17 +87,17 @@
                 </header>
                 <div class="post-body">
 <p>首先、扩展欧几里得定理：对于两个不全为0的整数a、b，必存在一组解x,y，使得ax+by==gcd(a,b);</p>
-<pre><code>void exgcd(long long  a, long long b, long long &amp; d, long long&amp; x, long long&amp; y)  
-{  
-    if (!b)  
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">exgcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span>  a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b, <span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp; d, <span class="hljs-type">long</span> <span class="hljs-type">long</span>&amp; x, <span class="hljs-type">long</span> <span class="hljs-type">long</span>&amp; y)</span>  
+</span>{  
+    <span class="hljs-keyword">if</span> (!b)  
     {  
         d = a;  
-        x = 1;  
-        y = 0;  
+        x = <span class="hljs-number">1</span>;  
+        y = <span class="hljs-number">0</span>;  
     }  
-    else  
+    <span class="hljs-keyword">else</span>  
     {  
-        exgcd(b,a%b,d,y,x);  
+        <span class="hljs-built_in">exgcd</span>(b,a%b,d,y,x);  
         y -= x *(a/b);  
     }  
 }  
@@ -125,59 +125,59 @@ x==1,y==0。应该够清楚了吧</p>
 x=x0+b/d<em>t。x0是我们刚刚求到的，很显然右边是有个单调函数，当t为某一个与x正负性质相反的数时，可以得到最小的x。
 令x的正负性质为正，那么x=x0-b/d</em>t1
 (t1==-t)。令x==0，那么t=x0<em>d/b，最小的x等于x0减去t</em>b/d。这里得到的x可能是负数，如果是负数，我们再为它加上一个b/d即是所求答案了！</p>
-<pre><code>#include&lt;iostream&gt;
-#include&lt;string&gt;
-#include&lt;cmath&gt;
-#include&lt;algorithm&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
 usingnamespace std;
 
 __int64 x,y,a,b,c,d;
 __int64 n,m,X,Y,L;
 
-__int64 gcd(__int64 a,__int64 b)
-{
+<span class="hljs-function">__int64 <span class="hljs-title">gcd</span><span class="hljs-params">(__int64 a,__int64 b)</span>
+</span>{
     __int64 t,d;
-    if(b==0)
+    <span class="hljs-keyword">if</span>(b==<span class="hljs-number">0</span>)
     {
-        x=1;
-        y=0;
-        return a;
+        x=<span class="hljs-number">1</span>;
+        y=<span class="hljs-number">0</span>;
+        <span class="hljs-keyword">return</span> a;
     }
-    d=gcd(b,a%b);
+    d=<span class="hljs-built_in">gcd</span>(b,a%b);
     t=x;
     x=y;
     y=t-(a/b)*y;
-    return d;
+    <span class="hljs-keyword">return</span> d;
 }
 
-int main()
-{
-    while(scanf(&quot;%I64d%I64d%I64d%I64d%I64d&quot;,&amp;X,&amp;Y,&amp;m,&amp;n,&amp;L)==5)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%I64d%I64d%I64d%I64d%I64d&quot;</span>,&amp;X,&amp;Y,&amp;m,&amp;n,&amp;L)==<span class="hljs-number">5</span>)
     {
         a=n-m;
         b=L;
         c=X-Y;
-        d=gcd(a,b);
-        if(c%d!=0)
+        d=<span class="hljs-built_in">gcd</span>(a,b);
+        <span class="hljs-keyword">if</span>(c%d!=<span class="hljs-number">0</span>)
         {
-            printf(&quot;Impossible\n&quot;);
-            continue;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Impossible\n&quot;</span>);
+            <span class="hljs-keyword">continue</span>;
         }
         x=x*(c/d);
         y=y*(c/d);
 
-        /*通解：
+        <span class="hljs-comment">/*通解：
         x1=x+b/d*t;
         y1=y-a/d*t;
         t为任意整数
-        */
-        //找最小的x1，即求x+b/d*t最小，那么只有t为某一个数时才最小
-        //显然t必须与x正负相反才有最小，那么就看做x-b/d*t,这个式子的最小值便是t=x/(b/d)时，注意这是整型除法
+        */</span>
+        <span class="hljs-comment">//找最小的x1，即求x+b/d*t最小，那么只有t为某一个数时才最小</span>
+        <span class="hljs-comment">//显然t必须与x正负相反才有最小，那么就看做x-b/d*t,这个式子的最小值便是t=x/(b/d)时，注意这是整型除法</span>
         __int64 k=x*d/b;
         k=x-k*b/d;
-        if(k&lt;0)
+        <span class="hljs-keyword">if</span>(k&lt;<span class="hljs-number">0</span>)
             k+=b/d;
-        printf(&quot;%I64d\n&quot;,k);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,k);
     }
     return0;
 }

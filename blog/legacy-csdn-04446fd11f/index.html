@@ -87,142 +87,142 @@
                 </header>
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/52373859" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/52373859</a></p>
-<pre><code>from asyncore import dispatcher
-from asynchat import async_chat
-import socket, asyncore
+<pre><code class="hljs language-python"><span class="hljs-keyword">from</span> asyncore <span class="hljs-keyword">import</span> dispatcher
+<span class="hljs-keyword">from</span> asynchat <span class="hljs-keyword">import</span> async_chat
+<span class="hljs-keyword">import</span> socket, asyncore
 
-PORT = 5005
-NAME = &quot;ChatRoom&quot;
+PORT = <span class="hljs-number">5005</span>
+NAME = <span class="hljs-string">&quot;ChatRoom&quot;</span>
 
-class EndSession(Exception):pass
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">EndSession</span>(<span class="hljs-title class_ inherited__">Exception</span>):<span class="hljs-keyword">pass</span>
 
-class CommandHandler:
-    def unknow(self, session, cmd):
-        session.push('Unknow commans %s\r\n '% cmd)
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CommandHandler</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">unknow</span>(<span class="hljs-params">self, session, cmd</span>):
+        session.push(<span class="hljs-string">&#x27;Unknow commans %s\r\n &#x27;</span>% cmd)
 
-    def handle(self, session, line):
-        if not line.strip(): return
-        parts = line.split(' ',1)
-        cmd = parts[0]
-        try:line = parts[1].strip()
-        except IndexError :line = ' '
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">handle</span>(<span class="hljs-params">self, session, line</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> line.strip(): <span class="hljs-keyword">return</span>
+        parts = line.split(<span class="hljs-string">&#x27; &#x27;</span>,<span class="hljs-number">1</span>)
+        cmd = parts[<span class="hljs-number">0</span>]
+        <span class="hljs-keyword">try</span>:line = parts[<span class="hljs-number">1</span>].strip()
+        <span class="hljs-keyword">except</span> IndexError :line = <span class="hljs-string">&#x27; &#x27;</span>
 
-        meth = getattr(self, 'do_'+cmd, None)
+        meth = <span class="hljs-built_in">getattr</span>(<span class="hljs-variable language_">self</span>, <span class="hljs-string">&#x27;do_&#x27;</span>+cmd, <span class="hljs-literal">None</span>)
 
-        try:
+        <span class="hljs-keyword">try</span>:
             meth(session, line)
-        except TypeError:
-            self.unknow(session, cmd)
+        <span class="hljs-keyword">except</span> TypeError:
+            <span class="hljs-variable language_">self</span>.unknow(session, cmd)
 
-class Room(CommandHandler):
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Room</span>(<span class="hljs-title class_ inherited__">CommandHandler</span>):
 
-    def __init__(self, server):
-        self.server = server
-        self.sessions =[]
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, server</span>):
+        <span class="hljs-variable language_">self</span>.server = server
+        <span class="hljs-variable language_">self</span>.sessions =[]
 
-    def add(self,session):
-        self.sessions.append(session)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">self,session</span>):
+        <span class="hljs-variable language_">self</span>.sessions.append(session)
 
-    def remove(self, session):
-        self.sessions.remove(session)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">self, session</span>):
+        <span class="hljs-variable language_">self</span>.sessions.remove(session)
 
-    def broadcast(self, line):
-        for session in self.sessions:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">broadcast</span>(<span class="hljs-params">self, line</span>):
+        <span class="hljs-keyword">for</span> session <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.sessions:
             session.push(line)
 
-    def do_logout(self, session, line):
-        raise EndSession
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">do_logout</span>(<span class="hljs-params">self, session, line</span>):
+        <span class="hljs-keyword">raise</span> EndSession
 
-class LoginRoom(Room):
-    def add(self, session):
-        Room.add(self,session)
-        self.broadcast('welcome to %s \r\n '% self.server.name)
-    def unknow(self, session, cmd):
-        session.push('Please log in \nuse &quot;login &lt;nick&gt;&quot;\r\n')
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LoginRoom</span>(<span class="hljs-title class_ inherited__">Room</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">self, session</span>):
+        Room.add(<span class="hljs-variable language_">self</span>,session)
+        <span class="hljs-variable language_">self</span>.broadcast(<span class="hljs-string">&#x27;welcome to %s \r\n &#x27;</span>% <span class="hljs-variable language_">self</span>.server.name)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">unknow</span>(<span class="hljs-params">self, session, cmd</span>):
+        session.push(<span class="hljs-string">&#x27;Please log in \nuse &quot;login &lt;nick&gt;&quot;\r\n&#x27;</span>)
 
-    def do_login(self, session, line):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">do_login</span>(<span class="hljs-params">self, session, line</span>):
         name = line.strip()
-        if not name:
-            session.push('please enter a name\r\n')
-        elif name in self.server.users:
-            session.push('The name &quot;%s&quot; is taken.\r\n' % name)
-            session.push('Please try again')
-        else:
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> name:
+            session.push(<span class="hljs-string">&#x27;please enter a name\r\n&#x27;</span>)
+        <span class="hljs-keyword">elif</span> name <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.server.users:
+            session.push(<span class="hljs-string">&#x27;The name &quot;%s&quot; is taken.\r\n&#x27;</span> % name)
+            session.push(<span class="hljs-string">&#x27;Please try again&#x27;</span>)
+        <span class="hljs-keyword">else</span>:
             session.name = name
-            session.enter(self.server.main_room)
+            session.enter(<span class="hljs-variable language_">self</span>.server.main_room)
 
-class ChatRoom(Room):
-    def add(self,session):
-        self.broadcast(session.name + ' has entered the room\r\n')
-        self.server.users[session.name] = session
-        Room.add(self, session)
-    def remove(self, session):
-        Room.remove(self, session)
-        self.broadcast(session.name + ' has left the room')
-    def do_say(self, session, line):
-        self.broadcast(session.name+': ' + line + '\r\n')
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ChatRoom</span>(<span class="hljs-title class_ inherited__">Room</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">self,session</span>):
+        <span class="hljs-variable language_">self</span>.broadcast(session.name + <span class="hljs-string">&#x27; has entered the room\r\n&#x27;</span>)
+        <span class="hljs-variable language_">self</span>.server.users[session.name] = session
+        Room.add(<span class="hljs-variable language_">self</span>, session)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">self, session</span>):
+        Room.remove(<span class="hljs-variable language_">self</span>, session)
+        <span class="hljs-variable language_">self</span>.broadcast(session.name + <span class="hljs-string">&#x27; has left the room&#x27;</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">do_say</span>(<span class="hljs-params">self, session, line</span>):
+        <span class="hljs-variable language_">self</span>.broadcast(session.name+<span class="hljs-string">&#x27;: &#x27;</span> + line + <span class="hljs-string">&#x27;\r\n&#x27;</span>)
 
-    def do_look(self, session, line):
-        session.push('The following are in room:\r\n')
-        for other in self.sessions:
-            session.push(other.name + ' \r\n')
-    def do_who(self,session, line):
-        session.push('The Following are loffed in: \r\n')
-        for name in self.server.users:
-            session.push(name + '\r\n')
-class LogoutRoom(Room):
-    def add(self,session):
-        try:del self.server.users[session.name]
-        except KeyError:pass
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">do_look</span>(<span class="hljs-params">self, session, line</span>):
+        session.push(<span class="hljs-string">&#x27;The following are in room:\r\n&#x27;</span>)
+        <span class="hljs-keyword">for</span> other <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.sessions:
+            session.push(other.name + <span class="hljs-string">&#x27; \r\n&#x27;</span>)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">do_who</span>(<span class="hljs-params">self,session, line</span>):
+        session.push(<span class="hljs-string">&#x27;The Following are loffed in: \r\n&#x27;</span>)
+        <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.server.users:
+            session.push(name + <span class="hljs-string">&#x27;\r\n&#x27;</span>)
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">LogoutRoom</span>(<span class="hljs-title class_ inherited__">Room</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">self,session</span>):
+        <span class="hljs-keyword">try</span>:<span class="hljs-keyword">del</span> <span class="hljs-variable language_">self</span>.server.users[session.name]
+        <span class="hljs-keyword">except</span> KeyError:<span class="hljs-keyword">pass</span>
 
-class ChatSession(async_chat):
-    def __init__(self, server , sock):
-        async_chat.__init__(self,sock)
-        self.server = server
-        self.set_terminator(&quot;\r\n&quot;)
-        self.data = []
-        self.name = None
-        self.enter(LoginRoom(server))
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ChatSession</span>(<span class="hljs-title class_ inherited__">async_chat</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, server , sock</span>):
+        async_chat.__init__(<span class="hljs-variable language_">self</span>,sock)
+        <span class="hljs-variable language_">self</span>.server = server
+        <span class="hljs-variable language_">self</span>.set_terminator(<span class="hljs-string">&quot;\r\n&quot;</span>)
+        <span class="hljs-variable language_">self</span>.data = []
+        <span class="hljs-variable language_">self</span>.name = <span class="hljs-literal">None</span>
+        <span class="hljs-variable language_">self</span>.enter(LoginRoom(server))
 
-    def enter(self, room):
-        try: cur = self.room
-        except AttributeError:pass
-        else: cur.remove(self)
-        self.room = room
-        room.add(self)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">enter</span>(<span class="hljs-params">self, room</span>):
+        <span class="hljs-keyword">try</span>: cur = <span class="hljs-variable language_">self</span>.room
+        <span class="hljs-keyword">except</span> AttributeError:<span class="hljs-keyword">pass</span>
+        <span class="hljs-keyword">else</span>: cur.remove(<span class="hljs-variable language_">self</span>)
+        <span class="hljs-variable language_">self</span>.room = room
+        room.add(<span class="hljs-variable language_">self</span>)
 
-    def collect_incoming_data(self, data):
-        self.data.append(data)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">collect_incoming_data</span>(<span class="hljs-params">self, data</span>):
+        <span class="hljs-variable language_">self</span>.data.append(data)
 
-    def found_terminator(self):
-        line = ''.join(self.data)
-        self.data = []
-        try: self.room.handle(self,line)
-        except EndSession:
-            self.handle_close()
-    def handle_close(self):
-        async_chat.handle_close(self)
-        self.enter(LoginRoom(self.server))
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">found_terminator</span>(<span class="hljs-params">self</span>):
+        line = <span class="hljs-string">&#x27;&#x27;</span>.join(<span class="hljs-variable language_">self</span>.data)
+        <span class="hljs-variable language_">self</span>.data = []
+        <span class="hljs-keyword">try</span>: <span class="hljs-variable language_">self</span>.room.handle(<span class="hljs-variable language_">self</span>,line)
+        <span class="hljs-keyword">except</span> EndSession:
+            <span class="hljs-variable language_">self</span>.handle_close()
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">handle_close</span>(<span class="hljs-params">self</span>):
+        async_chat.handle_close(<span class="hljs-variable language_">self</span>)
+        <span class="hljs-variable language_">self</span>.enter(LoginRoom(<span class="hljs-variable language_">self</span>.server))
 
-class ChatServer(dispatcher):
-    def __init__(self,port ,name):
-        dispatcher.__init__(self)
-        self.create_socket(socket.AF_INET,socket.SOCK_STREAM)
-        self.set_reuse_addr()
-        self.bind(('',port))
-        self.listen(5)
-        self.name = name
-        self.users ={}
-        self.main_room = ChatRoom(self)
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ChatServer</span>(<span class="hljs-title class_ inherited__">dispatcher</span>):
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self,port ,name</span>):
+        dispatcher.__init__(<span class="hljs-variable language_">self</span>)
+        <span class="hljs-variable language_">self</span>.create_socket(socket.AF_INET,socket.SOCK_STREAM)
+        <span class="hljs-variable language_">self</span>.set_reuse_addr()
+        <span class="hljs-variable language_">self</span>.bind((<span class="hljs-string">&#x27;&#x27;</span>,port))
+        <span class="hljs-variable language_">self</span>.listen(<span class="hljs-number">5</span>)
+        <span class="hljs-variable language_">self</span>.name = name
+        <span class="hljs-variable language_">self</span>.users ={}
+        <span class="hljs-variable language_">self</span>.main_room = ChatRoom(<span class="hljs-variable language_">self</span>)
 
-    def handle_accept(self):
-        conn, addr = self.accept()
-        ChatSession(self, conn)
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">handle_accept</span>(<span class="hljs-params">self</span>):
+        conn, addr = <span class="hljs-variable language_">self</span>.accept()
+        ChatSession(<span class="hljs-variable language_">self</span>, conn)
 
-if __name__ == '__main__':
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&#x27;__main__&#x27;</span>:
     s = ChatServer(PORT,NAME)
-    try:asyncore.loop()
-    except KeyboardInterrupt: print
+    <span class="hljs-keyword">try</span>:asyncore.loop()
+    <span class="hljs-keyword">except</span> KeyboardInterrupt: <span class="hljs-built_in">print</span>
 </code></pre>
 
                 </div>

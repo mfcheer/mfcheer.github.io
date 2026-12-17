@@ -92,81 +92,81 @@
 <p>题意：给你序列的区间和的正负，要求构造一组序列满足条件。<br>
 转换为前缀和，进行拓扑序列。</p>
 <p>代码：</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;algorithm&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char s[123];
-int n;
-int sum[110];
-int du[110], is[15][15];
+<span class="hljs-type">char</span> s[<span class="hljs-number">123</span>];
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> sum[<span class="hljs-number">110</span>];
+<span class="hljs-type">int</span> du[<span class="hljs-number">110</span>], is[<span class="hljs-number">15</span>][<span class="hljs-number">15</span>];
 
-void toposort()
-{
-    queue&lt;int&gt; que;
-    while (!que.empty()) que.pop();
-    for (int i = 0; i &lt;= n; i++)
-        if (du[i] == 0) que.push(i);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">toposort</span><span class="hljs-params">()</span>
+</span>{
+    queue&lt;<span class="hljs-type">int</span>&gt; que;
+    <span class="hljs-keyword">while</span> (!que.<span class="hljs-built_in">empty</span>()) que.<span class="hljs-built_in">pop</span>();
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= n; i++)
+        <span class="hljs-keyword">if</span> (du[i] == <span class="hljs-number">0</span>) que.<span class="hljs-built_in">push</span>(i);
 
-    int tmp = 0;
+    <span class="hljs-type">int</span> tmp = <span class="hljs-number">0</span>;
 
-    while (!que.empty())
+    <span class="hljs-keyword">while</span> (!que.<span class="hljs-built_in">empty</span>())
     {
-        int t = que.front(); que.pop();
+        <span class="hljs-type">int</span> t = que.<span class="hljs-built_in">front</span>(); que.<span class="hljs-built_in">pop</span>();
         tmp++;
-        for (int i = 0; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= n; i++)
         {
-            if (is[t][i])
+            <span class="hljs-keyword">if</span> (is[t][i])
             {
                 du[i]--;
-                if (du[i] == 0)
+                <span class="hljs-keyword">if</span> (du[i] == <span class="hljs-number">0</span>)
                 {
-                    que.push(i);
+                    que.<span class="hljs-built_in">push</span>(i);
                     sum[i] = tmp;
                 }
             }
         }
     }
-    return;
+    <span class="hljs-keyword">return</span>;
 }
 
-int main()
-{
-    int t;
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%d&quot;,&amp;n);
-        scanf(&quot; %s&quot;, s);
-        memset(sum, 0, sizeof(sum));
-        memset(du, 0, sizeof(du));
-        memset(is, 0, sizeof(is));
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot; %s&quot;</span>, s);
+        <span class="hljs-built_in">memset</span>(sum, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(sum));
+        <span class="hljs-built_in">memset</span>(du, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(du));
+        <span class="hljs-built_in">memset</span>(is, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(is));
 
-        int pos = 0;
-        for (int i = 1; i &lt;= n; i++)
-            for (int j = i; j &lt;= n; j++)
+        <span class="hljs-type">int</span> pos = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i; j &lt;= n; j++)
             {
-                if (s[pos] == '+')
+                <span class="hljs-keyword">if</span> (s[pos] == <span class="hljs-string">&#x27;+&#x27;</span>)
                 {
-                    is[i - 1][j] = 1;
+                    is[i - <span class="hljs-number">1</span>][j] = <span class="hljs-number">1</span>;
                     du[j]++;
                 }
-                else if (s[pos] == '-')
+                <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (s[pos] == <span class="hljs-string">&#x27;-&#x27;</span>)
                 {
-                    is[j][i - 1] = 1;
-                    du[i - 1]++;
+                    is[j][i - <span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;
+                    du[i - <span class="hljs-number">1</span>]++;
                 }
                 pos++;
             }
-        toposort();
-        for (int i = 1; i &lt;= n; i++)
-            printf(&quot;%d%c&quot;, sum[i] - sum[i - 1], i == n ? '\n' : ' ');
+        <span class="hljs-built_in">toposort</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d%c&quot;</span>, sum[i] - sum[i - <span class="hljs-number">1</span>], i == n ? <span class="hljs-string">&#x27;\n&#x27;</span> : <span class="hljs-string">&#x27; &#x27;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

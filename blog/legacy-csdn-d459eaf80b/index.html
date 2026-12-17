@@ -89,125 +89,125 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/43193753" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/43193753</a></p>
 <p>次小生成树模板</p>
 <p>通过poj 1679</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;stack&gt;
-#include &lt;queue&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
-#define INF 10000000
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> INF 10000000</span>
 
-/*
+<span class="hljs-comment">/*
  * 次小生成树
  * 求最小生成树时，用数组Max[i][j]来表示MST中i到j最大边权
  * 求完后，直接枚举所有不在MST中的边，替换掉最大边权的边，更新答案
  * 点的编号从1开始
- */
-const int MAXN=110;
-bool vis[MAXN];
-int lowc[MAXN];
-int pre[MAXN];//记录前驱节点
-int Max[MAXN][MAXN];//Max[i][j]表示在最小生成树中从i到j的路径中的最大边权
-bool used[MAXN][MAXN];//是否是最小生成树的边
+ */</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN=<span class="hljs-number">110</span>;
+<span class="hljs-type">bool</span> vis[MAXN];
+<span class="hljs-type">int</span> lowc[MAXN];
+<span class="hljs-type">int</span> pre[MAXN];<span class="hljs-comment">//记录前驱节点</span>
+<span class="hljs-type">int</span> Max[MAXN][MAXN];<span class="hljs-comment">//Max[i][j]表示在最小生成树中从i到j的路径中的最大边权</span>
+<span class="hljs-type">bool</span> used[MAXN][MAXN];<span class="hljs-comment">//是否是最小生成树的边</span>
 
-int Prim(int cost[][MAXN],int n)
-{
-    int ans=0;
-    memset(vis,false,sizeof(vis));
-    memset(Max,0,sizeof(Max));
-    memset(used,false,sizeof(used));
-    memset(lowc,0,sizeof(lowc));
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">Prim</span><span class="hljs-params">(<span class="hljs-type">int</span> cost[][MAXN],<span class="hljs-type">int</span> n)</span>
+</span>{
+    <span class="hljs-type">int</span> ans=<span class="hljs-number">0</span>;
+    <span class="hljs-built_in">memset</span>(vis,<span class="hljs-literal">false</span>,<span class="hljs-keyword">sizeof</span>(vis));
+    <span class="hljs-built_in">memset</span>(Max,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(Max));
+    <span class="hljs-built_in">memset</span>(used,<span class="hljs-literal">false</span>,<span class="hljs-keyword">sizeof</span>(used));
+    <span class="hljs-built_in">memset</span>(lowc,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(lowc));
 
-    for(int i=1;i&lt;=n;i++)
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
     {
-        lowc[i]=cost[1][i];
-        pre[i]=1;
+        lowc[i]=cost[<span class="hljs-number">1</span>][i];
+        pre[i]=<span class="hljs-number">1</span>;
     }
-    lowc[1]=0;
-    vis[1]=true;
-    pre[1]=-1; 
+    lowc[<span class="hljs-number">1</span>]=<span class="hljs-number">0</span>;
+    vis[<span class="hljs-number">1</span>]=<span class="hljs-literal">true</span>;
+    pre[<span class="hljs-number">1</span>]=<span class="hljs-number">-1</span>; 
 
-    for(int i=1;i&lt;n;i++)
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;n;i++)
     {
-        int minc=INF;
-        int p=-1;
-        for(int j=1;j&lt;=n;j++)
-            if(!vis[j] &amp;&amp; minc &gt; lowc[j])
+        <span class="hljs-type">int</span> minc=INF;
+        <span class="hljs-type">int</span> p=<span class="hljs-number">-1</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
+            <span class="hljs-keyword">if</span>(!vis[j] &amp;&amp; minc &gt; lowc[j])
             {
                 minc = lowc[j];
                 p = j;
             }
-        if(minc==INF)
-            return -1;
+        <span class="hljs-keyword">if</span>(minc==INF)
+            <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
 
         ans += minc;
-        vis[p]=true;
-        used[p][pre[p]]=used[pre[p]][p]=true;
+        vis[p]=<span class="hljs-literal">true</span>;
+        used[p][pre[p]]=used[pre[p]][p]=<span class="hljs-literal">true</span>;
 
-        for(int j=1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
         {
-            if(vis[j])
-                Max[j][p]=Max[p][j]=max(Max[j][pre[p]],lowc[p]);
+            <span class="hljs-keyword">if</span>(vis[j])
+                Max[j][p]=Max[p][j]=<span class="hljs-built_in">max</span>(Max[j][pre[p]],lowc[p]);
 
-            if(!vis[j]&amp;&amp;lowc[j]&gt;cost[p][j])
+            <span class="hljs-keyword">if</span>(!vis[j]&amp;&amp;lowc[j]&gt;cost[p][j])
             {
                 lowc[j]=cost[p][j];
                 pre[j]=p;
             }
         }
     }
-    return ans;
+    <span class="hljs-keyword">return</span> ans;
 }
-int ans;
-int smst(int cost[][MAXN],int n)//求次小生成树
-{
-    int Min=INF;
-    for(int i=1;i&lt;=n;i++)
-        for(int j=i+1;j&lt;=n;j++)
-            if(cost[i][j]!=INF &amp;&amp; !used[i][j])
+<span class="hljs-type">int</span> ans;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">smst</span><span class="hljs-params">(<span class="hljs-type">int</span> cost[][MAXN],<span class="hljs-type">int</span> n)</span><span class="hljs-comment">//求次小生成树</span>
+</span>{
+    <span class="hljs-type">int</span> Min=INF;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=i<span class="hljs-number">+1</span>;j&lt;=n;j++)
+            <span class="hljs-keyword">if</span>(cost[i][j]!=INF &amp;&amp; !used[i][j])
             {
-                Min=min(Min,ans+cost[i][j]-Max[i][j]);
+                Min=<span class="hljs-built_in">min</span>(Min,ans+cost[i][j]-Max[i][j]);
             }
-    if(Min==INF)
-        return -1;//不存在
-    return Min;
+    <span class="hljs-keyword">if</span>(Min==INF)
+        <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;<span class="hljs-comment">//不存在</span>
+    <span class="hljs-keyword">return</span> Min;
 }
-int cost[MAXN][MAXN];
-int main()
-{
-    int T;
-    int n,m;
-    scanf(&quot;%d&quot;,&amp;T);
-    while(T--)
+<span class="hljs-type">int</span> cost[MAXN][MAXN];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> T;
+    <span class="hljs-type">int</span> n,m;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;T);
+    <span class="hljs-keyword">while</span>(T--)
     {
-        scanf(&quot;%d%d&quot;,&amp;n,&amp;m);
-        int u,v,w;
-        for(int i=1;i&lt;=n;i++)
-            for(int j=1;j&lt;=n;j++)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m);
+        <span class="hljs-type">int</span> u,v,w;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
             {
-                if(i==j)
-                    cost[i][j]=0;
-                else
+                <span class="hljs-keyword">if</span>(i==j)
+                    cost[i][j]=<span class="hljs-number">0</span>;
+                <span class="hljs-keyword">else</span>
                     cost[i][j]=INF;
             }
-        while(m--)
+        <span class="hljs-keyword">while</span>(m--)
         {
-            scanf(&quot;%d%d%d&quot;,&amp;u,&amp;v,&amp;w);
-            if (cost[u][v] &gt; w)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>,&amp;u,&amp;v,&amp;w);
+            <span class="hljs-keyword">if</span> (cost[u][v] &gt; w)
                 cost[u][v]=cost[v][u]=w;
         }
         
-        ans=Prim(cost,n);
-        if(ans==smst(cost,n))
-            printf(&quot;Not Unique!\n&quot;);//次小生成树和最小生成树一样大
-        else
-            printf(&quot;%d\n&quot;,ans);
+        ans=<span class="hljs-built_in">Prim</span>(cost,n);
+        <span class="hljs-keyword">if</span>(ans==<span class="hljs-built_in">smst</span>(cost,n))
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Not Unique!\n&quot;</span>);<span class="hljs-comment">//次小生成树和最小生成树一样大</span>
+        <span class="hljs-keyword">else</span>
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

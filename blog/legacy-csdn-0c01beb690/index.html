@@ -87,14 +87,14 @@
                 </header>
                 <div class="post-body">
 <p>通常的数位dp可以写成如下形式：</p>
-<pre><code>int dfs(int i, int s, bool e) {
-    if (i==-1) return s==target_s;
-    if (!e &amp;&amp; ~f[i][s]) return f[i][s];
-    int res = 0;
-    int u = e?num[i]:9;
-    for (int d = first?1:0; d &lt;= u; ++d)
-        res += dfs(i-1, new_s(s, d), e&amp;&amp;d==u);
-    return e?res:f[i][s]=res;
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> i, <span class="hljs-type">int</span> s, <span class="hljs-type">bool</span> e)</span> </span>{
+    <span class="hljs-keyword">if</span> (i==<span class="hljs-number">-1</span>) <span class="hljs-keyword">return</span> s==target_s;
+    <span class="hljs-keyword">if</span> (!e &amp;&amp; ~f[i][s]) <span class="hljs-keyword">return</span> f[i][s];
+    <span class="hljs-type">int</span> res = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> u = e?num[i]:<span class="hljs-number">9</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> d = first?<span class="hljs-number">1</span>:<span class="hljs-number">0</span>; d &lt;= u; ++d)
+        res += <span class="hljs-built_in">dfs</span>(i<span class="hljs-number">-1</span>, new_s(s, d), e&amp;&amp;d==u);
+    <span class="hljs-keyword">return</span> e?res:f[i][s]=res;
 }
 </code></pre>
 <p>其中：</p>

@@ -91,59 +91,59 @@
 </a></p>
 <p>二分法用来解决单调问题，三分法解决凸（凹）函数问题，逼近求解</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;sstream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int t;
-double H,h,d;
+<span class="hljs-type">int</span> t;
+<span class="hljs-type">double</span> H,h,d;
 
-const double EPS = 1e-10;
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> EPS = <span class="hljs-number">1e-10</span>;
 
-double calc(double x)
-{
-    return d-x+H-(H-h)*d/x;
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">calc</span><span class="hljs-params">(<span class="hljs-type">double</span> x)</span>
+</span>{
+    <span class="hljs-keyword">return</span> d-x+H-(H-h)*d/x;
 }
 
-double ternarySearch(double low, double high)
-{
-    double mid, midmid;
-    double mid_value;
-    double midmid_value;
-    while (low + EPS &lt; high)
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">ternarySearch</span><span class="hljs-params">(<span class="hljs-type">double</span> low, <span class="hljs-type">double</span> high)</span>
+</span>{
+    <span class="hljs-type">double</span> mid, midmid;
+    <span class="hljs-type">double</span> mid_value;
+    <span class="hljs-type">double</span> midmid_value;
+    <span class="hljs-keyword">while</span> (low + EPS &lt; high)
     {
-        mid = (low + high) / 2;
-        midmid = (mid + high) / 2;
-        mid_value = calc(mid);
-        midmid_value = calc(midmid);
-        if (mid_value &gt; midmid_value)
+        mid = (low + high) / <span class="hljs-number">2</span>;
+        midmid = (mid + high) / <span class="hljs-number">2</span>;
+        mid_value = <span class="hljs-built_in">calc</span>(mid);
+        midmid_value = <span class="hljs-built_in">calc</span>(midmid);
+        <span class="hljs-keyword">if</span> (mid_value &gt; midmid_value)
             high = midmid;
-        else
+        <span class="hljs-keyword">else</span>
             low = mid;
     }
-    return mid_value;
+    <span class="hljs-keyword">return</span> mid_value;
 }
 
-int main()
-{
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%lf%lf%lf&quot;,&amp;H,&amp;h,&amp;d);
-        double ans = ternarySearch((H-h)*d/H,d);
-        printf(&quot;%.3lf\n&quot;,ans);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lf%lf%lf&quot;</span>,&amp;H,&amp;h,&amp;d);
+        <span class="hljs-type">double</span> ans = <span class="hljs-built_in">ternarySearch</span>((H-h)*d/H,d);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%.3lf\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

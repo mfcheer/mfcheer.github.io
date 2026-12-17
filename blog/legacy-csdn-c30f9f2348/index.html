@@ -87,46 +87,46 @@
                 </header>
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/49945673" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/49945673</a></p>
-<pre><code>const int INF = 0x3f3f3f3f;
-const int MAXN = 550;
+<pre><code class="hljs language-java">const <span class="hljs-type">int</span> <span class="hljs-variable">INF</span> <span class="hljs-operator">=</span> <span class="hljs-number">0x3f3f3f3f</span>;
+const <span class="hljs-type">int</span> <span class="hljs-variable">MAXN</span> <span class="hljs-operator">=</span> <span class="hljs-number">550</span>;
 
-int dis[MAXN];
+<span class="hljs-type">int</span> dis[MAXN];
 
 struct Edge
 {
-    int u, v, cost;
-    Edge(int _u = 0, int _v = 0, int _cost = 0) :u (_u),v(_v), cost(_cost){};
+    <span class="hljs-type">int</span> u, v, cost;
+    Edge(<span class="hljs-type">int</span> <span class="hljs-variable">_u</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>, <span class="hljs-type">int</span> <span class="hljs-variable">_v</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>, <span class="hljs-type">int</span> <span class="hljs-variable">_cost</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>) :u (_u),v(_v), cost(_cost){};
 };
 
 vector&lt;Edge&gt; E;
 
-bool bellman_ford(int start,int n)
+<span class="hljs-type">bool</span> <span class="hljs-title function_">bellman_ford</span><span class="hljs-params">(<span class="hljs-type">int</span> start,<span class="hljs-type">int</span> n)</span>
 {
-    for (int i = 0;i &lt;= n;i++) dis[i] = INF;
-    dis[start] = 0;
-    for (int i = 1;i &lt; n;i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;i &lt;= n;i++) dis[i] = INF;
+    dis[start] = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;i &lt; n;i++)
     {
-        bool flag = false;
-        for (int j = 0;j &lt; E.size();j++)
+        <span class="hljs-type">bool</span> <span class="hljs-variable">flag</span> <span class="hljs-operator">=</span> <span class="hljs-literal">false</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">j</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;j &lt; E.size();j++)
         {
-            int u = E[j].u;
-            int v = E[j].v;
-            int cost = E[j].cost;
-            if (dis[v] &gt; dis[u] + cost)
+            <span class="hljs-type">int</span> <span class="hljs-variable">u</span> <span class="hljs-operator">=</span> E[j].u;
+            <span class="hljs-type">int</span> <span class="hljs-variable">v</span> <span class="hljs-operator">=</span> E[j].v;
+            <span class="hljs-type">int</span> <span class="hljs-variable">cost</span> <span class="hljs-operator">=</span> E[j].cost;
+            <span class="hljs-keyword">if</span> (dis[v] &gt; dis[u] + cost)
             {
                 dis[v] = dis[u] + cost;
-                flag = true;
+                flag = <span class="hljs-literal">true</span>;
             }
         }
-        if (!flag) return true;
+        <span class="hljs-keyword">if</span> (!flag) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
     }
 
-    for (int j = 0;j &lt; E.size();j++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">j</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;j &lt; E.size();j++)
     {
-        if (dis[E[j].v] &gt; dis[E[j].u] + E[j].cost)
-            return false;
+        <span class="hljs-keyword">if</span> (dis[E[j].v] &gt; dis[E[j].u] + E[j].cost)
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     }
-    return true;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
 </code></pre>
 

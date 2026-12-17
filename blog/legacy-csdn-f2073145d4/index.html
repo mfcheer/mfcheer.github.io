@@ -87,7 +87,7 @@
                 </header>
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/43277045" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/43277045</a></p>
-<pre><code>/*
+<pre><code class="hljs language-cpp"><span class="hljs-comment">/*
 
 函数名： atof
 功 能： 把字符串转换成浮点数
@@ -97,28 +97,28 @@
 atof（将字串转换成浮点型数）
 表头文件 #include &lt;stdlib.h&gt;
 定义函数 double atof(const char *nptr);
-函数说明 atof()会扫描参数nptr字符串，跳过前面的空格字符，直到遇上数字或正负符号才开始做转换，而再遇到非数字或字符串结束时('\0')才结束转换，并将结果返回。参数nptr字符串可包含正负号、小数点或E(e)来表示指数部分，如123.456或123e-2。
+函数说明 atof()会扫描参数nptr字符串，跳过前面的空格字符，直到遇上数字或正负符号才开始做转换，而再遇到非数字或字符串结束时(&#x27;\0&#x27;)才结束转换，并将结果返回。参数nptr字符串可包含正负号、小数点或E(e)来表示指数部分，如123.456或123e-2。
 返回值 返回转换后的浮点型数。
 附加说明 atof()与使用strtod(nptr,(char**)NULL)结果相同。
 
-*/
-#include &lt;iostream&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdio&gt;
-#include &lt;cmath&gt;
-#include &lt;cstdlib&gt;
+*/</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int main ()
-{
-    double f ;
-    char s [50];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">double</span> f ;
+    <span class="hljs-type">char</span> s [<span class="hljs-number">50</span>];
     cin&gt;&gt;s;
     cout&lt;&lt;s&lt;&lt;endl;
-    f = atof(s);
+    f = <span class="hljs-built_in">atof</span>(s);
     cout&lt;&lt;f&lt;&lt;endl;
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>![](https://img-

@@ -111,51 +111,51 @@ Total Submission(s): 15670    Accepted Submission(s): 6478<br>
 <p>2 3</p>
 <p>Sample Output</p>
 <p>1 2</p>
-<pre><code>#include&lt;stdio.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
 
-#include&lt;string.h&gt;
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
 
-#include&lt;stdlib.h&gt;
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
 
-long long set[25];
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> set[<span class="hljs-number">25</span>];
 
-void fun()
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">fun</span><span class="hljs-params">()</span>
 
-{
+</span>{
 
-     memset(set,0,sizeof(set));
+     <span class="hljs-built_in">memset</span>(set,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(set));
 
-     set[1]=0;
+     set[<span class="hljs-number">1</span>]=<span class="hljs-number">0</span>;
 
-     set[2]=1;
+     set[<span class="hljs-number">2</span>]=<span class="hljs-number">1</span>;
 
-     for(int i=3;i&lt;25;i++)
+     <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">3</span>;i&lt;<span class="hljs-number">25</span>;i++)
 
      {
 
-         set[i]=(i-1)*(set[i-1]+set[i-2]);
+         set[i]=(i<span class="hljs-number">-1</span>)*(set[i<span class="hljs-number">-1</span>]+set[i<span class="hljs-number">-2</span>]);
 
      }
 
 }
 
-int main()
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
 
-{
+</span>{
 
-    fun();
+    <span class="hljs-built_in">fun</span>();
 
-    int n;
+    <span class="hljs-type">int</span> n;
 
-    while(scanf(&quot;%d&quot;,&amp;n)!=EOF)
+    <span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF)
 
     {
 
-        printf(&quot;%I64d\n&quot;,set[n]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,set[n]);
 
     }
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 
 }
 </code></pre>

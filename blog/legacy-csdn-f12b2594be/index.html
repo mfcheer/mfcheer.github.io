@@ -92,145 +92,145 @@
 <p>题意：有N 个数，将它们按顺序分成M份，M&lt;=min(N,300)。使得每一份的和的最大值最小。有很多中情况，这些情况中第一天、第二天……的和最大的情况。</p>
 <p>思路 ： 二分最大的和，得到一个数mid。判断是否符合条件。</p>
 <p>代码：（不能AC 实在是找不出来了，先放着）</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;ctime&gt;
-#include &lt;math.h&gt;
-#include &lt;limits.h&gt;
-#include &lt;complex&gt;
-#include &lt;string&gt;
-#include &lt;functional&gt;
-#include &lt;iterator&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;stack&gt;
-#include &lt;queue&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;list&gt;
-#include &lt;bitset&gt;
-#include &lt;sstream&gt;
-#include &lt;iomanip&gt;
-#include &lt;fstream&gt;
-#include &lt;iostream&gt;
-#include &lt;ctime&gt;
-#include &lt;cmath&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdio&gt;
-#include &lt;time.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;string.h&gt;
-#include &lt;assert.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctime&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;limits.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;complex&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;list&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bitset&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctime&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;assert.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int a[1010];
-int t;
-int n, k;
-int tmp;
-int sum[1010];
-int ans;
-int g[1010];
+<span class="hljs-type">int</span> a[<span class="hljs-number">1010</span>];
+<span class="hljs-type">int</span> t;
+<span class="hljs-type">int</span> n, k;
+<span class="hljs-type">int</span> tmp;
+<span class="hljs-type">int</span> sum[<span class="hljs-number">1010</span>];
+<span class="hljs-type">int</span> ans;
+<span class="hljs-type">int</span> g[<span class="hljs-number">1010</span>];
 
-int is_ok(int x)
-{
-    int res;
-    int num = 0;
-    int pos = 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">is_ok</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-type">int</span> res;
+    <span class="hljs-type">int</span> num = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> pos = <span class="hljs-number">0</span>;
 
-    for (int i = 1; i &lt;= n; i++)
-        if (sum[i] - sum[i - 1] &gt; x) return 0;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+        <span class="hljs-keyword">if</span> (sum[i] - sum[i - <span class="hljs-number">1</span>] &gt; x) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 
-    for (int i = 1; i &lt;= n; i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
     {
-        if (sum[i] -sum[pos] == x  || (i == n &amp;&amp; sum[i] -sum[pos] &lt;= x) || (i != n &amp;&amp; sum[i+1] - sum[pos] &gt; x))
+        <span class="hljs-keyword">if</span> (sum[i] -sum[pos] == x  || (i == n &amp;&amp; sum[i] -sum[pos] &lt;= x) || (i != n &amp;&amp; sum[i<span class="hljs-number">+1</span>] - sum[pos] &gt; x))
         {
-            if (i != n) num++;
+            <span class="hljs-keyword">if</span> (i != n) num++;
             pos = i;
         }
     }
-    if (num &lt;= k) return 1;
-    else return 0;
+    <span class="hljs-keyword">if</span> (num &lt;= k) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 
-void get_ans()
-{
-    int res;
-    int now = 1;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">get_ans</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> res;
+    <span class="hljs-type">int</span> now = <span class="hljs-number">1</span>;
 
-    int remain = n - k -1;
-    while (now &lt;= n)
+    <span class="hljs-type">int</span> remain = n - k <span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">while</span> (now &lt;= n)
     {
-        int pos = now - 1;
-        int tmp = sum[now] - sum[now-1];
+        <span class="hljs-type">int</span> pos = now - <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> tmp = sum[now] - sum[now<span class="hljs-number">-1</span>];
         now++;
-        if (remain != 0)
+        <span class="hljs-keyword">if</span> (remain != <span class="hljs-number">0</span>)
         {
-            for (; now &lt;= n; now++)
+            <span class="hljs-keyword">for</span> (; now &lt;= n; now++)
             {
-                if (sum[now] - sum[pos] &lt;= ans)
+                <span class="hljs-keyword">if</span> (sum[now] - sum[pos] &lt;= ans)
                     tmp = sum[now] - sum[pos], remain --; 
-                else 
+                <span class="hljs-keyword">else</span> 
                 {
-                    printf(&quot;%d\n&quot;,tmp);
-                    break;
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,tmp);
+                    <span class="hljs-keyword">break</span>;
                 }
             }
-            if (remain == 0)
+            <span class="hljs-keyword">if</span> (remain == <span class="hljs-number">0</span>)
             {
-                printf(&quot;%d\n&quot;,tmp);
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,tmp);
                 now++;
-                break;
+                <span class="hljs-keyword">break</span>;
             }
 
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
-            printf(&quot;%d\n&quot;, tmp);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, tmp);
         }
 
     }
 }
 
-int main()
-{
-    scanf(&quot;%d&quot;,&amp;t);
-    int cases = 1;
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-type">int</span> cases = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%d%d&quot;, &amp;n, &amp;k);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;k);
         n++;
 
-        int tot = 0;
-        memset(sum,0,sizeof(sum));
+        <span class="hljs-type">int</span> tot = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">memset</span>(sum,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(sum));
 
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            scanf(&quot;%d&quot;, &amp;a[i]);
-            sum[i] = sum[i - 1] + a[i];
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i]);
+            sum[i] = sum[i - <span class="hljs-number">1</span>] + a[i];
             tot += a[i];
         }
 
-        int left = 1;
-        int right = tot;
-        int mid;
+        <span class="hljs-type">int</span> left = <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> right = tot;
+        <span class="hljs-type">int</span> mid;
 
-        while (left &lt;= right)
+        <span class="hljs-keyword">while</span> (left &lt;= right)
         {
-            mid = (left + right) / 2;
-            if (is_ok(mid))
+            mid = (left + right) / <span class="hljs-number">2</span>;
+            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">is_ok</span>(mid))
             {
                 ans = mid;
-                right = mid - 1;
+                right = mid - <span class="hljs-number">1</span>;
             }
-            else 
-                left = mid + 1;
+            <span class="hljs-keyword">else</span> 
+                left = mid + <span class="hljs-number">1</span>;
         }
 
-        printf(&quot;Case %d: &quot;, cases++);
-        printf(&quot;%d\n&quot;, ans);
-        get_ans();
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: &quot;</span>, cases++);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, ans);
+        <span class="hljs-built_in">get_ans</span>();
     }
-    return 0; 
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; 
 }
 </code></pre>
 

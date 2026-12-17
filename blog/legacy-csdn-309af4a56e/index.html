@@ -92,96 +92,96 @@
 n个店主 m个供应商 k种货物 给你店主对k种货物的需求及供货商k种货物的囤货量及K种运输费用。</p>
 <p>解法：k次费用流，分别求每种货物的费用。源点到供应点建边，店主到汇点建边，费用均为0，容量为1。然后供应点到店主建边，费用为矩阵，容量无穷大即可。</p>
 <p>代码：</p>
-<pre><code>/*
+<pre><code class="hljs language-cpp"><span class="hljs-comment">/*
 POJ 2195 Going Home
 邻接矩阵形式最小费用最大流
-*/
+*/</span>
 
-#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;algorithm&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-using namespace std;
-
-
-//************************************************************
-//最小费用最大流算法
-//SPFA求最短路
-//邻接矩阵形式
-//初始化:cap:容量，没有边为0
-//cost:耗费，对称形式，没有边的也为0
-//c是最小费用
-//f是最大流
-//*******************************************************
-const int MAXN = 500;
-const int INF = 0x3fffffff;
-int cap[MAXN][MAXN];//容量，没有边为0
-int flow[MAXN][MAXN];
-//耗费矩阵是对称的，有i到j的费用，则j到i的费用为其相反数
-int cost[MAXN][MAXN];//花费
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
 
-int n;//顶点数目0~n-1
-int f;//最大流
-int c;//最小费用
-int start, End;//源点和汇点
+<span class="hljs-comment">//************************************************************</span>
+<span class="hljs-comment">//最小费用最大流算法</span>
+<span class="hljs-comment">//SPFA求最短路</span>
+<span class="hljs-comment">//邻接矩阵形式</span>
+<span class="hljs-comment">//初始化:cap:容量，没有边为0</span>
+<span class="hljs-comment">//cost:耗费，对称形式，没有边的也为0</span>
+<span class="hljs-comment">//c是最小费用</span>
+<span class="hljs-comment">//f是最大流</span>
+<span class="hljs-comment">//*******************************************************</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">500</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">0x3fffffff</span>;
+<span class="hljs-type">int</span> cap[MAXN][MAXN];<span class="hljs-comment">//容量，没有边为0</span>
+<span class="hljs-type">int</span> flow[MAXN][MAXN];
+<span class="hljs-comment">//耗费矩阵是对称的，有i到j的费用，则j到i的费用为其相反数</span>
+<span class="hljs-type">int</span> cost[MAXN][MAXN];<span class="hljs-comment">//花费</span>
 
-bool vis[MAXN];//在队列标志
-int que[MAXN];
-int pre[MAXN];
-int dist[MAXN];//s-t路径最小耗费
-bool SPFA()
-{
-    int front = 0, rear = 0;
-    for (int u = 0; u &lt;= n; u++)
+
+<span class="hljs-type">int</span> n;<span class="hljs-comment">//顶点数目0~n-1</span>
+<span class="hljs-type">int</span> f;<span class="hljs-comment">//最大流</span>
+<span class="hljs-type">int</span> c;<span class="hljs-comment">//最小费用</span>
+<span class="hljs-type">int</span> start, End;<span class="hljs-comment">//源点和汇点</span>
+
+<span class="hljs-type">bool</span> vis[MAXN];<span class="hljs-comment">//在队列标志</span>
+<span class="hljs-type">int</span> que[MAXN];
+<span class="hljs-type">int</span> pre[MAXN];
+<span class="hljs-type">int</span> dist[MAXN];<span class="hljs-comment">//s-t路径最小耗费</span>
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">SPFA</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> front = <span class="hljs-number">0</span>, rear = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">0</span>; u &lt;= n; u++)
     {
-        if (u == start)
+        <span class="hljs-keyword">if</span> (u == start)
         {
             que[rear++] = u;
-            dist[u] = 0;
-            vis[u] = true;
+            dist[u] = <span class="hljs-number">0</span>;
+            vis[u] = <span class="hljs-literal">true</span>;
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
             dist[u] = INF;
-            vis[u] = false;
+            vis[u] = <span class="hljs-literal">false</span>;
         }
     }
-    while (front != rear)
+    <span class="hljs-keyword">while</span> (front != rear)
     {
-        int u = que[front++];
-        vis[u] = false;
-        if (front &gt;= MAXN)front = 0;
-        for (int v = 0; v &lt;= n; v++)
+        <span class="hljs-type">int</span> u = que[front++];
+        vis[u] = <span class="hljs-literal">false</span>;
+        <span class="hljs-keyword">if</span> (front &gt;= MAXN)front = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v = <span class="hljs-number">0</span>; v &lt;= n; v++)
         {
-            if (cap[u][v]&gt;flow[u][v] &amp;&amp; dist[v]&gt;dist[u] + cost[u][v])
+            <span class="hljs-keyword">if</span> (cap[u][v]&gt;flow[u][v] &amp;&amp; dist[v]&gt;dist[u] + cost[u][v])
             {
                 dist[v] = dist[u] + cost[u][v];
                 pre[v] = u;
-                if (!vis[v])
+                <span class="hljs-keyword">if</span> (!vis[v])
                 {
-                    vis[v] = true;
+                    vis[v] = <span class="hljs-literal">true</span>;
                     que[rear++] = v;
-                    if (rear &gt;= MAXN)rear = 0;
+                    <span class="hljs-keyword">if</span> (rear &gt;= MAXN)rear = <span class="hljs-number">0</span>;
                 }
             }
         }
     }
-    if (dist[End] &gt;= INF)return false;
-    return true;
+    <span class="hljs-keyword">if</span> (dist[End] &gt;= INF)<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
 
-void minCostMaxflow()
-{
-    memset(flow, 0, sizeof(flow));
-    c = f = 0;
-    while (SPFA())
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">minCostMaxflow</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(flow, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(flow));
+    c = f = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">SPFA</span>())
     {
-        int Min = INF;
-        for (int u = End; u != start; u = pre[u])
-            Min = min(Min, cap[pre[u]][u] - flow[pre[u]][u]);
-        for (int u = End; u != start; u = pre[u])
+        <span class="hljs-type">int</span> Min = INF;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = End; u != start; u = pre[u])
+            Min = <span class="hljs-built_in">min</span>(Min, cap[pre[u]][u] - flow[pre[u]][u]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = End; u != start; u = pre[u])
         {
             flow[pre[u]][u] += Min;
             flow[u][pre[u]] -= Min;
@@ -190,77 +190,77 @@ void minCostMaxflow()
         f += Min;
     }
 }
-//************************************************************
+<span class="hljs-comment">//************************************************************</span>
 
-int tmp;
-int a[10000][55];
-int b[10000][55];
+<span class="hljs-type">int</span> tmp;
+<span class="hljs-type">int</span> a[<span class="hljs-number">10000</span>][<span class="hljs-number">55</span>];
+<span class="hljs-type">int</span> b[<span class="hljs-number">10000</span>][<span class="hljs-number">55</span>];
 
 
-int main()
-{
-    int N, M, K;
-    while (~scanf(&quot;%d%d%d&quot;, &amp;N, &amp;M, &amp;K))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> N, M, K;
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;N, &amp;M, &amp;K))
     {
-        if (N == 0 &amp;&amp; M == 0 &amp;&amp; K == 0) break;
-        memset(a, 0, sizeof(a));
-        memset(b, 0, sizeof(b));
+        <span class="hljs-keyword">if</span> (N == <span class="hljs-number">0</span> &amp;&amp; M == <span class="hljs-number">0</span> &amp;&amp; K == <span class="hljs-number">0</span>) <span class="hljs-keyword">break</span>;
+        <span class="hljs-built_in">memset</span>(a, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(a));
+        <span class="hljs-built_in">memset</span>(b, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(b));
 
-        start = 0;
-        n = N + M+ 2;
-        End = M + N + 1;
+        start = <span class="hljs-number">0</span>;
+        n = N + M+ <span class="hljs-number">2</span>;
+        End = M + N + <span class="hljs-number">1</span>;
 
-        int need = 0;
+        <span class="hljs-type">int</span> need = <span class="hljs-number">0</span>;
 
-        for (int i = 1; i &lt;= N; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= N; i++)
         {
-            for (int k = 1; k &lt;= K;k++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">1</span>; k &lt;= K;k++)
             {
-                scanf(&quot;%d&quot;,&amp;a[i][k]);
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i][k]);
                 need += a[i][k];
             }
         }
 
-        for (int i = 1; i &lt;= M; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= M; i++)
         {
-            for (int k = 1; k &lt;= K; k++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">1</span>; k &lt;= K; k++)
             {
-                scanf(&quot;%d&quot;, &amp;b[i][k]);
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;b[i][k]);
             }
         }
 
-        int ans = 0;
-        int res = 0;
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> res = <span class="hljs-number">0</span>;
 
-        for (int kk = 1; kk &lt;= K; kk++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> kk = <span class="hljs-number">1</span>; kk &lt;= K; kk++)
         {
-            memset(cap, 0, sizeof(cap));
-            memset(cost, 0, sizeof(cost));
+            <span class="hljs-built_in">memset</span>(cap, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(cap));
+            <span class="hljs-built_in">memset</span>(cost, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(cost));
 
-            for (int i = 1; i &lt;= M; i++) //源点向供应点建边
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= M; i++) <span class="hljs-comment">//源点向供应点建边</span>
                 cap[start][i] = b[i][kk];
-            for(int i = 1; i &lt;= N; i++) //店主向汇点建边
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= N; i++) <span class="hljs-comment">//店主向汇点建边</span>
                 cap[M + i][End] = a[i][kk];
 
-            for (int i = 1; i &lt;= N; i++)
-                for (int j = 1; j &lt;= M; j++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= N; i++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= M; j++)
                 {
-                    scanf(&quot;%d&quot;, &amp;tmp);
+                    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;tmp);
                     cost[j][i + M] = tmp;
                     cost[i + M][j] = -tmp;
-                    cap[j][i + M] = 1000000;
+                    cap[j][i + M] = <span class="hljs-number">1000000</span>;
                 }
-            minCostMaxflow();
+            <span class="hljs-built_in">minCostMaxflow</span>();
             ans += c;
             res += f;
         }
 
-        if (res == need)
-            printf(&quot;%d\n&quot;, ans);
-        else
-            printf(&quot;-1\n&quot;);
+        <span class="hljs-keyword">if</span> (res == need)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, ans);
+        <span class="hljs-keyword">else</span>
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;-1\n&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

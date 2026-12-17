@@ -93,147 +93,147 @@
 <p>用 Hopcroft-Karp 算法<br>
 匈牙利算法会超时</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;set&gt;
-#include &lt;sstream&gt;
-#include &lt;time.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int N = 3005;
-const int INF = 1 &lt;&lt; 28;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">3005</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">28</span>;
 
-int g[N][N];
-int Mx[N];
-int My[N];
-int dx[N];
-int dy[N];
-bool used[N];
+<span class="hljs-type">int</span> g[N][N];
+<span class="hljs-type">int</span> Mx[N];
+<span class="hljs-type">int</span> My[N];
+<span class="hljs-type">int</span> dx[N];
+<span class="hljs-type">int</span> dy[N];
+<span class="hljs-type">bool</span> used[N];
 
-int Nx, Ny, dis;
+<span class="hljs-type">int</span> Nx, Ny, dis;
 
-bool searchP()
-{
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">searchP</span><span class="hljs-params">()</span>
+</span>{
     dis = INF;
-    int i, v, u;
-    std::queue&lt;int&gt; Q;
+    <span class="hljs-type">int</span> i, v, u;
+    std::queue&lt;<span class="hljs-type">int</span>&gt; Q;
 
-    memset(dx, -1, sizeof(dx));
-    memset(dy, -1, sizeof(dy));
-    for (i = 0; i&lt;Nx; i++)
+    <span class="hljs-built_in">memset</span>(dx, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(dx));
+    <span class="hljs-built_in">memset</span>(dy, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(dy));
+    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;Nx; i++)
     {
-        if (Mx[i] == -1)
+        <span class="hljs-keyword">if</span> (Mx[i] == <span class="hljs-number">-1</span>)
         {
-            Q.push(i);
-            dx[i] = 0;
+            Q.<span class="hljs-built_in">push</span>(i);
+            dx[i] = <span class="hljs-number">0</span>;
         }
     }
-    while (!Q.empty())
+    <span class="hljs-keyword">while</span> (!Q.<span class="hljs-built_in">empty</span>())
     {
-        u = Q.front();
-        Q.pop();
-        if (dx[u]&gt;dis) break;
-        for (v = 0; v&lt;Ny; v++)
+        u = Q.<span class="hljs-built_in">front</span>();
+        Q.<span class="hljs-built_in">pop</span>();
+        <span class="hljs-keyword">if</span> (dx[u]&gt;dis) <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">for</span> (v = <span class="hljs-number">0</span>; v&lt;Ny; v++)
         {
-            if (g[u][v] &amp;&amp; dy[v] == -1)
+            <span class="hljs-keyword">if</span> (g[u][v] &amp;&amp; dy[v] == <span class="hljs-number">-1</span>)
             {
-                dy[v] = dx[u] + 1;
-                if (My[v] == -1) dis = dy[v];
-                else
+                dy[v] = dx[u] + <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">if</span> (My[v] == <span class="hljs-number">-1</span>) dis = dy[v];
+                <span class="hljs-keyword">else</span>
                 {
-                    dx[My[v]] = dy[v] + 1;
-                    Q.push(My[v]);
+                    dx[My[v]] = dy[v] + <span class="hljs-number">1</span>;
+                    Q.<span class="hljs-built_in">push</span>(My[v]);
                 }
             }
         }
     }
-    return dis != INF;
+    <span class="hljs-keyword">return</span> dis != INF;
 }
 
-bool DFS(int u)
-{
-    int v;
-    for (v = 0; v&lt;Ny; v++)
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">DFS</span><span class="hljs-params">(<span class="hljs-type">int</span> u)</span>
+</span>{
+    <span class="hljs-type">int</span> v;
+    <span class="hljs-keyword">for</span> (v = <span class="hljs-number">0</span>; v&lt;Ny; v++)
     {
-        if (g[u][v] &amp;&amp; !used[v] &amp;&amp; dy[v] == dx[u] + 1)
+        <span class="hljs-keyword">if</span> (g[u][v] &amp;&amp; !used[v] &amp;&amp; dy[v] == dx[u] + <span class="hljs-number">1</span>)
         {
-            used[v] = true;
-            if (My[v] != -1 &amp;&amp; dy[v] == dis) continue;
-            if (My[v] == -1 || DFS(My[v]))
+            used[v] = <span class="hljs-literal">true</span>;
+            <span class="hljs-keyword">if</span> (My[v] != <span class="hljs-number">-1</span> &amp;&amp; dy[v] == dis) <span class="hljs-keyword">continue</span>;
+            <span class="hljs-keyword">if</span> (My[v] == <span class="hljs-number">-1</span> || <span class="hljs-built_in">DFS</span>(My[v]))
             {
                 My[v] = u;
                 Mx[u] = v;
-                return true;
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
             }
         }
     }
-    return false;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
 
-int Hungary()
-{
-    int u;
-    int ret = 0;
-    memset(Mx, -1, sizeof(Mx));
-    memset(My, -1, sizeof(My));
-    while (searchP())
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">Hungary</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> u;
+    <span class="hljs-type">int</span> ret = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">memset</span>(Mx, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(Mx));
+    <span class="hljs-built_in">memset</span>(My, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(My));
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">searchP</span>())
     {
-        memset(used, false, sizeof(used));
-        for (u = 0; u&lt;Nx; u++)
-            if (Mx[u] == -1 &amp;&amp; DFS(u))  ret++;
+        <span class="hljs-built_in">memset</span>(used, <span class="hljs-literal">false</span>, <span class="hljs-keyword">sizeof</span>(used));
+        <span class="hljs-keyword">for</span> (u = <span class="hljs-number">0</span>; u&lt;Nx; u++)
+            <span class="hljs-keyword">if</span> (Mx[u] == <span class="hljs-number">-1</span> &amp;&amp; <span class="hljs-built_in">DFS</span>(u))  ret++;
     }
-    return ret;
+    <span class="hljs-keyword">return</span> ret;
 }
 
-struct Peo
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Peo</span>
 {
-    int x;
-    int y;
-    int s;
-}peo[3010];
+    <span class="hljs-type">int</span> x;
+    <span class="hljs-type">int</span> y;
+    <span class="hljs-type">int</span> s;
+}peo[<span class="hljs-number">3010</span>];
 
-int n, m;
-int main()
-{
-    int t, cases = 1;
-    scanf(&quot;%d&quot;, &amp;t);
-    while (t--)
+<span class="hljs-type">int</span> n, m;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t, cases = <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        memset(g, 0, sizeof(g));
-        int T, x, y;
-        scanf(&quot;%d&quot;, &amp;T);
-        scanf(&quot;%d&quot;, &amp;m);
-        for (int i = 1;i &lt;= m;i++)
-            scanf(&quot;%d%d%d&quot;, &amp;peo[i].x, &amp;peo[i].y, &amp;peo[i].s);
-        scanf(&quot;%d&quot;, &amp;n);
-        for (int i = 1;i &lt;= n;i++)
+        <span class="hljs-built_in">memset</span>(g, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(g));
+        <span class="hljs-type">int</span> T, x, y;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;T);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;m);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= m;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;peo[i].x, &amp;peo[i].y, &amp;peo[i].s);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
         {
-            scanf(&quot;%d%d&quot;, &amp;x, &amp;y);
-            for (int j = 1;j &lt;= m;j++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;x, &amp;y);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= m;j++)
             {
-                int Dis = ceil(sqrt((peo[j].x - x) * (peo[j].x - x) + (peo[j].y - y) * (peo[j].y - y)) * 1.0 / peo[j].s);
-                if (Dis &lt;= T)
-                    g[i-1][j-1] = 1;
+                <span class="hljs-type">int</span> Dis = <span class="hljs-built_in">ceil</span>(<span class="hljs-built_in">sqrt</span>((peo[j].x - x) * (peo[j].x - x) + (peo[j].y - y) * (peo[j].y - y)) * <span class="hljs-number">1.0</span> / peo[j].s);
+                <span class="hljs-keyword">if</span> (Dis &lt;= T)
+                    g[i<span class="hljs-number">-1</span>][j<span class="hljs-number">-1</span>] = <span class="hljs-number">1</span>;
             }
         }
 
         Nx = n;
         Ny = m;
-        int ans = Hungary();
+        <span class="hljs-type">int</span> ans = <span class="hljs-built_in">Hungary</span>();
 
-        printf(&quot;Scenario #%d:\n%d\n\n&quot;, cases++, ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Scenario #%d:\n%d\n\n&quot;</span>, cases++, ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

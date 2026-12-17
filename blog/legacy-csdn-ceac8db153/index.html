@@ -90,211 +90,211 @@
 <p>题目链接： <a href="http://codeforces.com/contest/545" target="_blank" rel="noreferrer"> http://codeforces.com/contest/545 </a></p>
 <p>A：水<br>
 代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;cstring&gt;
-#include &lt;algorithm&gt;
-#include &lt;string&gt;
-#include &lt;queue&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, ans[110],tmp[21000],num;
-int p[110][110];
+<span class="hljs-type">int</span> n, ans[<span class="hljs-number">110</span>],tmp[<span class="hljs-number">21000</span>],num;
+<span class="hljs-type">int</span> p[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
 
-int main()
-{
-    while (cin &gt;&gt; n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; n)
     {
-        set&lt;int&gt; q; q.clear();
-        num = 0;
-        for (int i = 1; i &lt;= n; i++)
-            for (int j = 1; j &lt;= n; j++)
+        set&lt;<span class="hljs-type">int</span>&gt; q; q.<span class="hljs-built_in">clear</span>();
+        num = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
             {
-                scanf(&quot;%d&quot;, &amp;p[i][j]); 
-                if (p[i][j] == -1)
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;p[i][j]); 
+                <span class="hljs-keyword">if</span> (p[i][j] == <span class="hljs-number">-1</span>)
                 {
-                    q.insert(i);
-                    q.insert(j);
+                    q.<span class="hljs-built_in">insert</span>(i);
+                    q.<span class="hljs-built_in">insert</span>(j);
                 }
-                else if (p[i][j] == 0)
+                <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (p[i][j] == <span class="hljs-number">0</span>)
                 {
-                    q.insert(i);
-                    q.insert(j);
+                    q.<span class="hljs-built_in">insert</span>(i);
+                    q.<span class="hljs-built_in">insert</span>(j);
                 }
-                else if (p[i][j] == 1)
+                <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (p[i][j] == <span class="hljs-number">1</span>)
                 {
                     tmp[num++] = i;
-                    q.insert(j);
+                    q.<span class="hljs-built_in">insert</span>(j);
                 }
-                else if (p[i][j] == 2)
+                <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (p[i][j] == <span class="hljs-number">2</span>)
                 {
                     tmp[num++] = j;
-                    q.insert(i);
+                    q.<span class="hljs-built_in">insert</span>(i);
                 }
-                else if (p[i][j] == 3)
+                <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (p[i][j] == <span class="hljs-number">3</span>)
                 {
                     tmp[num++] = i;
                     tmp[num++] = j;
                 }
             }
-        for (int i = 0; i &lt; num; i++)
-            q.erase(tmp[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; num; i++)
+            q.<span class="hljs-built_in">erase</span>(tmp[i]);
 
-        set&lt;int&gt; ::iterator it;
-        cout &lt;&lt; q.size() &lt;&lt; endl;
-        for (it = q.begin(); it != q.end(); it++)
-            cout &lt;&lt; *it &lt;&lt; &quot; &quot;;
+        set&lt;<span class="hljs-type">int</span>&gt; ::iterator it;
+        cout &lt;&lt; q.<span class="hljs-built_in">size</span>() &lt;&lt; endl;
+        <span class="hljs-keyword">for</span> (it = q.<span class="hljs-built_in">begin</span>(); it != q.<span class="hljs-built_in">end</span>(); it++)
+            cout &lt;&lt; *it &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;
         cout &lt;&lt; endl;
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>B: s ，t 字符不同的位置 ，奇数用s 偶数t，其他位置随意。</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;cstring&gt;
-#include &lt;algorithm&gt;
-#include &lt;string&gt;
-#include &lt;queue&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char s[100010],t[100010];
-int ans[100010];
+<span class="hljs-type">char</span> s[<span class="hljs-number">100010</span>],t[<span class="hljs-number">100010</span>];
+<span class="hljs-type">int</span> ans[<span class="hljs-number">100010</span>];
 
-int main()
-{
-    while (cin &gt;&gt; s &gt;&gt; t)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; s &gt;&gt; t)
     {
-        int len = strlen(s);
-        int tmp = 0;
-        memset(ans,0,sizeof(ans));
-        int num = 0;
-        for (int i = 0; i &lt; len; i++)
+        <span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(s);
+        <span class="hljs-type">int</span> tmp = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">memset</span>(ans,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(ans));
+        <span class="hljs-type">int</span> num = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; len; i++)
         {
-            if (s[i] != t[i])
+            <span class="hljs-keyword">if</span> (s[i] != t[i])
             {
                 tmp++;
-                ans[i] = -1;
+                ans[i] = <span class="hljs-number">-1</span>;
             }
         }
-        if (tmp % 2 == 1)
-            puts(&quot;impossible&quot;);
-        else
+        <span class="hljs-keyword">if</span> (tmp % <span class="hljs-number">2</span> == <span class="hljs-number">1</span>)
+            <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;impossible&quot;</span>);
+        <span class="hljs-keyword">else</span>
         {
-            for (int i = 0; i &lt; len; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; len; i++)
             {
-                if (ans[i] == -1)
+                <span class="hljs-keyword">if</span> (ans[i] == <span class="hljs-number">-1</span>)
                 {
                     num++;
-                    if (num % 2 == 0) printf(&quot;%d&quot;, (s[i] - '0'));
-                    else  printf(&quot;%d&quot;, (t[i] - '0'));
+                    <span class="hljs-keyword">if</span> (num % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, (s[i] - <span class="hljs-string">&#x27;0&#x27;</span>));
+                    <span class="hljs-keyword">else</span>  <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, (t[i] - <span class="hljs-string">&#x27;0&#x27;</span>));
                 }
-                else  printf(&quot;%d&quot;, (s[i] - '0'));
+                <span class="hljs-keyword">else</span>  <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, (s[i] - <span class="hljs-string">&#x27;0&#x27;</span>));
             }
-            printf(&quot;\n&quot;);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>C： 贪心直接搞</p>
 <p>代码：</p>
-<pre><code>#include &lt;vector&gt;
-#include &lt;string&gt;
-#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN=100010;
-int n;
-int dp[10010];
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN=<span class="hljs-number">100010</span>;
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> dp[<span class="hljs-number">10010</span>];
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    int x;
-    int y;
-    int left,right;
+    <span class="hljs-type">int</span> x;
+    <span class="hljs-type">int</span> y;
+    <span class="hljs-type">int</span> left,right;
 }p[MAXN];
 
-bool cmp(node a,node b)
-{
-    return a.x &lt; b.x;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(node a,node b)</span>
+</span>{
+    <span class="hljs-keyword">return</span> a.x &lt; b.x;
 }
 
-int main()
-{
-    while (cin&gt;&gt;n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin&gt;&gt;n)
     {
-        for(int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
             cin&gt;&gt;p[i].x&gt;&gt;p[i].y;
             p[i].left = p[i].x - p[i].y;
             p[i].right = p[i].x + p[i].y;
         }
-        sort(p+1,p+1+n,cmp);
-        int ans=0;
-        int pos = -2000000000;
-        for(int i=1;i&lt;=n;i++)
+        <span class="hljs-built_in">sort</span>(p<span class="hljs-number">+1</span>,p<span class="hljs-number">+1</span>+n,cmp);
+        <span class="hljs-type">int</span> ans=<span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> pos = <span class="hljs-number">-2000000000</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
-            if (p[i].x - p[i].y &gt; pos)
+            <span class="hljs-keyword">if</span> (p[i].x - p[i].y &gt; pos)
             {
                 pos = p[i].x;
                 ans++;
             }
-            else if (i == n || p[i].x + p[i].y &lt; p[i+1].x)
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (i == n || p[i].x + p[i].y &lt; p[i<span class="hljs-number">+1</span>].x)
             {
                 pos = p[i].x + p[i].y;
                 ans++;
             }
-            else
+            <span class="hljs-keyword">else</span>
                 pos = p[i].x;
         }
         cout&lt;&lt;ans&lt;&lt;endl;
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>D： 排序直接搞 ，不满足条件直接不选。</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;cstring&gt;
-#include &lt;algorithm&gt;
-#include &lt;string&gt;
-#include &lt;queue&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n;
-int p[100010];
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> p[<span class="hljs-number">100010</span>];
 
-int main()
-{
-    while (cin &gt;&gt; n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; n)
     {
-        for (int i = 1; i &lt;= n; i++) cin &gt;&gt; p[i];
-        sort(p + 1, p + 1 + n);
-        long long tot = p[1];
-        int ans = 1;
-        for (int i = 2; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) cin &gt;&gt; p[i];
+        <span class="hljs-built_in">sort</span>(p + <span class="hljs-number">1</span>, p + <span class="hljs-number">1</span> + n);
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> tot = p[<span class="hljs-number">1</span>];
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
         {
-            if (p[i] &gt;= tot)
+            <span class="hljs-keyword">if</span> (p[i] &gt;= tot)
             {
                 ans++;
                 tot += p[i];
             }
         }
-        printf(&quot;%d\n&quot;,ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

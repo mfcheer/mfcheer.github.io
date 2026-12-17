@@ -88,56 +88,56 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/41153393" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/41153393</a></p>
 <p>打表后，枚举出i,j,k = n-i-j 即可</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;utility&gt;
-#include&lt;malloc.h&gt;
-#include&lt;stdexcept&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int is_prime(int n )
-{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">is_prime</span><span class="hljs-params">(<span class="hljs-type">int</span> n )</span>
+</span>{
 
-    for(int i=2 ;i*i&lt;=n;i++ )
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">2</span> ;i*i&lt;=n;i++ )
     {
-        if ( n % i ==0)
-            return 0;
+        <span class="hljs-keyword">if</span> ( n % i ==<span class="hljs-number">0</span>)
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
     }
-    return 1;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
 }
 
-int n,m;
+<span class="hljs-type">int</span> n,m;
 
-int  main ()
-{
-    int prime[10005];
-    memset(prime,0,sizeof(prime));
-    for(int i=2 ;i&lt;=10002;i++)
+<span class="hljs-function"><span class="hljs-type">int</span>  <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> prime[<span class="hljs-number">10005</span>];
+    <span class="hljs-built_in">memset</span>(prime,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(prime));
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">2</span> ;i&lt;=<span class="hljs-number">10002</span>;i++)
     {
-        if ( is_prime(i) )
-            prime[i] = 1;
+        <span class="hljs-keyword">if</span> ( <span class="hljs-built_in">is_prime</span>(i) )
+            prime[i] = <span class="hljs-number">1</span>;
     }
 
-    while (cin&gt;&gt;n)
+    <span class="hljs-keyword">while</span> (cin&gt;&gt;n)
     {
-        int num =0;
-        for(int i=2 ;i&lt;=n;i++)
-            for(int j=i ;j&lt;=(n-i)/2;j++)
+        <span class="hljs-type">int</span> num =<span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">2</span> ;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=i ;j&lt;=(n-i)/<span class="hljs-number">2</span>;j++)
             {
-                if (prime[i] &amp;&amp; prime[j]&amp;&amp; prime[n-i-j])
+                <span class="hljs-keyword">if</span> (prime[i] &amp;&amp; prime[j]&amp;&amp; prime[n-i-j])
                 {
                     num++;
                 }
@@ -145,7 +145,7 @@ int  main ()
         cout&lt;&lt;num&lt;&lt;endl;
     }
 
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

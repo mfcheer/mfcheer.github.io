@@ -91,188 +91,188 @@
 <p>最小化最大流量边。<br>
 建图：源点向机器建边，容量为m，牛向汇点建边，容量1，机器与牛之间建边（若符合条件），容量1。</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
-#include &lt;string.h&gt;  
-#include &lt;queue&gt;  
-#include &lt;sstream&gt;  
-#include &lt;stdio.h&gt;  
-#include &lt;math.h&gt;  
-#include &lt;stdlib.h&gt;  
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 101000;//点数的最大值
-const int MAXM = 400100;//边数的最大值
-const int INF = 0x3f3f3f3f;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">101000</span>;<span class="hljs-comment">//点数的最大值</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXM = <span class="hljs-number">400100</span>;<span class="hljs-comment">//边数的最大值</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">0x3f3f3f3f</span>;
 
-struct Edge
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Edge</span>
 {
-    int to, next, cap, flow;
-}edge[MAXM];//注意是MAXM
+    <span class="hljs-type">int</span> to, next, cap, flow;
+}edge[MAXM];<span class="hljs-comment">//注意是MAXM</span>
 
-int tol;
-int head[MAXN];
-int gap[MAXN], dep[MAXN], pre[MAXN], cur[MAXN];
+<span class="hljs-type">int</span> tol;
+<span class="hljs-type">int</span> head[MAXN];
+<span class="hljs-type">int</span> gap[MAXN], dep[MAXN], pre[MAXN], cur[MAXN];
 
-void init()
-{
-    tol = 0;
-    memset(head, -1, sizeof(head));
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+    tol = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">memset</span>(head, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(head));
 }
-//加边，单向图三个参数，双向图四个参数
-void addedge(int u, int v, int w, int rw = 0)
-{
+<span class="hljs-comment">//加边，单向图三个参数，双向图四个参数</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">addedge</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v, <span class="hljs-type">int</span> w, <span class="hljs-type">int</span> rw = <span class="hljs-number">0</span>)</span>
+</span>{
     edge[tol].to = v; edge[tol].cap = w; edge[tol].next = head[u];
-    edge[tol].flow = 0; head[u] = tol++;
+    edge[tol].flow = <span class="hljs-number">0</span>; head[u] = tol++;
     edge[tol].to = u; edge[tol].cap = rw; edge[tol].next = head[v];
-    edge[tol].flow = 0; head[v] = tol++;
+    edge[tol].flow = <span class="hljs-number">0</span>; head[v] = tol++;
 }
-//输入参数：起点、终点、点的总数
-//点的编号没有影响，只要输入点的总数
+<span class="hljs-comment">//输入参数：起点、终点、点的总数</span>
+<span class="hljs-comment">//点的编号没有影响，只要输入点的总数</span>
 
-int Q[MAXN];
+<span class="hljs-type">int</span> Q[MAXN];
 
-void BFS(int start, int end)
-{
-    memset(dep, -1, sizeof(dep));
-    memset(gap, 0, sizeof(gap));
-    gap[0] = 1;
-    int front = 0, rear = 0;
-    dep[end] = 0;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">BFS</span><span class="hljs-params">(<span class="hljs-type">int</span> start, <span class="hljs-type">int</span> end)</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(dep, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(dep));
+    <span class="hljs-built_in">memset</span>(gap, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(gap));
+    gap[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+    <span class="hljs-type">int</span> front = <span class="hljs-number">0</span>, rear = <span class="hljs-number">0</span>;
+    dep[end] = <span class="hljs-number">0</span>;
     Q[rear++] = end;
-    while (front != rear)
+    <span class="hljs-keyword">while</span> (front != rear)
     {
-        int u = Q[front++];
-        for (int i = head[u];i != -1;i = edge[i].next)
+        <span class="hljs-type">int</span> u = Q[front++];
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = head[u];i != <span class="hljs-number">-1</span>;i = edge[i].next)
         {
-            int v = edge[i].to;
-            if (dep[v] != -1) continue;
+            <span class="hljs-type">int</span> v = edge[i].to;
+            <span class="hljs-keyword">if</span> (dep[v] != <span class="hljs-number">-1</span>) <span class="hljs-keyword">continue</span>;
             Q[rear++] = v;
-            dep[v] = dep[u] + 1;
+            dep[v] = dep[u] + <span class="hljs-number">1</span>;
             gap[dep[v]]++;
         }
     }
 }
-int S[MAXN];
-int sap(int start, int end, int N)
-{
-    BFS(start, end);
-    memcpy(cur, head, sizeof(head));
-    int u = start;
-    int top = 0;
-    int ans = 0;
-    while (dep[start] &lt; N)
+<span class="hljs-type">int</span> S[MAXN];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sap</span><span class="hljs-params">(<span class="hljs-type">int</span> start, <span class="hljs-type">int</span> end, <span class="hljs-type">int</span> N)</span>
+</span>{
+    <span class="hljs-built_in">BFS</span>(start, end);
+    <span class="hljs-built_in">memcpy</span>(cur, head, <span class="hljs-keyword">sizeof</span>(head));
+    <span class="hljs-type">int</span> u = start;
+    <span class="hljs-type">int</span> top = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (dep[start] &lt; N)
     {
-        if (u == end)
+        <span class="hljs-keyword">if</span> (u == end)
         {
-            int Min = INF;
-            int inser;
-            for (int i = 0; i &lt; top; i++)
-                if (Min &gt; edge[S[i]].cap - edge[S[i]].flow)
+            <span class="hljs-type">int</span> Min = INF;
+            <span class="hljs-type">int</span> inser;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; top; i++)
+                <span class="hljs-keyword">if</span> (Min &gt; edge[S[i]].cap - edge[S[i]].flow)
                 {
                     Min = edge[S[i]].cap - edge[S[i]].flow;
                     inser = i;
                 }
-            for (int i = 0; i &lt; top; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; top; i++)
             {
                 edge[S[i]].flow += Min;
-                edge[S[i] ^ 1].flow -= Min;
+                edge[S[i] ^ <span class="hljs-number">1</span>].flow -= Min;
             }
             ans += Min;
             top = inser;
-            u = edge[S[top] ^ 1].to;
-            continue;
+            u = edge[S[top] ^ <span class="hljs-number">1</span>].to;
+            <span class="hljs-keyword">continue</span>;
         }
-        bool flag = false;
-        int v;
-        for (int i = cur[u]; i != -1; i = edge[i].next)
+        <span class="hljs-type">bool</span> flag = <span class="hljs-literal">false</span>;
+        <span class="hljs-type">int</span> v;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = cur[u]; i != <span class="hljs-number">-1</span>; i = edge[i].next)
         {
             v = edge[i].to;
-            if (edge[i].cap - edge[i].flow &amp;&amp; dep[v] + 1 == dep[u])
+            <span class="hljs-keyword">if</span> (edge[i].cap - edge[i].flow &amp;&amp; dep[v] + <span class="hljs-number">1</span> == dep[u])
             {
-                flag = true;
+                flag = <span class="hljs-literal">true</span>;
                 cur[u] = i;
-                break;
+                <span class="hljs-keyword">break</span>;
             }
         }
-        if (flag)
+        <span class="hljs-keyword">if</span> (flag)
         {
             S[top++] = cur[u];
             u = v;
-            continue;
+            <span class="hljs-keyword">continue</span>;
         }
-        int Min = N;
-        for (int i = head[u]; i != -1; i = edge[i].next)
-            if (edge[i].cap - edge[i].flow &amp;&amp; dep[edge[i].to] &lt; Min)
+        <span class="hljs-type">int</span> Min = N;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = head[u]; i != <span class="hljs-number">-1</span>; i = edge[i].next)
+            <span class="hljs-keyword">if</span> (edge[i].cap - edge[i].flow &amp;&amp; dep[edge[i].to] &lt; Min)
             {
                 Min = dep[edge[i].to];
                 cur[u] = i;
             }
         gap[dep[u]]--;
-        if (!gap[dep[u]])return ans;
-        dep[u] = Min + 1;
+        <span class="hljs-keyword">if</span> (!gap[dep[u]])<span class="hljs-keyword">return</span> ans;
+        dep[u] = Min + <span class="hljs-number">1</span>;
         gap[dep[u]]++;
-        if (u != start) u = edge[S[--top] ^ 1].to;
+        <span class="hljs-keyword">if</span> (u != start) u = edge[S[--top] ^ <span class="hljs-number">1</span>].to;
     }
-    return ans;
+    <span class="hljs-keyword">return</span> ans;
 }
 
-int k, c, m;
-int a[2345][2345];
+<span class="hljs-type">int</span> k, c, m;
+<span class="hljs-type">int</span> a[<span class="hljs-number">2345</span>][<span class="hljs-number">2345</span>];
 
-int main()
-{
-    while (~scanf(&quot;%d%d%d&quot;, &amp;k, &amp;c, &amp;m))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;k, &amp;c, &amp;m))
     {
-        memset(a, 0, sizeof(a));
-        int n = k + c;
-        for (int i = 1;i &lt;= n;i++)
-            for (int j = 1;j &lt;= n;j++)
+        <span class="hljs-built_in">memset</span>(a, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(a));
+        <span class="hljs-type">int</span> n = k + c;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= n;j++)
             {
-                scanf(&quot;%d&quot;, &amp;a[i][j]);
-                if (a[i][j] == 0) a[i][j] = 1e6;
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i][j]);
+                <span class="hljs-keyword">if</span> (a[i][j] == <span class="hljs-number">0</span>) a[i][j] = <span class="hljs-number">1e6</span>;
             }
 
-        //预处理最短距离
-        for (int p = 1;p &lt;= n;p++)
-            for (int i = 1;i &lt;= n;i++)
-                for (int j = 1;j &lt;= n;j++)
-                    a[i][j] = min(a[i][j], a[i][p] + a[p][j]);
+        <span class="hljs-comment">//预处理最短距离</span>
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> p = <span class="hljs-number">1</span>;p &lt;= n;p++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= n;j++)
+                    a[i][j] = <span class="hljs-built_in">min</span>(a[i][j], a[i][p] + a[p][j]);
 
-        int left = 0, right = 1000000;
-        int ans = 1000000;
+        <span class="hljs-type">int</span> left = <span class="hljs-number">0</span>, right = <span class="hljs-number">1000000</span>;
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">1000000</span>;
 
-        while (left &lt;= right)
+        <span class="hljs-keyword">while</span> (left &lt;= right)
         {
-            init();
-            for (int i = 1;i &lt;= k;i++)
-                addedge(0, i, m);
-            for (int i = k + 1;i &lt;= k + c;i++)
-                addedge(i, k + c + 1, 1);
+            <span class="hljs-built_in">init</span>();
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= k;i++)
+                <span class="hljs-built_in">addedge</span>(<span class="hljs-number">0</span>, i, m);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = k + <span class="hljs-number">1</span>;i &lt;= k + c;i++)
+                <span class="hljs-built_in">addedge</span>(i, k + c + <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
 
-            int mid = (left + right) / 2;
-            for (int i = 1;i &lt;= k;i++)
-                for (int j = k + 1;j &lt;= n;j++)
+            <span class="hljs-type">int</span> mid = (left + right) / <span class="hljs-number">2</span>;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= k;i++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = k + <span class="hljs-number">1</span>;j &lt;= n;j++)
                 {
-                    if (a[i][j] &lt;= mid)
-                        addedge(i, j, 1);
+                    <span class="hljs-keyword">if</span> (a[i][j] &lt;= mid)
+                        <span class="hljs-built_in">addedge</span>(i, j, <span class="hljs-number">1</span>);
                 }
 
-            if (sap(0, k + c + 1, k + c + 2) == c)
+            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">sap</span>(<span class="hljs-number">0</span>, k + c + <span class="hljs-number">1</span>, k + c + <span class="hljs-number">2</span>) == c)
             {
-                right = mid - 1;
-                ans = min(mid, ans);
+                right = mid - <span class="hljs-number">1</span>;
+                ans = <span class="hljs-built_in">min</span>(mid, ans);
             }
-            else
-                left = mid + 1;
+            <span class="hljs-keyword">else</span>
+                left = mid + <span class="hljs-number">1</span>;
         }
-        printf(&quot;%d\n&quot;, ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, ans);
     }   
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

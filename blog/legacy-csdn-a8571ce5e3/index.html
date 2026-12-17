@@ -90,60 +90,60 @@
 <p>题目链接： <a href="http://www.lightoj.com/volume_showproblem.php?problem=1019" target="_blank" rel="noreferrer"> http://www.lightoj.com/volume_showproblem.php?problem=1019
 </a></p>
 <p>代码：</p>
-<pre><code>#include&lt;stdio.h&gt;     
-#include&lt;iostream&gt;     
-#include&lt;math.h&gt;     
-#include&lt;stdlib.h&gt;     
-#include&lt;ctype.h&gt;     
-#include&lt;algorithm&gt;     
-#include&lt;vector&gt;     
-#include&lt;string.h&gt;     
-#include&lt;stack&gt;     
-#include&lt;set&gt;        
-#include&lt;sstream&gt;     
-#include&lt;time.h&gt;     
-#include&lt;utility&gt;     
-#include&lt;malloc.h&gt;     
-#include&lt;stdexcept&gt;     
-#include&lt;iomanip&gt;     
-#include&lt;iterator&gt;     
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span>        </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdexcept&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iomanip&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iterator&gt;</span>     </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int t, cases = 1;
-int n, m, f;
-const int MAXN = 110;
-const int INF = 10000000;
-int map[MAXN][MAXN];
-int a, b, c;
-bool vis[MAXN];
-int lowcost[MAXN];
+<span class="hljs-type">int</span> t, cases = <span class="hljs-number">1</span>;
+<span class="hljs-type">int</span> n, m, f;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">110</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">10000000</span>;
+<span class="hljs-type">int</span> map[MAXN][MAXN];
+<span class="hljs-type">int</span> a, b, c;
+<span class="hljs-type">bool</span> vis[MAXN];
+<span class="hljs-type">int</span> lowcost[MAXN];
 
-void dijkstra(int cost[][MAXN], int lowcost[], int n, int beg)
-{
-    for (int i = 0; i &lt; n; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dijkstra</span><span class="hljs-params">(<span class="hljs-type">int</span> cost[][MAXN], <span class="hljs-type">int</span> lowcost[], <span class="hljs-type">int</span> n, <span class="hljs-type">int</span> beg)</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
     {
-        vis[i] = false;
+        vis[i] = <span class="hljs-literal">false</span>;
         lowcost[i] = cost[beg][i];
     }
-    lowcost[beg] = 0;
-    vis[beg] = true;
-    for (int j = 0; j &lt; n; j++)
+    lowcost[beg] = <span class="hljs-number">0</span>;
+    vis[beg] = <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++)
     {
-        int k = -1;
-        int MIN = INF;
-        for (int i = 0; i &lt; n; i++)
-            if (!vis[i] &amp;&amp; lowcost[i] &lt; MIN)
+        <span class="hljs-type">int</span> k = <span class="hljs-number">-1</span>;
+        <span class="hljs-type">int</span> MIN = INF;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
+            <span class="hljs-keyword">if</span> (!vis[i] &amp;&amp; lowcost[i] &lt; MIN)
             {
                 MIN = lowcost[i];
                 k = i;
             }
-        if (k == -1) break;
-        vis[k] = true;
+        <span class="hljs-keyword">if</span> (k == <span class="hljs-number">-1</span>) <span class="hljs-keyword">break</span>;
+        vis[k] = <span class="hljs-literal">true</span>;
 
-        for (int i = 0; i &lt; n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
         {
-            if (!vis[i] &amp;&amp; lowcost[k] + cost[k][i] &lt; lowcost[i])
+            <span class="hljs-keyword">if</span> (!vis[i] &amp;&amp; lowcost[k] + cost[k][i] &lt; lowcost[i])
             {
                 lowcost[i] = lowcost[k] + cost[k][i];
             }
@@ -151,31 +151,31 @@ void dijkstra(int cost[][MAXN], int lowcost[], int n, int beg)
     }
 }
 
-int main()
-{
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        getchar();
-        scanf(&quot;%d%d&quot;,&amp;n,&amp;m);
-        for (int i = 0; i &lt; n; i++)
-            for (int j = 0; j &lt; n; j++)
+        <span class="hljs-built_in">getchar</span>();
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++)
             {
-                if (i == j) map[i][i] = 0;
-                else map[i][j] = map[j][i] = INF;
+                <span class="hljs-keyword">if</span> (i == j) map[i][i] = <span class="hljs-number">0</span>;
+                <span class="hljs-keyword">else</span> map[i][j] = map[j][i] = INF;
             }
-        while (m--)
+        <span class="hljs-keyword">while</span> (m--)
         {
-            scanf(&quot;%d%d%d&quot;, &amp;a, &amp;b, &amp;c);
-            if (map[a-1][b-1] &gt; c)
-            map[a-1][b-1] = map[b-1][a-1] = c;
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;a, &amp;b, &amp;c);
+            <span class="hljs-keyword">if</span> (map[a<span class="hljs-number">-1</span>][b<span class="hljs-number">-1</span>] &gt; c)
+            map[a<span class="hljs-number">-1</span>][b<span class="hljs-number">-1</span>] = map[b<span class="hljs-number">-1</span>][a<span class="hljs-number">-1</span>] = c;
         }
-        dijkstra(map, lowcost, n, 0);
-        printf(&quot;Case %d: &quot;,cases++);
-        if (lowcost[n - 1] != INF) printf(&quot;%d\n&quot;,lowcost[n-1]);
-        else puts(&quot;Impossible&quot;);
+        <span class="hljs-built_in">dijkstra</span>(map, lowcost, n, <span class="hljs-number">0</span>);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: &quot;</span>,cases++);
+        <span class="hljs-keyword">if</span> (lowcost[n - <span class="hljs-number">1</span>] != INF) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,lowcost[n<span class="hljs-number">-1</span>]);
+        <span class="hljs-keyword">else</span> <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;Impossible&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

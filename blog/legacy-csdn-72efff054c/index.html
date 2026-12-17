@@ -101,24 +101,24 @@
 <p>代码实现：</p>
 <p>最高效率的线性时间筛法求素数和欧拉函数。</p>
 <p>phi[MAXN] 数组保存的是欧拉函数，prime[MAXN]保存的是素数表。</p>
-<pre><code>bool com[MAXN];
-int primes, prime[MAXN], phi[MAXN];
+<pre><code class="hljs language-go"><span class="hljs-type">bool</span> com[MAXN];
+<span class="hljs-type">int</span> primes, prime[MAXN], phi[MAXN];
 
-phi[1] = 1;
-for (int i = 2; i &lt;= n; ++i)
+phi[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; ++i)
 {
-  if (!com[i])
+  <span class="hljs-keyword">if</span> (!com[i])
   {
     prime[primes++] = i;
-    phi[i] = i-1;
+    phi[i] = i<span class="hljs-number">-1</span>;
   }
-  for (int j = 0; j &lt; primes &amp;&amp; i*prime[j] &lt;= n; ++j)
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; primes &amp;&amp; i*prime[j] &lt;= n; ++j)
   {
-    com[i*prime[j]] = true;
-    if (i % prime[j])
-      phi[i*prime[j]] = phi[i]*(prime[j]-1);
-    else
-      { phi[i*prime[j]] = phi[i]*prime[j]; break; }
+    com[i*prime[j]] = <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">if</span> (i % prime[j])
+      phi[i*prime[j]] = phi[i]*(prime[j]<span class="hljs-number">-1</span>);
+    <span class="hljs-keyword">else</span>
+      { phi[i*prime[j]] = phi[i]*prime[j]; <span class="hljs-keyword">break</span>; }
   }
 }
 </code></pre>

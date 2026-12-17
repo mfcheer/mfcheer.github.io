@@ -119,59 +119,59 @@ matrix.</p>
 <p>Sample Output</p>
 <p>3 3</p>
 <p>求每个元素最上方的列和本行的最大对称长度，如果该元素的最大对称长度大于右上角的矩阵，则是右上角矩阵大小的加1，否则就是最大对称长度。</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,ans;
-char p[1010][1010];
-int dp[1010][1010];
+<span class="hljs-type">int</span> n,ans;
+<span class="hljs-type">char</span> p[<span class="hljs-number">1010</span>][<span class="hljs-number">1010</span>];
+<span class="hljs-type">int</span> dp[<span class="hljs-number">1010</span>][<span class="hljs-number">1010</span>];
 
-int main()
-{
-	while (cin &gt;&gt; n &amp;&amp; n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (cin &gt;&gt; n &amp;&amp; n)
 	{
-		ans = 1;
-		for (int i = 0; i &lt; n; i++)
+		ans = <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
 			cin &gt;&gt; p[i];
-		memset(dp,0,sizeof(dp));
-		for (int i = 0; i &lt; n; i++)
+		<span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
 		{
-			for (int j = 0; j &lt; n; j++)
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; n; j++)
 			{
-				if (i == 0 || j == n - 1)
-					dp[i][j] = 1;
-				else
+				<span class="hljs-keyword">if</span> (i == <span class="hljs-number">0</span> || j == n - <span class="hljs-number">1</span>)
+					dp[i][j] = <span class="hljs-number">1</span>;
+				<span class="hljs-keyword">else</span>
 				{
-					int t1 = i,t2 = j;
-					while (t1 &gt;= 0 &amp;&amp; t2&lt;=n-1 &amp;&amp; p[t1][j] == p[i][t2])
+					<span class="hljs-type">int</span> t1 = i,t2 = j;
+					<span class="hljs-keyword">while</span> (t1 &gt;= <span class="hljs-number">0</span> &amp;&amp; t2&lt;=n<span class="hljs-number">-1</span> &amp;&amp; p[t1][j] == p[i][t2])
 					{
 						t1--;
 						t2++;
 					}
-					int t = i - t1;
-					if (t&gt;dp[i - 1][j + 1] + 1)
-						dp[i][j] = dp[i - 1][j + 1] + 1;
-					else
+					<span class="hljs-type">int</span> t = i - t1;
+					<span class="hljs-keyword">if</span> (t&gt;dp[i - <span class="hljs-number">1</span>][j + <span class="hljs-number">1</span>] + <span class="hljs-number">1</span>)
+						dp[i][j] = dp[i - <span class="hljs-number">1</span>][j + <span class="hljs-number">1</span>] + <span class="hljs-number">1</span>;
+					<span class="hljs-keyword">else</span>
 						dp[i][j] = t;
-					ans = max(ans,dp[i][j]);
+					ans = <span class="hljs-built_in">max</span>(ans,dp[i][j]);
 				}
 			}
 		}
 		cout &lt;&lt; ans &lt;&lt; endl;
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

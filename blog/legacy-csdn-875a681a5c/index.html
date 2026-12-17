@@ -92,141 +92,141 @@
 <p>题意：判断所有人是否分为两个集合，每个集合里的人互不相识。</p>
 <p>思路：先判断是否为二分图，是的话求最大匹配，否则输出“No”。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;ctime&gt;
-#include &lt;math.h&gt;
-#include &lt;limits.h&gt;
-#include &lt;complex&gt;
-#include &lt;string&gt;
-#include &lt;functional&gt;
-#include &lt;iterator&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;stack&gt;
-#include &lt;queue&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;list&gt;
-#include &lt;bitset&gt;
-#include &lt;sstream&gt;
-#include &lt;iomanip&gt;
-#include &lt;fstream&gt;
-#include &lt;iostream&gt;
-#include &lt;ctime&gt;
-#include &lt;cmath&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdio&gt;
-#include &lt;time.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;string.h&gt;
-#include &lt;assert.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctime&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;limits.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;complex&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;list&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bitset&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctime&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;assert.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, k;
-int a, b;
-const int MAXN = 5010;//点
-const int MAXM = 50010;//边
+<span class="hljs-type">int</span> n, k;
+<span class="hljs-type">int</span> a, b;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">5010</span>;<span class="hljs-comment">//点</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXM = <span class="hljs-number">50010</span>;<span class="hljs-comment">//边</span>
 
-struct  Edge
+<span class="hljs-keyword">struct</span>  <span class="hljs-title class_">Edge</span>
 {
-    int to;
-    int next;
+    <span class="hljs-type">int</span> to;
+    <span class="hljs-type">int</span> next;
 }edge[MAXM];
 
-int head[MAXN], tot;
+<span class="hljs-type">int</span> head[MAXN], tot;
 
-void init()
-{
-    tot = 0;
-    memset(head,-1,sizeof(head));
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+    tot = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">memset</span>(head,<span class="hljs-number">-1</span>,<span class="hljs-keyword">sizeof</span>(head));
 }
 
-void addedge(int u,int v)
-{
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">addedge</span><span class="hljs-params">(<span class="hljs-type">int</span> u,<span class="hljs-type">int</span> v)</span>
+</span>{
     edge[tot].to = v;
     edge[tot].next = head[u];
     head[u] = tot++;
 }
 
-int linker[MAXN];
-bool used[MAXN];
+<span class="hljs-type">int</span> linker[MAXN];
+<span class="hljs-type">bool</span> used[MAXN];
 
-bool dfs(int u)
-{
-    for (int i = head[u]; i != -1; i = edge[i].next)
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u)</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = head[u]; i != <span class="hljs-number">-1</span>; i = edge[i].next)
     {
-        int v = edge[i].to;
-        if (!used[v])
+        <span class="hljs-type">int</span> v = edge[i].to;
+        <span class="hljs-keyword">if</span> (!used[v])
         {
-            used[v] = true;
-            if (linker[v] == -1 || dfs(linker[v]))
+            used[v] = <span class="hljs-literal">true</span>;
+            <span class="hljs-keyword">if</span> (linker[v] == <span class="hljs-number">-1</span> || <span class="hljs-built_in">dfs</span>(linker[v]))
             {
                 linker[v] = u;
-                return true;
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
             }
         }
     }
-    return false;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
 
-int hungary()
-{
-    int ans = 0;
-    memset(linker,-1,sizeof(linker));
-    for (int u = 1; u &lt;= n; u++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">hungary</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">memset</span>(linker,<span class="hljs-number">-1</span>,<span class="hljs-keyword">sizeof</span>(linker));
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> u = <span class="hljs-number">1</span>; u &lt;= n; u++)
     {
-        memset(used,false,sizeof(used));
-        if (dfs(u)) ans++;
+        <span class="hljs-built_in">memset</span>(used,<span class="hljs-literal">false</span>,<span class="hljs-keyword">sizeof</span>(used));
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">dfs</span>(u)) ans++;
     }
-    return ans;
+    <span class="hljs-keyword">return</span> ans;
 }
 
-int color[510];
+<span class="hljs-type">int</span> color[<span class="hljs-number">510</span>];
 
-bool bfs(int u)//染色法 判断二分图
-{
-    bool vis[510];
-    memset(vis,false,sizeof(vis));
-    for(int i=head[u];i != -1;i=edge[i].next)
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">bfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u)</span><span class="hljs-comment">//染色法 判断二分图</span>
+</span>{
+    <span class="hljs-type">bool</span> vis[<span class="hljs-number">510</span>];
+    <span class="hljs-built_in">memset</span>(vis,<span class="hljs-literal">false</span>,<span class="hljs-keyword">sizeof</span>(vis));
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=head[u];i != <span class="hljs-number">-1</span>;i=edge[i].next)
     {
-        int v = edge[i].to;
-        if (color[v] == -1)
+        <span class="hljs-type">int</span> v = edge[i].to;
+        <span class="hljs-keyword">if</span> (color[v] == <span class="hljs-number">-1</span>)
         {
             color[v] = !color[u];
-            if (!bfs(v)) return false;
+            <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">bfs</span>(v)) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
         }
-        else if (color[v] == color[u])
-                return false;
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (color[v] == color[u])
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
     }
-    return true;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
 
-int main()
-{
-    while (scanf(&quot;%d%d&quot;,&amp;n,&amp;k)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;k)!=EOF)
     {
-        init();
-        while(k--)
+        <span class="hljs-built_in">init</span>();
+        <span class="hljs-keyword">while</span>(k--)
         {
-            scanf(&quot;%d%d&quot;,&amp;a,&amp;b);
-            addedge(a,b);
-            addedge(b,a);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;a,&amp;b);
+            <span class="hljs-built_in">addedge</span>(a,b);
+            <span class="hljs-built_in">addedge</span>(b,a);
         }
-        memset(color,-1,sizeof(color));
+        <span class="hljs-built_in">memset</span>(color,<span class="hljs-number">-1</span>,<span class="hljs-keyword">sizeof</span>(color));
 
-       //染色法 判断二分图
-        color[1] = 1;
-        if (!bfs(1))
+       <span class="hljs-comment">//染色法 判断二分图</span>
+        color[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">bfs</span>(<span class="hljs-number">1</span>))
         {
-            puts(&quot;No&quot;);
-            continue;
+            <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;No&quot;</span>);
+            <span class="hljs-keyword">continue</span>;
         }
 
-        int ans = hungary();
-        printf(&quot;%d\n&quot;,ans/2);
+        <span class="hljs-type">int</span> ans = <span class="hljs-built_in">hungary</span>();
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans/<span class="hljs-number">2</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

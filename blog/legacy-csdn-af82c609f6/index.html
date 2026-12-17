@@ -98,7 +98,7 @@
 <p>int ans = 0;</p>
 <p>for (long long i = 1; i &lt;= m; i++)</p>
 <p>{</p>
-<pre><code>  for (long long j = i; j &lt;= m; j++)
+<pre><code class="hljs">  for (long long j = i; j &lt;= m; j++)
 
   {
 
@@ -127,67 +127,67 @@ Sample Output<br>
 1</p>
 <p>解法：<br>
 一个非常重要的转化：求(x, y) = k, 1 &lt;= x, y &lt;= n的对数等于求(x, y) = 1, 1 &lt;= x, y &lt;= n/k的对数</p>
-<pre><code>#include &lt;stdio.h&gt;    
-#include &lt;iostream&gt;    
-#include &lt;math.h&gt;    
-#include &lt;stdlib.h&gt;    
-#include &lt;ctype.h&gt;    
-#include &lt;algorithm&gt;    
-#include &lt;vector&gt;    
-#include &lt;string.h&gt;    
-#include &lt;queue&gt;    
-#include &lt;stack&gt;    
-#include &lt;set&gt;     
-#include &lt;sstream&gt;    
-#include &lt;time.h&gt;    
-#include &lt;utility&gt;    
-#include &lt;malloc.h&gt;    
-#include &lt;stdexcept&gt;    
-#include &lt;iomanip&gt;    
-#include &lt;iterator&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>     </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdexcept&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span>    </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-long long gcd(long long a, long long b)
-{
-    if (b == 0)
-        return a;
-    else
-        return gcd(b,a%b);
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">gcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a, <span class="hljs-type">long</span> <span class="hljs-type">long</span> b)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (b == <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">return</span> a;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">gcd</span>(b,a%b);
 }
 
-void solve(long long N)
-{
-    int ans = 0;
-    for (long long i = 1; i &lt;= sqrt(N*1.0); i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> N)</span>
+</span>{
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">long</span> <span class="hljs-type">long</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-built_in">sqrt</span>(N*<span class="hljs-number">1.0</span>); i++)
     {
-        if (N%i == 0)
+        <span class="hljs-keyword">if</span> (N%i == <span class="hljs-number">0</span>)
         {
-            long long j = N / i;
-            if (gcd(i, j) == 1)
+            <span class="hljs-type">long</span> <span class="hljs-type">long</span> j = N / i;
+            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">gcd</span>(i, j) == <span class="hljs-number">1</span>)
                 ans++;
         }
     }
-    printf(&quot;%d\n&quot;,ans);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
 }
 
-int main()
-{
-    int t;
-    long long n, m;
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> n, m;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%lld%lld&quot;,&amp;n,&amp;m);
-        if (m % n != 0)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lld%lld&quot;</span>,&amp;n,&amp;m);
+        <span class="hljs-keyword">if</span> (m % n != <span class="hljs-number">0</span>)
         {
-            printf(&quot;0\n&quot;);
-            continue;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;0\n&quot;</span>);
+            <span class="hljs-keyword">continue</span>;
         }
-        long long tmp = m / n;
-        solve(tmp);
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> tmp = m / n;
+        <span class="hljs-built_in">solve</span>(tmp);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

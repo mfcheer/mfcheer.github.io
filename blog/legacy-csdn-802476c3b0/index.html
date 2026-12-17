@@ -89,112 +89,112 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/42870669" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/42870669</a></p>
 <p><a href="http://acm.hdu.edu.cn/showproblem.php?pid=1829" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=1829
 </a></p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;string&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdlib&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;iomanip&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int t, n, m;
-int fa[2200];
-int sex[2200];//sex[i]=j 表示i与j性别相反
-int a, b;
-int ok;
+<span class="hljs-type">int</span> t, n, m;
+<span class="hljs-type">int</span> fa[<span class="hljs-number">2200</span>];
+<span class="hljs-type">int</span> sex[<span class="hljs-number">2200</span>];<span class="hljs-comment">//sex[i]=j 表示i与j性别相反</span>
+<span class="hljs-type">int</span> a, b;
+<span class="hljs-type">int</span> ok;
 
-int findd(int x)
-{
-	if (x == fa[x])
-		return x;
-	else
-		return findd(fa[x]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findd</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+	<span class="hljs-keyword">if</span> (x == fa[x])
+		<span class="hljs-keyword">return</span> x;
+	<span class="hljs-keyword">else</span>
+		<span class="hljs-keyword">return</span> <span class="hljs-built_in">findd</span>(fa[x]);
 }
 
-void un(int x, int y)
-{
-	int fx = findd(x);
-	int fy = findd(y);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">un</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span>
+</span>{
+	<span class="hljs-type">int</span> fx = <span class="hljs-built_in">findd</span>(x);
+	<span class="hljs-type">int</span> fy = <span class="hljs-built_in">findd</span>(y);
 
-	if (fx == fy)//同性的
+	<span class="hljs-keyword">if</span> (fx == fy)<span class="hljs-comment">//同性的</span>
 	{
-		return;
+		<span class="hljs-keyword">return</span>;
 	}
-	else
+	<span class="hljs-keyword">else</span>
 	{
-		if (fy &gt; fx)
+		<span class="hljs-keyword">if</span> (fy &gt; fx)
 			fa[fy] = fx;
-		else 
+		<span class="hljs-keyword">else</span> 
 			fa[fx] = fy;
 	}
 }
 
-int cases = 1;
+<span class="hljs-type">int</span> cases = <span class="hljs-number">1</span>;
 
-int main()
-{
-	scanf(&quot;%d&quot;,&amp;t);
-	while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+	<span class="hljs-keyword">while</span> (t--)
 	{
-		ok = 1;
-		scanf(&quot;%d %d&quot;, &amp;n, &amp;m);
+		ok = <span class="hljs-number">1</span>;
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>, &amp;n, &amp;m);
 		{
-			for (int i = 1; i &lt;= n; i++)
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
 			{
 				fa[i] = i;	
 			}
-			memset(sex,0,sizeof(sex));
+			<span class="hljs-built_in">memset</span>(sex,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(sex));
 
-			for (int i = 1; i &lt;= m;i++)
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m;i++)
 			{
-				scanf(&quot;%d%d&quot;,&amp;a,&amp;b);
-				if (!ok)
-					continue;
-				if (findd(a) == findd(b))//同性的
+				<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;a,&amp;b);
+				<span class="hljs-keyword">if</span> (!ok)
+					<span class="hljs-keyword">continue</span>;
+				<span class="hljs-keyword">if</span> (<span class="hljs-built_in">findd</span>(a) == <span class="hljs-built_in">findd</span>(b))<span class="hljs-comment">//同性的</span>
 				{
-					ok = 0;
-					continue;
+					ok = <span class="hljs-number">0</span>;
+					<span class="hljs-keyword">continue</span>;
 				}
 
-				if (sex[a] == 0)
+				<span class="hljs-keyword">if</span> (sex[a] == <span class="hljs-number">0</span>)
 				{
 					sex[a] = b;
 				}
-				else
+				<span class="hljs-keyword">else</span>
 				{
-					un(sex[a], b);
+					<span class="hljs-built_in">un</span>(sex[a], b);
 				}
 
-				if (sex[b] == 0)
+				<span class="hljs-keyword">if</span> (sex[b] == <span class="hljs-number">0</span>)
 				{
 					sex[b] = a;
 				}
-				else
+				<span class="hljs-keyword">else</span>
 				{
-					un(sex[b], a);
+					<span class="hljs-built_in">un</span>(sex[b], a);
 				}
 			}
 		}
 
-		if (!ok)
+		<span class="hljs-keyword">if</span> (!ok)
 		{
-			printf(&quot;Scenario #%d:\n&quot;,cases++);
-			puts(&quot;Suspicious bugs found!&quot;);
-			printf(&quot;\n&quot;);
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Scenario #%d:\n&quot;</span>,cases++);
+			<span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;Suspicious bugs found!&quot;</span>);
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
 		}
-		else
+		<span class="hljs-keyword">else</span>
 		{
-			printf(&quot;Scenario #%d:\n&quot;,cases++);
-			puts(&quot;No suspicious bugs found!&quot;);
-			printf(&quot;\n&quot;);
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Scenario #%d:\n&quot;</span>,cases++);
+			<span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;No suspicious bugs found!&quot;</span>);
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
 		}
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

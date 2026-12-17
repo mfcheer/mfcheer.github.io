@@ -93,63 +93,63 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 <p>题意：硬币兑换，能不能兑换一圈使得手中的钱变多。<br>
 floyd传递闭包。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;math.h&gt;
-#include &lt;map&gt;
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m;
+<span class="hljs-type">int</span> n, m;
 
-map&lt;string, int&gt; MP;
-double a[50][50];
+map&lt;string, <span class="hljs-type">int</span>&gt; MP;
+<span class="hljs-type">double</span> a[<span class="hljs-number">50</span>][<span class="hljs-number">50</span>];
 
-int main()
-{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
     string s,y;
-    double tmp;
-    int cases = 1;
-    while (cin &gt;&gt; n &amp;&amp; n)
+    <span class="hljs-type">double</span> tmp;
+    <span class="hljs-type">int</span> cases = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; n &amp;&amp; n)
     {
-        memset(a, 0, sizeof(a));
-        MP.clear();
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-built_in">memset</span>(a, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(a));
+        MP.<span class="hljs-built_in">clear</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
             cin &gt;&gt; s;
             MP[s] = i;
         }
-        for (int i = 1; i &lt;= n; i++)
-            a[i][i] = 1.0;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            a[i][i] = <span class="hljs-number">1.0</span>;
         cin &gt;&gt; m;
-        for (int i = 1; i &lt;= m; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++)
         {
             cin &gt;&gt; s &gt;&gt; tmp &gt;&gt; y;
             a[MP[s]][MP[y]] = tmp;
         }
-        for (int k = 1; k &lt;= n; k++)
-            for (int i = 1; i &lt;= n; i++)
-                for (int j = 1; j &lt;= n; j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">1</span>; k &lt;= n; k++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
                 {
-                    if (a[i][j] &lt; a[i][k] * a[k][j])
+                    <span class="hljs-keyword">if</span> (a[i][j] &lt; a[i][k] * a[k][j])
                         a[i][j] = a[i][k] * a[k][j];
                 }
-        int ok = 0;
-        for (int i = 1; i &lt;= n; i++)
-            if (a[i][i] &gt; 1.0)
+        <span class="hljs-type">int</span> ok = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            <span class="hljs-keyword">if</span> (a[i][i] &gt; <span class="hljs-number">1.0</span>)
             {
-                ok = 1;
-                break;
+                ok = <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">break</span>;
             }
-        printf(&quot;Case %d: &quot;,cases++);
-        if (ok) printf(&quot;Yes\n&quot;);
-        else printf(&quot;No\n&quot;);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: &quot;</span>,cases++);
+        <span class="hljs-keyword">if</span> (ok) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Yes\n&quot;</span>);
+        <span class="hljs-keyword">else</span> <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;No\n&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

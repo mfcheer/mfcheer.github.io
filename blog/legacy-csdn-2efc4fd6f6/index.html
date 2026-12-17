@@ -97,147 +97,147 @@
 ① 对每个测试数据集，统计计算每种查找算法的ASL；<br>
 ② 对每个测试数据集运行多次获得运行时间的平均值；<br>
 ③ 绘制算法实际运行结果（ASL和运行时间）的曲线图，验证和理论分析的时间复杂度的吻合性。</p>
-<pre><code>#include&lt;iostream&gt;
-#include&lt;stdio.h&gt;
-#include &lt;time.h&gt;
-#include &lt;malloc.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-#define CLOCKS_PER_SEC ((clock_t)1000)
-#define MaxSize 100002
-#define M 100
-int Step;
-int Bjishu;
-using namespace std;
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> CLOCKS_PER_SEC ((clock_t)1000)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> MaxSize 100002</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> M 100</span>
+<span class="hljs-type">int</span> Step;
+<span class="hljs-type">int</span> Bjishu;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-typedef struct
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span>
 {
-    int key;
+    <span class="hljs-type">int</span> key;
 
 }DataType;
-typedef struct
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span>
 {
     DataType list[MaxSize];
-    int size;
+    <span class="hljs-type">int</span> size;
 }SeqList;
 
-typedef struct node
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
     DataType data;
-    struct node *LeftChild;//
-    struct node *RightChild;//
-    struct node *Parent;
-    int i;//height
-}BITreeNode, BTnode, *Tree;//二叉平衡树结构体
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span> *LeftChild;<span class="hljs-comment">//</span>
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span> *RightChild;<span class="hljs-comment">//</span>
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span> *Parent;
+    <span class="hljs-type">int</span> i;<span class="hljs-comment">//height</span>
+}BITreeNode, BTnode, *Tree;<span class="hljs-comment">//二叉平衡树结构体</span>
 
-typedef struct Node
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>
 {
-    struct Node *parent;        /*指向双亲结点*/
-    int key[M];              /*关键字向量，0号单元未用(M-1阶)*/
-    struct Node *ptr[M];        /*子树指针向量*/
-}B_TNode;//B_树结构体
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> *parent;        <span class="hljs-comment">/*指向双亲结点*/</span>
+    <span class="hljs-type">int</span> key[M];              <span class="hljs-comment">/*关键字向量，0号单元未用(M-1阶)*/</span>
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> *ptr[M];        <span class="hljs-comment">/*子树指针向量*/</span>
+}B_TNode;<span class="hljs-comment">//B_树结构体</span>
 
 
-void ListInitiate(SeqList *L)
-{
-    L-&gt;size = 0;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">ListInitiate</span><span class="hljs-params">(SeqList *L)</span>
+</span>{
+    L-&gt;size = <span class="hljs-number">0</span>;
 }
-int ListLength(SeqList L)
-{
-    return L.size;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">ListLength</span><span class="hljs-params">(SeqList L)</span>
+</span>{
+    <span class="hljs-keyword">return</span> L.size;
 }
-int ListInsert(SeqList *L, int x)
-{
-    // int j;
-    if (L-&gt;size &gt;= MaxSize)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">ListInsert</span><span class="hljs-params">(SeqList *L, <span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-comment">// int j;</span>
+    <span class="hljs-keyword">if</span> (L-&gt;size &gt;= MaxSize)
     {
-        printf(&quot;顺序表已满\n&quot;);
-        return 0;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;顺序表已满\n&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
     }
-    else
+    <span class="hljs-keyword">else</span>
     {
-        //for(j=L-&gt;size;j&gt;i;j--)L-&gt;list[j]=L-&gt;list[j-1];
+        <span class="hljs-comment">//for(j=L-&gt;size;j&gt;i;j--)L-&gt;list[j]=L-&gt;list[j-1];</span>
         L-&gt;list[L-&gt;size].key = x;
         L-&gt;size++;
-        return 1;
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
 }
-int BInarySearch(SeqList S, DataType x)//折半查找
-{
-    int js = 1;                        //次数记录
-    int low = 0;
-    int high = S.size - 1;
-    int mid;
-    while (low &lt;= high)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">BInarySearch</span><span class="hljs-params">(SeqList S, DataType x)</span><span class="hljs-comment">//折半查找</span>
+</span>{
+    <span class="hljs-type">int</span> js = <span class="hljs-number">1</span>;                        <span class="hljs-comment">//次数记录</span>
+    <span class="hljs-type">int</span> low = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> high = S.size - <span class="hljs-number">1</span>;
+    <span class="hljs-type">int</span> mid;
+    <span class="hljs-keyword">while</span> (low &lt;= high)
     {
-        mid = (low + high) / 2;             //中间位置
-        if (S.list[mid].key == x.key)return js;
-        else if (S.list[mid].key&lt;x.key)low = mid + 1;
-        else if (S.list[mid].key&gt;x.key)high = mid - 1;
+        mid = (low + high) / <span class="hljs-number">2</span>;             <span class="hljs-comment">//中间位置</span>
+        <span class="hljs-keyword">if</span> (S.list[mid].key == x.key)<span class="hljs-keyword">return</span> js;
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (S.list[mid].key&lt;x.key)low = mid + <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (S.list[mid].key&gt;x.key)high = mid - <span class="hljs-number">1</span>;
         js++;
     }
-    return -1;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
 }
-int Hetree(BTnode *Root)
-{
-    if (Root == NULL)return 0;
-    return
-        Hetree(Root-&gt;LeftChild)&gt;Hetree(Root-&gt;RightChild) ? Hetree(Root-&gt;LeftChild) + 1 : Hetree(Root-&gt;RightChild) + 1;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">Hetree</span><span class="hljs-params">(BTnode *Root)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (Root == <span class="hljs-literal">NULL</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">return</span>
+        <span class="hljs-built_in">Hetree</span>(Root-&gt;LeftChild)&gt;<span class="hljs-built_in">Hetree</span>(Root-&gt;RightChild) ? <span class="hljs-built_in">Hetree</span>(Root-&gt;LeftChild) + <span class="hljs-number">1</span> : <span class="hljs-built_in">Hetree</span>(Root-&gt;RightChild) + <span class="hljs-number">1</span>;
 }
 
 
-int IsBlance(BTnode *Root)//判断二叉树的平衡)
-{
-    int bf;
-    if (Root != NULL)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">IsBlance</span><span class="hljs-params">(BTnode *Root)</span><span class="hljs-comment">//判断二叉树的平衡)</span>
+</span>{
+    <span class="hljs-type">int</span> bf;
+    <span class="hljs-keyword">if</span> (Root != <span class="hljs-literal">NULL</span>)
     {
-        bf = Hetree(Root-&gt;LeftChild) - Hetree(Root-&gt;RightChild);
-        if ((bf&lt;-1) || (bf&gt;1))
-            return 0;//不平衡
-        else
+        bf = <span class="hljs-built_in">Hetree</span>(Root-&gt;LeftChild) - <span class="hljs-built_in">Hetree</span>(Root-&gt;RightChild);
+        <span class="hljs-keyword">if</span> ((bf&lt;<span class="hljs-number">-1</span>) || (bf&gt;<span class="hljs-number">1</span>))
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<span class="hljs-comment">//不平衡</span>
+        <span class="hljs-keyword">else</span>
         {
-            if (IsBlance(Root-&gt;LeftChild) &amp;&amp; IsBlance(Root-&gt;RightChild))
-                return 1;
-            else
-                return 0;
+            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">IsBlance</span>(Root-&gt;LeftChild) &amp;&amp; <span class="hljs-built_in">IsBlance</span>(Root-&gt;RightChild))
+                <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+            <span class="hljs-keyword">else</span>
+                <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
         }
     }
-    return 1;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
 }
-BTnode *R_Rotate(BTnode *Root, BTnode *p)//LL型调平衡(右旋)
-{
+<span class="hljs-function">BTnode *<span class="hljs-title">R_Rotate</span><span class="hljs-params">(BTnode *Root, BTnode *p)</span><span class="hljs-comment">//LL型调平衡(右旋)</span>
+</span>{
     BTnode *b, *q, *c, *d;
     q = p-&gt;Parent;
     b = p-&gt;LeftChild;
     c = b-&gt;LeftChild;
     d = b-&gt;RightChild;
     p-&gt;LeftChild = d;
-    if (d != NULL)
+    <span class="hljs-keyword">if</span> (d != <span class="hljs-literal">NULL</span>)
         d-&gt;Parent = p;
     b-&gt;RightChild = p;
     p-&gt;Parent = b;
-    if (q == NULL)
+    <span class="hljs-keyword">if</span> (q == <span class="hljs-literal">NULL</span>)
     {
         Root = b;
-        b-&gt;Parent = NULL;            //b的父结点为空，即b就是根结点
+        b-&gt;Parent = <span class="hljs-literal">NULL</span>;            <span class="hljs-comment">//b的父结点为空，即b就是根结点</span>
     }
-    else if (q-&gt;LeftChild == p)        //如果a是父结点的左孩子
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (q-&gt;LeftChild == p)        <span class="hljs-comment">//如果a是父结点的左孩子</span>
     {
-        q-&gt;LeftChild = b;            //将b赋值给q的左孩子
-        b-&gt;Parent = q;            //b的父结点是q
+        q-&gt;LeftChild = b;            <span class="hljs-comment">//将b赋值给q的左孩子</span>
+        b-&gt;Parent = q;            <span class="hljs-comment">//b的父结点是q</span>
     }
-    else if (q-&gt;RightChild == p)        //如果a是父结点的右孩子
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (q-&gt;RightChild == p)        <span class="hljs-comment">//如果a是父结点的右孩子</span>
     {
-        q-&gt;RightChild = b;            //将b赋值给q的右孩子
-        b-&gt;Parent = q;            //b的父结点是q
+        q-&gt;RightChild = b;            <span class="hljs-comment">//将b赋值给q的右孩子</span>
+        b-&gt;Parent = q;            <span class="hljs-comment">//b的父结点是q</span>
     }
-    return Root;
+    <span class="hljs-keyword">return</span> Root;
 }
 
 
-BTnode *L_Rotate(BTnode *Root, BTnode *p)//RR型调平衡
-{
+<span class="hljs-function">BTnode *<span class="hljs-title">L_Rotate</span><span class="hljs-params">(BTnode *Root, BTnode *p)</span><span class="hljs-comment">//RR型调平衡</span>
+</span>{
     BTnode *b, *q, *c, *d;
     q = p-&gt;Parent;
 
@@ -246,61 +246,61 @@ BTnode *L_Rotate(BTnode *Root, BTnode *p)//RR型调平衡
     d = b-&gt;LeftChild;
 
     p-&gt;RightChild = d;
-    if (d != NULL)
+    <span class="hljs-keyword">if</span> (d != <span class="hljs-literal">NULL</span>)
         d-&gt;Parent = p;
 
     b-&gt;LeftChild = p;
     p-&gt;Parent = b;
 
-    if (q == NULL)
+    <span class="hljs-keyword">if</span> (q == <span class="hljs-literal">NULL</span>)
     {
-        Root = b;                //二叉树的根结点就是b，把b赋值给树Root
-        b-&gt;Parent = NULL;        //b的父结点为空，即b就是根结点
+        Root = b;                <span class="hljs-comment">//二叉树的根结点就是b，把b赋值给树Root</span>
+        b-&gt;Parent = <span class="hljs-literal">NULL</span>;        <span class="hljs-comment">//b的父结点为空，即b就是根结点</span>
     }
-    else if (q-&gt;LeftChild == p)    //如果p是父结点的左孩子
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (q-&gt;LeftChild == p)    <span class="hljs-comment">//如果p是父结点的左孩子</span>
     {
-        q-&gt;LeftChild = b;        //将b赋值给q的左孩子
-        b-&gt;Parent = q;        //b的父结点是q
+        q-&gt;LeftChild = b;        <span class="hljs-comment">//将b赋值给q的左孩子</span>
+        b-&gt;Parent = q;        <span class="hljs-comment">//b的父结点是q</span>
     }
-    else if (q-&gt;RightChild == p)    //如果p是父结点的右孩子
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (q-&gt;RightChild == p)    <span class="hljs-comment">//如果p是父结点的右孩子</span>
     {
-        q-&gt;RightChild = b;        //将b赋值给q的右孩子
-        b-&gt;Parent = q;        //b的父结点是q
+        q-&gt;RightChild = b;        <span class="hljs-comment">//将b赋值给q的右孩子</span>
+        b-&gt;Parent = q;        <span class="hljs-comment">//b的父结点是q</span>
     }
 
-    return Root;
+    <span class="hljs-keyword">return</span> Root;
 }
-BTnode *LR_Rotate(BTnode *Root, BTnode *p)
-{
+<span class="hljs-function">BTnode *<span class="hljs-title">LR_Rotate</span><span class="hljs-params">(BTnode *Root, BTnode *p)</span>
+</span>{
     BTnode *b, *q, *c, *d;
     q = p-&gt;Parent;
     b = p-&gt;LeftChild;
     c = b-&gt;LeftChild;
     d = b-&gt;RightChild;
     p-&gt;LeftChild = d;
-    if (d != NULL)
+    <span class="hljs-keyword">if</span> (d != <span class="hljs-literal">NULL</span>)
         d-&gt;Parent = p;
     b-&gt;RightChild = p;
     p-&gt;Parent = b;
-    if (q == NULL)
+    <span class="hljs-keyword">if</span> (q == <span class="hljs-literal">NULL</span>)
     {
         Root = b;
-        b-&gt;Parent = NULL;            //b的父结点为空，即b就是根结点
+        b-&gt;Parent = <span class="hljs-literal">NULL</span>;            <span class="hljs-comment">//b的父结点为空，即b就是根结点</span>
     }
-    else if (q-&gt;LeftChild == p)        //如果a是父结点的右孩子
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (q-&gt;LeftChild == p)        <span class="hljs-comment">//如果a是父结点的右孩子</span>
     {
-        q-&gt;LeftChild = b;            //将b赋值给q的左孩子
-        b-&gt;Parent = q;            //b的父结点是q
+        q-&gt;LeftChild = b;            <span class="hljs-comment">//将b赋值给q的左孩子</span>
+        b-&gt;Parent = q;            <span class="hljs-comment">//b的父结点是q</span>
     }
-    else if (q-&gt;RightChild == p)        //如果a是父结点的左孩子
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (q-&gt;RightChild == p)        <span class="hljs-comment">//如果a是父结点的左孩子</span>
     {
-        q-&gt;RightChild = b;            //将b赋值给q的右孩子
-        b-&gt;Parent = q;            //b的父结点是q
+        q-&gt;RightChild = b;            <span class="hljs-comment">//将b赋值给q的右孩子</span>
+        b-&gt;Parent = q;            <span class="hljs-comment">//b的父结点是q</span>
     }
-    return Root;
+    <span class="hljs-keyword">return</span> Root;
 }
-BTnode *RL_Rotate(BTnode *Root, BTnode *p)
-{
+<span class="hljs-function">BTnode *<span class="hljs-title">RL_Rotate</span><span class="hljs-params">(BTnode *Root, BTnode *p)</span>
+</span>{
     BTnode *b, *q, *c, *d;
     q = p-&gt;Parent;
 
@@ -309,245 +309,245 @@ BTnode *RL_Rotate(BTnode *Root, BTnode *p)
     d = b-&gt;LeftChild;
 
     p-&gt;RightChild = d;
-    if (d != NULL)
+    <span class="hljs-keyword">if</span> (d != <span class="hljs-literal">NULL</span>)
         d-&gt;Parent = p;
 
     b-&gt;LeftChild = p;
     p-&gt;Parent = b;
 
-    if (q == NULL)
+    <span class="hljs-keyword">if</span> (q == <span class="hljs-literal">NULL</span>)
     {
-        Root = b;                //二叉树的根结点就是b，把b赋值给树Root
-        b-&gt;Parent = NULL;        //b的父结点为空，即b就是根结点
+        Root = b;                <span class="hljs-comment">//二叉树的根结点就是b，把b赋值给树Root</span>
+        b-&gt;Parent = <span class="hljs-literal">NULL</span>;        <span class="hljs-comment">//b的父结点为空，即b就是根结点</span>
     }
-    else if (q-&gt;LeftChild == p)    //如果p是父结点的右孩子
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (q-&gt;LeftChild == p)    <span class="hljs-comment">//如果p是父结点的右孩子</span>
     {
-        q-&gt;LeftChild = b;        //将b赋值给q的左孩子
-        b-&gt;Parent = q;        //b的父结点是q
+        q-&gt;LeftChild = b;        <span class="hljs-comment">//将b赋值给q的左孩子</span>
+        b-&gt;Parent = q;        <span class="hljs-comment">//b的父结点是q</span>
     }
-    else if (q-&gt;RightChild == p)    //如果p是父结点的左孩子
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (q-&gt;RightChild == p)    <span class="hljs-comment">//如果p是父结点的左孩子</span>
     {
-        q-&gt;RightChild = b;        //将b赋值给q的右孩子
-        b-&gt;Parent = q;        //b的父结点是q
+        q-&gt;RightChild = b;        <span class="hljs-comment">//将b赋值给q的右孩子</span>
+        b-&gt;Parent = q;        <span class="hljs-comment">//b的父结点是q</span>
     }
 
-    return Root;
+    <span class="hljs-keyword">return</span> Root;
 }
-int blancebinarytreesearch(BTnode *Root, int x)//查找平衡二叉排序树
-{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">blancebinarytreesearch</span><span class="hljs-params">(BTnode *Root, <span class="hljs-type">int</span> x)</span><span class="hljs-comment">//查找平衡二叉排序树</span>
+</span>{
     BTnode *p;
-    int count = 0;
-    if (Root != NULL)
+    <span class="hljs-type">int</span> count = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span> (Root != <span class="hljs-literal">NULL</span>)
     {
         p = Root;
-        while (p != NULL)
+        <span class="hljs-keyword">while</span> (p != <span class="hljs-literal">NULL</span>)
         {
             count++;
-            if (p-&gt;i == x)return count;
-            else if (x&lt;p-&gt;i)p = p-&gt;LeftChild;
-            else if (x&gt;p-&gt;i)p = p-&gt;RightChild;
+            <span class="hljs-keyword">if</span> (p-&gt;i == x)<span class="hljs-keyword">return</span> count;
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x&lt;p-&gt;i)p = p-&gt;LeftChild;
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x&gt;p-&gt;i)p = p-&gt;RightChild;
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
-int InPEtree(BTnode **Root, int x)//创建平衡二叉排序树的函数
-{
-    BTnode *cur, *parent = NULL, *p, *q;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">InPEtree</span><span class="hljs-params">(BTnode **Root, <span class="hljs-type">int</span> x)</span><span class="hljs-comment">//创建平衡二叉排序树的函数</span>
+</span>{
+    BTnode *cur, *parent = <span class="hljs-literal">NULL</span>, *p, *q;
     cur = *Root;
-    while (cur != NULL)
+    <span class="hljs-keyword">while</span> (cur != <span class="hljs-literal">NULL</span>)
     {
-        if (x == cur-&gt;i)return 0;
+        <span class="hljs-keyword">if</span> (x == cur-&gt;i)<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
         parent = cur;
-        if (x&lt;cur-&gt;i)cur = cur-&gt;LeftChild;
-        else if (x&gt;cur-&gt;i)cur = cur-&gt;RightChild;
+        <span class="hljs-keyword">if</span> (x&lt;cur-&gt;i)cur = cur-&gt;LeftChild;
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x&gt;cur-&gt;i)cur = cur-&gt;RightChild;
     }
-    p = (BTnode *)malloc(sizeof(BTnode));
+    p = (BTnode *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(BTnode));
     p-&gt;i = x;
-    p-&gt;LeftChild = NULL;
-    p-&gt;RightChild = NULL;
-    p-&gt;Parent = NULL;
-    if (parent == NULL)*Root = p;
-    else if (x&lt;parent-&gt;i)
+    p-&gt;LeftChild = <span class="hljs-literal">NULL</span>;
+    p-&gt;RightChild = <span class="hljs-literal">NULL</span>;
+    p-&gt;Parent = <span class="hljs-literal">NULL</span>;
+    <span class="hljs-keyword">if</span> (parent == <span class="hljs-literal">NULL</span>)*Root = p;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x&lt;parent-&gt;i)
     {
         parent-&gt;LeftChild = p;
         p-&gt;Parent = parent;
     }
-    else if (x&gt;parent-&gt;i)
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x&gt;parent-&gt;i)
     {
         parent-&gt;RightChild = p;
         p-&gt;Parent = parent;
     }
 
-    int bf;
+    <span class="hljs-type">int</span> bf;
 
-    if (IsBlance(*Root) == 0)        //如果二叉树是不平衡的
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">IsBlance</span>(*Root) == <span class="hljs-number">0</span>)        <span class="hljs-comment">//如果二叉树是不平衡的</span>
     {
-        bf = Hetree(parent-&gt;LeftChild) - Hetree(parent-&gt;RightChild);
-        while ((bf &gt;= -1) &amp;&amp; (bf &lt;= 1))
+        bf = <span class="hljs-built_in">Hetree</span>(parent-&gt;LeftChild) - <span class="hljs-built_in">Hetree</span>(parent-&gt;RightChild);
+        <span class="hljs-keyword">while</span> ((bf &gt;= <span class="hljs-number">-1</span>) &amp;&amp; (bf &lt;= <span class="hljs-number">1</span>))
         {
             parent = parent-&gt;Parent;
-            bf = Hetree(parent-&gt;LeftChild) - Hetree(parent-&gt;RightChild);
+            bf = <span class="hljs-built_in">Hetree</span>(parent-&gt;LeftChild) - <span class="hljs-built_in">Hetree</span>(parent-&gt;RightChild);
         }
-        q = parent;///找到离插入点最近的不平衡点
-        if (p-&gt;i&gt;q-&gt;i&amp;&amp;p-&gt;i&gt;q-&gt;RightChild-&gt;i)//新结点插入在q结点的右孩子的右子树中。
+        q = parent;<span class="hljs-comment">///找到离插入点最近的不平衡点</span>
+        <span class="hljs-keyword">if</span> (p-&gt;i&gt;q-&gt;i&amp;&amp;p-&gt;i&gt;q-&gt;RightChild-&gt;i)<span class="hljs-comment">//新结点插入在q结点的右孩子的右子树中。</span>
         {
-            *Root = L_Rotate(*Root, q);
+            *Root = <span class="hljs-built_in">L_Rotate</span>(*Root, q);
         }
-        else if (p-&gt;i&gt;q-&gt;i&amp;&amp;p-&gt;i&lt;q-&gt;RightChild-&gt;i)//新结点插入在A结点的右孩子的左子树中
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (p-&gt;i&gt;q-&gt;i&amp;&amp;p-&gt;i&lt;q-&gt;RightChild-&gt;i)<span class="hljs-comment">//新结点插入在A结点的右孩子的左子树中</span>
         {
-            *Root = RL_Rotate(*Root, q);
+            *Root = <span class="hljs-built_in">RL_Rotate</span>(*Root, q);
         }
-        else if (p-&gt;i&lt;q-&gt;i&amp;&amp;p-&gt;i&gt;q-&gt;LeftChild-&gt;i)//新结点插入在q结点的左孩子的右子树中
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (p-&gt;i&lt;q-&gt;i&amp;&amp;p-&gt;i&gt;q-&gt;LeftChild-&gt;i)<span class="hljs-comment">//新结点插入在q结点的左孩子的右子树中</span>
         {
-            *Root = LR_Rotate(*Root, q);
+            *Root = <span class="hljs-built_in">LR_Rotate</span>(*Root, q);
         }
-        else //结点插入在A结点的左孩子的左子树中
+        <span class="hljs-keyword">else</span> <span class="hljs-comment">//结点插入在A结点的左孩子的左子树中</span>
         {
-            *Root = R_Rotate(*Root, q);
+            *Root = <span class="hljs-built_in">R_Rotate</span>(*Root, q);
         }
     }
-    return 1;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
 }
 
-void PrintBiTree(BTnode *root, int n)
-{
-    int i;
-    if (root == NULL)return;
-    PrintBiTree(root-&gt;RightChild, n + 1);
-    for (i = 0; i&lt;n - 1; i++)printf(&quot;     &quot;);
-    if (n&gt;0)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">PrintBiTree</span><span class="hljs-params">(BTnode *root, <span class="hljs-type">int</span> n)</span>
+</span>{
+    <span class="hljs-type">int</span> i;
+    <span class="hljs-keyword">if</span> (root == <span class="hljs-literal">NULL</span>)<span class="hljs-keyword">return</span>;
+    <span class="hljs-built_in">PrintBiTree</span>(root-&gt;RightChild, n + <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;n - <span class="hljs-number">1</span>; i++)<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;     &quot;</span>);
+    <span class="hljs-keyword">if</span> (n&gt;<span class="hljs-number">0</span>)
     {
-        printf(&quot;-----&quot;);
-        printf(&quot;%d\n&quot;, root-&gt;i);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;-----&quot;</span>);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, root-&gt;i);
     }
-    if (n == 0)
+    <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span>)
     {
-        //printf(&quot;--&quot;);
-        printf(&quot;%d\n&quot;, root-&gt;i);
+        <span class="hljs-comment">//printf(&quot;--&quot;);</span>
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, root-&gt;i);
     }
-    PrintBiTree(root-&gt;LeftChild, n + 1);
+    <span class="hljs-built_in">PrintBiTree</span>(root-&gt;LeftChild, n + <span class="hljs-number">1</span>);
 }
 
-int B_treetreesearch(B_TNode *Root, int x)//查找B-树
-{
-    int i;
-    if (Root == NULL)return 0;
-    for (i = 1; i &lt;= Root-&gt;key[0]; i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">B_treetreesearch</span><span class="hljs-params">(B_TNode *Root, <span class="hljs-type">int</span> x)</span><span class="hljs-comment">//查找B-树</span>
+</span>{
+    <span class="hljs-type">int</span> i;
+    <span class="hljs-keyword">if</span> (Root == <span class="hljs-literal">NULL</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; i &lt;= Root-&gt;key[<span class="hljs-number">0</span>]; i++)
     {
         Bjishu++;
-        if (x&lt;Root-&gt;key[i])break;
-        if (x == Root-&gt;key[i])return Bjishu;
+        <span class="hljs-keyword">if</span> (x&lt;Root-&gt;key[i])<span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">if</span> (x == Root-&gt;key[i])<span class="hljs-keyword">return</span> Bjishu;
     }
-    return B_treetreesearch(Root-&gt;ptr[i - 1], x);
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">B_treetreesearch</span>(Root-&gt;ptr[i - <span class="hljs-number">1</span>], x);
 }
 
-B_TNode* B_treetreeinsert(B_TNode *Root, int x)//3.B-树的插入函数
-{
-    int i;
-    if (Root == NULL)//B_树为空
+<span class="hljs-function">B_TNode* <span class="hljs-title">B_treetreeinsert</span><span class="hljs-params">(B_TNode *Root, <span class="hljs-type">int</span> x)</span><span class="hljs-comment">//3.B-树的插入函数</span>
+</span>{
+    <span class="hljs-type">int</span> i;
+    <span class="hljs-keyword">if</span> (Root == <span class="hljs-literal">NULL</span>)<span class="hljs-comment">//B_树为空</span>
     {
-        Root = (B_TNode *)malloc(sizeof(B_TNode));
-        Root-&gt;key[0] = 1;
-        Root-&gt;key[1] = x;
-        for (i = 0; i&lt;M; i++)
-            Root-&gt;ptr[i] = NULL;
-        Root-&gt;parent = NULL;
-        return Root;
+        Root = (B_TNode *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(B_TNode));
+        Root-&gt;key[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+        Root-&gt;key[<span class="hljs-number">1</span>] = x;
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;M; i++)
+            Root-&gt;ptr[i] = <span class="hljs-literal">NULL</span>;
+        Root-&gt;parent = <span class="hljs-literal">NULL</span>;
+        <span class="hljs-keyword">return</span> Root;
     }
     B_TNode *p = Root, *q, *s;
     q = p;
-    while (p != NULL)
+    <span class="hljs-keyword">while</span> (p != <span class="hljs-literal">NULL</span>)
     {
-        for (i = 1; i &lt;= p-&gt;key[0]; i++)
-            if (x&lt;p-&gt;key[i])break;
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; i &lt;= p-&gt;key[<span class="hljs-number">0</span>]; i++)
+            <span class="hljs-keyword">if</span> (x&lt;p-&gt;key[i])<span class="hljs-keyword">break</span>;
         q = p;
-        p = p-&gt;ptr[i - 1];
+        p = p-&gt;ptr[i - <span class="hljs-number">1</span>];
     }
-    int j;
+    <span class="hljs-type">int</span> j;
     q-&gt;key[i] = x;
 
-    for (j = q-&gt;key[0]; j &gt;= i; j--)
+    <span class="hljs-keyword">for</span> (j = q-&gt;key[<span class="hljs-number">0</span>]; j &gt;= i; j--)
     {
-        q-&gt;key[j + 1] = q-&gt;key[j];
-        q-&gt;ptr[j + 1] = q-&gt;ptr[j];
+        q-&gt;key[j + <span class="hljs-number">1</span>] = q-&gt;key[j];
+        q-&gt;ptr[j + <span class="hljs-number">1</span>] = q-&gt;ptr[j];
     }
-    q-&gt;key[0]++;
-    int temp;
-    i = q-&gt;key[0];
-    int m, num = 0;
-    while (q-&gt;key[0] == Step + 1 - 1)
+    q-&gt;key[<span class="hljs-number">0</span>]++;
+    <span class="hljs-type">int</span> temp;
+    i = q-&gt;key[<span class="hljs-number">0</span>];
+    <span class="hljs-type">int</span> m, num = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (q-&gt;key[<span class="hljs-number">0</span>] == Step + <span class="hljs-number">1</span> - <span class="hljs-number">1</span>)
     {
         num++;
-        temp = q-&gt;key[(i - 1) / 2 + 1];
+        temp = q-&gt;key[(i - <span class="hljs-number">1</span>) / <span class="hljs-number">2</span> + <span class="hljs-number">1</span>];
         p = q-&gt;parent;
-        q-&gt;key[0] = (i - 1) / 2;//分裂左树
-        m = (i - 1) / 2 + 1;
-        //加到双亲结点
-        if (p == NULL)
+        q-&gt;key[<span class="hljs-number">0</span>] = (i - <span class="hljs-number">1</span>) / <span class="hljs-number">2</span>;<span class="hljs-comment">//分裂左树</span>
+        m = (i - <span class="hljs-number">1</span>) / <span class="hljs-number">2</span> + <span class="hljs-number">1</span>;
+        <span class="hljs-comment">//加到双亲结点</span>
+        <span class="hljs-keyword">if</span> (p == <span class="hljs-literal">NULL</span>)
         {
-            p = (B_TNode *)malloc(sizeof(B_TNode));
-            for (i = 0; i&lt;M; i++)
-                p-&gt;ptr[i] = NULL;
+            p = (B_TNode *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(B_TNode));
+            <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;M; i++)
+                p-&gt;ptr[i] = <span class="hljs-literal">NULL</span>;
             Root = p;
-            Root-&gt;parent = NULL;
-            p-&gt;key[0] = 1;
-            p-&gt;key[1] = temp;
-            p-&gt;ptr[0] = q;
-            p-&gt;parent = NULL;
+            Root-&gt;parent = <span class="hljs-literal">NULL</span>;
+            p-&gt;key[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+            p-&gt;key[<span class="hljs-number">1</span>] = temp;
+            p-&gt;ptr[<span class="hljs-number">0</span>] = q;
+            p-&gt;parent = <span class="hljs-literal">NULL</span>;
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
-            for (i = 1; i &lt;= p-&gt;key[0]; i++)
-                if (temp&lt;p-&gt;key[i])break;
-            for (j = p-&gt;key[0]; j &gt;= i; j--)
+            <span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; i &lt;= p-&gt;key[<span class="hljs-number">0</span>]; i++)
+                <span class="hljs-keyword">if</span> (temp&lt;p-&gt;key[i])<span class="hljs-keyword">break</span>;
+            <span class="hljs-keyword">for</span> (j = p-&gt;key[<span class="hljs-number">0</span>]; j &gt;= i; j--)
             {
-                p-&gt;key[j + 1] = p-&gt;key[j];
-                p-&gt;ptr[j + 1] = p-&gt;ptr[j];
+                p-&gt;key[j + <span class="hljs-number">1</span>] = p-&gt;key[j];
+                p-&gt;ptr[j + <span class="hljs-number">1</span>] = p-&gt;ptr[j];
             }
-            p-&gt;key[i] = temp;//
-            p-&gt;ptr[i - 1] = q;//
-            p-&gt;key[0]++;
+            p-&gt;key[i] = temp;<span class="hljs-comment">//</span>
+            p-&gt;ptr[i - <span class="hljs-number">1</span>] = q;<span class="hljs-comment">//</span>
+            p-&gt;key[<span class="hljs-number">0</span>]++;
         }
-        //分配右树
-        s = (B_TNode *)malloc(sizeof(B_TNode));
-        for (i = 0; i&lt;M; i++)
-            s-&gt;ptr[i] = NULL;
-        p-&gt;ptr[p-&gt;key[0]] = s;
-        p-&gt;ptr[p-&gt;key[0] - 1] = q;
-        s-&gt;key[0] = Step + 1 - 1 - m;
+        <span class="hljs-comment">//分配右树</span>
+        s = (B_TNode *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(B_TNode));
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;M; i++)
+            s-&gt;ptr[i] = <span class="hljs-literal">NULL</span>;
+        p-&gt;ptr[p-&gt;key[<span class="hljs-number">0</span>]] = s;
+        p-&gt;ptr[p-&gt;key[<span class="hljs-number">0</span>] - <span class="hljs-number">1</span>] = q;
+        s-&gt;key[<span class="hljs-number">0</span>] = Step + <span class="hljs-number">1</span> - <span class="hljs-number">1</span> - m;
         s-&gt;parent = p;
         q-&gt;parent = p;
-        for (i = 1; i &lt;= s-&gt;key[0]; i++)
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; i &lt;= s-&gt;key[<span class="hljs-number">0</span>]; i++)
         {
             s-&gt;key[i] = q-&gt;key[i + m];
-            s-&gt;ptr[i - 1] = q-&gt;ptr[i + m - 1];    ////////////////
+            s-&gt;ptr[i - <span class="hljs-number">1</span>] = q-&gt;ptr[i + m - <span class="hljs-number">1</span>];    <span class="hljs-comment">////////////////</span>
 
         }
-        if (num&gt;1)s-&gt;ptr[i - 1] = q-&gt;ptr[i + m - 1];
-        for (i = 0; i &lt;= s-&gt;key[0]; i++)
+        <span class="hljs-keyword">if</span> (num&gt;<span class="hljs-number">1</span>)s-&gt;ptr[i - <span class="hljs-number">1</span>] = q-&gt;ptr[i + m - <span class="hljs-number">1</span>];
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt;= s-&gt;key[<span class="hljs-number">0</span>]; i++)
         {
-            if (s-&gt;ptr[i] != NULL)s-&gt;ptr[i]-&gt;parent = s;////////////////
+            <span class="hljs-keyword">if</span> (s-&gt;ptr[i] != <span class="hljs-literal">NULL</span>)s-&gt;ptr[i]-&gt;parent = s;<span class="hljs-comment">////////////////</span>
         }
         q = p;
-        i = q-&gt;key[0];
+        i = q-&gt;key[<span class="hljs-number">0</span>];
     }
-    return Root;
+    <span class="hljs-keyword">return</span> Root;
 }
-int B_treetreeprint(B_TNode *Root, int n)
-{
-    int i, j;
-    if (Root == NULL)return 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">B_treetreeprint</span><span class="hljs-params">(B_TNode *Root, <span class="hljs-type">int</span> n)</span>
+</span>{
+    <span class="hljs-type">int</span> i, j;
+    <span class="hljs-keyword">if</span> (Root == <span class="hljs-literal">NULL</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 
-    for (i = Root-&gt;key[0]; i&gt;0; i--)
+    <span class="hljs-keyword">for</span> (i = Root-&gt;key[<span class="hljs-number">0</span>]; i&gt;<span class="hljs-number">0</span>; i--)
     {
-        B_treetreeprint(Root-&gt;ptr[i], n + 1);
-        for (j = 0; j&lt;n; j++)
-            printf(&quot;----&quot;);
+        <span class="hljs-built_in">B_treetreeprint</span>(Root-&gt;ptr[i], n + <span class="hljs-number">1</span>);
+        <span class="hljs-keyword">for</span> (j = <span class="hljs-number">0</span>; j&lt;n; j++)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;----&quot;</span>);
         cout &lt;&lt; Root-&gt;key[i] &lt;&lt; endl;
     }
-    B_treetreeprint(Root-&gt;ptr[0], n + 1);
+    <span class="hljs-built_in">B_treetreeprint</span>(Root-&gt;ptr[<span class="hljs-number">0</span>], n + <span class="hljs-number">1</span>);
 }
-/*
+<span class="hljs-comment">/*
 int B_treetreeprint(B_TNode *Root,int n)
 {
 int i;
@@ -610,93 +610,93 @@ B_treetreeprint(Root-&gt;ptr[0],n+1);
 //    printf(&quot;---&quot;);
 }
 }
-*/
-int main()
-{
-    int i;
-    int s, j, k, k1, k2, k3, Size, Sizex;
-    int x;
+*/</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> i;
+    <span class="hljs-type">int</span> s, j, k, k1, k2, k3, Size, Sizex;
+    <span class="hljs-type">int</span> x;
     SeqList L;
     DataType Me;
-    double runtime;
-    double Start, End;
-    printf(&quot;请输入序列中数的个数Size：&quot;);
-    //while (scanf(&quot;%d&quot;, &amp;Size) != EOF&amp;&amp;Size != 0)
-    scanf(&quot;%d&quot;, &amp;Size);
+    <span class="hljs-type">double</span> runtime;
+    <span class="hljs-type">double</span> Start, End;
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;请输入序列中数的个数Size：&quot;</span>);
+    <span class="hljs-comment">//while (scanf(&quot;%d&quot;, &amp;Size) != EOF&amp;&amp;Size != 0)</span>
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;Size);
     {
-        ListInitiate(&amp;L); //初始化线性表
-        Tree t = NULL;   //初始化二叉平衡树
-        Tree zt = NULL; //初始化折半查找树
-        B_TNode *Root = NULL;
-        s = 0;
-        printf(&quot;请输入B_树的阶：&quot;);
-        scanf(&quot;%d&quot;, &amp;Step);
-        for (i = 0; i&lt;Size; i++)
+        <span class="hljs-built_in">ListInitiate</span>(&amp;L); <span class="hljs-comment">//初始化线性表</span>
+        Tree t = <span class="hljs-literal">NULL</span>;   <span class="hljs-comment">//初始化二叉平衡树</span>
+        Tree zt = <span class="hljs-literal">NULL</span>; <span class="hljs-comment">//初始化折半查找树</span>
+        B_TNode *Root = <span class="hljs-literal">NULL</span>;
+        s = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;请输入B_树的阶：&quot;</span>);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;Step);
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;Size; i++)
         {
-            InPEtree(&amp;t, i + 1); //Insert (&amp;t,i+1);创建二叉平衡树
-            ListInsert(&amp;L, i + 1);//创建线性表
-            Root = B_treetreeinsert(Root, i + 1);//创建B_树
+            <span class="hljs-built_in">InPEtree</span>(&amp;t, i + <span class="hljs-number">1</span>); <span class="hljs-comment">//Insert (&amp;t,i+1);创建二叉平衡树</span>
+            <span class="hljs-built_in">ListInsert</span>(&amp;L, i + <span class="hljs-number">1</span>);<span class="hljs-comment">//创建线性表</span>
+            Root = <span class="hljs-built_in">B_treetreeinsert</span>(Root, i + <span class="hljs-number">1</span>);<span class="hljs-comment">//创建B_树</span>
         }
-        printf(&quot;平衡二叉树\n&quot;);
-        PrintBiTree(t, 0);//打印二叉平衡树PrintfTree(t,1);
-        printf(&quot;\nB_树\n&quot;);
-        B_treetreeprint(Root, 0);
-        //printf(&quot;请输入需要查找的数（1~Size）：&quot;);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;平衡二叉树\n&quot;</span>);
+        <span class="hljs-built_in">PrintBiTree</span>(t, <span class="hljs-number">0</span>);<span class="hljs-comment">//打印二叉平衡树PrintfTree(t,1);</span>
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\nB_树\n&quot;</span>);
+        <span class="hljs-built_in">B_treetreeprint</span>(Root, <span class="hljs-number">0</span>);
+        <span class="hljs-comment">//printf(&quot;请输入需要查找的数（1~Size）：&quot;);</span>
         Sizex = Size;
-        printf(&quot;输入要查找的数\n&quot;);
-        scanf(&quot;%d&quot;,&amp;Sizex);
-        if (Sizex &lt;0 || Sizex &gt;Size)
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;输入要查找的数\n&quot;</span>);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;Sizex);
+        <span class="hljs-keyword">if</span> (Sizex &lt;<span class="hljs-number">0</span> || Sizex &gt;Size)
         {
-            printf(&quot;查找失败，不存在此数！\n&quot;);
-            return 0;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;查找失败，不存在此数！\n&quot;</span>);
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
         }
-        //while (Sizex &gt;= 1)
+        <span class="hljs-comment">//while (Sizex &gt;= 1)</span>
         {
 
-            k1 = 0;  k2 = 0; k3 = 0;          //记次数
-            k1 = blancebinarytreesearch(t, Sizex);
-            printf(&quot;平衡二叉树查询%d用了%d次\n&quot;, Sizex, k1);
+            k1 = <span class="hljs-number">0</span>;  k2 = <span class="hljs-number">0</span>; k3 = <span class="hljs-number">0</span>;          <span class="hljs-comment">//记次数</span>
+            k1 = <span class="hljs-built_in">blancebinarytreesearch</span>(t, Sizex);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;平衡二叉树查询%d用了%d次\n&quot;</span>, Sizex, k1);
             Me.key = Sizex;
-            k2 = BInarySearch(L, Me);
-            printf(&quot;折半查找法查询%d用了%d次\n&quot;, Sizex, k2);
-            Bjishu = 0;
-            printf(&quot;B_树查找%d用了%d次\n&quot;, Sizex, B_treetreesearch(Root, Sizex));
-            //printf(&quot;请输入需要查找的数（1~Size）：&quot;);
+            k2 = <span class="hljs-built_in">BInarySearch</span>(L, Me);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;折半查找法查询%d用了%d次\n&quot;</span>, Sizex, k2);
+            Bjishu = <span class="hljs-number">0</span>;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;B_树查找%d用了%d次\n&quot;</span>, Sizex, <span class="hljs-built_in">B_treetreesearch</span>(Root, Sizex));
+            <span class="hljs-comment">//printf(&quot;请输入需要查找的数（1~Size）：&quot;);</span>
         }
 
-        k = 0;
-        Start = clock();//开始计时
-        for (i = 0; i&lt;Size; i++)
+        k = <span class="hljs-number">0</span>;
+        Start = <span class="hljs-built_in">clock</span>();<span class="hljs-comment">//开始计时</span>
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;Size; i++)
         {
-            k += blancebinarytreesearch(t, i + 1);//SearchBST(t,i+1,s);
+            k += <span class="hljs-built_in">blancebinarytreesearch</span>(t, i + <span class="hljs-number">1</span>);<span class="hljs-comment">//SearchBST(t,i+1,s);</span>
         }
-        End = clock();//结束计时】
-        runtime = (double)(End - Start) / (CLOCKS_PER_SEC*Size);
-        printf(&quot;%d个数的数组\n\t\t 平衡二叉排序树ASL= %.2f \t平均时间：%lf ms\n&quot;, Size, (float)k / Size, runtime);
+        End = <span class="hljs-built_in">clock</span>();<span class="hljs-comment">//结束计时】</span>
+        runtime = (<span class="hljs-type">double</span>)(End - Start) / (CLOCKS_PER_SEC*Size);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d个数的数组\n\t\t 平衡二叉排序树ASL= %.2f \t平均时间：%lf ms\n&quot;</span>, Size, (<span class="hljs-type">float</span>)k / Size, runtime);
 
-        k = 0;
-        Start = clock();
-        for (i = 0; i&lt;Size; i++)
+        k = <span class="hljs-number">0</span>;
+        Start = <span class="hljs-built_in">clock</span>();
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;Size; i++)
         {
-            Me.key = i + 1;
-            k += BInarySearch(L, Me);
+            Me.key = i + <span class="hljs-number">1</span>;
+            k += <span class="hljs-built_in">BInarySearch</span>(L, Me);
         }
-        End = clock();
-        runtime = (double)(End - Start) / (CLOCKS_PER_SEC*Size);
-        printf(&quot;\t\t 折半查找法ASL= %.2f \t 平均时间：%lf ms\n&quot;, (float)k / Size, runtime);
+        End = <span class="hljs-built_in">clock</span>();
+        runtime = (<span class="hljs-type">double</span>)(End - Start) / (CLOCKS_PER_SEC*Size);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\t\t 折半查找法ASL= %.2f \t 平均时间：%lf ms\n&quot;</span>, (<span class="hljs-type">float</span>)k / Size, runtime);
 
-        Bjishu = 0;
-        Start = clock();
-        for (i = 0; i&lt;Size; i++)
+        Bjishu = <span class="hljs-number">0</span>;
+        Start = <span class="hljs-built_in">clock</span>();
+        <span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i&lt;Size; i++)
         {
-            B_treetreesearch(Root, i + 1);
+            <span class="hljs-built_in">B_treetreesearch</span>(Root, i + <span class="hljs-number">1</span>);
         }
-        End = clock();
-        runtime = (double)(End - Start) / (CLOCKS_PER_SEC*Size);
-        printf(&quot;\t\t B_树查找ASL= %.2f \t    平均时间：%lf ms\n&quot;, (float)Bjishu / Size, runtime);
+        End = <span class="hljs-built_in">clock</span>();
+        runtime = (<span class="hljs-type">double</span>)(End - Start) / (CLOCKS_PER_SEC*Size);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\t\t B_树查找ASL= %.2f \t    平均时间：%lf ms\n&quot;</span>, (<span class="hljs-type">float</span>)Bjishu / Size, runtime);
 
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

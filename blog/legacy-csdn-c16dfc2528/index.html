@@ -93,88 +93,88 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 <p>题意：求点1到2所有路径上最大边的最小值。</p>
 <p>解法：Kruskal按边值排序。直到1，2联通。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;math.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 410000;//点
-const int MAXM = 410000;//边
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">410000</span>;<span class="hljs-comment">//点</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXM = <span class="hljs-number">410000</span>;<span class="hljs-comment">//边</span>
 
-struct Edge
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Edge</span>
 {
-    int u, v;
-    double w;
+    <span class="hljs-type">int</span> u, v;
+    <span class="hljs-type">double</span> w;
 }edge[MAXM];
 
 
-bool cmp(Edge a, Edge b)
-{
-    return a.w &lt; b.w;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(Edge a, Edge b)</span>
+</span>{
+    <span class="hljs-keyword">return</span> a.w &lt; b.w;
 }
 
-int tol;
+<span class="hljs-type">int</span> tol;
 
-void addedge(int u, int v, double w)
-{
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">addedge</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v, <span class="hljs-type">double</span> w)</span>
+</span>{
     edge[tol].u = u;
     edge[tol].v = v;
     edge[tol++].w = w;
 }
 
-int f[MAXN];//并查集使用
-int find(int x)
-{
-    if (f[x] == -1) return x;
-    else return f[x] = find(f[x]);
+<span class="hljs-type">int</span> f[MAXN];<span class="hljs-comment">//并查集使用</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (f[x] == <span class="hljs-number">-1</span>) <span class="hljs-keyword">return</span> x;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> f[x] = <span class="hljs-built_in">find</span>(f[x]);
 }
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    int x, y;
+    <span class="hljs-type">int</span> x, y;
 }pos[MAXN];
 
-double get_dis(node a, node b)
-{
-    int x = a.x - b.x;
-    int y = a.y - b.y;
-    return sqrt(x*x + y*y);
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">get_dis</span><span class="hljs-params">(node a, node b)</span>
+</span>{
+    <span class="hljs-type">int</span> x = a.x - b.x;
+    <span class="hljs-type">int</span> y = a.y - b.y;
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sqrt</span>(x*x + y*y);
 }
 
-int main()
-{
-    int cases = 1;
-    int n;
-    while (~scanf(&quot;%d&quot;, &amp;n) &amp;&amp; n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> cases = <span class="hljs-number">1</span>;
+    <span class="hljs-type">int</span> n;
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n) &amp;&amp; n)
     {
-        tol = 0;
-        memset(f, -1, sizeof(-1));
-        for (int i = 0; i &lt; n; i++)
+        tol = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">memset</span>(f, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(<span class="hljs-number">-1</span>));
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
         {
-            scanf(&quot;%d %d&quot;, &amp;pos[i].x, &amp;pos[i].y);
-            for (int j = 0; j &lt; i; j++)
-                addedge(i, j, get_dis(pos[i], pos[j]));
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>, &amp;pos[i].x, &amp;pos[i].y);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; i; j++)
+                <span class="hljs-built_in">addedge</span>(i, j, <span class="hljs-built_in">get_dis</span>(pos[i], pos[j]));
         }
-        sort(edge, edge + tol, cmp);
-        for (int i = 0; i &lt; tol; i++)
+        <span class="hljs-built_in">sort</span>(edge, edge + tol, cmp);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; tol; i++)
         {
-            int u = edge[i].u;
-            int v = edge[i].v;
-            int t1 = find(u);
-            int t2 = find(v);
-            if (t1 != t2) f[t1] = t2;
-            if (find(1) == find(0))
+            <span class="hljs-type">int</span> u = edge[i].u;
+            <span class="hljs-type">int</span> v = edge[i].v;
+            <span class="hljs-type">int</span> t1 = <span class="hljs-built_in">find</span>(u);
+            <span class="hljs-type">int</span> t2 = <span class="hljs-built_in">find</span>(v);
+            <span class="hljs-keyword">if</span> (t1 != t2) f[t1] = t2;
+            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">find</span>(<span class="hljs-number">1</span>) == <span class="hljs-built_in">find</span>(<span class="hljs-number">0</span>))
             {
-                printf(&quot;Scenario #%d\nFrog Distance = %.3lf\n\n&quot;, cases++, edge[i].w);
-                break;
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Scenario #%d\nFrog Distance = %.3lf\n\n&quot;</span>, cases++, edge[i].w);
+                <span class="hljs-keyword">break</span>;
             }
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

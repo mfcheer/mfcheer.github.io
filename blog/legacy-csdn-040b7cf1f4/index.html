@@ -92,74 +92,74 @@
 <p>题意：本求最长公共子序列，但数据太多。转化为求最长不下降子序列。太NB了。复杂度n*log(n).</p>
 <p>解法：dp+二分</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#include &lt;vector&gt;  
-#include &lt;string&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;iostream&gt;
-#include &lt;iterator&gt;
-#include &lt;fstream&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;math.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 500010;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">500010</span>;
 
-int n, pos;
-int a[MAXN];
-int dp[MAXN];
-int h, k;
+<span class="hljs-type">int</span> n, pos;
+<span class="hljs-type">int</span> a[MAXN];
+<span class="hljs-type">int</span> dp[MAXN];
+<span class="hljs-type">int</span> h, k;
 
-int search(int num,int low,int high)
-{
-    int mid;
-    while (low &lt;= high)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">search</span><span class="hljs-params">(<span class="hljs-type">int</span> num,<span class="hljs-type">int</span> low,<span class="hljs-type">int</span> high)</span>
+</span>{
+    <span class="hljs-type">int</span> mid;
+    <span class="hljs-keyword">while</span> (low &lt;= high)
     {
-        mid = (low + high) / 2;
-        if (num &gt;= dp[mid]) low = mid + 1;
-        else high = mid - 1;
+        mid = (low + high) / <span class="hljs-number">2</span>;
+        <span class="hljs-keyword">if</span> (num &gt;= dp[mid]) low = mid + <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">else</span> high = mid - <span class="hljs-number">1</span>;
     }
-    return low;
+    <span class="hljs-keyword">return</span> low;
 }
 
-int main()
-{
-    int cases = 1;
-    while (~scanf(&quot;%d&quot;, &amp;n))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> cases = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n))
     {
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            scanf(&quot;%d%d&quot;, &amp;h, &amp;k);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;h, &amp;k);
             a[h] = k;
         }
-        memset(dp, 0, sizeof(dp));
-        dp[0] = -1; dp[1] = a[1];
-        int len = 1;
-        //  n*log(n) 求解
+        <span class="hljs-built_in">memset</span>(dp, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(dp));
+        dp[<span class="hljs-number">0</span>] = <span class="hljs-number">-1</span>; dp[<span class="hljs-number">1</span>] = a[<span class="hljs-number">1</span>];
+        <span class="hljs-type">int</span> len = <span class="hljs-number">1</span>;
+        <span class="hljs-comment">//  n*log(n) 求解</span>
 
-        for (int i = 2; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
         {
-            if (a[i] &gt;= dp[len])
+            <span class="hljs-keyword">if</span> (a[i] &gt;= dp[len])
             {
-                len = len + 1;
+                len = len + <span class="hljs-number">1</span>;
                 dp[len] = a[i];
             }
-            else
+            <span class="hljs-keyword">else</span>
             {
-                pos = search(a[i],1,len);
+                pos = <span class="hljs-built_in">search</span>(a[i],<span class="hljs-number">1</span>,len);
                 dp[pos] = a[i];
             }
         }
-        printf(&quot;Case %d:\n&quot;,cases++);
-        if (len == 1)
-            printf(&quot;My king, at most %d road can be built.\n\n&quot;,len);
-        else 
-            printf(&quot;My king, at most %d roads can be built.\n\n&quot;,len);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d:\n&quot;</span>,cases++);
+        <span class="hljs-keyword">if</span> (len == <span class="hljs-number">1</span>)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;My king, at most %d road can be built.\n\n&quot;</span>,len);
+        <span class="hljs-keyword">else</span> 
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;My king, at most %d roads can be built.\n\n&quot;</span>,len);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

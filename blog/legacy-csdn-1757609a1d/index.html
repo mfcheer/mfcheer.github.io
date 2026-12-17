@@ -92,103 +92,103 @@
 <p>题意：给你一个完全图，edge是铁路或公路，火车只走铁路，汽车只公路。求使得火车汽车都从１到达n点所需的最短时间，并且两车途中不得同时到达同一点（除了n点）。</p>
 <p>解法：由于是完全图，一定有火车或汽车直接由１到n 。求另一车的最短路径即可。</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cmath&gt;
-#include &lt;string&gt;
-#include &lt;string.h&gt;
-#include &lt;cstdio&gt;
-#include &lt;algorithm&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXV = 4010;
-const int inf = 10000000;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXV = <span class="hljs-number">4010</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> inf = <span class="hljs-number">10000000</span>;
 
-int map[MAXV][MAXV];
-int d[MAXV];
-bool vis[MAXV];
-int n,m;
+<span class="hljs-type">int</span> map[MAXV][MAXV];
+<span class="hljs-type">int</span> d[MAXV];
+<span class="hljs-type">bool</span> vis[MAXV];
+<span class="hljs-type">int</span> n,m;
 
-void dijkstra(int s)
-{
-    for(int i=1;i&lt;=n;i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dijkstra</span><span class="hljs-params">(<span class="hljs-type">int</span> s)</span>
+</span>{
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
     {
-        vis[i] = false;
+        vis[i] = <span class="hljs-literal">false</span>;
         d[i] = map[s][i];
     }
-    d[1] = 0;
-    while (1)
+    d[<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)
     {
-        int min=inf,v = -1;
-        for(int i=1;i&lt;=n;i++)
-            if(!vis[i] &amp;&amp; d[i]&lt;min)
+        <span class="hljs-type">int</span> min=inf,v = <span class="hljs-number">-1</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">if</span>(!vis[i] &amp;&amp; d[i]&lt;min)
             {
                 v=i;
                 min=d[i];
             }
-        if(v == -1)
-            break;
-        vis[v]=1;
-        for(int i=1;i&lt;=n;i++)
-            if(!vis[i] &amp;&amp; d[i] &gt; d[v] + map[v][i])
+        <span class="hljs-keyword">if</span>(v == <span class="hljs-number">-1</span>)
+            <span class="hljs-keyword">break</span>;
+        vis[v]=<span class="hljs-number">1</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">if</span>(!vis[i] &amp;&amp; d[i] &gt; d[v] + map[v][i])
                 d[i]=map[v][i]+d[v];
     }
 }
 
-int m1[510][510];
-int m2[510][510];
-int ans1,ans2;
+<span class="hljs-type">int</span> m1[<span class="hljs-number">510</span>][<span class="hljs-number">510</span>];
+<span class="hljs-type">int</span> m2[<span class="hljs-number">510</span>][<span class="hljs-number">510</span>];
+<span class="hljs-type">int</span> ans1,ans2;
 
-int main()
-{
-    scanf(&quot;%d%d&quot;,&amp;n,&amp;m);
-    for(int i=1;i&lt;=n;i++)
-        for(int j=1;j&lt;=n;j++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m);
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
             {
-                if (i!=j)
+                <span class="hljs-keyword">if</span> (i!=j)
                     m1[i][j] = m2[i][j] = inf;
-                else
-                    m1[i][j] = m2[i][j] = 0;
+                <span class="hljs-keyword">else</span>
+                    m1[i][j] = m2[i][j] = <span class="hljs-number">0</span>;
             }
 
-    int u,v;
-    for(int i=1;i&lt;=m;i++)
+    <span class="hljs-type">int</span> u,v;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=m;i++)
     {
-        scanf(&quot;%d%d&quot;,&amp;u,&amp;v);
-        m1[u][v] = m1[v][u] = 1;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;u,&amp;v);
+        m1[u][v] = m1[v][u] = <span class="hljs-number">1</span>;
     }
 
-    for(int i=1;i&lt;=n;i++)
-        for(int j=1;j&lt;=n;j++)
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
     {
-        if (m1[i][j] == inf)
-                m2[i][j] = m2[j][i] = 1;
+        <span class="hljs-keyword">if</span> (m1[i][j] == inf)
+                m2[i][j] = m2[j][i] = <span class="hljs-number">1</span>;
     }
 
-    ans1 = ans2 = -1;
-    int ans = 1;
+    ans1 = ans2 = <span class="hljs-number">-1</span>;
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">1</span>;
 
-    if (m1[1][n] == 1)
+    <span class="hljs-keyword">if</span> (m1[<span class="hljs-number">1</span>][n] == <span class="hljs-number">1</span>)
     {
-        for(int i=1;i&lt;=n;i++)
-            for(int j=1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
             map[i][j] = m2[i][j];
-        dijkstra(1);
-        if (d[n] == inf) ans = -1;
-        else ans = d[n];
+        <span class="hljs-built_in">dijkstra</span>(<span class="hljs-number">1</span>);
+        <span class="hljs-keyword">if</span> (d[n] == inf) ans = <span class="hljs-number">-1</span>;
+        <span class="hljs-keyword">else</span> ans = d[n];
     }
-    else
+    <span class="hljs-keyword">else</span>
     {
-        for(int i=1;i&lt;=n;i++)
-            for(int j=1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
             map[i][j] = m1[i][j];
-        dijkstra(1);
-        if (d[n] == inf) ans = -1;
-        else ans = d[n];
+        <span class="hljs-built_in">dijkstra</span>(<span class="hljs-number">1</span>);
+        <span class="hljs-keyword">if</span> (d[n] == inf) ans = <span class="hljs-number">-1</span>;
+        <span class="hljs-keyword">else</span> ans = d[n];
     }
 
     cout&lt;&lt;ans&lt;&lt;endl;
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

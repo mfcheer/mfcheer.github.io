@@ -112,22 +112,22 @@ T[0…k] →S[N-k…N-1]<br>
  (X’Y’)’=(bafedc)’=cdefab<br>
  时间复杂度O(N)，空间复杂度O(1)</p>
 <p>代码：</p>
-<pre><code>void reverse(char* s,int from,int to)
-{
-    while (from &lt; to)
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">reverse</span><span class="hljs-params">(<span class="hljs-type">char</span>* s,<span class="hljs-type">int</span> from,<span class="hljs-type">int</span> to)</span>
+</span>{
+    <span class="hljs-keyword">while</span> (from &lt; to)
     {
-        char t = s[from];
+        <span class="hljs-type">char</span> t = s[from];
         s[from++] = s[to];
         s[to--] = t;
     }
 }
 
-void leftrotatestring(char* s, int n, int m)
-{
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">leftrotatestring</span><span class="hljs-params">(<span class="hljs-type">char</span>* s, <span class="hljs-type">int</span> n, <span class="hljs-type">int</span> m)</span>
+</span>{
     m %= n;
-    reverse(s,0,m-1);
-    reverse(s, m, n - 1);
-    reverse(s, 0, n - 1);
+    <span class="hljs-built_in">reverse</span>(s,<span class="hljs-number">0</span>,m<span class="hljs-number">-1</span>);
+    <span class="hljs-built_in">reverse</span>(s, m, n - <span class="hljs-number">1</span>);
+    <span class="hljs-built_in">reverse</span>(s, <span class="hljs-number">0</span>, n - <span class="hljs-number">1</span>);
 }
 </code></pre>
 

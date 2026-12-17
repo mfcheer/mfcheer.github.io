@@ -88,21 +88,21 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/47066197" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/47066197</a></p>
 <p>实现标准库string和数值数据之间的转换。</p>
-<pre><code>int a = 45;
-string s = to_string(a);//将整数转换为string表示形式
-double d = stod(s);//将字符转换为浮点数
+<pre><code class="hljs language-java"><span class="hljs-type">int</span> <span class="hljs-variable">a</span> <span class="hljs-operator">=</span> <span class="hljs-number">45</span>;
+<span class="hljs-type">string</span> <span class="hljs-variable">s</span> <span class="hljs-operator">=</span> to_string(a);<span class="hljs-comment">//将整数转换为string表示形式</span>
+<span class="hljs-type">double</span> <span class="hljs-variable">d</span> <span class="hljs-operator">=</span> stod(s);<span class="hljs-comment">//将字符转换为浮点数</span>
 </code></pre>
 <p>其他函数：</p>
-<pre><code>stoi(s, p, b);//返回s字符串的整数表达的数值。依次为 int, long ,unsigned long, long long, unsigned long long  
-    stol(s, p, b);// b 是转换的基数 默认为 10
-    stoul(s, p, b);// p 为 size_t指针，保存s中第一个非数值字符下标，初始为0，即函数不保存下标
-    stoll(s, p, b);
-    stoull(s, p, b);
+<pre><code class="hljs language-css">stoi(s, <span class="hljs-selector-tag">p</span>, <span class="hljs-selector-tag">b</span>);//返回s字符串的整数表达的数值。依次为 int, long ,unsigned long, long long, unsigned long long  
+    stol(s, <span class="hljs-selector-tag">p</span>, <span class="hljs-selector-tag">b</span>);// <span class="hljs-selector-tag">b</span> 是转换的基数 默认为 <span class="hljs-number">10</span>
+    stoul(s, <span class="hljs-selector-tag">p</span>, <span class="hljs-selector-tag">b</span>);// <span class="hljs-selector-tag">p</span> 为 size_t指针，保存s中第一个非数值字符下标，初始为<span class="hljs-number">0</span>，即函数不保存下标
+    stoll(s, <span class="hljs-selector-tag">p</span>, <span class="hljs-selector-tag">b</span>);
+    stoull(s, <span class="hljs-selector-tag">p</span>, <span class="hljs-selector-tag">b</span>);
 
 //
-    stof(s,p);//返回s字符串的浮点数表达的数值。依次为 float, double, long double
-    stod(s,p);// p 为 size_t指针，保存s中第一个非数值字符下标，初始为0，即函数不保存下标
-    stold(s,p);
+    stof(s,<span class="hljs-selector-tag">p</span>);//返回s字符串的浮点数表达的数值。依次为 <span class="hljs-attribute">float</span>, double, long double
+    stod(s,<span class="hljs-selector-tag">p</span>);// <span class="hljs-selector-tag">p</span> 为 size_t指针，保存s中第一个非数值字符下标，初始为<span class="hljs-number">0</span>，即函数不保存下标
+    stold(s,<span class="hljs-selector-tag">p</span>);
 </code></pre>
 
                 </div>

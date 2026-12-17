@@ -88,64 +88,64 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40739925" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40739925</a></p>
 <p>题意理解了半天，基础的树状数组</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include &lt;malloc.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int a[32010];
-int b[32010];
-int n,x,y;
+<span class="hljs-type">int</span> a[<span class="hljs-number">32010</span>];
+<span class="hljs-type">int</span> b[<span class="hljs-number">32010</span>];
+<span class="hljs-type">int</span> n,x,y;
 
-int lowbit(int x)
-{
-    return x&amp;(-x);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">lowbit</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-keyword">return</span> x&amp;(-x);
 }
 
-void update(int i)
-{
-    while (i&lt;=32001)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span>
+</span>{
+    <span class="hljs-keyword">while</span> (i&lt;=<span class="hljs-number">32001</span>)
     {
-        a[i]+=1;
-        i+=lowbit(i);
+        a[i]+=<span class="hljs-number">1</span>;
+        i+=<span class="hljs-built_in">lowbit</span>(i);
     }
 }
 
-int sum(int i)
-{
-    int ans = 0;
-    while (i&gt;0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sum</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span>
+</span>{
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (i&gt;<span class="hljs-number">0</span>)
     {
         ans += a[i];
-        i -= lowbit(i);
+        i -= <span class="hljs-built_in">lowbit</span>(i);
     }
-    return ans;
+    <span class="hljs-keyword">return</span> ans;
 }
 
-int main()
-{
-    while (cin&gt;&gt;n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin&gt;&gt;n)
     {
-        for (int i =0 ;i&lt;n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i =<span class="hljs-number">0</span> ;i&lt;n;i++)
         {
-            scanf (&quot;%d %d&quot;,&amp;x,&amp;y);
-            b[sum(++x)]++;
-            update(x);
+            <span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d %d&quot;</span>,&amp;x,&amp;y);
+            b[<span class="hljs-built_in">sum</span>(++x)]++;
+            <span class="hljs-built_in">update</span>(x);
         }
-        for (int i=0;i&lt;n;i++)
-            printf(&quot;%d\n&quot;,b[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,b[i]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

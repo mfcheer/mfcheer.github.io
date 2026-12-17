@@ -90,120 +90,120 @@
 <p>题目链接： <a href="http://poj.org/problem?id=2104" target="_blank" rel="noreferrer"> http://poj.org/problem?id=2104 </a></p>
 <p>询问求区间第k大。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
-#include &lt;cstring&gt;
-#include &lt;cmath&gt;
-#include &lt;cstdlib&gt;
-#include &lt;algorithm&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;vector&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 100010;
-const int M = MAXN * 30;
-int n, q, m, tot;
-int a[MAXN], t[MAXN];
-int T[M], lson[M], rson[M], c[M];
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">100010</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> M = MAXN * <span class="hljs-number">30</span>;
+<span class="hljs-type">int</span> n, q, m, tot;
+<span class="hljs-type">int</span> a[MAXN], t[MAXN];
+<span class="hljs-type">int</span> T[M], lson[M], rson[M], c[M];
 
-void init_hash()
-{
-    for (int i = 1; i &lt;= n;i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init_hash</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n;i++)
         t[i] = a[i];
-    sort(t + 1, t + 1 + n);
-    m = unique(t + 1, t + 1 + n) - t - 1;
+    <span class="hljs-built_in">sort</span>(t + <span class="hljs-number">1</span>, t + <span class="hljs-number">1</span> + n);
+    m = <span class="hljs-built_in">unique</span>(t + <span class="hljs-number">1</span>, t + <span class="hljs-number">1</span> + n) - t - <span class="hljs-number">1</span>;
 }
-int build(int l, int r)
-{
-    int root = tot++;
-    c[root] = 0;
-    if (l != r)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span>
+</span>{
+    <span class="hljs-type">int</span> root = tot++;
+    c[root] = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span> (l != r)
     {
-        int mid = (l + r) &gt;&gt; 1;
-        lson[root] = build(l, mid);
-        rson[root] = build(mid + 1, r);
+        <span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+        lson[root] = <span class="hljs-built_in">build</span>(l, mid);
+        rson[root] = <span class="hljs-built_in">build</span>(mid + <span class="hljs-number">1</span>, r);
     }
-    return root;
+    <span class="hljs-keyword">return</span> root;
 }
-int hash(int x)
-{
-    return lower_bound(t + 1, t + 1 + m, x) - t;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">hash</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">lower_bound</span>(t + <span class="hljs-number">1</span>, t + <span class="hljs-number">1</span> + m, x) - t;
 }
-int update(int root, int pos, int val)
-{
-    int newroot = tot++, tmp = newroot;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> root, <span class="hljs-type">int</span> pos, <span class="hljs-type">int</span> val)</span>
+</span>{
+    <span class="hljs-type">int</span> newroot = tot++, tmp = newroot;
     c[newroot] = c[root] + val;
-    int l = 1, r = m;
-    while (l &lt; r)
+    <span class="hljs-type">int</span> l = <span class="hljs-number">1</span>, r = m;
+    <span class="hljs-keyword">while</span> (l &lt; r)
     {
-        int mid = (l + r) &gt;&gt; 1;
-        if (pos &lt;= mid)
+        <span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> (pos &lt;= mid)
         {
             lson[newroot] = tot++; rson[newroot] = rson[root];
             newroot = lson[newroot]; root = lson[root];
             r = mid;
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
             rson[newroot] = tot++; lson[newroot] = lson[root];
             newroot = rson[newroot]; root = rson[root];
-            l = mid + 1;
+            l = mid + <span class="hljs-number">1</span>;
         }
         c[newroot] = c[root] + val;
     }
-    return tmp;
+    <span class="hljs-keyword">return</span> tmp;
 }
-int query(int left_root, int right_root, int k)
-{
-    int l = 1, r = m;
-    while (l &lt; r)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> left_root, <span class="hljs-type">int</span> right_root, <span class="hljs-type">int</span> k)</span>
+</span>{
+    <span class="hljs-type">int</span> l = <span class="hljs-number">1</span>, r = m;
+    <span class="hljs-keyword">while</span> (l &lt; r)
     {
-        int mid = (l + r) &gt;&gt; 1;
-        if (c[lson[left_root]] - c[lson[right_root]] &gt;= k)
+        <span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span> (c[lson[left_root]] - c[lson[right_root]] &gt;= k)
         {
             r = mid;
             left_root = lson[left_root];
             right_root = lson[right_root];
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
-            l = mid + 1;
+            l = mid + <span class="hljs-number">1</span>;
             k -= c[lson[left_root]] - c[lson[right_root]];
             left_root = rson[left_root];
             right_root = rson[right_root];
         }
     }
-    return l;
+    <span class="hljs-keyword">return</span> l;
 }
 
-int main()
-{
-    while (scanf(&quot;%d %d&quot;, &amp;n, &amp;q) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>, &amp;n, &amp;q) != EOF)
     {
-        tot = 0;
-        for (int i = 1;i &lt;= n;i++)
-            scanf(&quot;%d&quot;, &amp;a[i]);
-        init_hash();
-        T[n + 1] = build(1, m);
-        for (int i = n;i;i--)
+        tot = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i]);
+        <span class="hljs-built_in">init_hash</span>();
+        T[n + <span class="hljs-number">1</span>] = <span class="hljs-built_in">build</span>(<span class="hljs-number">1</span>, m);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n;i;i--)
         {
-            int pos = hash(a[i]);
-            T[i] = update(T[i + 1], pos, 1);
+            <span class="hljs-type">int</span> pos = <span class="hljs-built_in">hash</span>(a[i]);
+            T[i] = <span class="hljs-built_in">update</span>(T[i + <span class="hljs-number">1</span>], pos, <span class="hljs-number">1</span>);
         }
-        while (q--)
+        <span class="hljs-keyword">while</span> (q--)
         {
-            int l, r, k;
-            scanf(&quot;%d%d%d&quot;, &amp;l, &amp;r, &amp;k);
-            printf(&quot;%d\n&quot;, t[query(T[l], T[r + 1], k)]);
+            <span class="hljs-type">int</span> l, r, k;
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;l, &amp;r, &amp;k);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, t[<span class="hljs-built_in">query</span>(T[l], T[r + <span class="hljs-number">1</span>], k)]);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

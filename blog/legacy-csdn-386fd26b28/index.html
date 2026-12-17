@@ -100,33 +100,33 @@ realloc函数：重新分配内存</p>
 <p>需要注意的是,malloc函数分配得到的内存空间是未初始化的。因此，一般在使用该内存空间时，要调用另一个函数memset来将其初始化为全0。memset函数的声明如下：<br>
 void * memset (void * p,int c,int n)<br>
 该函数可以将指定的内存空间按字节单位置为指定的字符c。其中，p为要清零的内存空间的首地址，c为要设定的值，n为被操作的内存空间的字节长度。如果要用memset清0，变量c实参要为0。malloc函数和memset函数的操作语句一般如下：</p>
-<pre><code>int * p=NULL;
-p=(int *)malloc(sizeof(int));
-if(p==NULL)
-    printf(&quot;Can't get memory!\n&quot;);
-memset(p,0,siezeof(int));
+<pre><code class="hljs language-cpp"><span class="hljs-type">int</span> * p=<span class="hljs-literal">NULL</span>;
+p=(<span class="hljs-type">int</span> *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));
+<span class="hljs-keyword">if</span>(p==<span class="hljs-literal">NULL</span>)
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Can&#x27;t get memory!\n&quot;</span>);
+<span class="hljs-built_in">memset</span>(p,<span class="hljs-number">0</span>,<span class="hljs-built_in">siezeof</span>(<span class="hljs-type">int</span>));
 </code></pre>
 <p>通过malloc函数得到的堆内存必须使用memset函数来初始化</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
 
-int main() {
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
 
-     int * p=NULL;
-     p=(int *)malloc(sizeof(int));
-     if(NULL==p){
-         printf(&quot;Can't get memory!\n&quot;);
-         return -1;
+     <span class="hljs-type">int</span> * p=<span class="hljs-literal">NULL</span>;
+     p=(<span class="hljs-type">int</span> *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));
+     <span class="hljs-keyword">if</span>(<span class="hljs-literal">NULL</span>==p){
+         <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Can&#x27;t get memory!\n&quot;</span>);
+         <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
      }
 
-     printf(&quot;%d\n&quot;,*p);           //输出分配的空间上的值
-     memset(p,0,sizeof(int));     //将p指向的空间清0
-     printf(&quot;%d\n&quot;,*p);           //输出调用memset函数后的结果
+     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,*p);           <span class="hljs-comment">//输出分配的空间上的值</span>
+     <span class="hljs-built_in">memset</span>(p,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));     <span class="hljs-comment">//将p指向的空间清0</span>
+     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,*p);           <span class="hljs-comment">//输出调用memset函数后的结果</span>
 
-     *p=2;
-     printf(&quot;%d\n&quot;,*p);
-     return 0;
+     *p=<span class="hljs-number">2</span>;
+     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,*p);
+     <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <h1 id="free函数" tabindex="-1">free函数</h1>
@@ -134,7 +134,7 @@ int main() {
 <p>free函数可以实现释放内存的功能。其函数声明为：</p>
 <p>void free (void * p)</p>
 <p>由于形参为void指针，free函数可以接受任意类型的指针实参。但是，free函数只是释放指针指向的内容，而该指针仍然指向原来指向的地方，此时，指针为野指针，如果此时操作该指针会导致不可预期的错误。安全做法是：在使用free函数释放指针指向的空间之后，将指针的值置为NULL。因此，对于上面的demo，需要在return语句前加入以下两行语句：</p>
-<pre><code>free(p);
+<pre><code class="hljs">free(p);
 p=NULL;
 </code></pre>
 <h1 id="calloc函数" tabindex="-1">calloc函数</h1>
@@ -142,29 +142,29 @@ p=NULL;
 <p>void *calloc(int n,int size)</p>
 <p>函数返回值为void型指针。如果执行成功，函数从堆上获得size X
 n的字节空间，并返回该空间的首地址。如果执行失败，函数返回NULL。该函数与malloc函数的一个显著不同时是，calloc函数得到的内存空间是经过初始化的，其内容全为0。calloc函数适合为数组申请空间，可以将size设置为数组元素的空间长度，将n设置为数组的容量。</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-#define SIZE 5
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> SIZE 5</span>
 
-int main() {
-     int * p=NULL;
-     int i=0;
-     //为p从堆上分配SIZE个int型空间
-     p=(int *)calloc(SIZE,sizeof(int));
-    if(NULL==p){
-         printf(&quot;Error in calloc.\n&quot;);
-         return -1;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+     <span class="hljs-type">int</span> * p=<span class="hljs-literal">NULL</span>;
+     <span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;
+     <span class="hljs-comment">//为p从堆上分配SIZE个int型空间</span>
+     p=(<span class="hljs-type">int</span> *)<span class="hljs-built_in">calloc</span>(SIZE,<span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));
+    <span class="hljs-keyword">if</span>(<span class="hljs-literal">NULL</span>==p){
+         <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Error in calloc.\n&quot;</span>);
+         <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
      }
 
-     //为p指向的SIZE个int型空间赋值
-     for(i=0;i&lt;SIZE;i++)
+     <span class="hljs-comment">//为p指向的SIZE个int型空间赋值</span>
+     <span class="hljs-keyword">for</span>(i=<span class="hljs-number">0</span>;i&lt;SIZE;i++)
          p[i]=i;
-     //输出各个空间的值
-     for(i=0;i&lt;SIZE;i++)
-         printf(&quot;p[%d]=%d\n&quot;,i,p[i]);
-     free(p);
-     p=NULL;
-     return 0;
+     <span class="hljs-comment">//输出各个空间的值</span>
+     <span class="hljs-keyword">for</span>(i=<span class="hljs-number">0</span>;i&lt;SIZE;i++)
+         <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;p[%d]=%d\n&quot;</span>,i,p[i]);
+     <span class="hljs-built_in">free</span>(p);
+     p=<span class="hljs-literal">NULL</span>;
+     <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <h1 id="realloc函数" tabindex="-1">realloc函数</h1>
@@ -172,27 +172,27 @@ int main() {
 <p>void * realloc(void * p,int n)</p>
 <p>其中，指针p必须为指向堆内存空间的指针，即由malloc函数、calloc函数或realloc函数分配空间的指针。realloc函数将指针p指向的内存块的大小改变为n字节。如果n小于或等于p之前指向的空间大小，那么。保持原有状态不变。如果n大于原来p之前指向的空间大小，那么，系统将重新为p从堆上分配一块大小为n的内存空间，同时，将原来指向空间的内容依次复制到新的内存空间上，p之前指向的空间被释放。relloc函数分配的空间也是未初始化的。</p>
 <p>注意：使用malloc函数，calloc函数和realloc函数分配的内存空间都要使用free函数或指针参数为NULL的realloc函数来释放。</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
 
-int main() {
-     int * p=NULL;
-     p=(int *)malloc(sizeof(int));
-     *p=3;
-     printf(&quot;p=%p\n&quot;,p);
-     printf(&quot;*p=%d\n&quot;,*p);
-     p=(int *)realloc(p,sizeof(int));
-     printf(&quot;p=%p\n&quot;,p);
-     printf(&quot;*p=%d\n&quot;,*p);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>{
+     <span class="hljs-type">int</span> * p=<span class="hljs-literal">NULL</span>;
+     p=(<span class="hljs-type">int</span> *)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));
+     *p=<span class="hljs-number">3</span>;
+     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;p=%p\n&quot;</span>,p);
+     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;*p=%d\n&quot;</span>,*p);
+     p=(<span class="hljs-type">int</span> *)<span class="hljs-built_in">realloc</span>(p,<span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));
+     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;p=%p\n&quot;</span>,p);
+     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;*p=%d\n&quot;</span>,*p);
 
-     p=(int *)realloc(p,3*sizeof(int));
-     printf(&quot;p=%p\n&quot;,p);
-     printf(&quot;*p=%d&quot;,*p);
-    //释放p指向的空间
-     realloc(p,0);
-     p=NULL;
+     p=(<span class="hljs-type">int</span> *)<span class="hljs-built_in">realloc</span>(p,<span class="hljs-number">3</span>*<span class="hljs-keyword">sizeof</span>(<span class="hljs-type">int</span>));
+     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;p=%p\n&quot;</span>,p);
+     <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;*p=%d&quot;</span>,*p);
+    <span class="hljs-comment">//释放p指向的空间</span>
+     <span class="hljs-built_in">realloc</span>(p,<span class="hljs-number">0</span>);
+     p=<span class="hljs-literal">NULL</span>;
 
-     return 0;
+     <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 </code></pre>
 <p>转自： <a href="http://github.thinkingbar.com/allocate-memroy/" target="_blank" rel="noreferrer"> http://github.thinkingbar.com/allocate-memroy/
 </a></p>

@@ -92,107 +92,107 @@
 <p>题意：中文题目，不描述了。</p>
 <p>解法：棋盘的行x看成二分图左边的点，列y看成二分图右边的点，那么就把可以放车的位置看成是一条边，而二分图的最大匹配中x互不相同，y互不相同，所以每个匹配都是不同行不同列，所以最大匹配就是最多可以放的车的数量。而要判断有多少个点是必须放的，只要在得出最大匹配后，每次去掉一个匹配，再去运算看得出的结果是否与原来的最大匹配数相同，若相同就不是必须的，若不相同就是必须的。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;ctime&gt;
-#include &lt;math.h&gt;
-#include &lt;limits.h&gt;
-#include &lt;complex&gt;
-#include &lt;string&gt;
-#include &lt;functional&gt;
-#include &lt;iterator&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;stack&gt;
-#include &lt;queue&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;list&gt;
-#include &lt;bitset&gt;
-#include &lt;sstream&gt;
-#include &lt;iomanip&gt;
-#include &lt;fstream&gt;
-#include &lt;iostream&gt;
-#include &lt;ctime&gt;
-#include &lt;cmath&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdio&gt;
-#include &lt;time.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;string.h&gt;
-#include &lt;assert.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctime&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;limits.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;complex&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;list&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bitset&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctime&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;assert.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    int x;
-    int y;
-}it[10010];
+    <span class="hljs-type">int</span> x;
+    <span class="hljs-type">int</span> y;
+}it[<span class="hljs-number">10010</span>];
 
-int p[510][510];
-int n, m, k;
-int a, b;
+<span class="hljs-type">int</span> p[<span class="hljs-number">510</span>][<span class="hljs-number">510</span>];
+<span class="hljs-type">int</span> n, m, k;
+<span class="hljs-type">int</span> a, b;
 
-int book[510];
-int match[510];
+<span class="hljs-type">int</span> book[<span class="hljs-number">510</span>];
+<span class="hljs-type">int</span> match[<span class="hljs-number">510</span>];
 
-bool dfs(int u)
-{
-    for (int i = 1; i &lt;= m; i++)
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u)</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++)
     {
-        if (book[i] == 0 &amp;&amp; p[u][i] == 1)
+        <span class="hljs-keyword">if</span> (book[i] == <span class="hljs-number">0</span> &amp;&amp; p[u][i] == <span class="hljs-number">1</span>)
         {
-            book[i] = 1;
-            if (match[i] == 0 || dfs(match[i]))
+            book[i] = <span class="hljs-number">1</span>;
+            <span class="hljs-keyword">if</span> (match[i] == <span class="hljs-number">0</span> || <span class="hljs-built_in">dfs</span>(match[i]))
             {
                 match[i] = u;
-                return true;
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
             }
         }
     }
-    return false;
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
 }
 
-int main()
-{
-    int ca = 1;
-    while (scanf(&quot;%d%d%d&quot;, &amp;n, &amp;m, &amp;k) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> ca = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;n, &amp;m, &amp;k) != EOF)
     {
-        memset(p, 0, sizeof(p));
-        memset(match, 0, sizeof(match));
-        for (int i = 0; i &lt; k; i++)
+        <span class="hljs-built_in">memset</span>(p, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(p));
+        <span class="hljs-built_in">memset</span>(match, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(match));
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; k; i++)
         {
-            scanf(&quot;%d%d&quot;, &amp;a, &amp;b);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;a, &amp;b);
             it[i].x = a;
             it[i].y = b;
-            p[a][b] = 1;
+            p[a][b] = <span class="hljs-number">1</span>;
         }
-        int ans = 0;
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            memset(book, 0, sizeof(book));
-            if (dfs(i))
+            <span class="hljs-built_in">memset</span>(book, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(book));
+            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">dfs</span>(i))
                 ans++;
         }
-        int tmp = 0;
-        for (int j = 0; j &lt; k; j++)
+        <span class="hljs-type">int</span> tmp = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; k; j++)
         {
-            p[it[j].x][it[j].y] = 0;
-            int ans1 = 0;
-            memset(match, 0, sizeof(match));
-            for (int i = 1; i &lt;= n; i++)
+            p[it[j].x][it[j].y] = <span class="hljs-number">0</span>;
+            <span class="hljs-type">int</span> ans1 = <span class="hljs-number">0</span>;
+            <span class="hljs-built_in">memset</span>(match, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(match));
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
             {
-                memset(book, 0, sizeof(book));
-                if (dfs(i))
+                <span class="hljs-built_in">memset</span>(book, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(book));
+                <span class="hljs-keyword">if</span> (<span class="hljs-built_in">dfs</span>(i))
                     ans1++;
             }
-            if (ans1 != ans)
+            <span class="hljs-keyword">if</span> (ans1 != ans)
                 tmp++;
-            p[it[j].x][it[j].y] = 1;
+            p[it[j].x][it[j].y] = <span class="hljs-number">1</span>;
         }
-        printf(&quot;Board %d have %d important blanks for %d chessmen.\n&quot;, ca++,tmp,ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Board %d have %d important blanks for %d chessmen.\n&quot;</span>, ca++,tmp,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

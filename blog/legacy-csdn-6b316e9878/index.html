@@ -92,54 +92,54 @@
 头文件: random</p>
 <h3 id="随机数引擎：" tabindex="-1">随机数引擎：</h3>
 <p>随机数引擎的例子：</p>
-<pre><code>default_random_engine e;
- for (int i = 1;i &lt;= 10;i++)
-    cout &lt;&lt; e() &lt;&lt; endl;//e()对象生成下一个随机数
+<pre><code class="hljs language-cpp">default_random_engine e;
+ <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= <span class="hljs-number">10</span>;i++)
+    cout &lt;&lt; <span class="hljs-built_in">e</span>() &lt;&lt; endl;<span class="hljs-comment">//e()对象生成下一个随机数</span>
 </code></pre>
 <p>随机数引擎操作</p>
-<pre><code>    default_random_engine e;//默认构造函数
-    default_random_engine e(100);//100为随机种子
-    e.seed(100);//100为随机种子
-    cout &lt;&lt; e.min() &lt;&lt; endl;//引擎能生成的最小值
-    cout &lt;&lt; e.max() &lt;&lt; endl;//引擎能生成的最大值
+<pre><code class="hljs language-cpp">    default_random_engine e;<span class="hljs-comment">//默认构造函数</span>
+    <span class="hljs-function">default_random_engine <span class="hljs-title">e</span><span class="hljs-params">(<span class="hljs-number">100</span>)</span></span>;<span class="hljs-comment">//100为随机种子</span>
+    e.<span class="hljs-built_in">seed</span>(<span class="hljs-number">100</span>);<span class="hljs-comment">//100为随机种子</span>
+    cout &lt;&lt; e.<span class="hljs-built_in">min</span>() &lt;&lt; endl;<span class="hljs-comment">//引擎能生成的最小值</span>
+    cout &lt;&lt; e.<span class="hljs-built_in">max</span>() &lt;&lt; endl;<span class="hljs-comment">//引擎能生成的最大值</span>
 </code></pre>
 <h3 id="分布类型：" tabindex="-1">分布类型：</h3>
 <p>为了得到一定范围内的数，使用分布类型的对象：</p>
-<pre><code>    uniform_int_distribution&lt;unsigned&gt; u(1, 100);
+<pre><code class="hljs language-cpp">    <span class="hljs-function">uniform_int_distribution&lt;<span class="hljs-type">unsigned</span>&gt; <span class="hljs-title">u</span><span class="hljs-params">(<span class="hljs-number">1</span>, <span class="hljs-number">100</span>)</span></span>;
     default_random_engine e;
-    for (int i = 1;i &lt;= 10;i++)
-        cout &lt;&lt; u(e) &lt;&lt; endl;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= <span class="hljs-number">10</span>;i++)
+        cout &lt;&lt; <span class="hljs-built_in">u</span>(e) &lt;&lt; endl;
 </code></pre>
 <p>为了得到随机序列引擎和分布对象定义为static的：</p>
-<pre><code>    static uniform_int_distribution&lt;unsigned&gt; u(1, 100);
-    static default_random_engine e;
-    for (int i = 1;i &lt;= 10;i++)
-        cout &lt;&lt; u(e) &lt;&lt; endl;
+<pre><code class="hljs language-cpp">    <span class="hljs-function"><span class="hljs-type">static</span> uniform_int_distribution&lt;<span class="hljs-type">unsigned</span>&gt; <span class="hljs-title">u</span><span class="hljs-params">(<span class="hljs-number">1</span>, <span class="hljs-number">100</span>)</span></span>;
+    <span class="hljs-type">static</span> default_random_engine e;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= <span class="hljs-number">10</span>;i++)
+        cout &lt;&lt; <span class="hljs-built_in">u</span>(e) &lt;&lt; endl;
 </code></pre>
 <p>设置随机数种子：<br>
 可以使用系统的时间函数</p>
-<pre><code>default_random_engine e(time(0));
+<pre><code class="hljs">default_random_engine e(time(0));
 </code></pre>
 <p>随机初始化的种子。</p>
 <h3 id="其他随机数分布" tabindex="-1">其他随机数分布</h3>
 <h4 id="生成随机实数：" tabindex="-1">生成随机实数：</h4>
-<pre><code>    default_random_engine e(time(0));
-    uniform_real_distribution&lt;double&gt; v(0,1);//随机实数的函数
+<pre><code class="hljs language-cpp">    <span class="hljs-function">default_random_engine <span class="hljs-title">e</span><span class="hljs-params">(time(<span class="hljs-number">0</span>))</span></span>;
+    <span class="hljs-function">uniform_real_distribution&lt;<span class="hljs-type">double</span>&gt; <span class="hljs-title">v</span><span class="hljs-params">(<span class="hljs-number">0</span>,<span class="hljs-number">1</span>)</span></span>;<span class="hljs-comment">//随机实数的函数</span>
 
-    for (int i = 1;i &lt;= 10;i++)
-        cout &lt;&lt; v(e) &lt;&lt; endl;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= <span class="hljs-number">10</span>;i++)
+        cout &lt;&lt; <span class="hljs-built_in">v</span>(e) &lt;&lt; endl;
 </code></pre>
 <h4 id="非均匀分布的随机数" tabindex="-1">非均匀分布的随机数</h4>
 <p>c++支持非均匀分布的随机数，新标准库定义20种分布类型，下面介绍一个正态分布的一个函数：</p>
 <h5 id="normal_distribution" tabindex="-1">normal_distribution</h5>
 <p>例子：</p>
-<pre><code>    default_random_engine e(time(0));   
-    normal_distribution&lt;&gt; n(4,1.5);//均值为4，标准差1.5
-    for (int i = 1;i &lt;= 10;i++)
+<pre><code class="hljs language-cpp">    <span class="hljs-function">default_random_engine <span class="hljs-title">e</span><span class="hljs-params">(time(<span class="hljs-number">0</span>))</span></span>;   
+    normal_distribution&lt;&gt; <span class="hljs-built_in">n</span>(<span class="hljs-number">4</span>,<span class="hljs-number">1.5</span>);<span class="hljs-comment">//均值为4，标准差1.5</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= <span class="hljs-number">10</span>;i++)
     {
-        int t = n(e);
-        for (int j = 1;j &lt;= t;j++)
-            cout &lt;&lt; &quot;*&quot;;
+        <span class="hljs-type">int</span> t = <span class="hljs-built_in">n</span>(e);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= t;j++)
+            cout &lt;&lt; <span class="hljs-string">&quot;*&quot;</span>;
         cout &lt;&lt; endl;
 
     }   
@@ -147,14 +147,14 @@
 <p><img src="https://img-blog.csdn.net/20151101190922482" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <h5 id="bernoulli_distribution-类" tabindex="-1">bernoulli_distribution 类</h5>
 <p>用来随机产生bool值，默认概率为0.5-0.5，可修改：</p>
-<pre><code>    default_random_engine e(time(0));
+<pre><code class="hljs language-cpp">    <span class="hljs-function">default_random_engine <span class="hljs-title">e</span><span class="hljs-params">(time(<span class="hljs-number">0</span>))</span></span>;
     bernoulli_distribution b;
-    cout &lt;&lt; b(e) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-built_in">b</span>(e) &lt;&lt; endl;
 </code></pre>
 <p>true的概率修改为99%</p>
-<pre><code>    default_random_engine e(time(0));
-    bernoulli_distribution b(.99);
-    cout &lt;&lt; b(e) &lt;&lt; endl;
+<pre><code class="hljs language-cpp">    <span class="hljs-function">default_random_engine <span class="hljs-title">e</span><span class="hljs-params">(time(<span class="hljs-number">0</span>))</span></span>;
+    <span class="hljs-function">bernoulli_distribution <span class="hljs-title">b</span><span class="hljs-params">(<span class="hljs-number">.99</span>)</span></span>;
+    cout &lt;&lt; <span class="hljs-built_in">b</span>(e) &lt;&lt; endl;
 </code></pre>
 
                 </div>

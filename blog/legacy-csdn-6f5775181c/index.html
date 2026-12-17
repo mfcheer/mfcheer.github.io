@@ -88,35 +88,35 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/46432733" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/46432733</a></p>
 <p>套接字建立过程：</p>
-<pre><code>srever:
-1 socket创建套接字
-2 bind ip和port
-3 listen
-4 accept
-5 read/write
-6 close
+<pre><code class="hljs language-cpp">srever:
+<span class="hljs-number">1</span> socket创建套接字
+<span class="hljs-number">2</span> bind ip和port
+<span class="hljs-number">3</span> listen
+<span class="hljs-number">4</span> accept
+<span class="hljs-number">5</span> read/write
+<span class="hljs-number">6</span> close
 
 client:
-1 socket
-2 connect
-3 read/write
-4 close
+<span class="hljs-number">1</span> socket
+<span class="hljs-number">2</span> connect
+<span class="hljs-number">3</span> read/write
+<span class="hljs-number">4</span> <span class="hljs-function">close
 
 
-int socket(int domain, int type, int protocol);
-//失败返回-1，成功返回文件描述符
-//domain 套接字协议族 type数据类型 protocol通信协议信息
+<span class="hljs-type">int</span> <span class="hljs-title">socket</span><span class="hljs-params">(<span class="hljs-type">int</span> domain, <span class="hljs-type">int</span> type, <span class="hljs-type">int</span> protocol)</span></span>;
+<span class="hljs-comment">//失败返回-1，成功返回文件描述符</span>
+<span class="hljs-comment">//domain 套接字协议族 type数据类型 protocol通信协议信息</span>
 
-int bind(int sockfd, struct sockaddr *myaddr, socklen_t addrlen);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">bind</span><span class="hljs-params">(<span class="hljs-type">int</span> sockfd, <span class="hljs-keyword">struct</span> sockaddr *myaddr, <span class="hljs-type">socklen_t</span> addrlen)</span></span>;
 
-int listen(int sockfd, int backlog);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">listen</span><span class="hljs-params">(<span class="hljs-type">int</span> sockfd, <span class="hljs-type">int</span> backlog)</span></span>;
 
-int accept(int sockfd, struct sockaddr *addr,socklen_t *addrlen);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">accept</span><span class="hljs-params">(<span class="hljs-type">int</span> sockfd, <span class="hljs-keyword">struct</span> sockaddr *addr,<span class="hljs-type">socklen_t</span> *addrlen)</span></span>;
 
-int connect(int sockfd, struct,sockaddr *serv_addr, socklen_t, addrlen);
-/*
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">connect</span><span class="hljs-params">(<span class="hljs-type">int</span> sockfd, <span class="hljs-keyword">struct</span>,sockaddr *serv_addr, <span class="hljs-type">socklen_t</span>, addrlen)</span></span>;
+<span class="hljs-comment">/*
 成功返回0，失败返回-1
-*/
+*/</span>
 </code></pre>
 <p>协议族：<br>
 PF_INET, PF_INET6,PF_LOCAL等</p>
@@ -124,86 +124,86 @@ PF_INET, PF_INET6,PF_LOCAL等</p>
 SOCK_STREAM 面向连接<br>
 SOCK_DGRAM 面向消息</p>
 <p>文件描述符：</p>
-<pre><code>int open(const char *path, int flag);
-//path 地址,flag打开方式
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">open</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *path, <span class="hljs-type">int</span> flag)</span></span>;
+<span class="hljs-comment">//path 地址,flag打开方式</span>
 
-int close(int fd);
-//成功返回0，失败返回-1
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">close</span><span class="hljs-params">(<span class="hljs-type">int</span> fd)</span></span>;
+<span class="hljs-comment">//成功返回0，失败返回-1</span>
 
-//写入文件：
-ssize_t write(int fd, const void *buf, size_t, ntypes);
-//失败返回-1，成功返回写入的字节数
+<span class="hljs-comment">//写入文件：</span>
+<span class="hljs-function"><span class="hljs-type">ssize_t</span> <span class="hljs-title">write</span><span class="hljs-params">(<span class="hljs-type">int</span> fd, <span class="hljs-type">const</span> <span class="hljs-type">void</span> *buf, <span class="hljs-type">size_t</span>, ntypes)</span></span>;
+<span class="hljs-comment">//失败返回-1，成功返回写入的字节数</span>
 
-//读取文件
-ssize_t read(int fd, void *buf, size_t nbytes);
-//失败返回-1，成功返回接收的字节数
+<span class="hljs-comment">//读取文件</span>
+<span class="hljs-function"><span class="hljs-type">ssize_t</span> <span class="hljs-title">read</span><span class="hljs-params">(<span class="hljs-type">int</span> fd, <span class="hljs-type">void</span> *buf, <span class="hljs-type">size_t</span> nbytes)</span></span>;
+<span class="hljs-comment">//失败返回-1，成功返回接收的字节数</span>
 </code></pre>
 <p>IPv4结构体</p>
-<pre><code>struct sockaddr_in
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">sockaddr_in</span>
 {
-    sa_family_t    sin_family; //地址族
-    uint16_t       sin_port;   //端口号
-    struct in_addr sin_addr;   //32位ip
-    char           sin_zero[8];//不使用   
+    <span class="hljs-type">sa_family_t</span>    sin_family; <span class="hljs-comment">//地址族</span>
+    <span class="hljs-type">uint16_t</span>       sin_port;   <span class="hljs-comment">//端口号</span>
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">in_addr</span> sin_addr;   <span class="hljs-comment">//32位ip</span>
+    <span class="hljs-type">char</span>           sin_zero[<span class="hljs-number">8</span>];<span class="hljs-comment">//不使用   </span>
 };
 
-struct in_addr
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">in_addr</span>
 {
-    In_addr_t   s_addr;        //32位iPv4地址
+    In_addr_t   s_addr;        <span class="hljs-comment">//32位iPv4地址</span>
 }
 </code></pre>
 <p>地址族： AF_INET,AF_INET6,AF_LOCAL</p>
 <p>字节序转换：</p>
-<pre><code>unsigned short htons(unsigned short);
-unsigned short ntohs(unsigned short);
-unsigned short htonl(unsigned short);
-unsigned short ntohl(unsigned short);
-/*
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> <span class="hljs-title">htons</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">short</span>)</span></span>;
+<span class="hljs-function"><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> <span class="hljs-title">ntohs</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">short</span>)</span></span>;
+<span class="hljs-function"><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> <span class="hljs-title">htonl</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">short</span>)</span></span>;
+<span class="hljs-function"><span class="hljs-type">unsigned</span> <span class="hljs-type">short</span> <span class="hljs-title">ntohl</span><span class="hljs-params">(<span class="hljs-type">unsigned</span> <span class="hljs-type">short</span>)</span></span>;
+<span class="hljs-comment">/*
 h代表主机(host)字节序
 n代表网络(network)字节序
 s是short
 l是long
-*/
+*/</span>
 
-in_addr_t inet_addr(const char *string);
-//返回32位大端整数值，失败返回INADDR_NONE
+<span class="hljs-function"><span class="hljs-type">in_addr_t</span> <span class="hljs-title">inet_addr</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *string)</span></span>;
+<span class="hljs-comment">//返回32位大端整数值，失败返回INADDR_NONE</span>
 
-int inet_aton(const char *string, struct in_addr * addr);
-//成功返回1，失败返回0
-//将字符串32位ip地址转换为整数
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">inet_aton</span><span class="hljs-params">(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *string, <span class="hljs-keyword">struct</span> in_addr * addr)</span></span>;
+<span class="hljs-comment">//成功返回1，失败返回0</span>
+<span class="hljs-comment">//将字符串32位ip地址转换为整数</span>
 
-char *inet_ntoa(struct in_addr adr);
-//成功返回地址值，失败返回-1
-//将整数ip转换为字符串
+<span class="hljs-function"><span class="hljs-type">char</span> *<span class="hljs-title">inet_ntoa</span><span class="hljs-params">(<span class="hljs-keyword">struct</span> in_addr adr)</span></span>;
+<span class="hljs-comment">//成功返回地址值，失败返回-1</span>
+<span class="hljs-comment">//将整数ip转换为字符串</span>
 </code></pre>
 <p>UDP函数</p>
-<pre><code>ssize_t sendto(int sock, void *buff, size_t ntypes, int flags, struct sockaddr *to, socklen_t addrlen);
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">ssize_t</span> <span class="hljs-title">sendto</span><span class="hljs-params">(<span class="hljs-type">int</span> sock, <span class="hljs-type">void</span> *buff, <span class="hljs-type">size_t</span> ntypes, <span class="hljs-type">int</span> flags, <span class="hljs-keyword">struct</span> sockaddr *to, <span class="hljs-type">socklen_t</span> addrlen)</span></span>;
 
-ssize_t recvfrom(int sock, void *buff, size_t nbytes, int flags, struct sockaddr *from, socklen_t *addrlen);
+<span class="hljs-function"><span class="hljs-type">ssize_t</span> <span class="hljs-title">recvfrom</span><span class="hljs-params">(<span class="hljs-type">int</span> sock, <span class="hljs-type">void</span> *buff, <span class="hljs-type">size_t</span> nbytes, <span class="hljs-type">int</span> flags, <span class="hljs-keyword">struct</span> sockaddr *from, <span class="hljs-type">socklen_t</span> *addrlen)</span></span>;
 </code></pre>
 <p>断开函数shutdown</p>
-<pre><code>int shutdown(int sock, int howto);
-/*
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">shutdown</span><span class="hljs-params">(<span class="hljs-type">int</span> sock, <span class="hljs-type">int</span> howto)</span></span>;
+<span class="hljs-comment">/*
 第二个参数是断开方式：
 SHUT_RD    断开输入流
 SHUT_WR    断开输出流
 SHUT_RDWR  同时断开O/I流
-*/
+*/</span>
 </code></pre>
 <p>IP与域名的转换</p>
-<pre><code>struct hostent * gethostbyname(const char *hostname);
-//通过域名获得ip
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">hostent</span> * <span class="hljs-built_in">gethostbyname</span>(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *hostname);
+<span class="hljs-comment">//通过域名获得ip</span>
 
-struct hostent * gethostbyaddr(const char *addr, socklen_t len, int family);
-//通过ip获得域相关信息
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">hostent</span> * <span class="hljs-built_in">gethostbyaddr</span>(<span class="hljs-type">const</span> <span class="hljs-type">char</span> *addr, <span class="hljs-type">socklen_t</span> len, <span class="hljs-type">int</span> family);
+<span class="hljs-comment">//通过ip获得域相关信息</span>
 
-struct hostent
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">hostent</span>
 {
-    char * h_name;       //official name
-    char ** h_aliases;   //alias list 
-    int h_addrtype;      //host address type
-    int h_length;        //address length
-    char ** h_addr_list; //address list
+    <span class="hljs-type">char</span> * h_name;       <span class="hljs-comment">//official name</span>
+    <span class="hljs-type">char</span> ** h_aliases;   <span class="hljs-comment">//alias list </span>
+    <span class="hljs-type">int</span> h_addrtype;      <span class="hljs-comment">//host address type</span>
+    <span class="hljs-type">int</span> h_length;        <span class="hljs-comment">//address length</span>
+    <span class="hljs-type">char</span> ** h_addr_list; <span class="hljs-comment">//address list</span>
 };
 </code></pre>
 

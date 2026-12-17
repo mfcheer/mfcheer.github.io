@@ -92,58 +92,58 @@
 <p>题意：求给出的字符串的所有前缀出现的次数和。</p>
 <p>dp的思想还是看的别人的题解。窝就不写啦。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;iterator&gt;
-#include &lt;vector&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MOD = 10007;
-int t, ans, n;
-char s[200010];
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MOD = <span class="hljs-number">10007</span>;
+<span class="hljs-type">int</span> t, ans, n;
+<span class="hljs-type">char</span> s[<span class="hljs-number">200010</span>];
 
-void get_next(char x[], int m, int Next[])
-{
-    memset(Next,0,sizeof(Next));
-    int i, j;
-    j = Next[0] = -1;
-    i = 0;
-    while (i &lt; m)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">get_next</span><span class="hljs-params">(<span class="hljs-type">char</span> x[], <span class="hljs-type">int</span> m, <span class="hljs-type">int</span> Next[])</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(Next,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(Next));
+    <span class="hljs-type">int</span> i, j;
+    j = Next[<span class="hljs-number">0</span>] = <span class="hljs-number">-1</span>;
+    i = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (i &lt; m)
     {
-        while (-1 != j &amp;&amp; x[i] != x[j]) j = Next[j];
+        <span class="hljs-keyword">while</span> (<span class="hljs-number">-1</span> != j &amp;&amp; x[i] != x[j]) j = Next[j];
         Next[++i] = ++j;
     }
 }
 
-int Next[200010];
-int dp[200010];
+<span class="hljs-type">int</span> Next[<span class="hljs-number">200010</span>];
+<span class="hljs-type">int</span> dp[<span class="hljs-number">200010</span>];
 
-int main()
-{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
     cin &gt;&gt; t;
-    while (t--)
+    <span class="hljs-keyword">while</span> (t--)
     {
-        ans = 0;
-        memset(dp,0,sizeof(dp));
+        ans = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
         cin &gt;&gt; n &gt;&gt; s;
-        get_next(s, n, Next);
+        <span class="hljs-built_in">get_next</span>(s, n, Next);
 
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            dp[i] = (dp[Next[i]] + 1) % MOD;
+            dp[i] = (dp[Next[i]] + <span class="hljs-number">1</span>) % MOD;
             ans = (ans + dp[i]) % MOD;
         }
         cout &lt;&lt; ans &lt;&lt; endl;
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

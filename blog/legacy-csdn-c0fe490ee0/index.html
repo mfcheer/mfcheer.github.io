@@ -88,70 +88,70 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40627317" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40627317</a></p>
 <p>广度优先搜索模板题</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;stack&gt;
-#include &lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char A[5],B[5];
+<span class="hljs-type">char</span> A[<span class="hljs-number">5</span>],B[<span class="hljs-number">5</span>];
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    int x;
-    int y;
-    int num;
+    <span class="hljs-type">int</span> x;
+    <span class="hljs-type">int</span> y;
+    <span class="hljs-type">int</span> num;
 }s,e,p,pp;
 
-int vis[10][10];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">10</span>][<span class="hljs-number">10</span>];
 
-int x[10]={1,2,-1,-2,1,2,-1,-2};
-int y[10]={2,1,2,1,-2,-1,-2,-1};
+<span class="hljs-type">int</span> x[<span class="hljs-number">10</span>]={<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">-1</span>,<span class="hljs-number">-2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">-1</span>,<span class="hljs-number">-2</span>};
+<span class="hljs-type">int</span> y[<span class="hljs-number">10</span>]={<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">1</span>,<span class="hljs-number">-2</span>,<span class="hljs-number">-1</span>,<span class="hljs-number">-2</span>,<span class="hljs-number">-1</span>};
 
-int main ()
-{
-    while (scanf(&quot;%s %s&quot;,A,B)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s %s&quot;</span>,A,B)!=EOF)
     {
 
         queue&lt;node&gt; q;
 
-        memset (vis,0,sizeof(vis));
+        <span class="hljs-built_in">memset</span> (vis,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(vis));
 
-        s.x=A[0]-'a'+1;
-        s.y=A[1]-'0';
-        e.x=B[0]-'a'+1;
-        e.y=B[1]-'0';
+        s.x=A[<span class="hljs-number">0</span>]-<span class="hljs-string">&#x27;a&#x27;</span><span class="hljs-number">+1</span>;
+        s.y=A[<span class="hljs-number">1</span>]-<span class="hljs-string">&#x27;0&#x27;</span>;
+        e.x=B[<span class="hljs-number">0</span>]-<span class="hljs-string">&#x27;a&#x27;</span><span class="hljs-number">+1</span>;
+        e.y=B[<span class="hljs-number">1</span>]-<span class="hljs-string">&#x27;0&#x27;</span>;
 
-        vis[s.x][s.y]=1;
+        vis[s.x][s.y]=<span class="hljs-number">1</span>;
 
-        q.push(s);
+        q.<span class="hljs-built_in">push</span>(s);
 
-        while (!q.empty())
+        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>())
         {
-            p=q.front();
-            q.pop();
+            p=q.<span class="hljs-built_in">front</span>();
+            q.<span class="hljs-built_in">pop</span>();
 
-            if (p.x == e.x &amp;&amp; p.y == e.y)
-                break;
+            <span class="hljs-keyword">if</span> (p.x == e.x &amp;&amp; p.y == e.y)
+                <span class="hljs-keyword">break</span>;
 
-            for (int i =0;i&lt;8;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i =<span class="hljs-number">0</span>;i&lt;<span class="hljs-number">8</span>;i++)
             {
-                if (p.x+x[i] &gt;= 1 &amp;&amp; p.x+x[i] &lt;= 8 &amp;&amp; p.y+y[i] &gt;= 1 &amp;&amp; p.y+y[i] &lt;= 8 &amp;&amp; !vis[p.x+x[i]][p.y+y[i]])
+                <span class="hljs-keyword">if</span> (p.x+x[i] &gt;= <span class="hljs-number">1</span> &amp;&amp; p.x+x[i] &lt;= <span class="hljs-number">8</span> &amp;&amp; p.y+y[i] &gt;= <span class="hljs-number">1</span> &amp;&amp; p.y+y[i] &lt;= <span class="hljs-number">8</span> &amp;&amp; !vis[p.x+x[i]][p.y+y[i]])
                 {
                     pp.x=p.x+x[i];
                     pp.y=p.y+y[i];
-                    vis[pp.x][pp.y]=vis[p.x][p.y]+1;
-                    q.push(pp);
+                    vis[pp.x][pp.y]=vis[p.x][p.y]<span class="hljs-number">+1</span>;
+                    q.<span class="hljs-built_in">push</span>(pp);
                 }
             }
         }
-        printf(&quot;To get from %s to %s takes %d knight moves.\n&quot;,A,B,vis[e.x][e.y]-1);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;To get from %s to %s takes %d knight moves.\n&quot;</span>,A,B,vis[e.x][e.y]<span class="hljs-number">-1</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

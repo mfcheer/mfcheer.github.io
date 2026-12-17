@@ -87,72 +87,72 @@
                 </header>
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/46383251" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/46383251</a></p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;  
-#include &lt;ctype.h&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;vector&gt;  
-#include &lt;string.h&gt;  
-#include &lt;queue&gt;  
-#include &lt;stack&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
-#include &lt;string&gt;  
-#include &lt;sstream&gt;  
-#include &lt;malloc.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
-//结点编号0开始
-const int MAXN = 1100;
-int maze[MAXN][MAXN];
-int gap[MAXN], dis[MAXN], pre[MAXN], cur[MAXN];
-int sap(int start,int end,int nodenum)
-{
-    memset(cur, 0, sizeof(cur));
-    memset(dis, 0, sizeof(dis));
-    memset(gap, 0, sizeof(gap));
-    int u = pre[start] = start, maxflow, aug = -1;
-    gap[0] = nodenum;
-    while (dis[start] &lt; nodenum)
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-comment">//结点编号0开始</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1100</span>;
+<span class="hljs-type">int</span> maze[MAXN][MAXN];
+<span class="hljs-type">int</span> gap[MAXN], dis[MAXN], pre[MAXN], cur[MAXN];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sap</span><span class="hljs-params">(<span class="hljs-type">int</span> start,<span class="hljs-type">int</span> end,<span class="hljs-type">int</span> nodenum)</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(cur, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(cur));
+    <span class="hljs-built_in">memset</span>(dis, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(dis));
+    <span class="hljs-built_in">memset</span>(gap, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(gap));
+    <span class="hljs-type">int</span> u = pre[start] = start, maxflow, aug = <span class="hljs-number">-1</span>;
+    gap[<span class="hljs-number">0</span>] = nodenum;
+    <span class="hljs-keyword">while</span> (dis[start] &lt; nodenum)
     {
         loop:
-        for (int v = cur[u]; v &lt; nodenum; v++)
-            if (maze[u][v] &amp;&amp; dis[u] == dis[v] + 1)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v = cur[u]; v &lt; nodenum; v++)
+            <span class="hljs-keyword">if</span> (maze[u][v] &amp;&amp; dis[u] == dis[v] + <span class="hljs-number">1</span>)
             {
-                if (aug == -1 || aug &gt; maze[u][v])
+                <span class="hljs-keyword">if</span> (aug == <span class="hljs-number">-1</span> || aug &gt; maze[u][v])
                     aug = maze[u][v];
                 pre[v] = u;
                 u = cur[u] = v;
-                if (v == end)
+                <span class="hljs-keyword">if</span> (v == end)
                 {
                     maxflow += aug;
-                    for (u = pre[u]; v != start; v = u, u = pre[u])
+                    <span class="hljs-keyword">for</span> (u = pre[u]; v != start; v = u, u = pre[u])
                     {
                         maze[u][v] -= aug;
                         maze[v][u] += aug;
                     }
-                    aug = -1;
+                    aug = <span class="hljs-number">-1</span>;
                 }
-            goto loop;
+            <span class="hljs-keyword">goto</span> loop;
             }
-        int mindis = nodenum - 1;
-        for (int v = 0; v &lt; nodenum;v++)
-            if (maze[u][v] &amp;&amp; mindis &gt; dis[v])
+        <span class="hljs-type">int</span> mindis = nodenum - <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> v = <span class="hljs-number">0</span>; v &lt; nodenum;v++)
+            <span class="hljs-keyword">if</span> (maze[u][v] &amp;&amp; mindis &gt; dis[v])
             {
                 cur[u] = v;
                 mindis = dis[v];
             }
-        if ((--gap[dis[u]]) == 0) break;
-        gap[dis[u] = mindis + 1]++;
+        <span class="hljs-keyword">if</span> ((--gap[dis[u]]) == <span class="hljs-number">0</span>) <span class="hljs-keyword">break</span>;
+        gap[dis[u] = mindis + <span class="hljs-number">1</span>]++;
         u = pre[u];
     }
-    return maxflow;
+    <span class="hljs-keyword">return</span> maxflow;
 }
 
-int main()
-{
-    return 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

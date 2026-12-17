@@ -90,40 +90,40 @@
 <p>功能：翻转字符串 ，翻转数组， 用于STL的翻转。</p>
 <p>头文件： &lt;algorithm&gt;</p>
 <p>例子：</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;string&gt;
-#include&lt;sstream&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char s[100];
-int p[1000];
+<span class="hljs-type">char</span> s[<span class="hljs-number">100</span>];
+<span class="hljs-type">int</span> p[<span class="hljs-number">1000</span>];
 
-int main()
-{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
 	cin &gt;&gt; s;
 	cout &lt;&lt; s &lt;&lt; endl;
-	for (int i = 1; i &lt;= 5; i++)
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5</span>; i++)
 		cin &gt;&gt; p[i];
-	for (int i = 1; i &lt;= 5; i++)
-		cout &lt;&lt; p[i] &lt;&lt; &quot; &quot;;
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5</span>; i++)
+		cout &lt;&lt; p[i] &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;
 	cout &lt;&lt; endl;
-	reverse(s,s+5);
+	<span class="hljs-built_in">reverse</span>(s,s<span class="hljs-number">+5</span>);
 	cout &lt;&lt; s &lt;&lt; endl;
-	reverse(p+1,p+6);
-	for (int i = 1; i &lt;= 5; i++)
-		cout &lt;&lt; p[i] &lt;&lt; &quot; &quot;;
+	<span class="hljs-built_in">reverse</span>(p<span class="hljs-number">+1</span>,p<span class="hljs-number">+6</span>);
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">5</span>; i++)
+		cout &lt;&lt; p[i] &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;
 	cout &lt;&lt; endl;
 
 }

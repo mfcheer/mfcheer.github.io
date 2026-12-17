@@ -94,30 +94,30 @@
 <p>包内含有一组类，它们在单一的名字空间下被组织到了一起。<br>
 import关键字用于导入类。<br>
 例子：</p>
-<pre><code>import java.util.ArrayList;
+<pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> java.<span class="hljs-property">util</span>.<span class="hljs-property">ArrayList</span>;
 
-public class mfcheer 
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">mfcheer</span> 
 {
-     public static void main(String[] args) 
+     <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-built_in">void</span> <span class="hljs-title function_">main</span>(<span class="hljs-params"><span class="hljs-title class_">String</span>[] args</span>) 
      {
-         ArrayList list = new java.util.ArrayList();
+         <span class="hljs-title class_">ArrayList</span> list = <span class="hljs-keyword">new</span> java.<span class="hljs-property">util</span>.<span class="hljs-title class_">ArrayList</span>();
      }
 }
 </code></pre>
 <p>导入所有类只需使用 <code>import java.util.*;</code></p>
 <p>代码组织：<br>
 关键字 package 在文件起始位置处，这样写</p>
-<pre><code>package access；
+<pre><code class="hljs">package access；
 </code></pre>
 <p>表示你在声明该编译单元是名为access的类库的一部分。</p>
 <p>Java解释器运行过程：<br>
 首先找出环境变量CLASSPATH，CLASSPATH包含一个或多个目录，用于查找.class文件根目录。从根目录开始产生一个路径名称，得到的路径与CLASSPATH各个不同项目链接，解释器就会在目录中查找与你所创建的类名称相关的.class文件。</p>
 <p>2，</p>
 <h4 id="java访问权限修饰词：" tabindex="-1">Java访问权限修饰词：</h4>
-<pre><code>    public：import之后包内包外可以使用
-    protected：继承访问权限，只有子类可以访问。同时，protected也提供包访问权限
+<pre><code class="hljs language-typescript">    <span class="hljs-keyword">public</span>：<span class="hljs-keyword">import</span>之后包内包外可以使用
+    <span class="hljs-keyword">protected</span>：继承访问权限，只有子类可以访问。同时，<span class="hljs-keyword">protected</span>也提供包访问权限
     包访问权限：（类前面没有权限修饰符）一个包的代码可以访问本包内所有代码，但是本包对外界成员是透明的、不可见的
-    private：除本类外包内包外均无法访问
+    <span class="hljs-keyword">private</span>：除本类外包内包外均无法访问
 </code></pre>
 <p>封装的原因：<br>
 1），设定客户端程序员可以使用和不适用的界限，建立内部机制。<br>

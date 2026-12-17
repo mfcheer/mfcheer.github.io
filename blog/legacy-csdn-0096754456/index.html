@@ -118,120 +118,120 @@ The last line is the description, and the length will be not longer than
 <p>Sample Output</p>
 <p>3</p>
 <p>本题求给出的单词，在文本中出现了几个。</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;cstring&gt;
-#include &lt;algorithm&gt;
-#include &lt;string&gt;
-#include &lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-struct Trie
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Trie</span>
 {
-	int next[500010][26], fail[500010], end[500010];
-	int root, L;
-	int newnode()
-	{
-		for (int i = 0; i &lt; 26; i++)
-			next[L][i] = -1;
-		end[L++] = 0;
-		return L - 1;
+	<span class="hljs-type">int</span> next[<span class="hljs-number">500010</span>][<span class="hljs-number">26</span>], fail[<span class="hljs-number">500010</span>], end[<span class="hljs-number">500010</span>];
+	<span class="hljs-type">int</span> root, L;
+	<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">newnode</span><span class="hljs-params">()</span>
+	</span>{
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">26</span>; i++)
+			next[L][i] = <span class="hljs-number">-1</span>;
+		end[L++] = <span class="hljs-number">0</span>;
+		<span class="hljs-keyword">return</span> L - <span class="hljs-number">1</span>;
 	}
-	void init()
-	{
-		L = 0;
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+	</span>{
+		L = <span class="hljs-number">0</span>;
 		root = newnode();
 	}
-	void insert(char buf[])
-	{
-		int len = strlen(buf);
-		int now = root;
-		for (int i = 0; i &lt; len; i++)
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">char</span> buf[])</span>
+	</span>{
+		<span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(buf);
+		<span class="hljs-type">int</span> now = root;
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; len; i++)
 		{
-			if (next[now][buf[i] - 'a'] == -1)
-				next[now][buf[i] - 'a'] = newnode();
-			now = next[now][buf[i] - 'a'];
+			<span class="hljs-keyword">if</span> (next[now][buf[i] - <span class="hljs-string">&#x27;a&#x27;</span>] == <span class="hljs-number">-1</span>)
+				next[now][buf[i] - <span class="hljs-string">&#x27;a&#x27;</span>] = newnode();
+			now = next[now][buf[i] - <span class="hljs-string">&#x27;a&#x27;</span>];
 		}
 		end[now]++;
 	}
-	void build()
-	{
-		queue&lt;int&gt;Q;
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build</span><span class="hljs-params">()</span>
+	</span>{
+		queue&lt;<span class="hljs-type">int</span>&gt;Q;
 		fail[root] = root;
-		for (int i = 0; i &lt; 26; i++)
-			if (next[root][i] == -1)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">26</span>; i++)
+			<span class="hljs-keyword">if</span> (next[root][i] == <span class="hljs-number">-1</span>)
 				next[root][i] = root;
-			else
+			<span class="hljs-keyword">else</span>
 			{
 				fail[next[root][i]] = root;
-				Q.push(next[root][i]);
+				Q.<span class="hljs-built_in">push</span>(next[root][i]);
 			}
-		while (!Q.empty())
+		<span class="hljs-keyword">while</span> (!Q.<span class="hljs-built_in">empty</span>())
 		{
-			int now = Q.front();
-			Q.pop();
-			for (int i = 0; i &lt; 26; i++)
-				if (next[now][i] == -1)
+			<span class="hljs-type">int</span> now = Q.<span class="hljs-built_in">front</span>();
+			Q.<span class="hljs-built_in">pop</span>();
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">26</span>; i++)
+				<span class="hljs-keyword">if</span> (next[now][i] == <span class="hljs-number">-1</span>)
 					next[now][i] = next[fail[now]][i];
-				else
+				<span class="hljs-keyword">else</span>
 				{
 					fail[next[now][i]] = next[fail[now]][i];
-					Q.push(next[now][i]);
+					Q.<span class="hljs-built_in">push</span>(next[now][i]);
 				}
 		}
 	}
-	int query(char buf[])
-	{
-		int len = strlen(buf);
-		int now = root;
-		int res = 0;
-		for (int i = 0; i &lt; len; i++)
+	<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">char</span> buf[])</span>
+	</span>{
+		<span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(buf);
+		<span class="hljs-type">int</span> now = root;
+		<span class="hljs-type">int</span> res = <span class="hljs-number">0</span>;
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; len; i++)
 		{
-			now = next[now][buf[i] - 'a'];
-			int temp = now;
-			while (temp != root)
+			now = next[now][buf[i] - <span class="hljs-string">&#x27;a&#x27;</span>];
+			<span class="hljs-type">int</span> temp = now;
+			<span class="hljs-keyword">while</span> (temp != root)
 			{
 				res += end[temp];
-				end[temp] = 0;
+				end[temp] = <span class="hljs-number">0</span>;
 				temp = fail[temp];
 			}
 		}
-		return res;
+		<span class="hljs-keyword">return</span> res;
 	}
-	void debug()
-	{
-		for (int i = 0; i &lt; L; i++)
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">debug</span><span class="hljs-params">()</span>
+	</span>{
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; L; i++)
 		{
-			printf(&quot;id = %3d,fail = %3d,end = %3d,chi = [&quot;, i, fail[i], end[i]);
-			for (int j = 0; j &lt; 26; j++)
-				printf(&quot;%2d&quot;, next[i][j]);
-			printf(&quot;]\n&quot;);
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;id = %3d,fail = %3d,end = %3d,chi = [&quot;</span>, i, fail[i], end[i]);
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; <span class="hljs-number">26</span>; j++)
+				<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%2d&quot;</span>, next[i][j]);
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;]\n&quot;</span>);
 		}
 	}
 }ac;
 
-char buf[1000010];
+<span class="hljs-type">char</span> buf[<span class="hljs-number">1000010</span>];
 
-int main()
-{
-	int T;
-	int n;
-	scanf(&quot;%d&quot;, &amp;T);
-	while (T--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> T;
+	<span class="hljs-type">int</span> n;
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;T);
+	<span class="hljs-keyword">while</span> (T--)
 	{
-		scanf(&quot;%d&quot;, &amp;n);
-		ac.init();
-		for (int i = 0; i &lt; n; i++)
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n);
+		ac.<span class="hljs-built_in">init</span>();
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
 		{
-			scanf(&quot;%s&quot;, buf);
-			ac.insert(buf);
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, buf);
+			ac.<span class="hljs-built_in">insert</span>(buf);
 		}
-		ac.build();
-		scanf(&quot;%s&quot;, buf);
-		printf(&quot;%d\n&quot;, ac.query(buf));
+		ac.<span class="hljs-built_in">build</span>();
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, buf);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, ac.<span class="hljs-built_in">query</span>(buf));
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

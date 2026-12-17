@@ -91,117 +91,117 @@
 <p>首先建立空树，将 a[i] 逐个插入</p>
 <p>计算一个序列n排列的最小逆序数</p>
 <p>首先用线段树算出出事序列的逆序数，然后找规律推出排列的最小逆序数。</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include &lt;sstream&gt;
-#include &lt;time.h&gt;
-#include &lt;utility&gt; 
-#include &lt;malloc.h&gt; 
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;utility&gt;</span> </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span> </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-#define Max 5010
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> Max 5010</span>
 
-int a[5010];
-int n;
-int ans;
-int sum;
+<span class="hljs-type">int</span> a[<span class="hljs-number">5010</span>];
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> ans;
+<span class="hljs-type">int</span> sum;
 
-struct
+<span class="hljs-keyword">struct</span>
 {
-	int left;
-	int right;
-	int num;
-}b[4 * Max];
+	<span class="hljs-type">int</span> left;
+	<span class="hljs-type">int</span> right;
+	<span class="hljs-type">int</span> num;
+}b[<span class="hljs-number">4</span> * Max];
 
-void build(int left, int right, int i)//建立空树
-{
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> left, <span class="hljs-type">int</span> right, <span class="hljs-type">int</span> i)</span><span class="hljs-comment">//建立空树</span>
+</span>{
 	b[i].right = right;
 	b[i].left = left;
-	b[i].num = 0;
+	b[i].num = <span class="hljs-number">0</span>;
 	
-	if (b[i].left == b[i].right)
-		return;
+	<span class="hljs-keyword">if</span> (b[i].left == b[i].right)
+		<span class="hljs-keyword">return</span>;
 
-	int mid = (left + right) / 2;
-	build(left, mid, i * 2);
-	build(mid + 1, right, i * 2 + 1);
+	<span class="hljs-type">int</span> mid = (left + right) / <span class="hljs-number">2</span>;
+	<span class="hljs-built_in">build</span>(left, mid, i * <span class="hljs-number">2</span>);
+	<span class="hljs-built_in">build</span>(mid + <span class="hljs-number">1</span>, right, i * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>);
 }
 
-void update(int value, int i)//更新第value个节点， 从跟节点1开始更新到叶子节点value
-{
-	if (b[i].left == value &amp;&amp; b[i].right == value)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> value, <span class="hljs-type">int</span> i)</span><span class="hljs-comment">//更新第value个节点， 从跟节点1开始更新到叶子节点value</span>
+</span>{
+	<span class="hljs-keyword">if</span> (b[i].left == value &amp;&amp; b[i].right == value)
 	{
-		b[i].num = 1;
-		return;
+		b[i].num = <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">return</span>;
 	}
-	int mid = (b[i].left + b[i].right) / 2;
+	<span class="hljs-type">int</span> mid = (b[i].left + b[i].right) / <span class="hljs-number">2</span>;
 	
-	if (value &lt;= mid)
-		update(value, i * 2);//左子树
-	else
-		update(value, i * 2 + 1);//右子树
+	<span class="hljs-keyword">if</span> (value &lt;= mid)
+		<span class="hljs-built_in">update</span>(value, i * <span class="hljs-number">2</span>);<span class="hljs-comment">//左子树</span>
+	<span class="hljs-keyword">else</span>
+		<span class="hljs-built_in">update</span>(value, i * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>);<span class="hljs-comment">//右子树</span>
 
-	b[i].num = b[i * 2].num + b[i * 2 + 1].num;//更新根节点
+	b[i].num = b[i * <span class="hljs-number">2</span>].num + b[i * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>].num;<span class="hljs-comment">//更新根节点</span>
 }
 
-int query(int id ,int n,int i)//计算有多少个
-{
-	if (id &lt;= b[i].left  &amp;&amp; b[i].right &lt;= n)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> id ,<span class="hljs-type">int</span> n,<span class="hljs-type">int</span> i)</span><span class="hljs-comment">//计算有多少个</span>
+</span>{
+	<span class="hljs-keyword">if</span> (id &lt;= b[i].left  &amp;&amp; b[i].right &lt;= n)
 	{
-		return b[i].num;
+		<span class="hljs-keyword">return</span> b[i].num;
 	}
-	else
+	<span class="hljs-keyword">else</span>
 	{
-		int mid = (b[i].left + b[i].right)/2;
-		int ans1 = 0,ans2 =0;
-		if (id &lt;= mid)
+		<span class="hljs-type">int</span> mid = (b[i].left + b[i].right)/<span class="hljs-number">2</span>;
+		<span class="hljs-type">int</span> ans1 = <span class="hljs-number">0</span>,ans2 =<span class="hljs-number">0</span>;
+		<span class="hljs-keyword">if</span> (id &lt;= mid)
 		{
-			ans1 = query(id, n, i * 2);
+			ans1 = <span class="hljs-built_in">query</span>(id, n, i * <span class="hljs-number">2</span>);
 		}
-		if (mid &lt; n)
+		<span class="hljs-keyword">if</span> (mid &lt; n)
 		{
-			ans2 = query(id, n, i * 2 + 1);
+			ans2 = <span class="hljs-built_in">query</span>(id, n, i * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>);
 		}
-		return ans1 + ans2;
+		<span class="hljs-keyword">return</span> ans1 + ans2;
 	}
 }
 
-int main()
-{
-	while (scanf(&quot;%d&quot;,&amp;n)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF)
 	{
-		build(0,n-1,1);
-		ans = 0; sum = 0;
+		<span class="hljs-built_in">build</span>(<span class="hljs-number">0</span>,n<span class="hljs-number">-1</span>,<span class="hljs-number">1</span>);
+		ans = <span class="hljs-number">0</span>; sum = <span class="hljs-number">0</span>;
 
-		for (int i = 0; i &lt; n; i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
 		{
-			scanf(&quot;%d&quot;,&amp;a[i]);
-			sum += query(a[i]+1,n-1,1);//计算比a[i]大的个数
-			update(a[i],1);//更新a[i]
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i]);
+			sum += <span class="hljs-built_in">query</span>(a[i]<span class="hljs-number">+1</span>,n<span class="hljs-number">-1</span>,<span class="hljs-number">1</span>);<span class="hljs-comment">//计算比a[i]大的个数</span>
+			<span class="hljs-built_in">update</span>(a[i],<span class="hljs-number">1</span>);<span class="hljs-comment">//更新a[i]</span>
 		}
 
 		ans = sum;
-		//printf(&quot;%d\n&quot;, ans);
-		for (int i = 0; i &lt; n; i++)
+		<span class="hljs-comment">//printf(&quot;%d\n&quot;, ans);</span>
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
 		{
-			sum = sum + (n - a[i] -1) - (a[i]);//当把第一个数移到最后一位，
-			ans = min(sum, ans);               //比他大的有 n - a[i] + 1 个，比他小的有a[i]个（下标从 0 开始）
+			sum = sum + (n - a[i] <span class="hljs-number">-1</span>) - (a[i]);<span class="hljs-comment">//当把第一个数移到最后一位，</span>
+			ans = <span class="hljs-built_in">min</span>(sum, ans);               <span class="hljs-comment">//比他大的有 n - a[i] + 1 个，比他小的有a[i]个（下标从 0 开始）</span>
 		}
 		
-		printf(&quot;%d\n&quot;,ans);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

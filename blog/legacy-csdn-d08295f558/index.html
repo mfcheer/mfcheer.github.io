@@ -88,188 +88,188 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/48684165" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/48684165</a></p>
 <p>Vernam加密法：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;set&gt;
-#include &lt;sstream&gt;
-#include &lt;time.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char clear_text[10000];
+<span class="hljs-type">char</span> clear_text[<span class="hljs-number">10000</span>];
 string ans;
-char key[10000];
+<span class="hljs-type">char</span> key[<span class="hljs-number">10000</span>];
 
-int main()
-{
-    memset(key, 0, sizeof(key));
-    ans.clear();
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(key, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(key));
+    ans.<span class="hljs-built_in">clear</span>();
 
-    printf(&quot;please enter the clear_text :&quot;);
-    scanf(&quot;%s&quot;, clear_text);
-    int len = strlen(clear_text);
-    printf(&quot;please enter key :&quot;);
-    scanf(&quot;%s&quot;, &amp;key);
-    for (int i = 0;i &lt; len;i++)
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;please enter the clear_text :&quot;</span>);
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, clear_text);
+    <span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(clear_text);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;please enter key :&quot;</span>);
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, &amp;key);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; len;i++)
     {
-        int tmp = (clear_text[i] - 'a' + key[i] - 'a') % 26;
-        ans += (char)(tmp + 'a');
+        <span class="hljs-type">int</span> tmp = (clear_text[i] - <span class="hljs-string">&#x27;a&#x27;</span> + key[i] - <span class="hljs-string">&#x27;a&#x27;</span>) % <span class="hljs-number">26</span>;
+        ans += (<span class="hljs-type">char</span>)(tmp + <span class="hljs-string">&#x27;a&#x27;</span>);
     }
     cout &lt;&lt; ans &lt;&lt; endl;
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>Playfair密码加密：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;set&gt;
-#include &lt;sstream&gt;
-#include &lt;time.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char key[100];
-int mat[30][30];
+<span class="hljs-type">char</span> key[<span class="hljs-number">100</span>];
+<span class="hljs-type">int</span> mat[<span class="hljs-number">30</span>][<span class="hljs-number">30</span>];
 string text, ans;
-bool vis[30];
+<span class="hljs-type">bool</span> vis[<span class="hljs-number">30</span>];
 
-void init()
-{
-    memset(vis, false, sizeof(vis));
-    memset(mat, 0, sizeof(mat));
-    ans.clear();
-    text.clear();
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(vis, <span class="hljs-literal">false</span>, <span class="hljs-keyword">sizeof</span>(vis));
+    <span class="hljs-built_in">memset</span>(mat, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(mat));
+    ans.<span class="hljs-built_in">clear</span>();
+    text.<span class="hljs-built_in">clear</span>();
 }
 
-struct Loca
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Loca</span>
 {
-    int x, y;
-}loc[100];
+    <span class="hljs-type">int</span> x, y;
+}loc[<span class="hljs-number">100</span>];
 
-int main()
-{
-    init();
-    printf(&quot;please entry the key :&quot;);
-    scanf(&quot;%s&quot;, key);
-    int len = strlen(key);
-    int tot = 0;
-    for (int i = 0;i &lt; len;i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">init</span>();
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;please entry the key :&quot;</span>);
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, key);
+    <span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(key);
+    <span class="hljs-type">int</span> tot = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; len;i++)
     {
-        if (!vis[key[i] - 'a'])
+        <span class="hljs-keyword">if</span> (!vis[key[i] - <span class="hljs-string">&#x27;a&#x27;</span>])
         {
-            int x = tot / 5;
-            int y = tot % 5;
-            loc[key[i] - 'a'].x = x;
-            loc[key[i] - 'a'].y = y;
-            mat[x][y] = key[i] - 'a';
-            vis[key[i] - 'a'] = true;
-            if (key[i] == 'i' || key[i] == 'j')
+            <span class="hljs-type">int</span> x = tot / <span class="hljs-number">5</span>;
+            <span class="hljs-type">int</span> y = tot % <span class="hljs-number">5</span>;
+            loc[key[i] - <span class="hljs-string">&#x27;a&#x27;</span>].x = x;
+            loc[key[i] - <span class="hljs-string">&#x27;a&#x27;</span>].y = y;
+            mat[x][y] = key[i] - <span class="hljs-string">&#x27;a&#x27;</span>;
+            vis[key[i] - <span class="hljs-string">&#x27;a&#x27;</span>] = <span class="hljs-literal">true</span>;
+            <span class="hljs-keyword">if</span> (key[i] == <span class="hljs-string">&#x27;i&#x27;</span> || key[i] == <span class="hljs-string">&#x27;j&#x27;</span>)
             {
-                vis['i' - 'a'] = vis['j' - 'a'] = true;
-                loc['i' - 'a'].x = x;
-                loc['i' - 'a'].y = y;
-                loc['j' - 'a'].x = x;
-                loc['j' - 'a'].y = y;
+                vis[<span class="hljs-string">&#x27;i&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>] = vis[<span class="hljs-string">&#x27;j&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>] = <span class="hljs-literal">true</span>;
+                loc[<span class="hljs-string">&#x27;i&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>].x = x;
+                loc[<span class="hljs-string">&#x27;i&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>].y = y;
+                loc[<span class="hljs-string">&#x27;j&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>].x = x;
+                loc[<span class="hljs-string">&#x27;j&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>].y = y;
             }
             tot++;
         }
     }
 
-    int pos = 0;
-    while (1)
+    <span class="hljs-type">int</span> pos = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)
     {
-        if (!vis[pos])
+        <span class="hljs-keyword">if</span> (!vis[pos])
         {
-            int x = tot / 5;
-            int y = tot % 5;
+            <span class="hljs-type">int</span> x = tot / <span class="hljs-number">5</span>;
+            <span class="hljs-type">int</span> y = tot % <span class="hljs-number">5</span>;
             loc[pos].x = x;
             loc[pos].y = y;
             mat[x][y] = pos;
-            vis[pos] = true;
-            if (pos == 'i' - 'a' || pos == 'j' - 'a')
+            vis[pos] = <span class="hljs-literal">true</span>;
+            <span class="hljs-keyword">if</span> (pos == <span class="hljs-string">&#x27;i&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span> || pos == <span class="hljs-string">&#x27;j&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>)
             {
-                vis['i' - 'a'] = vis['j' - 'a'] = true;
-                loc['i' - 'a'].x = x;
-                loc['i' - 'a'].y = y;
-                loc['j' - 'a'].x = x;
-                loc['j' - 'a'].y = y;
+                vis[<span class="hljs-string">&#x27;i&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>] = vis[<span class="hljs-string">&#x27;j&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>] = <span class="hljs-literal">true</span>;
+                loc[<span class="hljs-string">&#x27;i&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>].x = x;
+                loc[<span class="hljs-string">&#x27;i&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>].y = y;
+                loc[<span class="hljs-string">&#x27;j&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>].x = x;
+                loc[<span class="hljs-string">&#x27;j&#x27;</span> - <span class="hljs-string">&#x27;a&#x27;</span>].y = y;
             }
             tot++;
         }
         pos++;
-        if (pos == 26) break;
+        <span class="hljs-keyword">if</span> (pos == <span class="hljs-number">26</span>) <span class="hljs-keyword">break</span>;
     }
 
-    printf(&quot;plaese enter the  clear text :&quot;);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;plaese enter the  clear text :&quot;</span>);
     cin &gt;&gt; text;
-    if (text.size() % 2) text += 'm';//事先约定奇数+’m‘
+    <span class="hljs-keyword">if</span> (text.<span class="hljs-built_in">size</span>() % <span class="hljs-number">2</span>) text += <span class="hljs-string">&#x27;m&#x27;</span>;<span class="hljs-comment">//事先约定奇数+’m‘</span>
 
-    //开始加密
-    for (int i = 0;i &lt; text.size();i += 2)
+    <span class="hljs-comment">//开始加密</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; text.<span class="hljs-built_in">size</span>();i += <span class="hljs-number">2</span>)
     {
-        int u = text[i] - 'a';
-        int v = text[i + 1] - 'a';
-        int x1 = loc[u].x;
-        int y1 = loc[u].y;
-        int x2 = loc[v].x;
-        int y2 = loc[v].y;
-        if (x1 == x2 &amp;&amp; y1 == y2)//事先约定相同算作为&quot;fq&quot;
-            ans += &quot;fq&quot;;
-        else if (x1 == x2)
+        <span class="hljs-type">int</span> u = text[i] - <span class="hljs-string">&#x27;a&#x27;</span>;
+        <span class="hljs-type">int</span> v = text[i + <span class="hljs-number">1</span>] - <span class="hljs-string">&#x27;a&#x27;</span>;
+        <span class="hljs-type">int</span> x1 = loc[u].x;
+        <span class="hljs-type">int</span> y1 = loc[u].y;
+        <span class="hljs-type">int</span> x2 = loc[v].x;
+        <span class="hljs-type">int</span> y2 = loc[v].y;
+        <span class="hljs-keyword">if</span> (x1 == x2 &amp;&amp; y1 == y2)<span class="hljs-comment">//事先约定相同算作为&quot;fq&quot;</span>
+            ans += <span class="hljs-string">&quot;fq&quot;</span>;
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x1 == x2)
         {
-            int tmp = (y1 + 1) % 5;
-            while (tmp == y1 || tmp == y2)
-                tmp = (tmp + 1) % 5;
-            ans += mat[x1][tmp] + 'a';
+            <span class="hljs-type">int</span> tmp = (y1 + <span class="hljs-number">1</span>) % <span class="hljs-number">5</span>;
+            <span class="hljs-keyword">while</span> (tmp == y1 || tmp == y2)
+                tmp = (tmp + <span class="hljs-number">1</span>) % <span class="hljs-number">5</span>;
+            ans += mat[x1][tmp] + <span class="hljs-string">&#x27;a&#x27;</span>;
 
-            int tmp2 = (y2 + 1) / 5;
-            while (tmp2 == y1 || tmp2 == y2 || tmp2 == tmp)
-                tmp2 = (tmp2 + 1) % 5;
-            ans += mat[x2][tmp2] + 'a';
+            <span class="hljs-type">int</span> tmp2 = (y2 + <span class="hljs-number">1</span>) / <span class="hljs-number">5</span>;
+            <span class="hljs-keyword">while</span> (tmp2 == y1 || tmp2 == y2 || tmp2 == tmp)
+                tmp2 = (tmp2 + <span class="hljs-number">1</span>) % <span class="hljs-number">5</span>;
+            ans += mat[x2][tmp2] + <span class="hljs-string">&#x27;a&#x27;</span>;
         }
-        else if (y1 == y2)
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (y1 == y2)
         {
-            int tmp = (x1 + 1) % 5;
-            while (tmp == x1 || tmp == x2)
-                tmp = (tmp + 1) % 5;
-            ans += mat[tmp][y1] + 'a';
+            <span class="hljs-type">int</span> tmp = (x1 + <span class="hljs-number">1</span>) % <span class="hljs-number">5</span>;
+            <span class="hljs-keyword">while</span> (tmp == x1 || tmp == x2)
+                tmp = (tmp + <span class="hljs-number">1</span>) % <span class="hljs-number">5</span>;
+            ans += mat[tmp][y1] + <span class="hljs-string">&#x27;a&#x27;</span>;
 
-            int tmp2 = (x2 + 1) % 5;
-            while (tmp == x1 || tmp == x2 || tmp2 == tmp)
-                tmp2 = (tmp2 + 1) % 5;
-            ans += mat[tmp2][y2] + 'a';
+            <span class="hljs-type">int</span> tmp2 = (x2 + <span class="hljs-number">1</span>) % <span class="hljs-number">5</span>;
+            <span class="hljs-keyword">while</span> (tmp == x1 || tmp == x2 || tmp2 == tmp)
+                tmp2 = (tmp2 + <span class="hljs-number">1</span>) % <span class="hljs-number">5</span>;
+            ans += mat[tmp2][y2] + <span class="hljs-string">&#x27;a&#x27;</span>;
         }
-        else if (x1 != x2 &amp;&amp; y1 != y2)
+        <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (x1 != x2 &amp;&amp; y1 != y2)
         {
-            ans += mat[x1][y2] + 'a';
-            ans += mat[x2][y1] + 'a';
+            ans += mat[x1][y2] + <span class="hljs-string">&#x27;a&#x27;</span>;
+            ans += mat[x2][y1] + <span class="hljs-string">&#x27;a&#x27;</span>;
         }
     }
     cout &lt;&lt; ans &lt;&lt; endl;
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
-/*
+<span class="hljs-comment">/*
 hello
 university
-*/
+*/</span>
 </code></pre>
 
                 </div>

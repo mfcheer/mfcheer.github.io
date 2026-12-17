@@ -88,113 +88,113 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40325685" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40325685</a></p>
 <p>最小生成树 注意浮点型 ：</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-#define N 1100
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> N 1100</span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-double  p[110][110];
-double  low[1000];
-int vis[1000];
+<span class="hljs-type">double</span>  p[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
+<span class="hljs-type">double</span>  low[<span class="hljs-number">1000</span>];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">1000</span>];
 
-int n;
+<span class="hljs-type">int</span> n;
 
-struct qq
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">qq</span>
 {
-    int x;
-    int y;
-}q[10000];
+    <span class="hljs-type">int</span> x;
+    <span class="hljs-type">int</span> y;
+}q[<span class="hljs-number">10000</span>];
 
-double getdis (qq a, qq b)
-{
-    return (  double (a.x*1.0-b.x*1.0)*(a.x*1.0-b.x*1.0)  + (a.y*1.0-b.y*1.0)*(a.y*1.0-b.y*1.0) ) ;
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">getdis</span> <span class="hljs-params">(qq a, qq b)</span>
+</span>{
+    <span class="hljs-keyword">return</span> (  <span class="hljs-type">double</span> (a.x*<span class="hljs-number">1.0</span>-b.x*<span class="hljs-number">1.0</span>)*(a.x*<span class="hljs-number">1.0</span>-b.x*<span class="hljs-number">1.0</span>)  + (a.y*<span class="hljs-number">1.0</span>-b.y*<span class="hljs-number">1.0</span>)*(a.y*<span class="hljs-number">1.0</span>-b.y*<span class="hljs-number">1.0</span>) ) ;
 }
 
-double  prim ()
-{
-    int i,j,pos;
-    double res,min;
-    memset (vis,0,sizeof (vis));
-    res=0;
-    pos=1;vis[1]=1;
+<span class="hljs-function"><span class="hljs-type">double</span>  <span class="hljs-title">prim</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> i,j,pos;
+    <span class="hljs-type">double</span> res,min;
+    <span class="hljs-built_in">memset</span> (vis,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span> (vis));
+    res=<span class="hljs-number">0</span>;
+    pos=<span class="hljs-number">1</span>;vis[<span class="hljs-number">1</span>]=<span class="hljs-number">1</span>;
 
-    for (int i=1;i&lt;=n;i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
     {
-        if (i!=pos)
+        <span class="hljs-keyword">if</span> (i!=pos)
             low[i]= p[i][pos];
     }
-    for (int j=1 ;j&lt;n;j++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span> ;j&lt;n;j++)
     {
-        min = 1000000;
-        for (int i=1;i&lt;=n;i++)
+        min = <span class="hljs-number">1000000</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
-            if (!vis [i] &amp;&amp; min &gt; low[i] )
+            <span class="hljs-keyword">if</span> (!vis [i] &amp;&amp; min &gt; low[i] )
             {
                 pos =i;
                 min = low[i];
             }
         }
-        if (min == 1000000)
-            return -1;
+        <span class="hljs-keyword">if</span> (min == <span class="hljs-number">1000000</span>)
+            <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
         res+=min;
-        vis[pos]=1;
+        vis[pos]=<span class="hljs-number">1</span>;
 
-        for (int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
-            if (!vis[i] &amp;&amp; low[i] &gt; p[i][pos])
+            <span class="hljs-keyword">if</span> (!vis[i] &amp;&amp; low[i] &gt; p[i][pos])
             {
                 low[i]= p[i][pos];
             }
         }
     }
-    return res*100;
+    <span class="hljs-keyword">return</span> res*<span class="hljs-number">100</span>;
 }
 
-int main ()
-{
-    int t;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
     cin &gt;&gt;t;
-    while (t--)
+    <span class="hljs-keyword">while</span> (t--)
     {
         cin &gt;&gt;n;
-        for (int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
             cin&gt;&gt;q[i].x&gt;&gt;q[i].y;
         }
 
-        for (int i=1;i&lt;=n;i++)
-            for (int j=1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
         {
-            if (i!=j)
-                p[i][j] = 10000000;
-            else
-                p[i][j]=0;
+            <span class="hljs-keyword">if</span> (i!=j)
+                p[i][j] = <span class="hljs-number">10000000</span>;
+            <span class="hljs-keyword">else</span>
+                p[i][j]=<span class="hljs-number">0</span>;
         }
 
-        for (int i=1;i&lt;=n;i++)
-            for (int j=1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=n;j++)
         {
-            if (getdis(q[i],q[j]) &gt;=10*10 &amp;&amp; getdis(q[i],q[j])&lt;= 1000*1000)
+            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">getdis</span>(q[i],q[j]) &gt;=<span class="hljs-number">10</span>*<span class="hljs-number">10</span> &amp;&amp; <span class="hljs-built_in">getdis</span>(q[i],q[j])&lt;= <span class="hljs-number">1000</span>*<span class="hljs-number">1000</span>)
             {
-                p[i][j] = sqrt( 1.0*getdis(q[i],q[j]) ) ;
+                p[i][j] = <span class="hljs-built_in">sqrt</span>( <span class="hljs-number">1.0</span>*<span class="hljs-built_in">getdis</span>(q[i],q[j]) ) ;
             }
         }
-        if ( prim() == -1)
-            printf(&quot;oh!\n&quot;);
-        else
-            printf(&quot;%0.1f\n&quot;,prim());
+        <span class="hljs-keyword">if</span> ( <span class="hljs-built_in">prim</span>() == <span class="hljs-number">-1</span>)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;oh!\n&quot;</span>);
+        <span class="hljs-keyword">else</span>
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%0.1f\n&quot;</span>,<span class="hljs-built_in">prim</span>());
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

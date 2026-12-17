@@ -139,65 +139,65 @@ make a CharmBracelet.</p>
 Birds+Cup%A1%B1+Programming+Open+Contest&amp;source=1&amp;searchmode=source)</p>
 <p>求循环节 <a href="http://www.cnblogs.com/wuyiqi/archive/2012/01/06/2314078.html" target="_blank" rel="noreferrer"> http://www.cnblogs.com/wuyiqi/archive/2012/01/06/2314078.html
 </a></p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char  b[100050];
-int Next[100050];
+<span class="hljs-type">char</span>  b[<span class="hljs-number">100050</span>];
+<span class="hljs-type">int</span> Next[<span class="hljs-number">100050</span>];
 
-void get_next(char b[], int m)
-{
-	int i = 0;
-	Next[0] = -1;
-	int j = -1;
-	while (i&lt;m)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">get_next</span><span class="hljs-params">(<span class="hljs-type">char</span> b[], <span class="hljs-type">int</span> m)</span>
+</span>{
+	<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;
+	Next[<span class="hljs-number">0</span>] = <span class="hljs-number">-1</span>;
+	<span class="hljs-type">int</span> j = <span class="hljs-number">-1</span>;
+	<span class="hljs-keyword">while</span> (i&lt;m)
 	{
-		if (j == -1 || b[i] == b[j])
+		<span class="hljs-keyword">if</span> (j == <span class="hljs-number">-1</span> || b[i] == b[j])
 		{
 			++i;
 			++j;
-			if (b[i] == b[j])
+			<span class="hljs-keyword">if</span> (b[i] == b[j])
 				Next[i] = Next[j];
-			else
+			<span class="hljs-keyword">else</span>
 				Next[i] = j;
 		}
-		else
+		<span class="hljs-keyword">else</span>
 			j = Next[j];
 	}
 }
 
-int main()
-{
-	int test, n, m, i, j;
-	scanf(&quot;%d&quot;, &amp;test);
-	while (test--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> test, n, m, i, j;
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;test);
+	<span class="hljs-keyword">while</span> (test--)
 	{
-		scanf(&quot;%s&quot;,b);
-		int m = strlen(b);
-		get_next(b, m);
-		int t = Next[m];
-		if (t == 0)
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,b);
+		<span class="hljs-type">int</span> m = <span class="hljs-built_in">strlen</span>(b);
+		<span class="hljs-built_in">get_next</span>(b, m);
+		<span class="hljs-type">int</span> t = Next[m];
+		<span class="hljs-keyword">if</span> (t == <span class="hljs-number">0</span>)
 		{
-			printf(&quot;%d\n&quot;,m);
-			continue;
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,m);
+			<span class="hljs-keyword">continue</span>;
 		}
-		int s = m - t;
-		if (m%s == 0)
-			printf(&quot;0\n&quot;);
-		else
-			printf(&quot;%d\n&quot;,s-m%s);
+		<span class="hljs-type">int</span> s = m - t;
+		<span class="hljs-keyword">if</span> (m%s == <span class="hljs-number">0</span>)
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;0\n&quot;</span>);
+		<span class="hljs-keyword">else</span>
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,s-m%s);
 	}
 }
 </code></pre>

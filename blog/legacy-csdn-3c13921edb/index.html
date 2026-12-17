@@ -92,52 +92,52 @@
 删除操作：把末尾的元素值赋给根，并且删除末尾项，并且从根向下（儿子节点）不断调整位置。</p>
 <p>最大堆与最小堆类似。操作反过来即可。</p>
 <p>代码：</p>
-<pre><code>const int MAXN = 1010;
+<pre><code class="hljs language-java">const <span class="hljs-type">int</span> <span class="hljs-variable">MAXN</span> <span class="hljs-operator">=</span> <span class="hljs-number">1010</span>;
 
-int heap[MAXN], sz = 0;
+<span class="hljs-type">int</span> heap[MAXN], sz = <span class="hljs-number">0</span>;
 
-void push(int x)
+<span class="hljs-type">void</span> <span class="hljs-title function_">push</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
 {
-    int i = sz++;
-    while (i &gt; 0)
+    <span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> sz++;
+    <span class="hljs-keyword">while</span> (i &gt; <span class="hljs-number">0</span>)
     {
-        //父亲节点编号
-        int p = (i - 1) / 2;
-        //如果当前父亲节点的值小于x
-        if (heap[p] &lt;= x)
-            break;
-        //不断向上交换
+        <span class="hljs-comment">//父亲节点编号</span>
+        <span class="hljs-type">int</span> <span class="hljs-variable">p</span> <span class="hljs-operator">=</span> (i - <span class="hljs-number">1</span>) / <span class="hljs-number">2</span>;
+        <span class="hljs-comment">//如果当前父亲节点的值小于x</span>
+        <span class="hljs-keyword">if</span> (heap[p] &lt;= x)
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-comment">//不断向上交换</span>
         heap[i] = heap[p];
         i = p;
     }
-    //找到合适位置 
+    <span class="hljs-comment">//找到合适位置 </span>
     heap[i] = x;
 }
 
-int pop()
+<span class="hljs-type">int</span> <span class="hljs-title function_">pop</span><span class="hljs-params">()</span>
 {
-    int ret = heap[0];
-    int x = heap[--sz];
+    <span class="hljs-type">int</span> <span class="hljs-variable">ret</span> <span class="hljs-operator">=</span> heap[<span class="hljs-number">0</span>];
+    <span class="hljs-type">int</span> <span class="hljs-variable">x</span> <span class="hljs-operator">=</span> heap[--sz];
 
-    int i = 0;
-    while (i * 2 + 1 &lt; sz)
+    <span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (i * <span class="hljs-number">2</span> + <span class="hljs-number">1</span> &lt; sz)
     {
-        //两个儿子节点编号
-        int s1 = i * 2 + 1;
-        int s2 = i * 2 + 2;
-        //寻找较小的儿子节点
-        if (heap[s1] &gt; heap[s2])
+        <span class="hljs-comment">//两个儿子节点编号</span>
+        <span class="hljs-type">int</span> <span class="hljs-variable">s1</span> <span class="hljs-operator">=</span> i * <span class="hljs-number">2</span> + <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> <span class="hljs-variable">s2</span> <span class="hljs-operator">=</span> i * <span class="hljs-number">2</span> + <span class="hljs-number">2</span>;
+        <span class="hljs-comment">//寻找较小的儿子节点</span>
+        <span class="hljs-keyword">if</span> (heap[s1] &gt; heap[s2])
             s1 = s2;
-        //儿子节点值大于x
-        if (heap[s1] &gt;= x)
-            break;
-        //不断向下交换
+        <span class="hljs-comment">//儿子节点值大于x</span>
+        <span class="hljs-keyword">if</span> (heap[s1] &gt;= x)
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-comment">//不断向下交换</span>
         heap[i] = heap[s1];
         i = s1;
     }
-    //找到合适位置
+    <span class="hljs-comment">//找到合适位置</span>
     heap[i] = x;
-    return ret;
+    <span class="hljs-keyword">return</span> ret;
 }
 </code></pre>
 

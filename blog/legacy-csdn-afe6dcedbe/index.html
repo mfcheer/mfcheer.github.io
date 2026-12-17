@@ -92,85 +92,85 @@
 <p>转：</p>
 <p>题意：有一块板，规格为h<em>w，然后有n张海报，每张海报的规格为1</em>wi，选择贴海报的位置是：尽量高，同一高度，选择尽量靠左的地方。要求输出每张海报的高度位置。</p>
 <p>因为最多只有二十万张海报，所以板的最大的长度不会超过二十万，但是要小心，如果板的长度小于h，我们还要用h来建树。起初在查询的时候并不直接去更新它，而是查询找出它的更新位置的后，再写个updata函数去更新，但是我们可以在查询到它的位置的时候，同时去更新当前点的剩余长度，然后回溯更新所有祖先区间。返回它的查询位置的时候，因为左儿子找到的位置是pos1，右儿子找到的位置是pos2，两者都赋初值为0，又因为每次查询只找出一个位置，也就是说pos1和pos2中只有一个被改变，另一个仍保持0，所以返回pos1+pos2是正确的。</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstdio&gt;
-#include &lt;cstring&gt;
-#include &lt;algorithm&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-#define LL(x) (x&lt;&lt;1)
-#define RR(x) (x&lt;&lt;1|1)
-#define MID(a,b) (a+((b-a)&gt;&gt;1))
-#define INF (1&lt;&lt;30)
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> LL(x) (x&lt;&lt;1)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> RR(x) (x&lt;&lt;1|1)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> MID(a,b) (a+((b-a)&gt;&gt;1))</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> INF (1&lt;&lt;30)</span>
 
-const int N = 200005;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">200005</span>;
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-	int lft, rht, mx;
-	int mid(){ return MID(lft, rht); }
+	<span class="hljs-type">int</span> lft, rht, mx;
+	<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">mid</span><span class="hljs-params">()</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">MID</span>(lft, rht); }
 };
 
-int y[N], n, w, h;
+<span class="hljs-type">int</span> y[N], n, w, h;
 
-struct Segtree
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Segtree</span>
 {
-	node tree[N * 4];
-	void build(int lft, int rht, int ind)
-	{
+	node tree[N * <span class="hljs-number">4</span>];
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> lft, <span class="hljs-type">int</span> rht, <span class="hljs-type">int</span> ind)</span>
+	</span>{
 		tree[ind].lft = lft;	tree[ind].rht = rht;
 		tree[ind].mx = w;
 
-		if (lft != rht)
+		<span class="hljs-keyword">if</span> (lft != rht)
 		{
-			int mid = tree[ind].mid();
-			build(lft, mid, LL(ind));
-			build(mid + 1, rht, RR(ind));
+			<span class="hljs-type">int</span> mid = tree[ind].<span class="hljs-built_in">mid</span>();
+			<span class="hljs-built_in">build</span>(lft, mid, <span class="hljs-built_in">LL</span>(ind));
+			<span class="hljs-built_in">build</span>(mid + <span class="hljs-number">1</span>, rht, <span class="hljs-built_in">RR</span>(ind));
 		}
 	}
-	int updata(int valu, int ind)
-	{
-		int lft = tree[ind].lft, rht = tree[ind].rht;
-		if (lft == rht)
+	<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">updata</span><span class="hljs-params">(<span class="hljs-type">int</span> valu, <span class="hljs-type">int</span> ind)</span>
+	</span>{
+		<span class="hljs-type">int</span> lft = tree[ind].lft, rht = tree[ind].rht;
+		<span class="hljs-keyword">if</span> (lft == rht)
 		{
 			tree[ind].mx -= valu;
-			return lft;
+			<span class="hljs-keyword">return</span> lft;
 		}
-		else
+		<span class="hljs-keyword">else</span>
 		{
-			int pos;
-			if (tree[LL(ind)].mx &gt;= valu)
-				pos = updata(valu, LL(ind));
-			else
-				pos = updata(valu, RR(ind));
+			<span class="hljs-type">int</span> pos;
+			<span class="hljs-keyword">if</span> (tree[<span class="hljs-built_in">LL</span>(ind)].mx &gt;= valu)
+				pos = <span class="hljs-built_in">updata</span>(valu, <span class="hljs-built_in">LL</span>(ind));
+			<span class="hljs-keyword">else</span>
+				pos = <span class="hljs-built_in">updata</span>(valu, <span class="hljs-built_in">RR</span>(ind));
 
-			tree[ind].mx = max(tree[LL(ind)].mx, tree[RR(ind)].mx);
+			tree[ind].mx = <span class="hljs-built_in">max</span>(tree[<span class="hljs-built_in">LL</span>(ind)].mx, tree[<span class="hljs-built_in">RR</span>(ind)].mx);
 
-			return pos;
+			<span class="hljs-keyword">return</span> pos;
 		}
 	}
 }seg;
 
-int main()
-{
-	while (scanf(&quot;%d%d%d&quot;, &amp;h, &amp;w, &amp;n) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;h, &amp;w, &amp;n) != EOF)
 	{
-		int tmp;
-		seg.build(1,min(N,h),1);
+		<span class="hljs-type">int</span> tmp;
+		seg.<span class="hljs-built_in">build</span>(<span class="hljs-number">1</span>,<span class="hljs-built_in">min</span>(N,h),<span class="hljs-number">1</span>);
 
-		for (int i = 1; i &lt;= n; i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
 		{
-			scanf(&quot;%d&quot;, &amp;tmp);
-			if (seg.tree[1].mx &lt; tmp)
-				puts(&quot;-1&quot;);
-			else
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;tmp);
+			<span class="hljs-keyword">if</span> (seg.tree[<span class="hljs-number">1</span>].mx &lt; tmp)
+				<span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;-1&quot;</span>);
+			<span class="hljs-keyword">else</span>
 			{
-				printf(&quot;%d\n&quot;, seg.updata(tmp, 1));
+				<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, seg.<span class="hljs-built_in">updata</span>(tmp, <span class="hljs-number">1</span>));
 			}
 		}
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

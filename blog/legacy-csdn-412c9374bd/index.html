@@ -94,100 +94,100 @@
 </a></p>
 <p>题意：树的节点间，路径间边的权值和最大是多少</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string&gt;
-#include &lt;algorithm&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
-#include &lt;string.h&gt;  
-#include &lt;queue&gt;  
-#include &lt;sstream&gt;  
-#include &lt;math.h&gt;  
-#include &lt;stdlib.h&gt;  
-#include &lt;functional&gt;  
-#include &lt;vector&gt;
-#include &lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m;
-vector&lt;pair &lt;int, int&gt; &gt; g[30100];
-bool vis[30100];
-int in[30010], weight[30010], dis[30010];
-int ans, pos;
+<span class="hljs-type">int</span> n, m;
+vector&lt;pair &lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; &gt; g[<span class="hljs-number">30100</span>];
+<span class="hljs-type">bool</span> vis[<span class="hljs-number">30100</span>];
+<span class="hljs-type">int</span> in[<span class="hljs-number">30010</span>], weight[<span class="hljs-number">30010</span>], dis[<span class="hljs-number">30010</span>];
+<span class="hljs-type">int</span> ans, pos;
 
-void bfs(int u)
-{
-    queue&lt;int&gt; que;
-    while (!que.empty()) que.pop();
-    que.push(u);
-    dis[u] = 0;
-    vis[u] = true;
-    int tmp = 0;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">bfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u)</span>
+</span>{
+    queue&lt;<span class="hljs-type">int</span>&gt; que;
+    <span class="hljs-keyword">while</span> (!que.<span class="hljs-built_in">empty</span>()) que.<span class="hljs-built_in">pop</span>();
+    que.<span class="hljs-built_in">push</span>(u);
+    dis[u] = <span class="hljs-number">0</span>;
+    vis[u] = <span class="hljs-literal">true</span>;
+    <span class="hljs-type">int</span> tmp = <span class="hljs-number">0</span>;
 
-    while (!que.empty())
+    <span class="hljs-keyword">while</span> (!que.<span class="hljs-built_in">empty</span>())
     {
-        int v = que.front();
-        que.pop();
-        for (int i = 0;i &lt; g[v].size();i++)
+        <span class="hljs-type">int</span> v = que.<span class="hljs-built_in">front</span>();
+        que.<span class="hljs-built_in">pop</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; g[v].<span class="hljs-built_in">size</span>();i++)
         {
-            int t = g[v][i].first;
-            int w = g[v][i].second;
-            if (!vis[t])
+            <span class="hljs-type">int</span> t = g[v][i].first;
+            <span class="hljs-type">int</span> w = g[v][i].second;
+            <span class="hljs-keyword">if</span> (!vis[t])
             {
-                vis[t] = true;
+                vis[t] = <span class="hljs-literal">true</span>;
                 dis[t] = dis[v] + w;
-                if (dis[t] &gt; tmp)
+                <span class="hljs-keyword">if</span> (dis[t] &gt; tmp)
                 {
                     tmp = dis[t];
                     pos = t;
                 }
-                que.push(t);
+                que.<span class="hljs-built_in">push</span>(t);
             }
         }
 
     }
 }
 
-void dfs(int u, int sum)
-{
-    vis[u] = true;
-    ans = max(ans, sum);
-    for (int i = 0;i &lt; g[u].size();i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> sum)</span>
+</span>{
+    vis[u] = <span class="hljs-literal">true</span>;
+    ans = <span class="hljs-built_in">max</span>(ans, sum);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; g[u].<span class="hljs-built_in">size</span>();i++)
     {
-        int v = g[u][i].first;
-        int w = g[u][i].second;
-        if (!vis[v]) dfs(v, sum + w);
+        <span class="hljs-type">int</span> v = g[u][i].first;
+        <span class="hljs-type">int</span> w = g[u][i].second;
+        <span class="hljs-keyword">if</span> (!vis[v]) <span class="hljs-built_in">dfs</span>(v, sum + w);
     }
 }
 
-int main()
-{
-    int t, cases = 1;
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t, cases = <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        memset(dis, 0, sizeof(dis));
-        scanf(&quot;%d&quot;, &amp;n);
-        int u, v, w;
-        for (int i = 0;i &lt;= n;i++) g[i].clear();
-        for (int i = 1;i &lt; n;i ++ )
+        <span class="hljs-built_in">memset</span>(dis, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(dis));
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n);
+        <span class="hljs-type">int</span> u, v, w;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt;= n;i++) g[i].<span class="hljs-built_in">clear</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt; n;i ++ )
         {
-            scanf(&quot;%d%d%d&quot;, &amp;u, &amp;v, &amp;w);
-            g[u].push_back(make_pair(v, w));
-            g[v].push_back(make_pair(u, w));
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;u, &amp;v, &amp;w);
+            g[u].<span class="hljs-built_in">push_back</span>(<span class="hljs-built_in">make_pair</span>(v, w));
+            g[v].<span class="hljs-built_in">push_back</span>(<span class="hljs-built_in">make_pair</span>(u, w));
         }
 
-        memset(vis, false, sizeof(vis));
-        bfs(0);
-        ans = 0;
-        memset(vis, false, sizeof(vis));
-        dfs(pos, 0);
+        <span class="hljs-built_in">memset</span>(vis, <span class="hljs-literal">false</span>, <span class="hljs-keyword">sizeof</span>(vis));
+        <span class="hljs-built_in">bfs</span>(<span class="hljs-number">0</span>);
+        ans = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">memset</span>(vis, <span class="hljs-literal">false</span>, <span class="hljs-keyword">sizeof</span>(vis));
+        <span class="hljs-built_in">dfs</span>(pos, <span class="hljs-number">0</span>);
 
-        printf(&quot;Case %d: %d\n&quot;,cases++, ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: %d\n&quot;</span>,cases++, ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

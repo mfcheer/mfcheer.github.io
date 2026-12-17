@@ -91,158 +91,158 @@
 <h3 id="1-进程创建" tabindex="-1">1 进程创建</h3>
 <p>fork()函数创建子进程。<br>
 “调用一次，返回两次”</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;sys/types.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;stdlib.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
 
-int main()
-{
-    pid_t pid;
-    if ((pid = fork())&lt;0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">pid_t</span> pid;
+    <span class="hljs-keyword">if</span> ((pid = fork())&lt;<span class="hljs-number">0</span>)
     {
-        printf(&quot;error\n&quot;);
-        exit(0);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;error\n&quot;</span>);
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>);
     }
-    else if (pid == 0)
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>)
     {
-        printf(&quot;in fork\n&quot;);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;in fork\n&quot;</span>);
     }
-    else
+    <span class="hljs-keyword">else</span>
     {
-        printf(&quot;father\n&quot;);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;father\n&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>代码打印结果为：<br>
 father<br>
 in fork</p>
 <p>vfork()函数，与父进程共享地址空间，使用vfork时父进程会被堵塞，使用_exit()退出子进程。</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;sys/types.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;stdlib.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
 
-int main()
-{
-    pid_t pid;
-    int var = 5;
-    printf(&quot;process id %ld\n&quot;,(long)getpid());
-    if ((pid = vfork())&lt;0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">pid_t</span> pid;
+    <span class="hljs-type">int</span> var = <span class="hljs-number">5</span>;
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;process id %ld\n&quot;</span>,(<span class="hljs-type">long</span>)<span class="hljs-built_in">getpid</span>());
+    <span class="hljs-keyword">if</span> ((pid = <span class="hljs-built_in">vfork</span>())&lt;<span class="hljs-number">0</span>)
     {
-        printf(&quot;error\n&quot;);
-        return 1;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;error\n&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
     }
-    else if (pid == 0)
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>)
     {
         var++;
-        printf(&quot;in fork\n&quot;);
-        _exit(0);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;in fork\n&quot;</span>);
+        _exit(<span class="hljs-number">0</span>);
     }
-    else
+    <span class="hljs-keyword">else</span>
     {
-        printf(&quot;father\n&quot;);
-        return 0;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;father\n&quot;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>运行结果:<br>
 <img src="https://img-blog.csdn.net/20160511185155550" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <p>execve()函数创建子进程，在另外一个文件执行。</p>
 <p>new.cpp文件</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;sys/types.h&gt;
-#include &lt;unistd.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
 
-int main()
-{
-    puts(&quot;hello&quot;);
-    return 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;hello&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>A.cpp</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;sys/types.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;stdlib.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
 
-extern char **environ;
+<span class="hljs-keyword">extern</span> <span class="hljs-type">char</span> **environ;
 
-int main(int argc,char *argv[])
-{
-    pid_t pid;
-    if ((pid =fork()) &lt; 0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">int</span> argc,<span class="hljs-type">char</span> *argv[])</span>
+</span>{
+    <span class="hljs-type">pid_t</span> pid;
+    <span class="hljs-keyword">if</span> ((pid =fork()) &lt; <span class="hljs-number">0</span>)
     {
-        puts(&quot;error!\n&quot;);
+        <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;error!\n&quot;</span>);
     }
-    if (pid == 0)
-        execve(&quot;new&quot;,argv,environ);
-    else
-        puts(&quot;ok&quot;);
-    return 0;
+    <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>)
+        <span class="hljs-built_in">execve</span>(<span class="hljs-string">&quot;new&quot;</span>,argv,environ);
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;ok&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>执行A.cpp运行结果：<br>
 <img src="https://img-blog.csdn.net/20160511193906349" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <h3 id="2-进程等待" tabindex="-1">2 进程等待</h3>
 <p>wait()函数，挂起父进程，等待子进程运行结束。</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;sys/types.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;sys/wait.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/wait.h&gt;</span></span>
 
-void exit_s(int status)
-{
-    if (WIFEXITED(status))
-        printf(&quot;normal exit,status = %d\n&quot;,WEXITSTATUS(status));
-    else
-        printf(&quot;single exit!,status = %d\n&quot;,WTERMSIG(status));
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">exit_s</span><span class="hljs-params">(<span class="hljs-type">int</span> status)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">WIFEXITED</span>(status))
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;normal exit,status = %d\n&quot;</span>,<span class="hljs-built_in">WEXITSTATUS</span>(status));
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;single exit!,status = %d\n&quot;</span>,<span class="hljs-built_in">WTERMSIG</span>(status));
 }
 
-int main(void)
-{
-    pid_t pid,pid1;
-    int status;
-    if ((pid = fork()) &lt; 0)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>
+</span>{
+    <span class="hljs-type">pid_t</span> pid,pid1;
+    <span class="hljs-type">int</span> status;
+    <span class="hljs-keyword">if</span> ((pid = fork()) &lt; <span class="hljs-number">0</span>)
     {
-        puts(&quot;error&quot;);
-        exit(0);
+        <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;error&quot;</span>);
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>);
     }   
-    else if (pid == 0)
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>)
     {
-        printf(&quot;child process\n&quot;);
-        exit(2);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;child process\n&quot;</span>);
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">2</span>);
     }
-    else
+    <span class="hljs-keyword">else</span>
     {
-        printf(&quot;father process\nwait error!\n&quot;);
-        exit(1);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;father process\nwait error!\n&quot;</span>);
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);
     }
-    exit_s(status);
+    <span class="hljs-built_in">exit_s</span>(status);
 
-    if ((pid = fork()) &lt; 0)
+    <span class="hljs-keyword">if</span> ((pid = fork()) &lt; <span class="hljs-number">0</span>)
     {
-        puts(&quot;error&quot;);
-        exit(1);
+        <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;error&quot;</span>);
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>);
     }   
-    else if (pid == 0)
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (pid == <span class="hljs-number">0</span>)
     {
-        printf(&quot;child process\n&quot;);
-        pid1 = getpid();
-        kill(pid1,14);
-        exit(2);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;child process\n&quot;</span>);
+        pid1 = <span class="hljs-built_in">getpid</span>();
+        <span class="hljs-built_in">kill</span>(pid1,<span class="hljs-number">14</span>);
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">2</span>);
     }
-    if (wait(&amp;status) != pid)
+    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">wait</span>(&amp;status) != pid)
     {
-        printf(&quot;father process\nwait error!\n&quot;);
-        exit(0);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;father process\nwait error!\n&quot;</span>);
+        <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>);
     }
-    exit_s(status);
-    exit(0);
+    <span class="hljs-built_in">exit_s</span>(status);
+    <span class="hljs-built_in">exit</span>(<span class="hljs-number">0</span>);
 }
 </code></pre>
 <p>运行结果：<br>
@@ -252,22 +252,22 @@ int main(void)
 区别：exit退出时释放占用的资源及清空缓冲区。_exit则不具备这个功能。</p>
 <h3 id="4-进程组" tabindex="-1">4 进程组</h3>
 <p>setpgid创建新的进程组</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;sys/types.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;sys/wait.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/wait.h&gt;</span></span>
 
-int main(void)
-{
-    int a;
-    pid_t pgid,pid;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>
+</span>{
+    <span class="hljs-type">int</span> a;
+    <span class="hljs-type">pid_t</span> pgid,pid;
 
-    pid = getpid();
-    pgid = getpgrp();
-    a = setpgid(pid,pgid);
-    printf(&quot;a = %d , pid = %d ，pgid = %d \n&quot;,a,pid,pgid);
-    return 0;
+    pid = <span class="hljs-built_in">getpid</span>();
+    pgid = <span class="hljs-built_in">getpgrp</span>();
+    a = <span class="hljs-built_in">setpgid</span>(pid,pgid);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;a = %d , pid = %d ，pgid = %d \n&quot;</span>,a,pid,pgid);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>运行结果：<br>
@@ -275,35 +275,35 @@ int main(void)
 <h3 id="5-时间片的分配" tabindex="-1">5 时间片的分配</h3>
 <p>进程优先级：</p>
 <p>头文件</p>
-<pre><code>#include &lt;sched.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sched.h&gt;</span></span>
 </code></pre>
 <p>setpriority()和getpriority()设置和获取线程的优先级。</p>
 <h3 id="6-进程的操作" tabindex="-1">6 进程的操作</h3>
-<pre><code>getpid()进程id
-getppid()父进程id
-getuid()用户id
-geteuid()有效用户id
-getgid()用户组id
-getegid()有效用户组id
-setuid()设置用户标识
-setgid()设置用户组标识
+<pre><code class="hljs language-cpp"><span class="hljs-built_in">getpid</span>()进程<span class="hljs-function">id
+<span class="hljs-title">getppid</span><span class="hljs-params">()</span>父进程id
+<span class="hljs-title">getuid</span><span class="hljs-params">()</span>用户id
+<span class="hljs-title">geteuid</span><span class="hljs-params">()</span>有效用户id
+<span class="hljs-title">getgid</span><span class="hljs-params">()</span>用户组id
+<span class="hljs-title">getegid</span><span class="hljs-params">()</span>有效用户组id
+<span class="hljs-title">setuid</span><span class="hljs-params">()</span>设置用户标识
+<span class="hljs-title">setgid</span><span class="hljs-params">()</span>设置用户组标识
 
 
-#include &lt;stdio.h&gt;
-#include &lt;sys/types.h&gt;
-#include &lt;unistd.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;sys/wait.h&gt;
-#include &lt;sched.h&gt;
-#include &lt;pthread.h&gt;
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/types.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;unistd.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sys/wait.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sched.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;pthread.h&gt;</span></span>
 
-int main(void)
-{
-    int a1,a2;
-    a1 = setuid(0);
-    a2 = setgid(100);
-    printf(&quot;a1 = %d  a2 = %d\n&quot;,a1,a2);
-    return 0;
+<span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">void</span>)</span>
+</span>{
+    <span class="hljs-type">int</span> a1,a2;
+    a1 = <span class="hljs-built_in">setuid</span>(<span class="hljs-number">0</span>);
+    a2 = <span class="hljs-built_in">setgid</span>(<span class="hljs-number">100</span>);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;a1 = %d  a2 = %d\n&quot;</span>,a1,a2);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

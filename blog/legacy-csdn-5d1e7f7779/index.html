@@ -90,18 +90,18 @@
 <p>bitset类型使得位运算更为容易，定义在头文件bitset中</p>
 <h2 id="定义和初始化bitset" tabindex="-1">定义和初始化bitset</h2>
 <p>定义bitset时需声明包含多少位：</p>
-<pre><code>    bitset&lt;32&gt; bits(1u);//定义一个32位第一位为1 其他位为0 的bitset
+<pre><code class="hljs language-cpp">    <span class="hljs-function">bitset&lt;32&gt; <span class="hljs-title">bits</span><span class="hljs-params">(<span class="hljs-number">1u</span>)</span></span>;<span class="hljs-comment">//定义一个32位第一位为1 其他位为0 的bitset</span>
 </code></pre>
 <p>bitset初始化的方法：</p>
-<pre><code>    bitset&lt;n&gt; b;  n位均为0
-    bitset&lt;n&gt; b(u);  对u的低n位拷贝
-    bitset&lt;n&gt; b(s, pos, m, zero, one);  拷贝字符串s的pos位置开始的m个字符，字符串包含zero和one字符
-    bitset&lt;n&gt; b(cp, pos, m, zero, one);  拷贝数组cp的pos位置开始的m个字符，字符串包含zero和one字符
+<pre><code class="hljs language-cpp">    bitset&lt;n&gt; b;  n位均为<span class="hljs-number">0</span>
+    <span class="hljs-function">bitset&lt;n&gt; <span class="hljs-title">b</span><span class="hljs-params">(u)</span></span>;  对u的低n位拷贝
+    <span class="hljs-function">bitset&lt;n&gt; <span class="hljs-title">b</span><span class="hljs-params">(s, pos, m, zero, one)</span></span>;  拷贝字符串s的pos位置开始的m个字符，字符串包含zero和one字符
+    <span class="hljs-function">bitset&lt;n&gt; <span class="hljs-title">b</span><span class="hljs-params">(cp, pos, m, zero, one)</span></span>;  拷贝数组cp的pos位置开始的m个字符，字符串包含zero和one字符
 </code></pre>
 <p>用unsigned初始化：</p>
-<pre><code>    bitset&lt;13&gt; b1(0xbeef);
-    bitset&lt;20&gt; b2(0xbeef);
-    bitset&lt;128&gt; b3(~0ull);
+<pre><code class="hljs language-cpp">    <span class="hljs-function">bitset&lt;13&gt; <span class="hljs-title">b1</span><span class="hljs-params">(<span class="hljs-number">0xbeef</span>)</span></span>;
+    <span class="hljs-function">bitset&lt;20&gt; <span class="hljs-title">b2</span><span class="hljs-params">(<span class="hljs-number">0xbeef</span>)</span></span>;
+    <span class="hljs-function">bitset&lt;128&gt; <span class="hljs-title">b3</span><span class="hljs-params">(~<span class="hljs-number">0ull</span>)</span></span>;
     cout &lt;&lt; b1 &lt;&lt; endl;
     cout &lt;&lt; b2 &lt;&lt; endl;
     cout &lt;&lt; b3 &lt;&lt; endl;
@@ -109,10 +109,10 @@
 <p><img src="https://img-blog.csdn.net/20151101203213480" alt="" loading="lazy" referrerpolicy="no-referrer"></p>
 <p>从一个string初始化bitset：<br>
 **<em>注意string的下标习惯与bitset恰好相反。</em> **</p>
-<pre><code>     string s = &quot;1111111000001010101110&quot;;
-    bitset&lt;20&gt; b1(&quot;1100&quot;);
-    bitset&lt;20&gt; b2(s,5,4);
-    bitset&lt;20&gt; b3(s,s.size()-4);
+<pre><code class="hljs language-cpp">     string s = <span class="hljs-string">&quot;1111111000001010101110&quot;</span>;
+    <span class="hljs-function">bitset&lt;20&gt; <span class="hljs-title">b1</span><span class="hljs-params">(<span class="hljs-string">&quot;1100&quot;</span>)</span></span>;
+    <span class="hljs-function">bitset&lt;20&gt; <span class="hljs-title">b2</span><span class="hljs-params">(s,<span class="hljs-number">5</span>,<span class="hljs-number">4</span>)</span></span>;
+    <span class="hljs-function">bitset&lt;20&gt; <span class="hljs-title">b3</span><span class="hljs-params">(s,s.size()<span class="hljs-number">-4</span>)</span></span>;
     cout &lt;&lt; b1 &lt;&lt; endl;
     cout &lt;&lt; b2 &lt;&lt; endl;
     cout &lt;&lt; b3 &lt;&lt; endl;
@@ -120,35 +120,35 @@
 <p><img src="https://img-blog.csdn.net/20151101204209539" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <h2 id="bitset操作" tabindex="-1">bitset操作</h2>
 <p>置位操作即为 1，复位操作为 0</p>
-<pre><code>    bitset&lt;32&gt; b; 
-    b.any();  是否存在置位的二进制位
-    b.all();  是否所有置位的二进制位
-    b.none();   是否不存在置位的二进制位
-    b.count();  置位的二进制位个数
-    b.size();  二进制位数
-    b.test(pos);  是否pos置位的二进制置位
-    b.set(pos,v);  pos位置置位v
-    b.set();  默认set为true
-    b.reset(pos);  pos位置复位
-    b.reset();  
-    b.flip(pos);  改变pos位置的状态
-    b.flip();
-    b[pos];  
-    b.to_string();
-    b.to_ullong();
-    b.to_ulong();
-    os &lt;&lt; b;
-    is &gt;&gt; b;
+<pre><code class="hljs language-css">    bitset&lt;<span class="hljs-number">32</span>&gt; <span class="hljs-selector-tag">b</span>; 
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.any</span>();  是否存在置位的二进制位
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.all</span>();  是否所有置位的二进制位
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.none</span>();   是否不存在置位的二进制位
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.count</span>();  置位的二进制位个数
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.size</span>();  二进制位数
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.test</span>(pos);  是否pos置位的二进制置位
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.set</span>(pos,v);  pos位置置位v
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.set</span>();  默认set为true
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.reset</span>(pos);  pos位置复位
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.reset</span>();  
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.flip</span>(pos);  改变pos位置的状态
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.flip</span>();
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-attr">[pos]</span>;  
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.to_string</span>();
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.to_ullong</span>();
+    <span class="hljs-selector-tag">b</span><span class="hljs-selector-class">.to_ulong</span>();
+    os &lt;&lt; <span class="hljs-selector-tag">b</span>;
+    is &gt;&gt; <span class="hljs-selector-tag">b</span>;
 </code></pre>
 <p>提取bitset的值：</p>
-<pre><code>    bitset&lt;32&gt; b (&quot;1100&quot;);
-    unsigned long long uu = b.to_ullong();
+<pre><code class="hljs language-cpp">    <span class="hljs-function">bitset&lt;32&gt; <span class="hljs-title">b</span> <span class="hljs-params">(<span class="hljs-string">&quot;1100&quot;</span>)</span></span>;
+    <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span> uu = b.<span class="hljs-built_in">to_ullong</span>();
     cout &lt;&lt; uu &lt;&lt; endl;
 </code></pre>
 <p><img src="https://img-blog.csdn.net/20151101205104144" alt="这里写图片描述" loading="lazy" referrerpolicy="no-referrer"></p>
 <p>bitset 的 IO 运算：<br>
 输入直至读取的位数达到对应大小，或遇到非法字符，或文件结束。</p>
-<pre><code>    bitset&lt;12&gt; b;
+<pre><code class="hljs language-cpp">    bitset&lt;12&gt; b;
     cin &gt;&gt; b;
     cout &lt;&lt; b &lt;&lt; endl;
 </code></pre>

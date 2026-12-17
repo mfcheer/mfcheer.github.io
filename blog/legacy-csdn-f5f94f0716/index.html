@@ -108,132 +108,132 @@ Sample Output<br>
 0<br>
 2</p>
 <p>题意：判断有几个不相交集合</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;  
-#include &lt;stdio.h&gt;  
-#include &lt;math.h&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;string.h&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int p[30005];
-int rankk[30005];
+<span class="hljs-type">int</span> p[<span class="hljs-number">30005</span>];
+<span class="hljs-type">int</span> rankk[<span class="hljs-number">30005</span>];
 
-int findd(int x)
-{
-    if (x == p[x])
-        return x;
-    else return  p[x] = findd(p[x]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findd</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (x == p[x])
+        <span class="hljs-keyword">return</span> x;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span>  p[x] = <span class="hljs-built_in">findd</span>(p[x]);
 }
 
-void un(int x, int y)
-{
-    int a, b;
-    a = findd(x);
-    b = findd(y);
-    if (a == b)
-        return;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">un</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span>
+</span>{
+    <span class="hljs-type">int</span> a, b;
+    a = <span class="hljs-built_in">findd</span>(x);
+    b = <span class="hljs-built_in">findd</span>(y);
+    <span class="hljs-keyword">if</span> (a == b)
+        <span class="hljs-keyword">return</span>;
     p[b] = a;
 }
 
-int main()
-{
-    int n, m, t, a, b;
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n, m, t, a, b;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%d%d&quot;,&amp;n,&amp;m);
-        for (int i = 1; i&lt;=n; i++)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i&lt;=n; i++)
         {
             p[i] = i;
-            rankk[i] = 0;
+            rankk[i] = <span class="hljs-number">0</span>;
         }
 
-        for (int i = 0; i&lt;m; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;m; i++)
         {
-            scanf(&quot;%d%d&quot;,&amp;a,&amp;b);
-            un(a,b);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;a,&amp;b);
+            <span class="hljs-built_in">un</span>(a,b);
         }
 
-        int ans = 0;
-        int f1 = findd(1);
-        for (int i = 2; i &lt;= n; i++)
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+        <span class="hljs-type">int</span> f1 = <span class="hljs-built_in">findd</span>(<span class="hljs-number">1</span>);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
         {
-            int fi = findd(i);
-            if (fi != f1)
+            <span class="hljs-type">int</span> fi = <span class="hljs-built_in">findd</span>(i);
+            <span class="hljs-keyword">if</span> (fi != f1)
             {
                 p[fi] = f1;
                 ans++;
             }
         }
-        printf(&quot;%d\n&quot;, ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, ans);
     }
 }
 </code></pre>
 <p>或</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;  
-#include &lt;stdio.h&gt;  
-#include &lt;math.h&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;string.h&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int p[30005];
-int rankk[30005];
-int vis[30000];
+<span class="hljs-type">int</span> p[<span class="hljs-number">30005</span>];
+<span class="hljs-type">int</span> rankk[<span class="hljs-number">30005</span>];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">30000</span>];
 
-int findd(int x)
-{
-    if (x == p[x])
-        return x;
-    else return  p[x] = findd(p[x]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findd</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (x == p[x])
+        <span class="hljs-keyword">return</span> x;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span>  p[x] = <span class="hljs-built_in">findd</span>(p[x]);
 }
 
-void un(int x, int y)
-{
-    int a, b;
-    a = findd(x);
-    b = findd(y);
-    if (a == b)
-        return;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">un</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span>
+</span>{
+    <span class="hljs-type">int</span> a, b;
+    a = <span class="hljs-built_in">findd</span>(x);
+    b = <span class="hljs-built_in">findd</span>(y);
+    <span class="hljs-keyword">if</span> (a == b)
+        <span class="hljs-keyword">return</span>;
     p[b] = a;
 }
 
-int main()
-{
-    int n, m, t, a, b;
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n, m, t, a, b;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        scanf(&quot;%d%d&quot;,&amp;n,&amp;m);
-        for (int i = 1; i&lt;=n; i++)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;m);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i&lt;=n; i++)
         {
             p[i] = i;
-            rankk[i] = 0;
-            vis[i] = 0;
+            rankk[i] = <span class="hljs-number">0</span>;
+            vis[i] = <span class="hljs-number">0</span>;
         }
 
-        for (int i = 0; i&lt;m; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;m; i++)
         {
-            scanf(&quot;%d%d&quot;,&amp;a,&amp;b);
-            un(a,b);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;a,&amp;b);
+            <span class="hljs-built_in">un</span>(a,b);
         }
 
-        int ans = 0;
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            int fa = findd(i);
-            if (!vis[fa])
+            <span class="hljs-type">int</span> fa = <span class="hljs-built_in">findd</span>(i);
+            <span class="hljs-keyword">if</span> (!vis[fa])
             {
-                vis[fa] = 1;
+                vis[fa] = <span class="hljs-number">1</span>;
                 ans++;
             }
         }
 
-        printf(&quot;%d\n&quot;, ans-1);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, ans<span class="hljs-number">-1</span>);
     }
 }
 </code></pre>

@@ -89,85 +89,85 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/50861890" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/50861890</a></p>
 <p>题目： <a href="https://leetcode.com/problems/add-two-numbers/" target="_blank" rel="noreferrer"> https://leetcode.com/problems/add-two-numbers/
 </a></p>
-<pre><code>class Solution
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span>
 {
-public:
-    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2)
-    {
-        if (l1 == NULL) return l2;
-        if (l2 == NULL) return l1;
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-function">ListNode* <span class="hljs-title">addTwoNumbers</span><span class="hljs-params">(ListNode* l1, ListNode* l2)</span>
+    </span>{
+        <span class="hljs-keyword">if</span> (l1 == <span class="hljs-literal">NULL</span>) <span class="hljs-keyword">return</span> l2;
+        <span class="hljs-keyword">if</span> (l2 == <span class="hljs-literal">NULL</span>) <span class="hljs-keyword">return</span> l1;
 
         ListNode *l3, *ans;
-        l3 = (ListNode*)malloc(sizeof(ListNode));
-        l3 = NULL;
-        ans = NULL;
+        l3 = (ListNode*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(ListNode));
+        l3 = <span class="hljs-literal">NULL</span>;
+        ans = <span class="hljs-literal">NULL</span>;
 
-        int s = 0;
+        <span class="hljs-type">int</span> s = <span class="hljs-number">0</span>;
 
-        while (l1 != NULL &amp;&amp; l2 != NULL)
+        <span class="hljs-keyword">while</span> (l1 != <span class="hljs-literal">NULL</span> &amp;&amp; l2 != <span class="hljs-literal">NULL</span>)
         {
-            int sum = l1-&gt;val + l2-&gt;val;
+            <span class="hljs-type">int</span> sum = l1-&gt;val + l2-&gt;val;
             l1 = l1-&gt;next;
             l2 = l2-&gt;next;
 
             ListNode *tmp;
-            tmp = (ListNode*)malloc(sizeof(ListNode));
-            tmp-&gt;next = NULL;
-            tmp-&gt;val = (sum + s) % 10;
-            s = (sum + s) / 10;
+            tmp = (ListNode*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(ListNode));
+            tmp-&gt;next = <span class="hljs-literal">NULL</span>;
+            tmp-&gt;val = (sum + s) % <span class="hljs-number">10</span>;
+            s = (sum + s) / <span class="hljs-number">10</span>;
 
-            if (ans == NULL)
+            <span class="hljs-keyword">if</span> (ans == <span class="hljs-literal">NULL</span>)
             {
                 ans = l3 = tmp;
             }
-            else
+            <span class="hljs-keyword">else</span>
             {
                 l3-&gt;next = tmp;
                 l3 = l3-&gt;next;
             }
         }
 
-        while (l1 != NULL)
+        <span class="hljs-keyword">while</span> (l1 != <span class="hljs-literal">NULL</span>)
         {
-            int sum = l1-&gt;val;
+            <span class="hljs-type">int</span> sum = l1-&gt;val;
             l1 = l1-&gt;next;
 
             ListNode *tmp;
-            tmp = (ListNode*)malloc(sizeof(ListNode));
-            tmp-&gt;next = NULL;
-            tmp-&gt;val = (sum + s) % 10;
-            s = (sum + s) / 10;
+            tmp = (ListNode*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(ListNode));
+            tmp-&gt;next = <span class="hljs-literal">NULL</span>;
+            tmp-&gt;val = (sum + s) % <span class="hljs-number">10</span>;
+            s = (sum + s) / <span class="hljs-number">10</span>;
 
             l3-&gt;next = tmp;
             l3 = l3-&gt;next;
         }
 
-        while (l2 != NULL)
+        <span class="hljs-keyword">while</span> (l2 != <span class="hljs-literal">NULL</span>)
         {
-            int sum = l2-&gt;val;
+            <span class="hljs-type">int</span> sum = l2-&gt;val;
             l2 = l2-&gt;next;
 
             ListNode *tmp;
-            tmp = (ListNode*)malloc(sizeof(ListNode));
-            tmp-&gt;next = NULL;
-            tmp-&gt;val = (sum + s) % 10;
-            s = (sum + s) / 10;
+            tmp = (ListNode*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(ListNode));
+            tmp-&gt;next = <span class="hljs-literal">NULL</span>;
+            tmp-&gt;val = (sum + s) % <span class="hljs-number">10</span>;
+            s = (sum + s) / <span class="hljs-number">10</span>;
 
             l3-&gt;next = tmp;
             l3 = l3-&gt;next;
         }
 
-        if (s != 0)
+        <span class="hljs-keyword">if</span> (s != <span class="hljs-number">0</span>)
         {
             ListNode *tmp;
-            tmp = (ListNode*)malloc(sizeof(ListNode));
-            tmp-&gt;next = NULL;
+            tmp = (ListNode*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(ListNode));
+            tmp-&gt;next = <span class="hljs-literal">NULL</span>;
             tmp-&gt;val = s;
-            s = 0;
+            s = <span class="hljs-number">0</span>;
             l3-&gt;next = tmp;
             l3 = l3-&gt;next;
         }
-        return ans;
+        <span class="hljs-keyword">return</span> ans;
     }
 };
 </code></pre>

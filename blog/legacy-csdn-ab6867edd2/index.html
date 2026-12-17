@@ -96,65 +96,65 @@ dp[i][j] =
 min(dp[i+1][j]+add[i],dp[i+1][j]+del[i],dp[i][j-1]+add[j],dp[i][j-1]+del[j])<br>
 如果i j 相同 dp[i][j] = min(dp[i][j],dp[i+1][j-1]);</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;vector&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;set&gt;
-#include &lt;map&gt;
-#include &lt;string&gt;
-#include &lt;sstream&gt;
-#include &lt;malloc.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m;
-char s[5010];
+<span class="hljs-type">int</span> n, m;
+<span class="hljs-type">char</span> s[<span class="hljs-number">5010</span>];
 
-struct Node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>
 {
-    int add;
-    int es;
-}a[100];
+    <span class="hljs-type">int</span> add;
+    <span class="hljs-type">int</span> es;
+}a[<span class="hljs-number">100</span>];
 
-int dp[3010][3010];
+<span class="hljs-type">int</span> dp[<span class="hljs-number">3010</span>][<span class="hljs-number">3010</span>];
 
-int main()
-{
-    while (scanf(&quot;%d%d&quot;, &amp;n, &amp;m) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m) != EOF)
     {
-        scanf(&quot;%s&quot;, s + 1);
-        char c[5];
-        int u, v;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, s + <span class="hljs-number">1</span>);
+        <span class="hljs-type">char</span> c[<span class="hljs-number">5</span>];
+        <span class="hljs-type">int</span> u, v;
 
-        memset(dp, 0, sizeof(dp));
+        <span class="hljs-built_in">memset</span>(dp, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(dp));
 
-        for (int i = 1;i &lt;= n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
         {
             cin &gt;&gt; c &gt;&gt; u &gt;&gt; v;;
-            a[c[0] - 'a'].add = u;
-            a[c[0] - 'a'].es = v;
+            a[c[<span class="hljs-number">0</span>] - <span class="hljs-string">&#x27;a&#x27;</span>].add = u;
+            a[c[<span class="hljs-number">0</span>] - <span class="hljs-string">&#x27;a&#x27;</span>].es = v;
         }
-        for (int i = m - 1;i &gt;= 1;i--)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = m - <span class="hljs-number">1</span>;i &gt;= <span class="hljs-number">1</span>;i--)
         {
-            for (int j = i;j &lt;= m;j++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i;j &lt;= m;j++)
             {
-                dp[i][j] = min(dp[i + 1][j] + a[s[i] - 'a'].add, dp[i + 1][j] + a[s[i] - 'a'].es);
-                int tmp = min(dp[i][j - 1] + a[s[j] - 'a'].add, dp[i][j - 1] + a[s[j] - 'a'].es);
-                dp[i][j] = min(dp[i][j], tmp);
-                if (s[i] == s[j])
-                    dp[i][j] = min(dp[i][j], dp[i + 1][j - 1]);
+                dp[i][j] = <span class="hljs-built_in">min</span>(dp[i + <span class="hljs-number">1</span>][j] + a[s[i] - <span class="hljs-string">&#x27;a&#x27;</span>].add, dp[i + <span class="hljs-number">1</span>][j] + a[s[i] - <span class="hljs-string">&#x27;a&#x27;</span>].es);
+                <span class="hljs-type">int</span> tmp = <span class="hljs-built_in">min</span>(dp[i][j - <span class="hljs-number">1</span>] + a[s[j] - <span class="hljs-string">&#x27;a&#x27;</span>].add, dp[i][j - <span class="hljs-number">1</span>] + a[s[j] - <span class="hljs-string">&#x27;a&#x27;</span>].es);
+                dp[i][j] = <span class="hljs-built_in">min</span>(dp[i][j], tmp);
+                <span class="hljs-keyword">if</span> (s[i] == s[j])
+                    dp[i][j] = <span class="hljs-built_in">min</span>(dp[i][j], dp[i + <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>]);
             }
         }
-        printf(&quot;%d\n&quot;, dp[1][m]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, dp[<span class="hljs-number">1</span>][m]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

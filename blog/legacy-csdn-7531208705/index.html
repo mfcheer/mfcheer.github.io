@@ -88,12 +88,12 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/47328219" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/47328219</a></p>
 <p>例子：比较两个值的函数模板</p>
-<pre><code>template &lt;typename T&gt;
-int compare(const T &amp;t1, const T &amp;t2)
-{
-    if (t2 &lt; t1) return 1;
-    if (t1 &lt; t2) return -1;
-    return 0;
+<pre><code class="hljs language-cpp"><span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">compare</span><span class="hljs-params">(<span class="hljs-type">const</span> T &amp;t1, <span class="hljs-type">const</span> T &amp;t2)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (t2 &lt; t1) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">if</span> (t1 &lt; t2) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>编写泛型代码的两个重要原则：<br>

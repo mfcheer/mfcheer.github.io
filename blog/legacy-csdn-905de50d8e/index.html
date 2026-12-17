@@ -94,53 +94,53 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 <p>题意：<br>
 给定一些注册命令，表示每隔时间t，执行一次编号num的指令，注册命令结束后，给定k，输出前k个执行顺序</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;stack&gt;
-#include &lt;map&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char s[100];
+<span class="hljs-type">char</span> s[<span class="hljs-number">100</span>];
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    int num;
-    int tm, per;
-    friend bool operator &lt; (node a, node b)
+    <span class="hljs-type">int</span> num;
+    <span class="hljs-type">int</span> tm, per;
+    <span class="hljs-keyword">friend</span> <span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> &lt; (node a, node b)
     {
-        return a.tm &gt; b.tm || (a.tm == b.tm &amp;&amp; a.num &gt; b.num);
+        <span class="hljs-keyword">return</span> a.tm &gt; b.tm || (a.tm == b.tm &amp;&amp; a.num &gt; b.num);
     }
 };
 
-int main()
-{
-    int a, b;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> a, b;
     priority_queue&lt;node&gt; q;
-    while (scanf(&quot;%s&quot;,s) &amp;&amp; s[0] != '#')
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>,s) &amp;&amp; s[<span class="hljs-number">0</span>] != <span class="hljs-string">&#x27;#&#x27;</span>)
     {
-        scanf(&quot;%d%d&quot;,&amp;a,&amp;b);
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;a,&amp;b);
         node tmp;
         tmp.num = a; tmp.per = b; tmp.tm = b;
-        q.push(tmp);
+        q.<span class="hljs-built_in">push</span>(tmp);
     }
-    int k;
-    scanf(&quot;%d&quot;, &amp;k);
-    while (k--)
+    <span class="hljs-type">int</span> k;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;k);
+    <span class="hljs-keyword">while</span> (k--)
     {
-        if (!q.empty())
+        <span class="hljs-keyword">if</span> (!q.<span class="hljs-built_in">empty</span>())
         {
             node tmp;
-            tmp = q.top(); q.pop();
-            printf(&quot;%d\n&quot;,tmp.num);
+            tmp = q.<span class="hljs-built_in">top</span>(); q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,tmp.num);
             tmp.tm += tmp.per;
-            q.push(tmp);
+            q.<span class="hljs-built_in">push</span>(tmp);
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

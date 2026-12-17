@@ -89,30 +89,30 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40907129" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40907129</a></p>
 <p>传送门： <a href="http://www.lightoj.com/volume_showproblem.php?problem=1006" target="_blank" rel="noreferrer"> http://www.lightoj.com/volume_showproblem.php?problem=1006
 </a></p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;malloc.h&gt;
-#include&lt;string.h&gt;
-#include&lt;string.h&gt;
-#include&lt;algorithm&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int a[10005];
+<span class="hljs-type">int</span> a[<span class="hljs-number">10005</span>];
 
-int main()
-{
-    int  n, caseno = 0, cases;
-    scanf(&quot;%d&quot;, &amp;cases);
-    while( cases-- ) {
-        scanf(&quot;%d %d %d %d %d %d %d&quot;, &amp;a[0], &amp;a[1],&amp;a[2],&amp;a[3],&amp;a[4],&amp;a[5], &amp;n);
-        for(i=0;i&lt;=5;i++)
-        a[i]=a[i]%10000007;
-        for (int i=6;i&lt;=n;i++)
-            a[i]=(a[i-1]+a[i-2]+a[i-3]+a[i-4]+a[i-5]+a[i-6])% 10000007;
-        printf(&quot;Case %d: %d\n&quot;, ++caseno, a[n]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span>  n, caseno = <span class="hljs-number">0</span>, cases;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;cases);
+    <span class="hljs-keyword">while</span>( cases-- ) {
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d %d %d %d %d %d&quot;</span>, &amp;a[<span class="hljs-number">0</span>], &amp;a[<span class="hljs-number">1</span>],&amp;a[<span class="hljs-number">2</span>],&amp;a[<span class="hljs-number">3</span>],&amp;a[<span class="hljs-number">4</span>],&amp;a[<span class="hljs-number">5</span>], &amp;n);
+        <span class="hljs-keyword">for</span>(i=<span class="hljs-number">0</span>;i&lt;=<span class="hljs-number">5</span>;i++)
+        a[i]=a[i]%<span class="hljs-number">10000007</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">6</span>;i&lt;=n;i++)
+            a[i]=(a[i<span class="hljs-number">-1</span>]+a[i<span class="hljs-number">-2</span>]+a[i<span class="hljs-number">-3</span>]+a[i<span class="hljs-number">-4</span>]+a[i<span class="hljs-number">-5</span>]+a[i<span class="hljs-number">-6</span>])% <span class="hljs-number">10000007</span>;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d: %d\n&quot;</span>, ++caseno, a[n]);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

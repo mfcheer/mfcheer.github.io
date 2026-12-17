@@ -92,98 +92,98 @@
 题意：问是否存在一个串是另一个串的前缀。<br>
 解法：建字典树，插入的串的结尾设置标志位，如果以后访问到，则存在一个串是另一个串的前缀。注意释放内存，不然超内存；（太弱，释放内存调了好久。。。<br>
 代码：</p>
-<pre><code>#include &lt;stdio.h&gt;  
-#include &lt;iostream&gt;  
-#include &lt;string.h&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;math.h&gt;  
-#include &lt;ctype.h&gt;  
-#include &lt;time.h&gt;  
-#include &lt;queue&gt;  
-#include &lt;iterator&gt; 
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span> </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-typedef struct Trie
+<span class="hljs-keyword">typedef</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Trie</span>
 {
-    int vis;
-    Trie *next[10];
+    <span class="hljs-type">int</span> vis;
+    Trie *next[<span class="hljs-number">10</span>];
 }Trie;
 
 Trie *root;
-int ok;
+<span class="hljs-type">int</span> ok;
 
-void createTrie(char str[])
-{
-    if (ok) return;
-    int len = strlen(str);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">createTrie</span><span class="hljs-params">(<span class="hljs-type">char</span> str[])</span>
+</span>{
+    <span class="hljs-keyword">if</span> (ok) <span class="hljs-keyword">return</span>;
+    <span class="hljs-type">int</span> len = <span class="hljs-built_in">strlen</span>(str);
     Trie *p = root, *q;
-    int id;
-    for (int i = 0; i&lt;len; ++i)
+    <span class="hljs-type">int</span> id;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;len; ++i)
     {
-        id = str[i] - '0';
-        if (p-&gt;next[id] == NULL)
+        id = str[i] - <span class="hljs-string">&#x27;0&#x27;</span>;
+        <span class="hljs-keyword">if</span> (p-&gt;next[id] == <span class="hljs-literal">NULL</span>)
         {
-            q = new Trie;
-            for (int j = 0; j&lt;10; ++j)
-                q-&gt;next[j] = NULL;
+            q = <span class="hljs-keyword">new</span> Trie;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j&lt;<span class="hljs-number">10</span>; ++j)
+                q-&gt;next[j] = <span class="hljs-literal">NULL</span>;
 
             p-&gt;next[id] = q;
-            p-&gt;next[id]-&gt;vis = 1;
-            if (i == len-1)
-                p-&gt;next[id]-&gt;vis = -1;
+            p-&gt;next[id]-&gt;vis = <span class="hljs-number">1</span>;
+            <span class="hljs-keyword">if</span> (i == len<span class="hljs-number">-1</span>)
+                p-&gt;next[id]-&gt;vis = <span class="hljs-number">-1</span>;
             p = p-&gt;next[id];
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
-            if (p-&gt;next[id]-&gt;vis == -1 || str[i + 1] == '\0')
+            <span class="hljs-keyword">if</span> (p-&gt;next[id]-&gt;vis == <span class="hljs-number">-1</span> || str[i + <span class="hljs-number">1</span>] == <span class="hljs-string">&#x27;\0&#x27;</span>)
             {
-                ok = 1;
-                return;
+                ok = <span class="hljs-number">1</span>;
+                <span class="hljs-keyword">return</span>;
             }
-            if (i == len - 1)
-                p-&gt;next[id]-&gt;vis = -1;
+            <span class="hljs-keyword">if</span> (i == len - <span class="hljs-number">1</span>)
+                p-&gt;next[id]-&gt;vis = <span class="hljs-number">-1</span>;
             p = p-&gt;next[id];
         }
     }
 }
 
-void free_memory(Trie *p)
-{
-    for (int i = 0; i &lt; 10; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">free_memory</span><span class="hljs-params">(Trie *p)</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++)
     {
-        if (p-&gt;next[i] != NULL)
-            free_memory(p-&gt;next[i]);
+        <span class="hljs-keyword">if</span> (p-&gt;next[i] != <span class="hljs-literal">NULL</span>)
+            <span class="hljs-built_in">free_memory</span>(p-&gt;next[i]);
     }
-    free(p);
+    <span class="hljs-built_in">free</span>(p);
 }
 
-char str[1001000];
-int t, n;
+<span class="hljs-type">char</span> str[<span class="hljs-number">1001000</span>];
+<span class="hljs-type">int</span> t, n;
 
-int main()
-{
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        ok = 0;
-        root = new Trie;
-        for (int i = 0; i &lt; 10; i++)
+        ok = <span class="hljs-number">0</span>;
+        root = <span class="hljs-keyword">new</span> Trie;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++)
         {
-            root-&gt;next[i] = NULL;
-            root-&gt;vis = 0;
+            root-&gt;next[i] = <span class="hljs-literal">NULL</span>;
+            root-&gt;vis = <span class="hljs-number">0</span>;
         }
-        scanf(&quot;%d&quot;, &amp;n);
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            scanf(&quot;%s&quot;, str); 
-            createTrie(str);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, str); 
+            <span class="hljs-built_in">createTrie</span>(str);
         }
-        if (!ok)    puts(&quot;YES&quot;);
-        else puts(&quot;NO&quot;);
-        free_memory(root);
+        <span class="hljs-keyword">if</span> (!ok)    <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;YES&quot;</span>);
+        <span class="hljs-keyword">else</span> <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;NO&quot;</span>);
+        <span class="hljs-built_in">free_memory</span>(root);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

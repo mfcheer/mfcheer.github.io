@@ -91,96 +91,96 @@
 <p>给定n个整数的序列{ N1, N2, …, Nn }，其任意连续子序列可表示为{ Ni, Ni+1, …, Nj }，其中 1 &lt;= i &lt;= j &lt;=
 K。最大连续子序列是所有连续子序中元素和最大的一个， 例如给定序列{ -2, 11, -4, 13, -5, -2 }，其最大连续子序列为{ 11, -4,
 13 }，最大和为20。</p>
-<pre><code>int n, a[100];
-int b = 0, ans = -1e9;
-void solve()
-{
-    for (int i = 0; i &lt; n; i++)
+<pre><code class="hljs language-cpp"><span class="hljs-type">int</span> n, a[<span class="hljs-number">100</span>];
+<span class="hljs-type">int</span> b = <span class="hljs-number">0</span>, ans = <span class="hljs-number">-1e9</span>;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
     {
-        if (b &gt; 0) b += a[i];
-        else b = a[i];
-        ans = max(ans, b);
+        <span class="hljs-keyword">if</span> (b &gt; <span class="hljs-number">0</span>) b += a[i];
+        <span class="hljs-keyword">else</span> b = a[i];
+        ans = <span class="hljs-built_in">max</span>(ans, b);
     }
 }
 </code></pre>
 <p>2.数塔问题</p>
 <p>要求从顶层走到底层，若每一步只能走到相邻的结点，则经过的结点的数字之和最大是多少？</p>
 <p>自下而上进行状态转移。</p>
-<pre><code>#include &lt;iostream&gt;  
-#include &lt;stdio.h&gt;  
-#include &lt;math.h&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;string.h&gt;  
-#include &lt;string&gt;  
-#include &lt;sstream&gt;  
-#include &lt;stdlib.h&gt;  
-#include &lt;malloc.h&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span>  </span>
 
-using namespace std;  
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;  
 
-int dp[510][510];  
+<span class="hljs-type">int</span> dp[<span class="hljs-number">510</span>][<span class="hljs-number">510</span>];  
 
-int main ()  
-{  
-    int n;  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>  
+</span>{  
+    <span class="hljs-type">int</span> n;  
     cin&gt;&gt;n;  
 
-        memset (dp,0,sizeof(dp));  
-        for (int i=1;i&lt;=n;i++)  
-            for (int j=1;j&lt;=i;j++)  
+        <span class="hljs-built_in">memset</span> (dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));  
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)  
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=i;j++)  
             cin&gt;&gt;dp[i][j];  
 
-        for (int i=n-1;i&gt;=1;i--)  
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=n<span class="hljs-number">-1</span>;i&gt;=<span class="hljs-number">1</span>;i--)  
         {  
-            for (int j=1;j&lt;=i;j++)  
-                dp[i][j]+=max (dp[i+1][j],dp[i+1][j+1]);  
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j=<span class="hljs-number">1</span>;j&lt;=i;j++)  
+                dp[i][j]+=<span class="hljs-built_in">max</span> (dp[i<span class="hljs-number">+1</span>][j],dp[i<span class="hljs-number">+1</span>][j<span class="hljs-number">+1</span>]);  
         }  
-        cout&lt;&lt;dp[1][1]&lt;&lt;endl;  
+        cout&lt;&lt;dp[<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]&lt;&lt;endl;  
 
-    return 0;  
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
 }
 </code></pre>
 <p>3.最长上升子序列</p>
 <p>给你一个数组p[MAXN],求最长上升子序列长度（不要和字串搞混）。</p>
-<pre><code>#include&lt;stdio.h&gt;  
-#include&lt;iostream&gt;  
-#include&lt;math.h&gt;  
-#include&lt;stdlib.h&gt;  
-#include&lt;ctype.h&gt;  
-#include&lt;algorithm&gt;  
-#include&lt;vector&gt;  
-#include&lt;string&gt;  
-#include&lt;queue&gt;  
-#include&lt;stack&gt;  
-#include&lt;set&gt;  
-#include&lt;map&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span>  </span>
 
-using namespace std;  
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;  
 
-int n,p[1010],dp[1010];  
+<span class="hljs-type">int</span> n,p[<span class="hljs-number">1010</span>],dp[<span class="hljs-number">1010</span>];  
 
-int main()  
-{  
-    while (scanf(&quot;%d&quot;, &amp;n) != EOF)  
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>  
+</span>{  
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n) != EOF)  
     {  
-        for (int i = 1; i &lt;= n; i++)  
-            scanf(&quot;%d&quot;,&amp;p[i]);  
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)  
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;p[i]);  
 
-        for (int i = 1; i &lt;= n; i++)  
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)  
         {  
-            dp[i] = 1;  
-            for (int j = 1; j &lt; i; j++)  
+            dp[i] = <span class="hljs-number">1</span>;  
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt; i; j++)  
             {  
-                if (p[i] &gt; p[j])  
-                    dp[i] = max(dp[i],dp[j] + 1);  
+                <span class="hljs-keyword">if</span> (p[i] &gt; p[j])  
+                    dp[i] = <span class="hljs-built_in">max</span>(dp[i],dp[j] + <span class="hljs-number">1</span>);  
             }  
         }  
-        int ans = -1;  
-        for (int i = 1; i &lt;= n; i++)  
-            ans = max(ans,dp[i]);  
-        printf(&quot;%d\n&quot;,ans);  
+        <span class="hljs-type">int</span> ans = <span class="hljs-number">-1</span>;  
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)  
+            ans = <span class="hljs-built_in">max</span>(ans,dp[i]);  
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);  
     }  
-    return 0;  
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;  
 }
 </code></pre>
 <p>4.最长公共子序列(LCS)<br>
@@ -188,61 +188,61 @@ int main()
 <p>状态转移方程:</p>
 <p>if (s[i+1]==t[j+1]) dp[i+1][j+1] = max(dp[i][j]+1,dp[i][j+1],dp[i+1][j])</p>
 <p>else dp[i+1][j+1] = max(dp[i][j+1],dp[i+1][j])</p>
-<pre><code>int s[100], t[100], n, m;
-int dp[110][110];
+<pre><code class="hljs language-python"><span class="hljs-built_in">int</span> s[<span class="hljs-number">100</span>], t[<span class="hljs-number">100</span>], n, m;
+<span class="hljs-built_in">int</span> dp[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
 void solve()
 {
-    for (int i = 0; i &lt; n; i++)
-        for (int j = 0; j &lt; m; j++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> j = <span class="hljs-number">0</span>; j &lt; m; j++)
         {
-            if (s[i] == t[j])
-                dp[i + 1][j + 1] = max(dp[i][j] + 1, max(dp[i][j + 1], dp[i + 1][j]));
-            else
-                dp[i + 1][j + 1] = max(dp[i][j + 1], dp[i + 1][j]);
+            <span class="hljs-keyword">if</span> (s[i] == t[j])
+                dp[i + <span class="hljs-number">1</span>][j + <span class="hljs-number">1</span>] = <span class="hljs-built_in">max</span>(dp[i][j] + <span class="hljs-number">1</span>, <span class="hljs-built_in">max</span>(dp[i][j + <span class="hljs-number">1</span>], dp[i + <span class="hljs-number">1</span>][j]));
+            <span class="hljs-keyword">else</span>
+                dp[i + <span class="hljs-number">1</span>][j + <span class="hljs-number">1</span>] = <span class="hljs-built_in">max</span>(dp[i][j + <span class="hljs-number">1</span>], dp[i + <span class="hljs-number">1</span>][j]);
         }
-    int ans = dp[n][m];
+    <span class="hljs-built_in">int</span> ans = dp[n][m];
 }
 </code></pre>
 <p>5.01背包问题</p>
 <p>有编号分别为a,b,c,d,e的五件物品，它们的重量分别是2,2,6,5,4，它们的价值分别是6,3,5,4,6，现在给你个承重为10的背包，如何让背包里装入的物品具有最大的价值总和？</p>
-<pre><code>#include&lt;stdlib.h&gt;  
-#include&lt;ctype.h&gt;  
-#include&lt;algorithm&gt;  
-#include&lt;vector&gt;  
-#include&lt;string&gt;  
-#include&lt;queue&gt;  
-#include&lt;stack&gt;  
-#include&lt;set&gt;  
-#include&lt;map&gt;  
-#include &lt;string&gt;  
-#include &lt;sstream&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int main()
-{
-    int t;
-    scanf(&quot;%d&quot;, &amp;t);
-    int a[1000], c[1000], dp[10000];
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;t);
+    <span class="hljs-type">int</span> a[<span class="hljs-number">1000</span>], c[<span class="hljs-number">1000</span>], dp[<span class="hljs-number">10000</span>];
+    <span class="hljs-keyword">while</span> (t--)
     {
-        int n, v;
-        scanf(&quot;%d%d&quot;, &amp;n, &amp;v);
+        <span class="hljs-type">int</span> n, v;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;v);
 
-        for (int i = 0; i&lt;n; i++)
-            scanf(&quot;%d&quot;, &amp;a[i]);
-        for (int i = 0; i&lt;n; i++)
-            scanf(&quot;%d&quot;, &amp;c[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;n; i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;n; i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;c[i]);
 
-        memset(dp, 0, sizeof(dp));
+        <span class="hljs-built_in">memset</span>(dp, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(dp));
 
-        for (int i = 0; i&lt;n; i++)
-            for (int j = v; j &gt;= 0; j--)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;n; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = v; j &gt;= <span class="hljs-number">0</span>; j--)
             {
-                if (j - c[i] &gt;= 0)
-                    dp[j] = max(dp[j], dp[j - c[i]] + a[i]);
+                <span class="hljs-keyword">if</span> (j - c[i] &gt;= <span class="hljs-number">0</span>)
+                    dp[j] = <span class="hljs-built_in">max</span>(dp[j], dp[j - c[i]] + a[i]);
             }
-        printf(&quot;%d\n&quot;, dp[v]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, dp[v]);
     }
 }
 </code></pre>

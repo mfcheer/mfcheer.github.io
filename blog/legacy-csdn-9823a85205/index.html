@@ -89,61 +89,61 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/43196745" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/43196745</a></p>
 <p><a href="http://poj.org/problem?id=1751" target="_blank" rel="noreferrer"> http://poj.org/problem?id=1751 </a></p>
 <p>最小生成树简单应用</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;stack&gt;
-#include &lt;queue&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
-#define INF 10000000
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> INF 10000000</span>
 
-double map[1110][1110],dis[1110];
-int n,m,v[1110],pre[1010],a,b,c,d[1110];
+<span class="hljs-type">double</span> map[<span class="hljs-number">1110</span>][<span class="hljs-number">1110</span>],dis[<span class="hljs-number">1110</span>];
+<span class="hljs-type">int</span> n,m,v[<span class="hljs-number">1110</span>],pre[<span class="hljs-number">1010</span>],a,b,c,d[<span class="hljs-number">1110</span>];
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    double x,y;
-}p[1010];
+    <span class="hljs-type">double</span> x,y;
+}p[<span class="hljs-number">1010</span>];
 
-double makedis(int i,int j)
-{
-    return sqrt( 1.0*(p[i].x - p[j].x)*(p[i].x - p[j].x) + 1.0*(p[i].y - p[j].y)*(p[i].y - p[j].y));
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">makedis</span><span class="hljs-params">(<span class="hljs-type">int</span> i,<span class="hljs-type">int</span> j)</span>
+</span>{
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sqrt</span>( <span class="hljs-number">1.0</span>*(p[i].x - p[j].x)*(p[i].x - p[j].x) + <span class="hljs-number">1.0</span>*(p[i].y - p[j].y)*(p[i].y - p[j].y));
 }
 
-void prim()
-{
-	int i, j, k;
-	double min, sum = 0;memset(v, 0, sizeof(v));
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">prim</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> i, j, k;
+	<span class="hljs-type">double</span> min, sum = <span class="hljs-number">0</span>;<span class="hljs-built_in">memset</span>(v, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(v));
 
-	for (i = 1; i &lt;= n; i++)
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">1</span>; i &lt;= n; i++)
 		{
-		    dis[i] = map[1][i];
-		    pre[i] = 1;
+		    dis[i] = map[<span class="hljs-number">1</span>][i];
+		    pre[i] = <span class="hljs-number">1</span>;
 		}
 
-	v[1] = 1;dis[1] = 0;pre[1]= - 1;
+	v[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;dis[<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>;pre[<span class="hljs-number">1</span>]= - <span class="hljs-number">1</span>;
 
-	for (i = 2; i &lt;= n; i++)
+	<span class="hljs-keyword">for</span> (i = <span class="hljs-number">2</span>; i &lt;= n; i++)
 	{
-		k = 1;
+		k = <span class="hljs-number">1</span>;
 		min = INF;
-		for (j = 1; j &lt;= n; j++)
-			if (!v[j] &amp;&amp; min&gt;dis[j])
+		<span class="hljs-keyword">for</span> (j = <span class="hljs-number">1</span>; j &lt;= n; j++)
+			<span class="hljs-keyword">if</span> (!v[j] &amp;&amp; min&gt;dis[j])
 			{
 				k = j;
 				min = dis[j];
 			}
 
 		sum += min;
-		v[k] = 1;
-		if (min !=0 )
-            cout&lt;&lt;pre[k]&lt;&lt;&quot; &quot;&lt;&lt;k&lt;&lt;endl;
+		v[k] = <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">if</span> (min !=<span class="hljs-number">0</span> )
+            cout&lt;&lt;pre[k]&lt;&lt;<span class="hljs-string">&quot; &quot;</span>&lt;&lt;k&lt;&lt;endl;
 
-		for (j = 1; j &lt;= n; j++)
-			if (!v[j] &amp;&amp; dis[j]&gt;map[k][j])
+		<span class="hljs-keyword">for</span> (j = <span class="hljs-number">1</span>; j &lt;= n; j++)
+			<span class="hljs-keyword">if</span> (!v[j] &amp;&amp; dis[j]&gt;map[k][j])
 				{
 				    dis[j] = map[k][j];
 				    pre[j] = k;
@@ -151,39 +151,39 @@ void prim()
 	}
 }
 
-int main()
-{
-	scanf(&quot;%d&quot;,&amp;n);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);
 	{
-        for(int i=1;i&lt;=n;i++)
-            scanf(&quot;%lf%lf&quot;,&amp;p[i].x,&amp;p[i].y);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%lf%lf&quot;</span>,&amp;p[i].x,&amp;p[i].y);
 
-        for(int i=1;i&lt;=n;i++)
-            for(int j = 1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j&lt;=n;j++)
         {
-            if (i == j)
-                map[i][j] = 0;
-            else
+            <span class="hljs-keyword">if</span> (i == j)
+                map[i][j] = <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">else</span>
                 map[i][j] = INF;
         }
-        for(int i=1;i&lt;=n;i++)
-            for(int j = 1;j&lt;=n;j++)
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j&lt;=n;j++)
             {
-                if (map[i][j] &gt; makedis(i,j))
+                <span class="hljs-keyword">if</span> (map[i][j] &gt; <span class="hljs-built_in">makedis</span>(i,j))
                 {
-                    map[i][j] = makedis(i,j);
-                    map[j][i] = makedis(i,j);
+                    map[i][j] = <span class="hljs-built_in">makedis</span>(i,j);
+                    map[j][i] = <span class="hljs-built_in">makedis</span>(i,j);
                 }
             }
-        scanf(&quot;%d&quot;,&amp;m);
-        while(m--)
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;m);
+        <span class="hljs-keyword">while</span>(m--)
         {
-            scanf(&quot;%d%d&quot;,&amp;a,&amp;b);
-            map[a][b] = map[b][a] = 0;
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;a,&amp;b);
+            map[a][b] = map[b][a] = <span class="hljs-number">0</span>;
         }
-        prim();
+        <span class="hljs-built_in">prim</span>();
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

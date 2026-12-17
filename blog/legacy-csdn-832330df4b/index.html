@@ -94,30 +94,30 @@
 求逆元的方法，可以用扩展欧几里得算法；<br>
 ｓａ＋ｔｍ＝（ａ，ｍ）＝１；<br>
 因此整数ａ＃满足ａ＃　ｍｏｄ　ｍ＝ｓ满足ａ＊ａ＃　＝　１(ｍｏｄ　ｍ)；</p>
-<pre><code>long long ext_gcd(long long a,long long b,long long &amp;x,long long &amp;y)
+<pre><code class="hljs language-java"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title function_">ext_gcd</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a,<span class="hljs-type">long</span> <span class="hljs-type">long</span> b,<span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp;x,<span class="hljs-type">long</span> <span class="hljs-type">long</span> &amp;y)</span>
 {
-    if (a == 0 &amp;&amp; b == 0) return -1;
-    if (b == 0)
+    <span class="hljs-keyword">if</span> (a == <span class="hljs-number">0</span> &amp;&amp; b == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>;
+    <span class="hljs-keyword">if</span> (b == <span class="hljs-number">0</span>)
     {
-        x = 1;
-        y = 0;
-        return a;
+        x = <span class="hljs-number">1</span>;
+        y = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">return</span> a;
     }
-    long long d = ext_gcd(b, a%b, y, x);
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-variable">d</span> <span class="hljs-operator">=</span> ext_gcd(b, a%b, y, x);
     y -= a / b*x;
-    return d;
+    <span class="hljs-keyword">return</span> d;
 }
 
-//求逆元素
-// ax=1(mod n)
-long long mod_reverse(long long a,long long n)
+<span class="hljs-comment">//求逆元素</span>
+<span class="hljs-comment">// ax=1(mod n)</span>
+<span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title function_">mod_reverse</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a,<span class="hljs-type">long</span> <span class="hljs-type">long</span> n)</span>
 {
-    long long x, y;
-    long long d = ext_gcd(a,n,x,y);
-    if (d == 1) 
-        return (x%n + n) % n;
-    else
-        return -1;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> x, y;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-variable">d</span> <span class="hljs-operator">=</span> ext_gcd(a,n,x,y);
+    <span class="hljs-keyword">if</span> (d == <span class="hljs-number">1</span>) 
+        <span class="hljs-keyword">return</span> (x%n + n) % n;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>;
 }
 </code></pre>
 <p>acdreamer的逆元学习资料： <a href="http://blog.csdn.net/acdreamers/article/details/8220787" target="_blank" rel="noreferrer"> 点击链接

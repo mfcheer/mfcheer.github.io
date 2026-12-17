@@ -135,7 +135,7 @@ Conquer  Dynamic Programming  Tag it!</p>
 <h3 id="output" tabindex="-1">Output</h3>
 <p>MLX最多参与的睡眠次数</p>
 <h3 id="sample-input" tabindex="-1">Sample Input</h3>
-<pre><code>1
+<pre><code class="hljs">1
 5
 1 3
 2 5
@@ -144,62 +144,62 @@ Conquer  Dynamic Programming  Tag it!</p>
 8 10
 </code></pre>
 <h3 id="sample-output" tabindex="-1">Sample Output</h3>
-<pre><code>3
+<pre><code class="hljs">3
 </code></pre>
 <h3 id="hint" tabindex="-1">Hint</h3>
 <p>参与的睡眠编号依次是（1,3,5）</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string.h&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;sstream&gt;
-#include&lt;time.h&gt;
-#include&lt;utility&gt;
-#include&lt;malloc.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;utility&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n;
+<span class="hljs-type">int</span> n;
 
-struct Q
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Q</span>
 {
-	int s;
-	int e;
-}p[100010];
+	<span class="hljs-type">int</span> s;
+	<span class="hljs-type">int</span> e;
+}p[<span class="hljs-number">100010</span>];
 
-bool cmp(Q a, Q b)
-{
-	return a.e &lt; b.e;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmp</span><span class="hljs-params">(Q a, Q b)</span>
+</span>{
+	<span class="hljs-keyword">return</span> a.e &lt; b.e;
 }
 
-int cases;
+<span class="hljs-type">int</span> cases;
 
-int main()
-{
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
 	cin &gt;&gt; cases;
 
-	while (cases--)
+	<span class="hljs-keyword">while</span> (cases--)
 	{
 		cin &gt;&gt; n;
-		for (int i = 1; i &lt;= n; i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
 			cin &gt;&gt; p[i].s &gt;&gt; p[i].e;
 
-		sort(p+1,p+1+n,cmp);
+		<span class="hljs-built_in">sort</span>(p<span class="hljs-number">+1</span>,p<span class="hljs-number">+1</span>+n,cmp);
 
-		int ans = 1;
-		int t = p[1].e;
+		<span class="hljs-type">int</span> ans = <span class="hljs-number">1</span>;
+		<span class="hljs-type">int</span> t = p[<span class="hljs-number">1</span>].e;
 
-		for (int i = 2; i &lt;= n; i++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
 		{
-			if (t &lt; p[i].s)
+			<span class="hljs-keyword">if</span> (t &lt; p[i].s)
 			{
 				ans++; 
 				t = p[i].e;
@@ -207,7 +207,7 @@ int main()
 		}
 		cout &lt;&lt; ans &lt;&lt; endl;
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

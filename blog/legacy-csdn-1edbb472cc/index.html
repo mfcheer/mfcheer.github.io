@@ -124,35 +124,35 @@ uppercase Latin letter.</p>
 <p>Output &quot;  Yes  &quot; if there exists a  cycle  , and &quot;  No  &quot; otherwise.</p>
 <p>Sample test(s)</p>
 <p>input</p>
-<pre><code>3 4
+<pre><code class="hljs">3 4
 AAAA
 ABCA
 AAAA
 </code></pre>
 <p>output</p>
-<pre><code>Yes
+<pre><code class="hljs">Yes
 </code></pre>
 <p>input</p>
-<pre><code>3 4
+<pre><code class="hljs">3 4
 AAAA
 ABCA
 AADA
 </code></pre>
 <p>output</p>
-<pre><code>No
+<pre><code class="hljs">No
 </code></pre>
 <p>input</p>
-<pre><code>4 4
+<pre><code class="hljs">4 4
 YYYR
 BYBY
 BBBY
 BBBY
 </code></pre>
 <p>output</p>
-<pre><code>Yes
+<pre><code class="hljs">Yes
 </code></pre>
 <p>input</p>
-<pre><code>7 6
+<pre><code class="hljs">7 6
 AAAAAB
 ABBBAB
 ABAAAB
@@ -162,87 +162,87 @@ ABBBAB
 AAAAAB
 </code></pre>
 <p>output</p>
-<pre><code>Yes
+<pre><code class="hljs">Yes
 </code></pre>
 <p>input</p>
-<pre><code>2 13
+<pre><code class="hljs">2 13
 ABCDEFGHIJKLM
 NOPQRSTUVWXYZ
 </code></pre>
 <p>output</p>
-<pre><code>No
+<pre><code class="hljs">No
 </code></pre>
 <p>DFS 判断是否存在环 。</p>
-<pre><code>#include&lt;stdio.h&gt;
-#include&lt;iostream&gt;
-#include&lt;math.h&gt;
-#include&lt;stdlib.h&gt;
-#include&lt;ctype.h&gt;
-#include&lt;algorithm&gt;
-#include&lt;vector&gt;
-#include&lt;string&gt;
-#include&lt;queue&gt;
-#include&lt;stack&gt;
-#include&lt;set&gt;
-#include&lt;map&gt;
-#include&lt;string&gt;
-#include&lt;sstream&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;stack&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;set&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;sstream&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m, ok;
-char s[100][100];
-int vis[100][100];
-int dir[4][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
-int is_ok(int x, int y)
-{
-	if (x &gt;= 0 &amp;&amp; x &lt; n &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; m)
-		return 1;
-	return 0;
+<span class="hljs-type">int</span> n, m, ok;
+<span class="hljs-type">char</span> s[<span class="hljs-number">100</span>][<span class="hljs-number">100</span>];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">100</span>][<span class="hljs-number">100</span>];
+<span class="hljs-type">int</span> dir[<span class="hljs-number">4</span>][<span class="hljs-number">2</span>] = { { <span class="hljs-number">1</span>, <span class="hljs-number">0</span> }, { <span class="hljs-number">-1</span>, <span class="hljs-number">0</span> }, { <span class="hljs-number">0</span>, <span class="hljs-number">1</span> }, { <span class="hljs-number">0</span>, <span class="hljs-number">-1</span> } };
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">is_ok</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span>
+</span>{
+	<span class="hljs-keyword">if</span> (x &gt;= <span class="hljs-number">0</span> &amp;&amp; x &lt; n &amp;&amp; y &gt;= <span class="hljs-number">0</span> &amp;&amp; y &lt; m)
+		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 
-int dfs(int x, int y, int prex, int prey, char c)
-{
-	vis[x][y] = 1;
-	for (int i = 0; i &lt; 4; i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y, <span class="hljs-type">int</span> prex, <span class="hljs-type">int</span> prey, <span class="hljs-type">char</span> c)</span>
+</span>{
+	vis[x][y] = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">4</span>; i++)
 	{
-		int xx = x + dir[i][0];
-		int yy = y + dir[i][1];
-		if (xx == prex &amp;&amp; yy == prey) continue;
-		if (is_ok(xx, yy) &amp;&amp; s[xx][yy] == c)
+		<span class="hljs-type">int</span> xx = x + dir[i][<span class="hljs-number">0</span>];
+		<span class="hljs-type">int</span> yy = y + dir[i][<span class="hljs-number">1</span>];
+		<span class="hljs-keyword">if</span> (xx == prex &amp;&amp; yy == prey) <span class="hljs-keyword">continue</span>;
+		<span class="hljs-keyword">if</span> (<span class="hljs-built_in">is_ok</span>(xx, yy) &amp;&amp; s[xx][yy] == c)
 		{
-			if (vis[xx][yy])
-				return 1;
-			if (dfs(xx, yy, x, y, c))
-				return 1;
+			<span class="hljs-keyword">if</span> (vis[xx][yy])
+				<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+			<span class="hljs-keyword">if</span> (<span class="hljs-built_in">dfs</span>(xx, yy, x, y, c))
+				<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
 		}
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 
-int main()
-{
-	while (cin &gt;&gt; n &gt;&gt; m)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (cin &gt;&gt; n &gt;&gt; m)
 	{
-		ok = 0; memset(vis, 0, sizeof(vis));
-		for (int i = 0; i &lt; n; i++)
+		ok = <span class="hljs-number">0</span>; <span class="hljs-built_in">memset</span>(vis, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(vis));
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
 			cin &gt;&gt; s[i];
 
-		for (int i = 0; i &lt; n; i++)
-			for (int j = 0; j &lt; m; j++)
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++)
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; m; j++)
 			{
-				if (!vis[i][j])
-					if (dfs(i, j, -1, -1, s[i][j]))
+				<span class="hljs-keyword">if</span> (!vis[i][j])
+					<span class="hljs-keyword">if</span> (<span class="hljs-built_in">dfs</span>(i, j, <span class="hljs-number">-1</span>, <span class="hljs-number">-1</span>, s[i][j]))
 					{
-						cout &lt;&lt; &quot;Yes&quot; &lt;&lt; endl;
-						ok = 1;
-						return 0;
+						cout &lt;&lt; <span class="hljs-string">&quot;Yes&quot;</span> &lt;&lt; endl;
+						ok = <span class="hljs-number">1</span>;
+						<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 					}
 			}
-		if (!ok)
-			cout &lt;&lt; &quot;No&quot; &lt;&lt; endl;
+		<span class="hljs-keyword">if</span> (!ok)
+			cout &lt;&lt; <span class="hljs-string">&quot;No&quot;</span> &lt;&lt; endl;
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

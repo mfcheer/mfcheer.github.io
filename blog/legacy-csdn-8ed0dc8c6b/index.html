@@ -88,106 +88,106 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40211197" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40211197</a></p>
 <p>并查集：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;string&gt;
-#include &lt;sstream&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;malloc.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n,t;
+<span class="hljs-type">int</span> n,t;
 
-struct pp
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">pp</span>
 {
-    int x;
-    int y;
-}p[10000];
+    <span class="hljs-type">int</span> x;
+    <span class="hljs-type">int</span> y;
+}p[<span class="hljs-number">10000</span>];
 
-int makedis(pp a,pp b)//计算两点距离
-{
-    return (double (a.x*1.0-b.x*1.0)*(a.x*1.0-b.x*1.0)+(a.y*1.0-b.y*1.0)*(a.y*1.0-b.y*1.0) );
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">makedis</span><span class="hljs-params">(pp a,pp b)</span><span class="hljs-comment">//计算两点距离</span>
+</span>{
+    <span class="hljs-keyword">return</span> (<span class="hljs-type">double</span> (a.x*<span class="hljs-number">1.0</span>-b.x*<span class="hljs-number">1.0</span>)*(a.x*<span class="hljs-number">1.0</span>-b.x*<span class="hljs-number">1.0</span>)+(a.y*<span class="hljs-number">1.0</span>-b.y*<span class="hljs-number">1.0</span>)*(a.y*<span class="hljs-number">1.0</span>-b.y*<span class="hljs-number">1.0</span>) );
 }
 
-int ran[10000];
-int qq[10000];
-int pq[10000];
+<span class="hljs-type">int</span> ran[<span class="hljs-number">10000</span>];
+<span class="hljs-type">int</span> qq[<span class="hljs-number">10000</span>];
+<span class="hljs-type">int</span> pq[<span class="hljs-number">10000</span>];
 
-int findd (int x)
-{
-    if (x == pq[x])
-        return x;
-    else
-        return pq[x]=findd(pq[x]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findd</span> <span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (x == pq[x])
+        <span class="hljs-keyword">return</span> x;
+    <span class="hljs-keyword">else</span>
+        <span class="hljs-keyword">return</span> pq[x]=<span class="hljs-built_in">findd</span>(pq[x]);
 }
 
-int un(int a,int b)
-{
-    int fa = findd(a);
-    int fb = findd(b);
-    if (fa == fb )
-        return 0;
-    else
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">un</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span>
+</span>{
+    <span class="hljs-type">int</span> fa = <span class="hljs-built_in">findd</span>(a);
+    <span class="hljs-type">int</span> fb = <span class="hljs-built_in">findd</span>(b);
+    <span class="hljs-keyword">if</span> (fa == fb )
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">else</span>
     {
-        if (ran[fa]&gt;ran[fb])
+        <span class="hljs-keyword">if</span> (ran[fa]&gt;ran[fb])
         {
             pq[fb]=fa;
         }
-        else
+        <span class="hljs-keyword">else</span>
         {
             pq[fa]=fb;
-            if (fa==fb)
+            <span class="hljs-keyword">if</span> (fa==fb)
                 ran[fa]++;
         }
     }
 }
 
-int main ()
-{
-    int n,d;
-    while (cin&gt;&gt;n&gt;&gt;d)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n,d;
+    <span class="hljs-keyword">while</span> (cin&gt;&gt;n&gt;&gt;d)
     {
-        memset(ran,0,sizeof(ran));
-        memset(qq,0,sizeof(qq));
-        memset(pq,0,sizeof(pq));
+        <span class="hljs-built_in">memset</span>(ran,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(ran));
+        <span class="hljs-built_in">memset</span>(qq,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(qq));
+        <span class="hljs-built_in">memset</span>(pq,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(pq));
 
-        for (int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
         {
             cin&gt;&gt;p[i].x&gt;&gt;p[i].y;
             pq[i]=i;
         }
 
-        char q[5];
-        int x,y;
-        while (cin&gt;&gt;q)
+        <span class="hljs-type">char</span> q[<span class="hljs-number">5</span>];
+        <span class="hljs-type">int</span> x,y;
+        <span class="hljs-keyword">while</span> (cin&gt;&gt;q)
         {
-            if (!strcmp(q,&quot;O&quot;))
+            <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">strcmp</span>(q,<span class="hljs-string">&quot;O&quot;</span>))
             {
                 cin&gt;&gt;x;
-                qq[x]=1;
-                for (int i=1;i&lt;=n;i++)
+                qq[x]=<span class="hljs-number">1</span>;
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
                 {
-                    if (makedis(p[i],p[x])&lt;=d*d &amp;&amp; qq[i] &amp;&amp; i!=x &amp;&amp;(  findd(x)!=findd(i) ))
+                    <span class="hljs-keyword">if</span> (<span class="hljs-built_in">makedis</span>(p[i],p[x])&lt;=d*d &amp;&amp; qq[i] &amp;&amp; i!=x &amp;&amp;(  <span class="hljs-built_in">findd</span>(x)!=<span class="hljs-built_in">findd</span>(i) ))
                     {
-                        un(i,x);
+                        <span class="hljs-built_in">un</span>(i,x);
                     }
                 }
             }
-            else if (!strcmp(q,&quot;S&quot;))
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">strcmp</span>(q,<span class="hljs-string">&quot;S&quot;</span>))
             {
                 cin&gt;&gt;x&gt;&gt;y;
-                if (findd(x)==findd(y))
-                    printf(&quot;SUCCESS\n&quot;);
-                else
-                    printf(&quot;FAIL\n&quot;);
+                <span class="hljs-keyword">if</span> (<span class="hljs-built_in">findd</span>(x)==<span class="hljs-built_in">findd</span>(y))
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;SUCCESS\n&quot;</span>);
+                <span class="hljs-keyword">else</span>
+                    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;FAIL\n&quot;</span>);
             }
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

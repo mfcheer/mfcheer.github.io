@@ -92,64 +92,64 @@
 <p>题意：求最长的串 同时是s1的前缀又是s2的后缀。输出子串和长度。</p>
 <p>思路：kmp</p>
 <p>代码：</p>
-<pre><code>#include &lt;vector&gt;
-#include &lt;string&gt;
-#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-char s1[500010],s2[500010];
-char ANS[500010];
+<span class="hljs-type">char</span> s1[<span class="hljs-number">500010</span>],s2[<span class="hljs-number">500010</span>];
+<span class="hljs-type">char</span> ANS[<span class="hljs-number">500010</span>];
 
-void get_next(char x[], int m, int Next[])
-{
-    int i, j;
-    j = Next[0] = -1;
-    i = 0;
-    while (i &lt; m)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">get_next</span><span class="hljs-params">(<span class="hljs-type">char</span> x[], <span class="hljs-type">int</span> m, <span class="hljs-type">int</span> Next[])</span>
+</span>{
+    <span class="hljs-type">int</span> i, j;
+    j = Next[<span class="hljs-number">0</span>] = <span class="hljs-number">-1</span>;
+    i = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (i &lt; m)
     {
-        while (-1 != j &amp;&amp; x[i] != x[j]) j = Next[j];
+        <span class="hljs-keyword">while</span> (<span class="hljs-number">-1</span> != j &amp;&amp; x[i] != x[j]) j = Next[j];
         Next[++i] = ++j;
     }
 }
 
-int Next[1001000];
-int KMP(char x[], int m, char y[], int n)//x模式串 y主串
-{
-    int i, j;
-    i = j = 0;
-    get_next(x, m, Next);
-    if (n &gt; m) i = n - m;
+<span class="hljs-type">int</span> Next[<span class="hljs-number">1001000</span>];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">KMP</span><span class="hljs-params">(<span class="hljs-type">char</span> x[], <span class="hljs-type">int</span> m, <span class="hljs-type">char</span> y[], <span class="hljs-type">int</span> n)</span><span class="hljs-comment">//x模式串 y主串</span>
+</span>{
+    <span class="hljs-type">int</span> i, j;
+    i = j = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">get_next</span>(x, m, Next);
+    <span class="hljs-keyword">if</span> (n &gt; m) i = n - m;
 
-    while (i &lt; n)
+    <span class="hljs-keyword">while</span> (i &lt; n)
     {
-         if (j == -1 || y[i] == x[j])
+         <span class="hljs-keyword">if</span> (j == <span class="hljs-number">-1</span> || y[i] == x[j])
         {
             i++;
             j++;
         }
-        else j = Next[j];
+        <span class="hljs-keyword">else</span> j = Next[j];
     }
-    return j;
+    <span class="hljs-keyword">return</span> j;
 }
 
-int main()
-{
-    while (cin&gt;&gt;s1&gt;&gt;s2)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin&gt;&gt;s1&gt;&gt;s2)
     {
-        int len1 = strlen(s1);
-        int len2 = strlen(s2);
-        int ans =  KMP(s1, len1, s2, len2);
-        if (ans !=0 )
+        <span class="hljs-type">int</span> len1 = <span class="hljs-built_in">strlen</span>(s1);
+        <span class="hljs-type">int</span> len2 = <span class="hljs-built_in">strlen</span>(s2);
+        <span class="hljs-type">int</span> ans =  <span class="hljs-built_in">KMP</span>(s1, len1, s2, len2);
+        <span class="hljs-keyword">if</span> (ans !=<span class="hljs-number">0</span> )
         {
-            for(int i=0;i&lt;ans;i++) cout&lt;&lt;s1[i];cout&lt;&lt;&quot; &quot;;
+            <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;ans;i++) cout&lt;&lt;s1[i];cout&lt;&lt;<span class="hljs-string">&quot; &quot;</span>;
         }
         cout&lt;&lt;ans&lt;&lt;endl;
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

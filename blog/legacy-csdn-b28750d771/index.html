@@ -91,57 +91,57 @@
 <p>做这题的时候，懂得了一个非常重要的转化：求  (x, y) = k, 1 &lt;= x, y &lt;= n  的对数等于求  (x, y) = 1, 1 &lt;= x,
 y &lt;= n/k  的对数！所以，枚举每个质数  p，  然后求  (x, y) = 1, 1 &lt;= x, y &lt;= n/p  的个数。</p>
 <p>(x, y) = 1 的个数如何求呢？欧拉函数！</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;iterator&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 1000000;
-int n;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1000000</span>;
+<span class="hljs-type">int</span> n;
 
-int main()
-{
-	while (scanf(&quot;%d&quot;, &amp;n) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n) != EOF)
 	{
-		bool com[MAXN];
-		int primes = 0, prime[MAXN], phi[MAXN];
+		<span class="hljs-type">bool</span> com[MAXN];
+		<span class="hljs-type">int</span> primes = <span class="hljs-number">0</span>, prime[MAXN], phi[MAXN];
 
-		phi[1] = 1;
-		for (int i = 2; i &lt;= n; ++i)
+		phi[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; ++i)
 		{
-			if (!com[i])
+			<span class="hljs-keyword">if</span> (!com[i])
 			{
 				prime[primes++] = i;
-				phi[i] = i - 1;
+				phi[i] = i - <span class="hljs-number">1</span>;
 			}
-			for (int j = 0; j &lt; primes &amp;&amp; i*prime[j] &lt;= n; ++j)
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">0</span>; j &lt; primes &amp;&amp; i*prime[j] &lt;= n; ++j)
 			{
-				com[i*prime[j]] = true;
-				if (i % prime[j])
-					phi[i*prime[j]] = phi[i] * (prime[j] - 1);
-				else
+				com[i*prime[j]] = <span class="hljs-literal">true</span>;
+				<span class="hljs-keyword">if</span> (i % prime[j])
+					phi[i*prime[j]] = phi[i] * (prime[j] - <span class="hljs-number">1</span>);
+				<span class="hljs-keyword">else</span>
 				{
-					phi[i*prime[j]] = phi[i] * prime[j]; break;
+					phi[i*prime[j]] = phi[i] * prime[j]; <span class="hljs-keyword">break</span>;
 				}
 			}
 		}
 
-		for (int i = 2; i &lt;= n; i++)
-			phi[i] = phi[i] + phi[i-1];
-		long long ans = 0;
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
+			phi[i] = phi[i] + phi[i<span class="hljs-number">-1</span>];
+		<span class="hljs-type">long</span> <span class="hljs-type">long</span> ans = <span class="hljs-number">0</span>;
 
-		for (int i = 0; i &lt; primes; i++)
-			ans += phi[n/prime[i]] * 2 -1;
-		printf(&quot;%lld\n&quot;,ans);
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; primes; i++)
+			ans += phi[n/prime[i]] * <span class="hljs-number">2</span> <span class="hljs-number">-1</span>;
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld\n&quot;</span>,ans);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

@@ -132,109 +132,109 @@ sequentially numbered starting with 1).</p>
 <p>Source</p>
 <p><a href="http://acm.hdu.edu.cn/search.php?field=problem&amp;key=North+Central+North+America+1997&amp;source=1&amp;searchmode=source" target="_blank" rel="noreferrer"> North Central North America 1997
 </a></p>
-<pre><code>#include &lt;iostream&gt;  
-#include &lt;cstdio&gt;  
-#include &lt;string&gt;  
-#include &lt;cstring&gt;  
-#include &lt;cstdlib&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;vector&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-#define N 100010
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> N 100010</span>
 
-bool used[N*10];
-int queue[N];
-int in[N];
-int fa[N];
+<span class="hljs-type">bool</span> used[N*<span class="hljs-number">10</span>];
+<span class="hljs-type">int</span> queue[N];
+<span class="hljs-type">int</span> in[N];
+<span class="hljs-type">int</span> fa[N];
 
-int findd(int x)
-{
-	if (fa[x] == -1)
-		return x;
-	else
-		return fa[x] = findd(fa[x]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findd</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+	<span class="hljs-keyword">if</span> (fa[x] == <span class="hljs-number">-1</span>)
+		<span class="hljs-keyword">return</span> x;
+	<span class="hljs-keyword">else</span>
+		<span class="hljs-keyword">return</span> fa[x] = <span class="hljs-built_in">findd</span>(fa[x]);
 }
 
-void un(int n,int m)
-{
-	int fx = findd(n);
-	int fy = findd(m);
-	if (fx != fy)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">un</span><span class="hljs-params">(<span class="hljs-type">int</span> n,<span class="hljs-type">int</span> m)</span>
+</span>{
+	<span class="hljs-type">int</span> fx = <span class="hljs-built_in">findd</span>(n);
+	<span class="hljs-type">int</span> fy = <span class="hljs-built_in">findd</span>(m);
+	<span class="hljs-keyword">if</span> (fx != fy)
 		fa[fy] = fx;
 }
 
-int main()
-{
-	int n, m, cases = 1;
-	memset(used,false,sizeof(used));
-	memset(in,0,sizeof(in));
-	memset(fa,-1,sizeof(fa));
-	bool ok = true; int num = 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-type">int</span> n, m, cases = <span class="hljs-number">1</span>;
+	<span class="hljs-built_in">memset</span>(used,<span class="hljs-literal">false</span>,<span class="hljs-keyword">sizeof</span>(used));
+	<span class="hljs-built_in">memset</span>(in,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(in));
+	<span class="hljs-built_in">memset</span>(fa,<span class="hljs-number">-1</span>,<span class="hljs-keyword">sizeof</span>(fa));
+	<span class="hljs-type">bool</span> ok = <span class="hljs-literal">true</span>; <span class="hljs-type">int</span> num = <span class="hljs-number">0</span>;
 
-	while (scanf(&quot;%d %d&quot;, &amp;n, &amp;m) != EOF)
+	<span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>, &amp;n, &amp;m) != EOF)
 	{
-		if (n == -1 &amp;&amp; m == -1)
-			break;
-		else if (n == 0 &amp;&amp; m == 0)
+		<span class="hljs-keyword">if</span> (n == <span class="hljs-number">-1</span> &amp;&amp; m == <span class="hljs-number">-1</span>)
+			<span class="hljs-keyword">break</span>;
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span> &amp;&amp; m == <span class="hljs-number">0</span>)
 		{
-			int num1 = 0;
-			for (int i = 0; i &lt; num; i++)
+			<span class="hljs-type">int</span> num1 = <span class="hljs-number">0</span>;
+			<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; num; i++)
 			{
-				if (findd(queue[i]) != findd(queue[0]))
+				<span class="hljs-keyword">if</span> (<span class="hljs-built_in">findd</span>(queue[i]) != <span class="hljs-built_in">findd</span>(queue[<span class="hljs-number">0</span>]))
 				{
-					ok = false;
-					break;
+					ok = <span class="hljs-literal">false</span>;
+					<span class="hljs-keyword">break</span>;
 				}
-				if (in[queue[i]] == 0)
+				<span class="hljs-keyword">if</span> (in[queue[i]] == <span class="hljs-number">0</span>)
 					num1++;
-				if (in[queue[i]] &gt; 1)
+				<span class="hljs-keyword">if</span> (in[queue[i]] &gt; <span class="hljs-number">1</span>)
 				{
-					ok = false;
-					break;
+					ok = <span class="hljs-literal">false</span>;
+					<span class="hljs-keyword">break</span>;
 				}
 			}
 
-			if (num1 != 1)
-				ok = false;
-			if (num == 0)
-				ok = true;
+			<span class="hljs-keyword">if</span> (num1 != <span class="hljs-number">1</span>)
+				ok = <span class="hljs-literal">false</span>;
+			<span class="hljs-keyword">if</span> (num == <span class="hljs-number">0</span>)
+				ok = <span class="hljs-literal">true</span>;
 
-			if (ok)
-				printf(&quot;Case %d is a tree.\n&quot;,cases++);
-			else
-				printf(&quot;Case %d is not a tree.\n&quot;, cases++);
+			<span class="hljs-keyword">if</span> (ok)
+				<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d is a tree.\n&quot;</span>,cases++);
+			<span class="hljs-keyword">else</span>
+				<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d is not a tree.\n&quot;</span>, cases++);
 
-			memset(used, false, sizeof(used));
-			memset(in, 0, sizeof(in));
-			memset(fa, -1, sizeof(fa));
-			ok = true, num = 0;
+			<span class="hljs-built_in">memset</span>(used, <span class="hljs-literal">false</span>, <span class="hljs-keyword">sizeof</span>(used));
+			<span class="hljs-built_in">memset</span>(in, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(in));
+			<span class="hljs-built_in">memset</span>(fa, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(fa));
+			ok = <span class="hljs-literal">true</span>, num = <span class="hljs-number">0</span>;
 		}
-		else
+		<span class="hljs-keyword">else</span>
 		{
-			if (!used[n])
+			<span class="hljs-keyword">if</span> (!used[n])
 			{
-				used[n] = true;
+				used[n] = <span class="hljs-literal">true</span>;
 				queue[num++] = n;
 			}
-			if (!used[m])
+			<span class="hljs-keyword">if</span> (!used[m])
 			{
-				used[m] = true;
+				used[m] = <span class="hljs-literal">true</span>;
 				queue[num++] = m;
 			}
-			if (findd(n) == findd(m))
-				ok = false;
-			else
+			<span class="hljs-keyword">if</span> (<span class="hljs-built_in">findd</span>(n) == <span class="hljs-built_in">findd</span>(m))
+				ok = <span class="hljs-literal">false</span>;
+			<span class="hljs-keyword">else</span>
 			{
 				in[m]++;
-				un(n,m);
+				<span class="hljs-built_in">un</span>(n,m);
 			}
 		}
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

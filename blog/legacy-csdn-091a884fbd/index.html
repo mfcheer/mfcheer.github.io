@@ -92,93 +92,93 @@
 <p>思路：vis[i]记录i是否翻转。则vis[i-k+1] + vis[i-k+2] +….+vis[i-1] 为 i
 的前k个数的翻转次数，由于每次翻转都会导致i翻转。若和为奇数，则相当于 i 翻转了一次 ，偶数则为 i 未翻转。</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
-#include &lt;ctype.h&gt;
-#include &lt;time.h&gt;
-#include &lt;queue&gt;
-#include &lt;iterator&gt;
-#include &lt;vector&gt;
-#include &lt;set&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 5010;
-const int inf = 100000000;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">5010</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> inf = <span class="hljs-number">100000000</span>;
 
-int n;
-char c;
-int p[MAXN];
-int vis[MAXN];
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">char</span> c;
+<span class="hljs-type">int</span> p[MAXN];
+<span class="hljs-type">int</span> vis[MAXN];
 
-int solve(int k)
-{
-    int res = 0;
-    int sum = 0;
-    memset(vis, 0, sizeof(vis));
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> k)</span>
+</span>{
+    <span class="hljs-type">int</span> res = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> sum = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">memset</span>(vis, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(vis));
 
-    for (int i = 0; i + k &lt;= n; i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i + k &lt;= n; i++)
     {
-        if ((sum + p[i]) % 2 != 0)
+        <span class="hljs-keyword">if</span> ((sum + p[i]) % <span class="hljs-number">2</span> != <span class="hljs-number">0</span>)
         {
             res++;
-            vis[i] = 1;
+            vis[i] = <span class="hljs-number">1</span>;
         }
         sum += vis[i];
-        if (i - k + 1 &gt;= 0)
-            sum -= vis[i - k + 1];
+        <span class="hljs-keyword">if</span> (i - k + <span class="hljs-number">1</span> &gt;= <span class="hljs-number">0</span>)
+            sum -= vis[i - k + <span class="hljs-number">1</span>];
     }
 
-    for (int i = n - k + 1; i&lt;n; i++)
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n - k + <span class="hljs-number">1</span>; i&lt;n; i++)
     {
-        if ((sum + p[i]) % 2 != 0)
-            return -1;
-        if (i - k + 1 &gt;= 0)
-            sum -= vis[i - k + 1];
+        <span class="hljs-keyword">if</span> ((sum + p[i]) % <span class="hljs-number">2</span> != <span class="hljs-number">0</span>)
+            <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+        <span class="hljs-keyword">if</span> (i - k + <span class="hljs-number">1</span> &gt;= <span class="hljs-number">0</span>)
+            sum -= vis[i - k + <span class="hljs-number">1</span>];
     }
-    return res;
+    <span class="hljs-keyword">return</span> res;
 }
 
-int main()
-{
-    while (scanf(&quot;%d&quot;, &amp;n) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n) != EOF)
     {
-        bool ok = false;
-        getchar();
-        for (int i = 0; i&lt;n; i++)
+        <span class="hljs-type">bool</span> ok = <span class="hljs-literal">false</span>;
+        <span class="hljs-built_in">getchar</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i&lt;n; i++)
         {
-            scanf(&quot;%c&quot;, &amp;c);
-            if (c == 'F')
-                p[i] = 0;
-            else
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%c&quot;</span>, &amp;c);
+            <span class="hljs-keyword">if</span> (c == <span class="hljs-string">&#x27;F&#x27;</span>)
+                p[i] = <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">else</span>
             {
-                p[i] = 1;
-                ok = true;
+                p[i] = <span class="hljs-number">1</span>;
+                ok = <span class="hljs-literal">true</span>;
             }
-            getchar();
+            <span class="hljs-built_in">getchar</span>();
         }
-        if (!ok)
+        <span class="hljs-keyword">if</span> (!ok)
         {
-            printf(&quot;0 0\n&quot;);
-            continue;
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;0 0\n&quot;</span>);
+            <span class="hljs-keyword">continue</span>;
         }
-        int ans = inf;
-        int pos = 1;
-        for (int k = 1; k &lt;= n; k++)
+        <span class="hljs-type">int</span> ans = inf;
+        <span class="hljs-type">int</span> pos = <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">1</span>; k &lt;= n; k++)
         {
-            int tmp = solve(k);
-            if (tmp &lt; ans &amp;&amp; tmp &gt;= 0)
+            <span class="hljs-type">int</span> tmp = <span class="hljs-built_in">solve</span>(k);
+            <span class="hljs-keyword">if</span> (tmp &lt; ans &amp;&amp; tmp &gt;= <span class="hljs-number">0</span>)
             {
                 ans = tmp;
                 pos = k;
             }
         }
-        printf(&quot;%d %d\n&quot;, pos, ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d %d\n&quot;</span>, pos, ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

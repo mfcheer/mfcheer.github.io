@@ -93,71 +93,71 @@ https://uva.onlinejudge.org/index.php?option=com_onlinejudge&amp;Itemid=8&amp;pa
 题意：n个人选举，给出m个人的投票人对于每个人的优先级，想让第c个人赢，问能不能</p>
 <p>思路：对于两个人上场，如果a能赢b,就建一条a-&gt;b的边，然后问题其实就变成能否以c为根节点是一棵树，直接dfs一遍即可</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
-#include &lt;queue&gt;
-#include &lt;math.h&gt;
-#include &lt;map&gt;
-#include &lt;string&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m, c;
+<span class="hljs-type">int</span> n, m, c;
 
-vector&lt;int&gt; g[110];
-int is[110][110];
-int vis[110];
-int ans;
+vector&lt;<span class="hljs-type">int</span>&gt; g[<span class="hljs-number">110</span>];
+<span class="hljs-type">int</span> is[<span class="hljs-number">110</span>][<span class="hljs-number">110</span>];
+<span class="hljs-type">int</span> vis[<span class="hljs-number">110</span>];
+<span class="hljs-type">int</span> ans;
 
-void dfs(int u)
-{
-    if (!vis[u]) ans += 1;
-    vis[u] = 1;
-    for (int i = 0; i &lt; g[u].size(); i++)
-        if (!vis[g[u][i]]) dfs(g[u][i]);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u)</span>
+</span>{
+    <span class="hljs-keyword">if</span> (!vis[u]) ans += <span class="hljs-number">1</span>;
+    vis[u] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; g[u].<span class="hljs-built_in">size</span>(); i++)
+        <span class="hljs-keyword">if</span> (!vis[g[u][i]]) <span class="hljs-built_in">dfs</span>(g[u][i]);
 }
 
-int main()
-{
-    while (cin &gt;&gt; n &gt;&gt; m &gt;&gt; c)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (cin &gt;&gt; n &gt;&gt; m &gt;&gt; c)
     {
-        if (n == 0 &amp;&amp; m == 0 &amp;&amp; c == 0) break;
-        memset(is,0,sizeof(is));
-        memset(vis, 0, sizeof(vis));
-        for (int i = 0; i &lt;= 105; i++) g[i].clear();
+        <span class="hljs-keyword">if</span> (n == <span class="hljs-number">0</span> &amp;&amp; m == <span class="hljs-number">0</span> &amp;&amp; c == <span class="hljs-number">0</span>) <span class="hljs-keyword">break</span>;
+        <span class="hljs-built_in">memset</span>(is,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(is));
+        <span class="hljs-built_in">memset</span>(vis, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(vis));
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= <span class="hljs-number">105</span>; i++) g[i].<span class="hljs-built_in">clear</span>();
 
-        for (int i = 1; i &lt;= m; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; i++)
         {
-            for (int j = 1; j &lt;= n; j++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= n; j++)
             {
-                int x;
+                <span class="hljs-type">int</span> x;
                 cin &gt;&gt; x;
                 is[i][x] = j;
             }
         }
 
-        for (int i = 1; i &lt;= n; i++)
-            for (int j = i + 1; j &lt;= n; j++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = i + <span class="hljs-number">1</span>; j &lt;= n; j++)
             {
-                int num = 0;
-                for (int k = 1; k &lt;= m; k++)
+                <span class="hljs-type">int</span> num = <span class="hljs-number">0</span>;
+                <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">1</span>; k &lt;= m; k++)
                 {
-                    if (is[k][i] &lt; is[k][j])
+                    <span class="hljs-keyword">if</span> (is[k][i] &lt; is[k][j])
                         num++;
                 }
-                if (num * 2 &gt; m)
-                    g[i].push_back(j);
-                else
-                    g[j].push_back(i);
+                <span class="hljs-keyword">if</span> (num * <span class="hljs-number">2</span> &gt; m)
+                    g[i].<span class="hljs-built_in">push_back</span>(j);
+                <span class="hljs-keyword">else</span>
+                    g[j].<span class="hljs-built_in">push_back</span>(i);
             }
-        ans = 0;
-        dfs(c);
-        if (ans == n) puts(&quot;yes&quot;);
-        else puts(&quot;no&quot;);
+        ans = <span class="hljs-number">0</span>;
+        <span class="hljs-built_in">dfs</span>(c);
+        <span class="hljs-keyword">if</span> (ans == n) <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;yes&quot;</span>);
+        <span class="hljs-keyword">else</span> <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;no&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

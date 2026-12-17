@@ -92,103 +92,103 @@
 ](<a href="http://www.51nod.com/onlineJudge/questionCode.html#!problemId=1174" target="_blank" rel="noreferrer">http://www.51nod.com/onlineJudge/questionCode.html#!problemId=1174</a>)</p>
 <p>好久没写线段树了，区间最大值，水题。。</p>
 <p>代码:</p>
-<pre><code>#include &lt;stdio.h&gt;  
-#include &lt;iostream&gt;  
-#include &lt;string&gt;  
-#include &lt;cstring&gt;  
-#include &lt;cmath&gt;  
-#include &lt;cstdlib&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;queue&gt;  
-#include &lt;stack&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
-#include &lt;vector&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
 
-#define Mid(a,b) ( a+((b-a)&gt;&gt;1))  
-#define ll(x) (x&lt;&lt;1)  
-#define rr(x) (x&lt;&lt;1|1)  
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> Mid(a,b) ( a+((b-a)&gt;&gt;1))  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> ll(x) (x&lt;&lt;1)  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> rr(x) (x&lt;&lt;1|1)  </span>
 
-const int N = 100100;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">100100</span>;
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int t, n;
+<span class="hljs-type">int</span> t, n;
 
-int a[N];
+<span class="hljs-type">int</span> a[N];
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    int left;
-    int right;
-    int sum;
-    int mid() { return Mid(left, right); }
+    <span class="hljs-type">int</span> left;
+    <span class="hljs-type">int</span> right;
+    <span class="hljs-type">int</span> sum;
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">mid</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">Mid</span>(left, right); }
 };
 
-struct segtree
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">segtree</span>
 {
-    node tree[N * 4];
+    node tree[N * <span class="hljs-number">4</span>];
 
-    void buildtree(int left, int right, int ind)
-    {
+    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">buildtree</span><span class="hljs-params">(<span class="hljs-type">int</span> left, <span class="hljs-type">int</span> right, <span class="hljs-type">int</span> ind)</span>
+    </span>{
         tree[ind].left = left;
         tree[ind].right = right;
-        tree[ind].sum = 0;
+        tree[ind].sum = <span class="hljs-number">0</span>;
 
-        if (left == right)
+        <span class="hljs-keyword">if</span> (left == right)
             tree[ind].sum = a[left];
-        else
+        <span class="hljs-keyword">else</span>
         {
-            int mid = tree[ind].mid();
-            buildtree(left, mid, ll(ind));
-            buildtree(mid + 1, right, rr(ind));
-            tree[ind].sum = max(tree[ll(ind)].sum, tree[rr(ind)].sum);
+            <span class="hljs-type">int</span> mid = tree[ind].<span class="hljs-built_in">mid</span>();
+            <span class="hljs-built_in">buildtree</span>(left, mid, <span class="hljs-built_in">ll</span>(ind));
+            <span class="hljs-built_in">buildtree</span>(mid + <span class="hljs-number">1</span>, right, <span class="hljs-built_in">rr</span>(ind));
+            tree[ind].sum = <span class="hljs-built_in">max</span>(tree[<span class="hljs-built_in">ll</span>(ind)].sum, tree[<span class="hljs-built_in">rr</span>(ind)].sum);
         }
     }
 
-    int query(int st, int ed, int ind)
-    {
-        int left = tree[ind].left;
-        int right = tree[ind].right;
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> st, <span class="hljs-type">int</span> ed, <span class="hljs-type">int</span> ind)</span>
+    </span>{
+        <span class="hljs-type">int</span> left = tree[ind].left;
+        <span class="hljs-type">int</span> right = tree[ind].right;
 
-        if (st &lt;= left &amp;&amp; right &lt;= ed)
-            return tree[ind].sum;
-        else
+        <span class="hljs-keyword">if</span> (st &lt;= left &amp;&amp; right &lt;= ed)
+            <span class="hljs-keyword">return</span> tree[ind].sum;
+        <span class="hljs-keyword">else</span>
         {
-            int mid = tree[ind].mid();
-            int sum1 = 0;
-            int sum2 = 0;
-            if (st &lt;= mid)
-                sum1 = query(st, ed, ll(ind));
-            if (ed &gt; mid)
-                sum2 = query(st, ed, rr(ind));
+            <span class="hljs-type">int</span> mid = tree[ind].<span class="hljs-built_in">mid</span>();
+            <span class="hljs-type">int</span> sum1 = <span class="hljs-number">0</span>;
+            <span class="hljs-type">int</span> sum2 = <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">if</span> (st &lt;= mid)
+                sum1 = <span class="hljs-built_in">query</span>(st, ed, <span class="hljs-built_in">ll</span>(ind));
+            <span class="hljs-keyword">if</span> (ed &gt; mid)
+                sum2 = <span class="hljs-built_in">query</span>(st, ed, <span class="hljs-built_in">rr</span>(ind));
 
-            return max(sum1, sum2);
+            <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(sum1, sum2);
         }
     }
 }seg;
 
-int main()
-{
-    while (scanf(&quot;%d&quot;, &amp;n) != EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n) != EOF)
     {
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            scanf(&quot;%d&quot;, &amp;a[i]);
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i]);
         }
 
-        seg.buildtree(1, n, 1);
+        seg.<span class="hljs-built_in">buildtree</span>(<span class="hljs-number">1</span>, n, <span class="hljs-number">1</span>);
 
-        int m;
-        scanf(&quot;%d&quot;, &amp;m);
-        while(m--)
+        <span class="hljs-type">int</span> m;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;m);
+        <span class="hljs-keyword">while</span>(m--)
         {
-            int c, d;
-            scanf(&quot;%d%d&quot;, &amp;c, &amp;d);
-            printf(&quot;%d\n&quot;, seg.query(c + 1, d + 1, 1));
+            <span class="hljs-type">int</span> c, d;
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;c, &amp;d);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, seg.<span class="hljs-built_in">query</span>(c + <span class="hljs-number">1</span>, d + <span class="hljs-number">1</span>, <span class="hljs-number">1</span>));
         }
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

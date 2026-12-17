@@ -96,83 +96,83 @@
 ](<a href="https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&amp;Itemid=8&amp;page=show_problem&amp;problem=1990" target="_blank" rel="noreferrer">https://icpcarchive.ecs.baylor.edu/index.php?option=com_onlinejudge&amp;Itemid=8&amp;page=show_problem&amp;problem=1990</a>)</p>
 <p>题意：稳定婚姻</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;math.h&gt;
-#include &lt;stdlib.h&gt;  
-#include &lt;ctype.h&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;vector&gt;  
-#include &lt;string.h&gt;  
-#include &lt;queue&gt;  
-#include &lt;stack&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
-#include &lt;string&gt;  
-#include &lt;sstream&gt;  
-#include &lt;malloc.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;malloc.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 1010;
-int pref[MAXN][MAXN], order[MAXN][MAXN], Next[MAXN];
-int future_husband[MAXN], future_wife[MAXN];
-queue&lt;int&gt; q;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1010</span>;
+<span class="hljs-type">int</span> pref[MAXN][MAXN], order[MAXN][MAXN], Next[MAXN];
+<span class="hljs-type">int</span> future_husband[MAXN], future_wife[MAXN];
+queue&lt;<span class="hljs-type">int</span>&gt; q;
 
-void engage(int man, int woman)
-{
-    int m = future_husband[woman];
-    if (m)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">engage</span><span class="hljs-params">(<span class="hljs-type">int</span> man, <span class="hljs-type">int</span> woman)</span>
+</span>{
+    <span class="hljs-type">int</span> m = future_husband[woman];
+    <span class="hljs-keyword">if</span> (m)
     {
-        future_wife[m] = 0;
-        q.push(m);
+        future_wife[m] = <span class="hljs-number">0</span>;
+        q.<span class="hljs-built_in">push</span>(m);
     }
     future_wife[man] = woman;
     future_husband[woman] = man;
 }
 
-int main()
-{
-    int t;
-    scanf(&quot;%d&quot;,&amp;t);
-    while (t--)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> t;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
+    <span class="hljs-keyword">while</span> (t--)
     {
-        while (!q.empty()) q.pop();
-        int  n;
-        scanf(&quot;%d&quot;, &amp;n);
-        for (int i = 1;i &lt;= n;i++)
+        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>()) q.<span class="hljs-built_in">pop</span>();
+        <span class="hljs-type">int</span>  n;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
         {
-            for (int j = 1;j &lt;= n;j++)
-                scanf(&quot;%d&quot;,&amp;pref[i][j]);
-            Next[i] = 1;
-            future_wife[i] = 0;
-            q.push(i);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= n;j++)
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;pref[i][j]);
+            Next[i] = <span class="hljs-number">1</span>;
+            future_wife[i] = <span class="hljs-number">0</span>;
+            q.<span class="hljs-built_in">push</span>(i);
         }
-        for (int i = 1;i &lt;= n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
         {
-            for (int j = 1;j &lt;= n;j++)
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= n;j++)
             {
-                int x;
-                scanf(&quot;%d&quot;, &amp;x);
+                <span class="hljs-type">int</span> x;
+                <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;x);
                 order[i][x] = j;
             }
-            future_husband[i] = 0;
+            future_husband[i] = <span class="hljs-number">0</span>;
         }
-        while (!q.empty())
+        <span class="hljs-keyword">while</span> (!q.<span class="hljs-built_in">empty</span>())
         {
-            int man = q.front();q.pop();
-            int woman = pref[man][Next[man]++];
-            if (!future_husband[woman])
-                engage(man, woman);
-            else if (order[woman][man] &lt; order[woman][future_husband[woman]])
-                engage(man, woman);
-            else q.push(man);
+            <span class="hljs-type">int</span> man = q.<span class="hljs-built_in">front</span>();q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-type">int</span> woman = pref[man][Next[man]++];
+            <span class="hljs-keyword">if</span> (!future_husband[woman])
+                <span class="hljs-built_in">engage</span>(man, woman);
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (order[woman][man] &lt; order[woman][future_husband[woman]])
+                <span class="hljs-built_in">engage</span>(man, woman);
+            <span class="hljs-keyword">else</span> q.<span class="hljs-built_in">push</span>(man);
         }
-        for (int i = 1;i &lt;= n;i++)
-            printf(&quot;%d\n&quot;, future_wife[i]);
-        if (t) printf(&quot;\n&quot;);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i++)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, future_wife[i]);
+        <span class="hljs-keyword">if</span> (t) <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

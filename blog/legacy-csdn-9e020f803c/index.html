@@ -90,47 +90,47 @@
 <p>约瑟夫换问题</p>
 <p><a href="http://acm.hdu.edu.cn/showproblem.php?pid=1016" target="_blank" rel="noreferrer"> http://acm.hdu.edu.cn/showproblem.php?pid=1016
 </a></p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;string.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
 
-int n,cas=1,visit[20],result[20]={0,1}; 
-int p[]={0,0,1,1,0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,0};
+<span class="hljs-type">int</span> n,cas=<span class="hljs-number">1</span>,visit[<span class="hljs-number">20</span>],result[<span class="hljs-number">20</span>]={<span class="hljs-number">0</span>,<span class="hljs-number">1</span>}; 
+<span class="hljs-type">int</span> p[]={<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span>};
 
-void DFS(int pos)
-{
-    int i;
-    if(pos==n &amp;&amp; p[result[1]+result[n]])
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">DFS</span><span class="hljs-params">(<span class="hljs-type">int</span> pos)</span>
+</span>{
+    <span class="hljs-type">int</span> i;
+    <span class="hljs-keyword">if</span>(pos==n &amp;&amp; p[result[<span class="hljs-number">1</span>]+result[n]])
     {
-        printf(&quot;%d&quot;,result[1]);
-        for(i=2;i&lt;=n;i++)
-            printf(&quot; %d&quot;,result[i]);
-        printf(&quot;\n&quot;);
-        return;
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>,result[<span class="hljs-number">1</span>]);
+        <span class="hljs-keyword">for</span>(i=<span class="hljs-number">2</span>;i&lt;=n;i++)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot; %d&quot;</span>,result[i]);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
+        <span class="hljs-keyword">return</span>;
     }
 
-    for(i=2;i&lt;=n;i++)
+    <span class="hljs-keyword">for</span>(i=<span class="hljs-number">2</span>;i&lt;=n;i++)
     {
-        if(!visit[i] &amp;&amp; p[i+result[pos]])
+        <span class="hljs-keyword">if</span>(!visit[i] &amp;&amp; p[i+result[pos]])
         {
-            result[pos+1]=i;
-            visit[i]=1;
-            DFS(pos+1);
-            visit[i]=0;
+            result[pos<span class="hljs-number">+1</span>]=i;
+            visit[i]=<span class="hljs-number">1</span>;
+            <span class="hljs-built_in">DFS</span>(pos<span class="hljs-number">+1</span>);
+            visit[i]=<span class="hljs-number">0</span>;
         }
     }
 }
 
-int main()
-{
-    while(scanf(&quot;%d&quot;,&amp;n)!=EOF )
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span>(<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n)!=EOF )
     {
-        memset(visit,0,sizeof(visit));
-        printf(&quot;Case %d:\n&quot;,cas++);
-        if(n%2==0)
-            DFS(1);
-        printf(&quot;\n&quot;);
+        <span class="hljs-built_in">memset</span>(visit,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(visit));
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Case %d:\n&quot;</span>,cas++);
+        <span class="hljs-keyword">if</span>(n%<span class="hljs-number">2</span>==<span class="hljs-number">0</span>)
+            <span class="hljs-built_in">DFS</span>(<span class="hljs-number">1</span>);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;\n&quot;</span>);
     }
 }
 </code></pre>

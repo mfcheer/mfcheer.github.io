@@ -88,58 +88,58 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/48769443" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/48769443</a></p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdio&gt;
-#include &lt;map&gt;
-#include &lt;algorithm&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int S[300];
-int T[300];
-int K[300];
+<span class="hljs-type">int</span> S[<span class="hljs-number">300</span>];
+<span class="hljs-type">int</span> T[<span class="hljs-number">300</span>];
+<span class="hljs-type">int</span> K[<span class="hljs-number">300</span>];
 
-int main()
-{
-    int len;
-    scanf(&quot;%d&quot;, &amp;len);
-    for (int i = 0;i &lt; len;i++) scanf(&quot;%d&quot;,&amp;K[i]);
-    for (int i = 0;i &lt;= 255;i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> len;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;len);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; len;i++) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;K[i]);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt;= <span class="hljs-number">255</span>;i++)
     {
         S[i] = i;
         T[i] = K[i%len];
     }
-    int j = 0;
-    for (int i = 0;i &lt;= 255;i++)
+    <span class="hljs-type">int</span> j = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt;= <span class="hljs-number">255</span>;i++)
     {
-        j = (j + S[i] + T[i]) % 256;
-        swap(S[i], S[j]);
+        j = (j + S[i] + T[i]) % <span class="hljs-number">256</span>;
+        <span class="hljs-built_in">swap</span>(S[i], S[j]);
     }
 
-    int clear_text[300];
-    int cnt;
-    scanf(&quot;%d&quot;, &amp;cnt);
-    for (int i = 0;i &lt; cnt;i++) scanf(&quot;%d&quot;, &amp;clear_text[i]);
-    int tmp[300];
-    int num = 0;
+    <span class="hljs-type">int</span> clear_text[<span class="hljs-number">300</span>];
+    <span class="hljs-type">int</span> cnt;
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;cnt);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; cnt;i++) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;clear_text[i]);
+    <span class="hljs-type">int</span> tmp[<span class="hljs-number">300</span>];
+    <span class="hljs-type">int</span> num = <span class="hljs-number">0</span>;
 
-    int i = 0;
-    j = 0;
-    while (1)
+    <span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;
+    j = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (<span class="hljs-number">1</span>)
     {
-        i = (i + 1) % 256;
-        j = (j + S[i]) % 256;
-        swap(S[i], S[j]);
-        int t = (S[i] + S[j]) % 256;
+        i = (i + <span class="hljs-number">1</span>) % <span class="hljs-number">256</span>;
+        j = (j + S[i]) % <span class="hljs-number">256</span>;
+        <span class="hljs-built_in">swap</span>(S[i], S[j]);
+        <span class="hljs-type">int</span> t = (S[i] + S[j]) % <span class="hljs-number">256</span>;
         tmp[num++] = S[t];
-        if (num == cnt) break;
+        <span class="hljs-keyword">if</span> (num == cnt) <span class="hljs-keyword">break</span>;
     }
-    int ans[300];
-    for (int i = 0;i &lt; strlen(clear_text);i++)
+    <span class="hljs-type">int</span> ans[<span class="hljs-number">300</span>];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; <span class="hljs-built_in">strlen</span>(clear_text);i++)
         ans[i] = (tmp[i] ^ clear_text[i]);
-    for (int i = 0;i &lt; strlen(clear_text);i++) cout &lt;&lt; ans[i] &lt;&lt; &quot; &quot;;cout &lt;&lt; endl;
-    return 0;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>;i &lt; <span class="hljs-built_in">strlen</span>(clear_text);i++) cout &lt;&lt; ans[i] &lt;&lt; <span class="hljs-string">&quot; &quot;</span>;cout &lt;&lt; endl;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

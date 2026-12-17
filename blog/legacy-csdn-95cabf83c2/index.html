@@ -120,48 +120,48 @@ of time is HH:MM:SS am|pm.</p>
 <p>2 2 20 25 40 1 8</p>
 <p>Sample Output</p>
 <p>08:00:40 am 08:00:08 am</p>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;math.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int t, n;
-int a[10010], b[10010],dp[2100];
-char hh[4], ff[4], mm[4];
-int main()
-{
-	scanf(&quot;%d&quot;,&amp;t);
+<span class="hljs-type">int</span> t, n;
+<span class="hljs-type">int</span> a[<span class="hljs-number">10010</span>], b[<span class="hljs-number">10010</span>],dp[<span class="hljs-number">2100</span>];
+<span class="hljs-type">char</span> hh[<span class="hljs-number">4</span>], ff[<span class="hljs-number">4</span>], mm[<span class="hljs-number">4</span>];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;t);
 
-	while (t--)
+	<span class="hljs-keyword">while</span> (t--)
 	{
-		memset(dp,0,sizeof(dp));
-		scanf(&quot;%d&quot;,&amp;n);
-		for (int i = 1; i &lt;= n; i++)
-			scanf(&quot;%d&quot;,&amp;a[i]);
-		for (int i = 2; i &lt;= n; i++)
-			scanf(&quot;%d&quot;,&amp;b[i]);
+		<span class="hljs-built_in">memset</span>(dp,<span class="hljs-number">0</span>,<span class="hljs-keyword">sizeof</span>(dp));
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;n);
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;a[i]);
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
+			<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>,&amp;b[i]);
 
-		dp[1] = a[1];
+		dp[<span class="hljs-number">1</span>] = a[<span class="hljs-number">1</span>];
 
-		for (int i = 2; i &lt;= n; i++)
-			dp[i] = min(dp[i - 1] + a[i], dp[i - 2] + b[i]);
-		int h = dp[n] / (60 * 60); 
-		int f = (dp[n] - (3600 * h))/60;
-		int m = dp[n] % 60;
-		h += 8;
-		hh[0] = h / 10 + '0', hh[1] = h % 10 + '0';
-		ff[0] = f / 10 + '0'; ff[1] = f % 10 + '0';
-		mm[0] = m / 10 + '0'; mm[1] = m % 10 + '0'; 
-		if (h &lt;= 12)
-			printf(&quot;%s:%s:%s am\n&quot;,hh,ff,mm);
-		else
-			printf(&quot;%s:%s:%s pm\n&quot;, hh, ff, mm);
+		<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++)
+			dp[i] = <span class="hljs-built_in">min</span>(dp[i - <span class="hljs-number">1</span>] + a[i], dp[i - <span class="hljs-number">2</span>] + b[i]);
+		<span class="hljs-type">int</span> h = dp[n] / (<span class="hljs-number">60</span> * <span class="hljs-number">60</span>); 
+		<span class="hljs-type">int</span> f = (dp[n] - (<span class="hljs-number">3600</span> * h))/<span class="hljs-number">60</span>;
+		<span class="hljs-type">int</span> m = dp[n] % <span class="hljs-number">60</span>;
+		h += <span class="hljs-number">8</span>;
+		hh[<span class="hljs-number">0</span>] = h / <span class="hljs-number">10</span> + <span class="hljs-string">&#x27;0&#x27;</span>, hh[<span class="hljs-number">1</span>] = h % <span class="hljs-number">10</span> + <span class="hljs-string">&#x27;0&#x27;</span>;
+		ff[<span class="hljs-number">0</span>] = f / <span class="hljs-number">10</span> + <span class="hljs-string">&#x27;0&#x27;</span>; ff[<span class="hljs-number">1</span>] = f % <span class="hljs-number">10</span> + <span class="hljs-string">&#x27;0&#x27;</span>;
+		mm[<span class="hljs-number">0</span>] = m / <span class="hljs-number">10</span> + <span class="hljs-string">&#x27;0&#x27;</span>; mm[<span class="hljs-number">1</span>] = m % <span class="hljs-number">10</span> + <span class="hljs-string">&#x27;0&#x27;</span>; 
+		<span class="hljs-keyword">if</span> (h &lt;= <span class="hljs-number">12</span>)
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%s:%s:%s am\n&quot;</span>,hh,ff,mm);
+		<span class="hljs-keyword">else</span>
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%s:%s:%s pm\n&quot;</span>, hh, ff, mm);
 
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

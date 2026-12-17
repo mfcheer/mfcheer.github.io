@@ -88,39 +88,39 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/40399639" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/40399639</a></p>
 <p>简单的贪心  开始的时候考虑麻烦了</p>
-<pre><code>#include &quot;stdio.h&quot;
-#include &quot;string.h&quot;
-#include &quot;math.h&quot;
-#include &quot;stdlib.h&quot;
-#include &lt;iostream&gt;
-#include &lt;algorithm&gt;
-#include &lt;stdlib.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdio.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;string.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;math.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;stdlib.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdlib.h&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-struct
+<span class="hljs-keyword">struct</span>
 {
-    long long cost;
-    long long weight;
-}p[10010];
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> cost;
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> weight;
+}p[<span class="hljs-number">10010</span>];
 
-int main()
-{
-    int n,s;
-    while (scanf (&quot;%d%d&quot;,&amp;n,&amp;s)!=EOF)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n,s;
+    <span class="hljs-keyword">while</span> (<span class="hljs-built_in">scanf</span> (<span class="hljs-string">&quot;%d%d&quot;</span>,&amp;n,&amp;s)!=EOF)
     {
-        for (int i=1;i&lt;=n;i++)
-            scanf(&quot;%I64d%I64d&quot;,&amp;p[i].cost,&amp;p[i].weight);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%I64d%I64d&quot;</span>,&amp;p[i].cost,&amp;p[i].weight);
 
-        long long ans=0;
+        <span class="hljs-type">long</span> <span class="hljs-type">long</span> ans=<span class="hljs-number">0</span>;
 
-        for (int i=2;i&lt;=n;i++)
-            p[i].cost=min( p[i-1].cost+s, p[i].cost );
-        for (int i=1;i&lt;=n;i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">2</span>;i&lt;=n;i++)
+            p[i].cost=<span class="hljs-built_in">min</span>( p[i<span class="hljs-number">-1</span>].cost+s, p[i].cost );
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;=n;i++)
             ans+=p[i].cost * p[i].weight;
-        printf(&quot;%I64d\n&quot;,ans);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%I64d\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

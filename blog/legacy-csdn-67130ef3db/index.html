@@ -88,7 +88,7 @@
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/50829983" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/50829983</a></p>
 <h2 id="sizeof()计算类大小的一些基本原则：" tabindex="-1">sizeof()计算类大小的一些基本原则：</h2>
-<pre><code>   (1)类的大小为类的非静态成员数据的类型大小之和，也就是说静态成员数据不作考虑；
+<pre><code class="hljs">   (1)类的大小为类的非静态成员数据的类型大小之和，也就是说静态成员数据不作考虑；
 
    (2)类的总大小也遵守类似class字节对齐的，调整规则；(参考５分钟搞定内存字节对齐)
 
@@ -102,55 +102,55 @@
 <p>当我们声明该类型的实例时，必须在内存中占有一定得空间，否则无法使用这些实例。至于占多少内存，由编译器决定。在Visual
 Studio中，每个空类型的实例占用1字节的空间。</p>
 <h2 id="例子：" tabindex="-1">例子：</h2>
-<pre><code>#include &lt;stdio.h&gt;
-#include &lt;math.h&gt;
-#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-class A
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span>
 {
 
 };
 
-class B
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">B</span>
 {
-public:
-    int x;
+<span class="hljs-keyword">public</span>:
+    <span class="hljs-type">int</span> x;
 };
 
-class C
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">C</span>
 {
-    static int x;
+    <span class="hljs-type">static</span> <span class="hljs-type">int</span> x;
 };
 
-class D
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">D</span>
 {
-    static int x() {};
+    <span class="hljs-function"><span class="hljs-type">static</span> <span class="hljs-type">int</span> <span class="hljs-title">x</span><span class="hljs-params">()</span> </span>{};
 };
 
-class E
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">E</span>
 {
-    virtual int x() {};
+    <span class="hljs-function"><span class="hljs-keyword">virtual</span> <span class="hljs-type">int</span> <span class="hljs-title">x</span><span class="hljs-params">()</span> </span>{};
 };
 
-class F
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">F</span>
 {
-    int x() {};
+    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">x</span><span class="hljs-params">()</span> </span>{};
 };
 
-int main()
-{
-    cout &lt;&lt; sizeof(A) &lt;&lt; endl;
-    cout &lt;&lt; sizeof(B) &lt;&lt; endl;
-    cout &lt;&lt; sizeof(C) &lt;&lt; endl;
-    cout &lt;&lt; sizeof(D) &lt;&lt; endl;
-    cout &lt;&lt; sizeof(E) &lt;&lt; endl;
-    cout &lt;&lt; sizeof(F) &lt;&lt; endl;
-    return 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    cout &lt;&lt; <span class="hljs-keyword">sizeof</span>(A) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-keyword">sizeof</span>(B) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-keyword">sizeof</span>(C) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-keyword">sizeof</span>(D) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-keyword">sizeof</span>(E) &lt;&lt; endl;
+    cout &lt;&lt; <span class="hljs-keyword">sizeof</span>(F) &lt;&lt; endl;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
-/*
+<span class="hljs-comment">/*
 输出：
 1
 4
@@ -158,7 +158,7 @@ int main()
 1
 4
 1
-*/
+*/</span>
 </code></pre>
 
                 </div>

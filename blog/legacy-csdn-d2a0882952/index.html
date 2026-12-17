@@ -87,52 +87,52 @@
                 </header>
                 <div class="post-body">
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/43087169" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/43087169</a></p>
-<pre><code>/*
+<pre><code class="hljs language-cpp"><span class="hljs-comment">/*
 	并查集模板
 		by：mfcheer
-*/
+*/</span>
 
-#include &lt;iostream&gt;  
-#include &lt;cstdio&gt;  
-#include &lt;string&gt;  
-#include &lt;cstring&gt;  
-#include &lt;cstdlib&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;vector&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdlib&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
 
-using namespace std;
-#define N 100010
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> N 100010</span>
 
-int n, m;
-int fa[N];
+<span class="hljs-type">int</span> n, m;
+<span class="hljs-type">int</span> fa[N];
 
-int findd(int x)
-{
-	if (fa[x] == -1)
-		return x;
-	else
-		return fa[x] = findd(fa[x]);
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">findd</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span>
+</span>{
+	<span class="hljs-keyword">if</span> (fa[x] == <span class="hljs-number">-1</span>)
+		<span class="hljs-keyword">return</span> x;
+	<span class="hljs-keyword">else</span>
+		<span class="hljs-keyword">return</span> fa[x] = <span class="hljs-built_in">findd</span>(fa[x]);
 }
 
-void un(int x, int y)
-{
-	int fx = findd(x);
-	int fy = findd(y);
-	if (fx == fy)
-		return;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">un</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span>
+</span>{
+	<span class="hljs-type">int</span> fx = <span class="hljs-built_in">findd</span>(x);
+	<span class="hljs-type">int</span> fy = <span class="hljs-built_in">findd</span>(y);
+	<span class="hljs-keyword">if</span> (fx == fy)
+		<span class="hljs-keyword">return</span>;
 	fa[fx] = fy;
 }
 
-int main()
-{
-	memset(fa, -1, sizeof(fa));
-	while (cin &gt;&gt; n &gt;&gt; m)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+	<span class="hljs-built_in">memset</span>(fa, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(fa));
+	<span class="hljs-keyword">while</span> (cin &gt;&gt; n &gt;&gt; m)
 	{
-		un(n,m);
+		<span class="hljs-built_in">un</span>(n,m);
 	}
-	return 0;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

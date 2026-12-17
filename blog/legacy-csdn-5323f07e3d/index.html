@@ -90,56 +90,56 @@
 <p>回调函数就是一个通过函数指针调用的函数。如果你把函数的指针（地址）作为参数传递给另一个函数，当这个指针被用来调用其所指向的函数时，我们就说这是回调函数。回调函数不是由该函数的实现方直接调用，而是在特定的事件或条件发生时由另外的一方调用的，用于对该事件或条件进行响应。</p>
 <p>函数指针<br>
 （1）概念：指针是一个变量，是用来指向内存地址的。一个程序运行时，所有和运行相关的物件都是需要加载到内存中，这就决定了程序运行时的任何物件都可以用指针来指向它。函数是存放在内存代码区域内的，它们同样有地址，因此同样可以用指针来存取函数，把这种指向函数入口地址的指针称为函数指针。</p>
-<pre><code>void Invoke(char* s)
-{
-    printf(s);
+<pre><code class="hljs language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Invoke</span><span class="hljs-params">(<span class="hljs-type">char</span>* s)</span>
+</span>{
+    <span class="hljs-built_in">printf</span>(s);
 }
-int main()
-{
-    void (*fp)(char* s);    //声明一个函数指针(fp)        
-    fp=Invoke;              //将Invoke函数的入口地址赋值给fp
-    fp(&quot;Hello World!\n&quot;);   //函数指针fp实现函数调用
-    return 0;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-built_in">void</span> (*fp)(<span class="hljs-type">char</span>* s);    <span class="hljs-comment">//声明一个函数指针(fp)        </span>
+    fp=Invoke;              <span class="hljs-comment">//将Invoke函数的入口地址赋值给fp</span>
+    <span class="hljs-built_in">fp</span>(<span class="hljs-string">&quot;Hello World!\n&quot;</span>);   <span class="hljs-comment">//函数指针fp实现函数调用</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 <p>回调样式例子：</p>
-<pre><code>//定义回调函数
-void PrintfText() 
-{
-    printf(&quot;Hello World!\n&quot;);
+<pre><code class="hljs language-cpp"><span class="hljs-comment">//定义回调函数</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">PrintfText</span><span class="hljs-params">()</span> 
+</span>{
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Hello World!\n&quot;</span>);
 }
 
-//定义实现回调函数的&quot;调用函数&quot;
-void CallPrintfText(void (*callfuct)())
-{
-    callfuct();
+<span class="hljs-comment">//定义实现回调函数的&quot;调用函数&quot;</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">CallPrintfText</span><span class="hljs-params">(<span class="hljs-type">void</span> (*callfuct)())</span>
+</span>{
+    <span class="hljs-built_in">callfuct</span>();
 }
 
-//在main函数中实现函数回调
-int main(int argc,char* argv[])
-{
-    CallPrintfText(PrintfText);
-    return 0;
+<span class="hljs-comment">//在main函数中实现函数回调</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">int</span> argc,<span class="hljs-type">char</span>* argv[])</span>
+</span>{
+    <span class="hljs-built_in">CallPrintfText</span>(PrintfText);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 
 
-//定义带参回调函数
-void PrintfText(char* s) 
-{
-    printf(s);
+<span class="hljs-comment">//定义带参回调函数</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">PrintfText</span><span class="hljs-params">(<span class="hljs-type">char</span>* s)</span> 
+</span>{
+    <span class="hljs-built_in">printf</span>(s);
 }
 
-//定义实现带参回调函数的&quot;调用函数&quot;
-void CallPrintfText(void (*callfuct)(char*),char* s)
-{
-    callfuct(s);
+<span class="hljs-comment">//定义实现带参回调函数的&quot;调用函数&quot;</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">CallPrintfText</span><span class="hljs-params">(<span class="hljs-type">void</span> (*callfuct)(<span class="hljs-type">char</span>*),<span class="hljs-type">char</span>* s)</span>
+</span>{
+    <span class="hljs-built_in">callfuct</span>(s);
 }
 
-//在main函数中实现带参的函数回调
-int main(int argc,char* argv[])
-{
-    CallPrintfText(PrintfText,&quot;Hello World!\n&quot;);
-    return 0;
+<span class="hljs-comment">//在main函数中实现带参的函数回调</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">(<span class="hljs-type">int</span> argc,<span class="hljs-type">char</span>* argv[])</span>
+</span>{
+    <span class="hljs-built_in">CallPrintfText</span>(PrintfText,<span class="hljs-string">&quot;Hello World!\n&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

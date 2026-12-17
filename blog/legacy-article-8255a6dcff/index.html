@@ -101,13 +101,13 @@
 <p>4.组合维度(Joint Dimensions)，组合维度是将几个维度组合成一个维度，使得这几个维度在cuboid中总是同时出现，适合总是出现在一起的维度。一个有n个维度的组合维度可以使cuboid数量从2^n 降到2</p>
 <h2 id="注意事项" tabindex="-1">注意事项</h2>
 <p>当我们的度量中有count distinct 类型的时候, 我们在构建cube的时候需要编辑配置，点击Edit(Json),然后在配置中加上:</p>
-<pre><code>&quot;dictionaries&quot;: [ 
-  { 
-    &quot;column&quot;: &quot;colname&quot;, 
-    &quot;reuse&quot;: &quot;colname&quot;, 
-    &quot;builder&quot;: &quot;org.apache.kylin.dict.GlobalDictionaryBuilder&quot;
-  } 
-],
+<pre><code class="hljs language-json"><span class="hljs-attr">&quot;dictionaries&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> 
+  <span class="hljs-punctuation">{</span> 
+    <span class="hljs-attr">&quot;column&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;colname&quot;</span><span class="hljs-punctuation">,</span> 
+    <span class="hljs-attr">&quot;reuse&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;colname&quot;</span><span class="hljs-punctuation">,</span> 
+    <span class="hljs-attr">&quot;builder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;org.apache.kylin.dict.GlobalDictionaryBuilder&quot;</span>
+  <span class="hljs-punctuation">}</span> 
+<span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
 </code></pre>
 <p>度量sum类型必选是数字类型，不能是字符串类型，如果是字符串类型需要先在hive中将其修改成数字类型</p>
 <p>Kylin将空字符串认为是null</p>

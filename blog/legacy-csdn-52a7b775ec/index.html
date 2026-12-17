@@ -91,163 +91,163 @@
 </a></p>
 <p>解法：拆人</p>
 <p>代码：</p>
-<pre><code>#include &lt;stdio.h&gt;  
-#include &lt;ctime&gt;  
-#include &lt;math.h&gt;  
-#include &lt;limits.h&gt;  
-#include &lt;complex&gt;  
-#include &lt;string&gt;  
-#include &lt;functional&gt;  
-#include &lt;iterator&gt;  
-#include &lt;algorithm&gt;  
-#include &lt;vector&gt;  
-#include &lt;stack&gt;  
-#include &lt;queue&gt;  
-#include &lt;set&gt;  
-#include &lt;map&gt;  
-#include &lt;list&gt;  
-#include &lt;bitset&gt;  
-#include &lt;sstream&gt;  
-#include &lt;iomanip&gt;  
-#include &lt;fstream&gt;  
-#include &lt;iostream&gt;  
-#include &lt;ctime&gt;  
-#include &lt;cmath&gt;  
-#include &lt;cstring&gt;  
-#include &lt;cstdio&gt;  
-#include &lt;time.h&gt;  
-#include &lt;ctype.h&gt;  
-#include &lt;string.h&gt;  
-#include &lt;assert.h&gt;  
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctime&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;limits.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;complex&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;functional&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iterator&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;vector&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stack&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;set&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;map&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;list&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bitset&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;sstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iomanip&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;fstream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctime&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cmath&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;time.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;ctype.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span>  </span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;assert.h&gt;</span>  </span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-const int MAXN = 50010;//点数的最大值
-const int MAXM = 90001000;//边数的最大值
-const int INF = 0x3f3f3f3f;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">50010</span>;<span class="hljs-comment">//点数的最大值</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXM = <span class="hljs-number">90001000</span>;<span class="hljs-comment">//边数的最大值</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">0x3f3f3f3f</span>;
 
-struct Edge
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Edge</span>
 {
-    int to, next, cap, flow;
-}edge[MAXM];//注意是MAXM
-int tol;
-int head[MAXN];
-int gap[MAXN], dep[MAXN], pre[MAXN], cur[MAXN];
-void init()
-{
-    tol = 0;
-    memset(head, -1, sizeof(head));
+    <span class="hljs-type">int</span> to, next, cap, flow;
+}edge[MAXM];<span class="hljs-comment">//注意是MAXM</span>
+<span class="hljs-type">int</span> tol;
+<span class="hljs-type">int</span> head[MAXN];
+<span class="hljs-type">int</span> gap[MAXN], dep[MAXN], pre[MAXN], cur[MAXN];
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">()</span>
+</span>{
+    tol = <span class="hljs-number">0</span>;
+    <span class="hljs-built_in">memset</span>(head, <span class="hljs-number">-1</span>, <span class="hljs-keyword">sizeof</span>(head));
 }
-//加边，单向图三个参数，双向图四个参数
-void addedge(int u, int v, int w, int rw = 0)
-{
+<span class="hljs-comment">//加边，单向图三个参数，双向图四个参数</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">addedge</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v, <span class="hljs-type">int</span> w, <span class="hljs-type">int</span> rw = <span class="hljs-number">0</span>)</span>
+</span>{
     edge[tol].to = v; edge[tol].cap = w; edge[tol].next = head[u];
-    edge[tol].flow = 0; head[u] = tol++;
+    edge[tol].flow = <span class="hljs-number">0</span>; head[u] = tol++;
     edge[tol].to = u; edge[tol].cap = rw; edge[tol].next = head[v];
-    edge[tol].flow = 0; head[v] = tol++;
+    edge[tol].flow = <span class="hljs-number">0</span>; head[v] = tol++;
 }
-//输入参数：起点、终点、点的总数
-//点的编号没有影响，只要输入点的总数
-int sap(int start, int end, int N)
-{
-    memset(gap, 0, sizeof(gap));
-    memset(dep, 0, sizeof(dep));
-    memcpy(cur, head, sizeof(head));
-    int u = start;
-    pre[u] = -1;
-    gap[0] = N;
-    int ans = 0;
-    while (dep[start] &lt; N)
+<span class="hljs-comment">//输入参数：起点、终点、点的总数</span>
+<span class="hljs-comment">//点的编号没有影响，只要输入点的总数</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sap</span><span class="hljs-params">(<span class="hljs-type">int</span> start, <span class="hljs-type">int</span> end, <span class="hljs-type">int</span> N)</span>
+</span>{
+    <span class="hljs-built_in">memset</span>(gap, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(gap));
+    <span class="hljs-built_in">memset</span>(dep, <span class="hljs-number">0</span>, <span class="hljs-keyword">sizeof</span>(dep));
+    <span class="hljs-built_in">memcpy</span>(cur, head, <span class="hljs-keyword">sizeof</span>(head));
+    <span class="hljs-type">int</span> u = start;
+    pre[u] = <span class="hljs-number">-1</span>;
+    gap[<span class="hljs-number">0</span>] = N;
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">while</span> (dep[start] &lt; N)
     {
-        if (u == end)
+        <span class="hljs-keyword">if</span> (u == end)
         {
-            int Min = INF;
-            for (int i = pre[u]; i != -1; i = pre[edge[i ^ 1].to])
-                if (Min &gt; edge[i].cap - edge[i].flow)
+            <span class="hljs-type">int</span> Min = INF;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = pre[u]; i != <span class="hljs-number">-1</span>; i = pre[edge[i ^ <span class="hljs-number">1</span>].to])
+                <span class="hljs-keyword">if</span> (Min &gt; edge[i].cap - edge[i].flow)
                     Min = edge[i].cap - edge[i].flow;
-            for (int i = pre[u]; i != -1; i = pre[edge[i ^ 1].to])
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = pre[u]; i != <span class="hljs-number">-1</span>; i = pre[edge[i ^ <span class="hljs-number">1</span>].to])
             {
                 edge[i].flow += Min;
-                edge[i ^ 1].flow -= Min;
+                edge[i ^ <span class="hljs-number">1</span>].flow -= Min;
             }
             u = start;
             ans += Min;
-            continue;
+            <span class="hljs-keyword">continue</span>;
         }
-        bool flag = false;
-        int v;
-        for (int i = cur[u]; i != -1; i = edge[i].next)
+        <span class="hljs-type">bool</span> flag = <span class="hljs-literal">false</span>;
+        <span class="hljs-type">int</span> v;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = cur[u]; i != <span class="hljs-number">-1</span>; i = edge[i].next)
         {
             v = edge[i].to;
-            if (edge[i].cap - edge[i].flow &amp;&amp; dep[v] + 1 == dep[u])
+            <span class="hljs-keyword">if</span> (edge[i].cap - edge[i].flow &amp;&amp; dep[v] + <span class="hljs-number">1</span> == dep[u])
             {
-                flag = true;
+                flag = <span class="hljs-literal">true</span>;
                 cur[u] = pre[v] = i;
-                break;
+                <span class="hljs-keyword">break</span>;
             }
         }
-        if (flag)
+        <span class="hljs-keyword">if</span> (flag)
         {
             u = v;
-            continue;
+            <span class="hljs-keyword">continue</span>;
         }
-        int Min = N;
-        for (int i = head[u]; i != -1; i = edge[i].next)
-            if (edge[i].cap - edge[i].flow &amp;&amp; dep[edge[i].to] &lt; Min)
+        <span class="hljs-type">int</span> Min = N;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = head[u]; i != <span class="hljs-number">-1</span>; i = edge[i].next)
+            <span class="hljs-keyword">if</span> (edge[i].cap - edge[i].flow &amp;&amp; dep[edge[i].to] &lt; Min)
             {
                 Min = dep[edge[i].to];
                 cur[u] = i;
             }
         gap[dep[u]]--;
-        if (!gap[dep[u]])return ans;
-        dep[u] = Min + 1;
+        <span class="hljs-keyword">if</span> (!gap[dep[u]])<span class="hljs-keyword">return</span> ans;
+        dep[u] = Min + <span class="hljs-number">1</span>;
         gap[dep[u]]++;
-        if (u != start) u = edge[pre[u] ^ 1].to;
+        <span class="hljs-keyword">if</span> (u != start) u = edge[pre[u] ^ <span class="hljs-number">1</span>].to;
     }
-    return ans;
+    <span class="hljs-keyword">return</span> ans;
 }
 
 
-int n, f, d;
-char s[300];
-int F[300], D[300];
+<span class="hljs-type">int</span> n, f, d;
+<span class="hljs-type">char</span> s[<span class="hljs-number">300</span>];
+<span class="hljs-type">int</span> F[<span class="hljs-number">300</span>], D[<span class="hljs-number">300</span>];
 
-int main()
-{
-    while (~scanf(&quot;%d%d%d&quot;, &amp;n, &amp;f, &amp;d))
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-keyword">while</span> (~<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;n, &amp;f, &amp;d))
     {
-        init();
-        for (int i = 1; i &lt;= f; i++) scanf(&quot;%d&quot;, &amp;F[i]);
-        for (int i = 1; i &lt;= d; i++) scanf(&quot;%d&quot;, &amp;D[i]);
+        <span class="hljs-built_in">init</span>();
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= f; i++) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;F[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= d; i++) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;D[i]);
 
-        for (int i = 1; i &lt;= f; i++) addedge(0, i, F[i]);
-        for (int i = 1; i &lt;= d; i++) addedge(f + n + n + i, f + n + n + d + 1, D[i]);
-        for (int i = 1; i &lt;= n; i++) addedge(f + i, f + n + i, 1);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= f; i++) <span class="hljs-built_in">addedge</span>(<span class="hljs-number">0</span>, i, F[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= d; i++) <span class="hljs-built_in">addedge</span>(f + n + n + i, f + n + n + d + <span class="hljs-number">1</span>, D[i]);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) <span class="hljs-built_in">addedge</span>(f + i, f + n + i, <span class="hljs-number">1</span>);
 
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
 
-            scanf(&quot;%s&quot;, s);
-            for (int k = 0; k &lt; f; k++)//食物
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, s);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>; k &lt; f; k++)<span class="hljs-comment">//食物</span>
             {
-                if (s[k] == 'Y')
-                    addedge(k + 1, f + i , 1);
+                <span class="hljs-keyword">if</span> (s[k] == <span class="hljs-string">&#x27;Y&#x27;</span>)
+                    <span class="hljs-built_in">addedge</span>(k + <span class="hljs-number">1</span>, f + i , <span class="hljs-number">1</span>);
             }
 
         }
-        for (int i = 1; i &lt;= n; i++)
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++)
         {
-            scanf(&quot;%s&quot;, s);
-            for (int k = 0; k &lt; d; k++)//水
+            <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%s&quot;</span>, s);
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> k = <span class="hljs-number">0</span>; k &lt; d; k++)<span class="hljs-comment">//水</span>
             {
-                if (s[k] == 'Y')
-                    addedge(i + f + n, f + n + n + k + 1, 1);
+                <span class="hljs-keyword">if</span> (s[k] == <span class="hljs-string">&#x27;Y&#x27;</span>)
+                    <span class="hljs-built_in">addedge</span>(i + f + n, f + n + n + k + <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
             }
         }
-        int ans = sap(0, f + d + n + n + 1, f + d + n + n + 2);
-        printf(&quot;%d\n&quot;,ans);
+        <span class="hljs-type">int</span> ans = <span class="hljs-built_in">sap</span>(<span class="hljs-number">0</span>, f + d + n + n + <span class="hljs-number">1</span>, f + d + n + n + <span class="hljs-number">2</span>);
+        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>,ans);
     }
-    return 0;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 </code></pre>
 

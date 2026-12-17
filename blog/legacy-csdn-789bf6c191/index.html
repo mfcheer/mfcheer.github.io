@@ -89,27 +89,27 @@
 <p>版权声明：转载请注明出处。 <a href="https://blog.csdn.net/u014427196/article/details/44466461" target="_blank" rel="noreferrer">https://blog.csdn.net/u014427196/article/details/44466461</a></p>
 <p>参考自： <a href="http://quartergeek.com/sieve-prime-in-linear-time/" target="_blank" rel="noreferrer"> 点击链接 </a><br>
 主要代码：</p>
-<pre><code>const int MAXN = 10000010;  
+<pre><code class="hljs language-cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">10000010</span>;  
 
-bool com[MAXN];  
-int primes, prime[MAXN/10]; 
+<span class="hljs-type">bool</span> com[MAXN];  
+<span class="hljs-type">int</span> primes, prime[MAXN/<span class="hljs-number">10</span>]; 
 
-void solve(int n)  
-{  
-    primes = 0;  
-    memset(com,false,sizeof(com));  
-    com[0] = com[1] = true;  
-    for (int i = 2; i &lt;= n; ++i)  
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span>  
+</span>{  
+    primes = <span class="hljs-number">0</span>;  
+    <span class="hljs-built_in">memset</span>(com,<span class="hljs-literal">false</span>,<span class="hljs-keyword">sizeof</span>(com));  
+    com[<span class="hljs-number">0</span>] = com[<span class="hljs-number">1</span>] = <span class="hljs-literal">true</span>;  
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; ++i)  
     {  
-        if (!com[i])  
+        <span class="hljs-keyword">if</span> (!com[i])  
         {  
             prime[++primes] = i;  
         }  
-        for (int j = 1; j &lt;= primes &amp;&amp; i*prime[j] &lt;= n; ++j)  
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>; j &lt;= primes &amp;&amp; i*prime[j] &lt;= n; ++j)  
         {  
-            com[i*prime[j]] = true;  
-            if (!(i % prime[j]))  
-                break;  
+            com[i*prime[j]] = <span class="hljs-literal">true</span>;  
+            <span class="hljs-keyword">if</span> (!(i % prime[j]))  
+                <span class="hljs-keyword">break</span>;  
         }  
     }  
 }  
@@ -119,8 +119,8 @@ void solve(int n)
 最难理解的是：
 
 
-if (!(i % prime[j]))  
-                break;  
+<span class="hljs-keyword">if</span> (!(i % prime[j]))  
+                <span class="hljs-keyword">break</span>;  
 
 
 要从下面两个方面：
@@ -131,9 +131,9 @@ if (!(i % prime[j]))
 对于合数，一定可以分解为一个最小素因子和其他数的乘积。
 比如：
 合数 i = p（最小素因子）* a;
-若 i%prime[k] ==0;
-则 p * a * prime[k+1] 可以被后面的 a * prime[k+1] 再乘以素数 p 筛选出来，
-    （显而p&lt;prime[k+1]） 所以i%prime[k] == 0 时要停止。
+若 i%prime[k] ==<span class="hljs-number">0</span>;
+则 p * a * prime[k<span class="hljs-number">+1</span>] 可以被后面的 a * prime[k<span class="hljs-number">+1</span>] 再乘以素数 p 筛选出来，
+    （显而p&lt;prime[k<span class="hljs-number">+1</span>]） 所以i%prime[k] == <span class="hljs-number">0</span> 时要停止。
 </code></pre>
 
                 </div>

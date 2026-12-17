@@ -108,102 +108,102 @@
 <p>拉链法又叫链地址法，适合处理冲突比较严重的情况。基本思想是把所有关键字为同义词的记录存储在同一个</p>
 <p>线性链  表中。</p>
 <p>代码：</p>
-<pre><code>#include &lt;iostream&gt;
-#include &lt;string.h&gt;
-#include &lt;stdio.h&gt;
+<pre><code class="hljs language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;string.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span>
 
-using namespace std;
-const int N = 35;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">35</span>;
 
-struct node
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>
 {
-    int key;    //关键字
-    int len;    //每个节点引出的链表长度
-    bool flag;  //有数据的标志
+    <span class="hljs-type">int</span> key;    <span class="hljs-comment">//关键字</span>
+    <span class="hljs-type">int</span> len;    <span class="hljs-comment">//每个节点引出的链表长度</span>
+    <span class="hljs-type">bool</span> flag;  <span class="hljs-comment">//有数据的标志</span>
     node *next;
 };
 
 node list[N];
 
-void Init(node list[])
-{
-    for(int i=0; i&lt;N; i++)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Init</span><span class="hljs-params">(node list[])</span>
+</span>{
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>; i&lt;N; i++)
     {
-        list[i].len = 0;
-        list[i].flag = 0;
-        list[i].next = NULL;
+        list[i].len = <span class="hljs-number">0</span>;
+        list[i].flag = <span class="hljs-number">0</span>;
+        list[i].next = <span class="hljs-literal">NULL</span>;
     }
 }
 
-void Insert(node list[], int val, int m)
-{
-    int id = val % m;
-    if(!list[id].flag)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Insert</span><span class="hljs-params">(node list[], <span class="hljs-type">int</span> val, <span class="hljs-type">int</span> m)</span>
+</span>{
+    <span class="hljs-type">int</span> id = val % m;
+    <span class="hljs-keyword">if</span>(!list[id].flag)
     {
         list[id].key = val;
-        list[id].flag = 1;
+        list[id].flag = <span class="hljs-number">1</span>;
     }
-    else
+    <span class="hljs-keyword">else</span>
     {
-        node *p = new node();
+        node *p = <span class="hljs-keyword">new</span> <span class="hljs-built_in">node</span>();
         p-&gt;key = val;
         p-&gt;next = list[id].next;
         list[id].next = p;
     }
 }
 
-//输出HashTable
-void Print(node list[], int m)
-{
-    for(int i=0; i&lt;m; i++)
+<span class="hljs-comment">//输出HashTable</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Print</span><span class="hljs-params">(node list[], <span class="hljs-type">int</span> m)</span>
+</span>{
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>; i&lt;m; i++)
     {
         node *p = list[i].next;
-        if(!list[i].flag)
-            printf(&quot;The %dth record is NULL!\n&quot;, i);
-        else
+        <span class="hljs-keyword">if</span>(!list[i].flag)
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;The %dth record is NULL!\n&quot;</span>, i);
+        <span class="hljs-keyword">else</span>
         {
-            printf(&quot;The %dth record is %d&quot;, i, list[i].key);
+            <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;The %dth record is %d&quot;</span>, i, list[i].key);
             list[i].len++;
-            while(p)
+            <span class="hljs-keyword">while</span>(p)
             {
-                printf(&quot;-&gt;%d&quot;, p-&gt;key);
+                <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;-&gt;%d&quot;</span>, p-&gt;key);
                 p = p-&gt;next;
                 list[i].len++;
             }
-            puts(&quot;&quot;);
+            <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;&quot;</span>);
         }
     }
 }
 
-//计算平均查找长度
-double ASL(node list[], int m)
-{
-    double ans = 0;
-    for(int i=0; i&lt;m; i++)
-        ans += (list[i].len + 1) * list[i].len / 2.0;
-    return ans / m;
+<span class="hljs-comment">//计算平均查找长度</span>
+<span class="hljs-function"><span class="hljs-type">double</span> <span class="hljs-title">ASL</span><span class="hljs-params">(node list[], <span class="hljs-type">int</span> m)</span>
+</span>{
+    <span class="hljs-type">double</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>; i&lt;m; i++)
+        ans += (list[i].len + <span class="hljs-number">1</span>) * list[i].len / <span class="hljs-number">2.0</span>;
+    <span class="hljs-keyword">return</span> ans / m;
 }
 
-int main()
-{
-    int n, m;
-    Init(list);
-    scanf(&quot;%d %d&quot;, &amp;n, &amp;m);
-    for(int i=0; i&lt;n; i++)
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span>
+</span>{
+    <span class="hljs-type">int</span> n, m;
+    <span class="hljs-built_in">Init</span>(list);
+    <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d %d&quot;</span>, &amp;n, &amp;m);
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>; i&lt;n; i++)
     {
-        int val;
-        scanf(&quot;%d&quot;, &amp;val);
-        Insert(list, val, m);
+        <span class="hljs-type">int</span> val;
+        <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;val);
+        <span class="hljs-built_in">Insert</span>(list, val, m);
     }
-    Print(list, m);
-    printf(&quot;The Average Search Length is %.5lf\n&quot;, ASL(list, m));
-    return 0;
+    <span class="hljs-built_in">Print</span>(list, m);
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;The Average Search Length is %.5lf\n&quot;</span>, <span class="hljs-built_in">ASL</span>(list, m));
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
 }
 
-/**
+<span class="hljs-comment">/**
 12 11
 47 7 29 11 16 92 22 8 3 37 89 50
-*/
+*/</span>
 </code></pre>
 <p>关于拉链法还可以参考：  <a href="http://www.51nod.com/question/index.html#!questionId=1191" target="_blank" rel="noreferrer"> http://www.51nod.com/question/index.html#!questionId=1191
 </a></p>
