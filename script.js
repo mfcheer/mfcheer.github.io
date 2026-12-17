@@ -259,7 +259,7 @@ if (document.getElementById('beijingTime')) {
     const cards = Array.from(grid.querySelectorAll('.project-card'));
     if (!cards.length) return;
 
-    // 动态同步项目计数（如：6 个项目）
+    // 动态同步项目计数（如：7 个项目）
     const countEl = document.querySelector('#projects .moment-count');
     if (countEl) countEl.textContent = `${cards.length} 个项目`;
 
@@ -4062,7 +4062,7 @@ function loadDiaryArchive() {
         { title: "在用", desc: "日常主力使用的设备与软件", url: "/uses/", icon: "🎒", badge: "导航" },
         { title: "日志", desc: "625+ 篇技术长文与沉淀", url: "/blog/", icon: "📝", badge: "导航" },
         { title: "书影音", desc: "看过、读过与玩过", url: "/#media", icon: "🎬", badge: "首页板块" },
-        { title: "作品与动态", desc: "彩虹小队、Still、TripNote、微信亲密度分析、AIMate、家庭健康与贡献热力图", url: "/#projects", icon: "🧩", badge: "首页板块" },
+        { title: "作品与动态", desc: "彩虹小队、Still、TripNote、微信亲密度分析、AIMate、家庭健康、TimeNook 与贡献热力图", url: "/#projects", icon: "🧩", badge: "首页板块" },
         // { title: "留言板", desc: "欢迎交流与留言", url: "/#guestbook", icon: "💌", badge: "导航" }, // 暂隐藏入口，相关代码保留
         {
             title: "切换主题模式",
