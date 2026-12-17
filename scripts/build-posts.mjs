@@ -94,32 +94,61 @@ const SUPPORTED_AUTO_LANGS = [
     'java', 'sql', 'bash', 'shell', 'json', 'html', 'css', 'rust', 'yaml'
 ];
 
+function guessExplicitLang(code) {
+    const trimmed = String(code || '').trim();
+    if (!trimmed) return '';
+    if (/(?:^|\n)\s*#include\s*[<"]|\busing\s+namespace\s+std\b|\b(?:std::|cout\s*<<|cin\s*>>|endl\b)/.test(trimmed)) {
+        return 'cpp';
+    }
+    if (/(?:^|\n)\s*(?:CREATE\s+TABLE|ALTER\s+TABLE|INSERT\s+INTO|SELECT\s+[\s\S]+?\s+FROM)\b/i.test(trimmed)) {
+        return 'sql';
+    }
+    return '';
+}
+
+function renderHighlightedCode(code, lang, escapeHtml) {
+    const raw = String(code || '');
+    if (lang && hljs.getLanguage(lang)) {
+        try {
+            return `<pre><code class="hljs language-${esc(lang)}">${hljs.highlight(raw, { language: lang, ignoreIllegals: true }).value}</code></pre>`;
+        } catch (e) {
+            /* fallthrough */
+        }
+    }
+    // 未指定语言（含历史文章的 4 空格/Tab 缩进代码块）时，先尝试高置信语法特征，再在常用语言子集中自动推断
+    const trimmed = raw.trim();
+    if (trimmed.length > 6) {
+        const guessed = guessExplicitLang(trimmed);
+        if (guessed && hljs.getLanguage(guessed)) {
+            try {
+                return `<pre><code class="hljs language-${esc(guessed)}">${hljs.highlight(raw, { language: guessed, ignoreIllegals: true }).value}</code></pre>`;
+            } catch (e) {
+                /* fallthrough */
+            }
+        }
+        try {
+            const auto = hljs.highlightAuto(raw, SUPPORTED_AUTO_LANGS);
+            if (auto && auto.language && auto.relevance > 2) {
+                return `<pre><code class="hljs language-${esc(auto.language)}">${auto.value}</code></pre>`;
+            }
+        } catch (e) {
+            /* fallthrough */
+        }
+    }
+    return `<pre><code class="hljs">${escapeHtml(raw)}</code></pre>`;
+}
+
 const md = new MarkdownIt({
     html: false, // 正文禁用原始 HTML，天然免疫 XSS
     linkify: true,
     breaks: false,
     highlight(code, lang) {
-        if (lang && hljs.getLanguage(lang)) {
-            try {
-                return `<pre><code class="hljs language-${esc(lang)}">${hljs.highlight(code, { language: lang, ignoreIllegals: true }).value}</code></pre>`;
-            } catch (e) {
-                /* fallthrough */
-            }
-        }
-        // 未指定语言或语言未注册时，在常用语言子集中自动推断高亮
-        if (code && code.trim().length > 6) {
-            try {
-                const auto = hljs.highlightAuto(code, SUPPORTED_AUTO_LANGS);
-                if (auto && auto.language && auto.relevance > 2) {
-                    return `<pre><code class="hljs language-${esc(auto.language)}">${auto.value}</code></pre>`;
-                }
-            } catch (e) {
-                /* fallthrough */
-            }
-        }
-        return `<pre><code class="hljs">${md.utils.escapeHtml(code)}</code></pre>`;
+        return renderHighlightedCode(code, lang, md.utils.escapeHtml);
     }
 });
+
+// 兼容历史迁移文章中的 4 空格 / Tab 缩进代码块：复用与围栏代码块一致的自动高亮管线
+md.renderer.rules.code_block = (tokens, idx) => `${renderHighlightedCode(tokens[idx].content, '', md.utils.escapeHtml)}\n`;
 
 // 标题锚点：为正文标题生成 id，TOC 与文内跳链依赖
 md.use(anchor, {
