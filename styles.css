@@ -9098,10 +9098,307 @@ html[data-theme="dark"] .diary-toast {
     }
 }
 
+/* 手记页加载骨架纸页 */
+@keyframes diarySkelShimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+.diary-archive-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.diary-skeleton-sheet {
+    position: relative;
+    padding: 22px 24px 20px 30px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.diary-skel-bar,
+.diary-skel-pill {
+    display: block;
+    border-radius: 6px;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.045) 25%,
+        rgba(0, 0, 0, 0.085) 50%,
+        rgba(0, 0, 0, 0.045) 75%
+    );
+    background-size: 220% 100%;
+    animation: diarySkelShimmer 1.55s ease-in-out infinite;
+}
+
+.diary-skel-date {
+    width: 118px;
+    height: 13px;
+}
+
+.diary-skel-title {
+    width: 44%;
+    height: 20px;
+    margin: 2px 0 4px;
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+}
+
+.diary-skel-title.is-mid {
+    width: 36%;
+}
+
+.diary-skel-line {
+    width: 100%;
+    height: 13px;
+}
+
+.diary-skel-line.is-short {
+    width: 72%;
+}
+
+.diary-skel-stamps {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-subtle);
+}
+
+.diary-skel-pill {
+    width: 76px;
+    height: 22px;
+    border-radius: 4px;
+}
+
+.diary-cal-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.diary-skel-cal-head {
+    width: 55%;
+    height: 18px;
+    margin: 2px auto;
+}
+
+.diary-skel-cal-grid {
+    width: 100%;
+    height: 168px;
+    border-radius: 10px;
+}
+
+html[data-theme="dark"] .diary-skeleton-sheet {
+    background: #1c1d22;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="dark"] .diary-skel-bar,
+html[data-theme="dark"] .diary-skel-pill {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.05) 25%,
+        rgba(255, 255, 255, 0.11) 50%,
+        rgba(255, 255, 255, 0.05) 75%
+    );
+    background-size: 220% 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .diary-skeleton-sheet {
+        background: #1c1d22;
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    :root:not([data-theme="light"]) .diary-skel-bar,
+    :root:not([data-theme="light"]) .diary-skel-pill {
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.05) 25%,
+            rgba(255, 255, 255, 0.11) 50%,
+            rgba(255, 255, 255, 0.05) 75%
+        );
+        background-size: 220% 100%;
+    }
+}
+
+/* ============================================================
+   手记首屏 · 叠本抽展动效 (Folio Unstack FLIP Intro)
+   与「相册相纸摊平」「在用开箱归位」同源，首屏前 3 张手账纸页
+   先微偏错落叠放成一摞，再依次顺滑向下抽展落平。
+   ============================================================ */
+.diary-archive-feed[data-diary-intro] .diary-month-group.diary-intro-group {
+    overflow: visible;
+}
+
+.diary-archive-feed[data-diary-intro="pending"] .diary-sheet,
+.diary-archive-feed[data-diary-intro="pending"] .diary-month-heading {
+    opacity: 0;
+}
+
+.diary-archive-feed[data-diary-intro="primed"] .diary-sheet.diary-intro-sheet {
+    position: relative;
+    z-index: calc(25 + var(--d-stack-z, 0));
+    opacity: 0;
+    transform-origin: 20% 24%;
+    transform: translate3d(var(--d-stack-x, 0px), var(--d-stack-y, 0px), 0)
+        rotate(var(--d-stack-rot, 0deg))
+        scale(var(--d-stack-scale, 0.96));
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.09);
+    transition: none;
+    pointer-events: none;
+}
+
+.diary-archive-feed[data-diary-intro="stacked"] .diary-sheet.diary-intro-sheet {
+    position: relative;
+    z-index: calc(25 + var(--d-stack-z, 0));
+    opacity: 1;
+    transform-origin: 20% 24%;
+    transform: translate3d(var(--d-stack-x, 0px), var(--d-stack-y, 0px), 0)
+        rotate(var(--d-stack-rot, 0deg))
+        scale(var(--d-stack-scale, 0.96));
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.11);
+    transition: opacity 180ms ease var(--d-pile-delay, 0ms),
+                transform 230ms cubic-bezier(0.22, 1, 0.36, 1) var(--d-pile-delay, 0ms);
+    will-change: transform, opacity;
+    pointer-events: none;
+}
+
+.diary-archive-feed[data-diary-intro="spreading"] .diary-sheet.diary-intro-sheet {
+    position: relative;
+    z-index: calc(25 + var(--d-stack-z, 0));
+    opacity: 1;
+    transform-origin: 20% 24%;
+    transform: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--d-spread-delay, 0ms),
+                box-shadow 560ms ease var(--d-spread-delay, 0ms);
+    will-change: transform;
+}
+
+html[data-theme="dark"] .diary-archive-feed[data-diary-intro="stacked"] .diary-sheet.diary-intro-sheet {
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+}
+
+html[data-theme="dark"] .diary-archive-feed[data-diary-intro="spreading"] .diary-sheet.diary-intro-sheet {
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .diary-archive-feed[data-diary-intro="stacked"] .diary-sheet.diary-intro-sheet {
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    :root:not([data-theme="light"]) .diary-archive-feed[data-diary-intro="spreading"] .diary-sheet.diary-intro-sheet {
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+    }
+}
+
+.diary-archive-feed[data-diary-intro="primed"] .diary-intro-after,
+.diary-archive-feed[data-diary-intro="stacked"] .diary-intro-after {
+    opacity: 0;
+    transition: none;
+}
+
+.diary-archive-feed[data-diary-intro="spreading"] .diary-intro-after {
+    opacity: 1;
+    transition: opacity 380ms ease 200ms;
+}
+
+/* 桌面端侧栏伴随抽展轻量上浮 */
+.diary-archive-aside.diary-aside-primed {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition: none;
+}
+
+.diary-archive-aside.diary-aside-revealed {
+    opacity: 1;
+    transform: none;
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+                opacity 380ms ease 120ms;
+}
+
+/* 首屏以下 · 手账纸页阻尼吸附浮现 (Scroll Reveal) */
+.diary-sheet.diary-sheet-float {
+    opacity: 0.16;
+    transform: translate3d(0, 36px, 0) scale(0.986);
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--diary-float-delay, 0ms),
+                opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--diary-float-delay, 0ms),
+                border-color 0.22s ease,
+                box-shadow 0.22s ease;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.diary-sheet.diary-sheet-float.diary-absorbed {
+    opacity: 1;
+    transform: none;
+}
+
+/* 目录模式单条展开正文时的柔和淡入 */
+@keyframes diaryExpandReveal {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 4px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.diary-archive-feed.is-compact .diary-sheet.is-expanded .diary-content {
+    animation: diaryExpandReveal 180ms ease both;
+}
+
+@media (max-width: 640px) {
+    .diary-skeleton-sheet {
+        padding: 16px 15px 14px 20px;
+        border-radius: 14px;
+    }
+
+    .diary-sheet.diary-sheet-float {
+        transform: translate3d(0, 26px, 0) scale(0.988);
+        transition: transform 580ms cubic-bezier(0.22, 1, 0.36, 1) var(--diary-float-delay, 0ms),
+                    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--diary-float-delay, 0ms),
+                    border-color 0.22s ease,
+                    box-shadow 0.22s ease;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .diary-sheet.is-target {
         animation: none;
         border-color: var(--accent);
+    }
+
+    .diary-skel-bar,
+    .diary-skel-pill,
+    .diary-archive-feed.is-compact .diary-sheet.is-expanded .diary-content {
+        animation: none !important;
+    }
+
+    .diary-archive-feed[data-diary-intro] .diary-sheet,
+    .diary-archive-feed[data-diary-intro] .diary-month-heading,
+    .diary-archive-feed[data-diary-intro] .diary-sheet.diary-intro-sheet,
+    .diary-archive-feed[data-diary-intro] .diary-intro-after,
+    .diary-archive-aside.diary-aside-primed,
+    .diary-archive-aside.diary-aside-revealed,
+    .diary-sheet.diary-sheet-float {
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        transition: none !important;
+        pointer-events: auto !important;
     }
 
     .diary-cal-sheet-backdrop,

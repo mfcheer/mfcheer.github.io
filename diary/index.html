@@ -28,7 +28,7 @@
     <link rel="manifest" href="/manifest.json">
     <link rel="alternate" type="application/atom+xml" title="mfcheer 的日志" href="/atom.xml">
     <script>(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var c=t==='dark'?'#0e0e11':'#f5f5f7';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m,i){if(i===0){m.removeAttribute('media');m.setAttribute('content',c);}else m.remove();});}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/styles.css?v=6c719321a1">
+    <link rel="stylesheet" href="/styles.css?v=9d42865892">
 </head>
 <body>
     <button class="float-diary-cal-btn" id="floatDiaryCalBtn" type="button" title="按日历跳转" aria-label="打开手账日历" aria-controls="diaryCalSheetBackdrop" aria-expanded="false">
@@ -107,12 +107,37 @@
 
             <div class="diary-archive-layout" id="diaryArchiveLayout">
                 <div class="diary-archive-feed" id="diaryArchiveFeed" aria-live="polite">
-                    <div class="diary-archive-loading" id="diaryArchiveLoading">正在翻开手账…</div>
+                    <div class="diary-archive-skeleton" id="diaryArchiveLoading" aria-label="正在翻开手账">
+                        <div class="diary-skeleton-sheet">
+                            <div class="diary-sheet-spine" aria-hidden="true"></div>
+                            <span class="diary-skel-bar diary-skel-date"></span>
+                            <span class="diary-skel-bar diary-skel-title"></span>
+                            <span class="diary-skel-bar diary-skel-line"></span>
+                            <span class="diary-skel-bar diary-skel-line"></span>
+                            <span class="diary-skel-bar diary-skel-line is-short"></span>
+                            <div class="diary-skel-stamps">
+                                <span class="diary-skel-pill"></span>
+                                <span class="diary-skel-pill"></span>
+                            </div>
+                        </div>
+                        <div class="diary-skeleton-sheet">
+                            <div class="diary-sheet-spine" aria-hidden="true"></div>
+                            <span class="diary-skel-bar diary-skel-date"></span>
+                            <span class="diary-skel-bar diary-skel-title is-mid"></span>
+                            <span class="diary-skel-bar diary-skel-line"></span>
+                            <span class="diary-skel-bar diary-skel-line is-short"></span>
+                        </div>
+                    </div>
                 </div>
 
                 <aside class="diary-archive-aside" id="diaryArchiveAside" aria-label="手账日历与月份归档">
                     <div class="diary-aside-sticky">
-                        <div class="glass diary-calendar-card" id="diaryCalendarDesktop"></div>
+                        <div class="glass diary-calendar-card" id="diaryCalendarDesktop">
+                            <div class="diary-cal-skeleton" aria-hidden="true">
+                                <span class="diary-skel-bar diary-skel-cal-head"></span>
+                                <span class="diary-skel-bar diary-skel-cal-grid"></span>
+                            </div>
+                        </div>
                         <nav class="glass diary-months-card" id="diaryMonthsDesktop" aria-label="月份归档"></nav>
                     </div>
                 </aside>
@@ -178,6 +203,6 @@
 
     <div class="diary-toast" id="diaryToast" role="status" aria-live="polite" hidden></div>
 
-    <script src="/script.js?v=b156e51645"></script>
+    <script src="/script.js?v=11f67790dc"></script>
 </body>
 </html>

@@ -299,3 +299,25 @@ test('助手日记列表页 (/diary/) 结构、默认全文阅读、月历抽屉
   assert.ok(archiveSection.includes('viewMode = "full"'), '列表页默认阅读模式必须为 full');
   assert.ok(!archiveSection.includes('entry.sources'), '列表页保持像首页一样纯粹，不展示 sources 来源依据');
 });
+
+
+test('手记页首屏「叠本抽展」FLIP 入场、骨架纸页与滚动阻尼吸附动效就绪', () => {
+  const html = fs.readFileSync(path.join(ROOT_DIR, 'diary', 'index.html'), 'utf8');
+  assert.ok(html.includes('class="diary-archive-skeleton"'), 'diary/index.html 必须包含手账骨架纸页占位');
+  assert.ok(html.includes('class="diary-skeleton-sheet"'), '必须包含带书脊的骨架纸页条目');
+
+  const css = fs.readFileSync(path.join(ROOT_DIR, 'styles.css'), 'utf8');
+  assert.ok(css.includes('.diary-archive-feed[data-diary-intro="pending"]'), 'styles.css 必须支持 pending 防首帧闪烁');
+  assert.ok(css.includes('.diary-archive-feed[data-diary-intro="stacked"]'), 'styles.css 必须包含手账叠放状态');
+  assert.ok(css.includes('.diary-archive-feed[data-diary-intro="spreading"]'), 'styles.css 必须包含抽展落平状态');
+  assert.ok(css.includes('.diary-sheet.diary-sheet-float') && css.includes('.diary-sheet.diary-sheet-float.diary-absorbed'), 'styles.css 必须包含首屏以下纸页阻尼吸附样式');
+  assert.ok(css.includes('@keyframes diaryExpandReveal'), 'styles.css 必须包含目录模式展开正文淡入关键帧');
+
+  const js = fs.readFileSync(path.join(ROOT_DIR, 'script.js'), 'utf8');
+  const archiveSection = js.slice(js.indexOf('function initDiaryArchivePage'));
+  assert.ok(archiveSection.includes('FOLIO_STACK_SLOTS'), '必须定义手账叠本槽位 FOLIO_STACK_SLOTS');
+  assert.ok(archiveSection.includes('playDiaryFolioIntro'), '必须包含首屏叠本抽展函数 playDiaryFolioIntro');
+  assert.ok(archiveSection.includes('cleanupDiaryIntro'), '必须在结束/筛选/切视图/跳转时清理临时入场状态');
+  assert.ok(archiveSection.includes('setupDiaryFloatReveal'), '必须包含首屏以下滚动阻尼吸附观察器');
+  assert.ok(archiveSection.includes('event.persisted'), '必须支持 bfcache 返回时重播首屏叠本抽展');
+});

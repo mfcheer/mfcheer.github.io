@@ -7163,10 +7163,17 @@ if (document.readyState === "loading") {
     const calSheetBackdrop = document.getElementById("diaryCalSheetBackdrop");
     const calSheetCloseBtn = document.getElementById("diaryCalSheetClose");
     const mobileCalEl = document.getElementById("diaryCalendarMobile");
+    const asideEl = document.getElementById("diaryArchiveAside");
     const toastEl = document.getElementById("diaryToast");
 
     const INITIAL_MONTH_BATCH = 3;
     const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"];
+    // 首屏「叠本抽展」错落槽位：最上层微倾，下两层依次微偏垫底，形成一摞装订手账
+    const FOLIO_STACK_SLOTS = [
+        { x: 0, y: 0, rot: -1.1, scale: 0.992, z: 30 },
+        { x: 6, y: 9, rot: 0.85, scale: 0.976, z: 20 },
+        { x: -5, y: 17, rot: -0.55, scale: 0.962, z: 10 }
+    ];
 
     let allEntries = [];
     let entriesByDate = new Map();
@@ -7181,9 +7188,179 @@ if (document.readyState === "loading") {
     let manualCalendarBrowse = false;
     let toastTimer = null;
     let scrollRaf = 0;
+    let diaryIntroRunId = 0;
+    let diaryIntroTimers = [];
+    let diaryIntroRafId = 0;
+    let diaryFloatObserver = null;
+    let lastResizeWidth = window.innerWidth || 1024;
+    const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
     function isMotionReduced() {
-        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        return !!(motionQuery && motionQuery.matches);
+    }
+
+    function cleanupDiaryIntro() {
+        diaryIntroRunId++;
+        diaryIntroTimers.forEach((id) => clearTimeout(id));
+        diaryIntroTimers = [];
+        if (diaryIntroRafId) {
+            cancelAnimationFrame(diaryIntroRafId);
+            diaryIntroRafId = 0;
+        }
+        delete feedEl.dataset.diaryIntro;
+        feedEl.querySelectorAll(".diary-intro-group").forEach((el) => el.classList.remove("diary-intro-group"));
+        feedEl.querySelectorAll(".diary-intro-after").forEach((el) => el.classList.remove("diary-intro-after"));
+        feedEl.querySelectorAll(".diary-intro-sheet").forEach((el) => {
+            el.classList.remove("diary-intro-sheet");
+            el.style.removeProperty("--d-stack-x");
+            el.style.removeProperty("--d-stack-y");
+            el.style.removeProperty("--d-stack-rot");
+            el.style.removeProperty("--d-stack-scale");
+            el.style.removeProperty("--d-stack-z");
+            el.style.removeProperty("--d-pile-delay");
+            el.style.removeProperty("--d-spread-delay");
+        });
+        if (asideEl) {
+            asideEl.classList.remove("diary-aside-primed", "diary-aside-revealed");
+        }
+    }
+
+    function disconnectDiaryFloatObserver() {
+        if (diaryFloatObserver) {
+            diaryFloatObserver.disconnect();
+            diaryFloatObserver = null;
+        }
+    }
+
+    function absorbVisibleSheets(sheets) {
+        sheets.forEach((sheet) => {
+            if (sheet.classList.contains("diary-sheet-float")) {
+                sheet.classList.add("diary-absorbed");
+                sheet.style.removeProperty("--diary-float-delay");
+                diaryFloatObserver?.unobserve(sheet);
+            }
+        });
+    }
+
+    function setupDiaryFloatReveal(startIndex = 0) {
+        disconnectDiaryFloatObserver();
+        const sheets = Array.from(feedEl.querySelectorAll(".diary-sheet"));
+        if (!sheets.length) return;
+        const isFiltering = Boolean(searchQuery.trim() || activeStamp);
+        if (isMotionReduced() || isFiltering || viewMode === "compact" || !("IntersectionObserver" in window)) {
+            return;
+        }
+
+        const targets = sheets.slice(startIndex);
+        if (!targets.length) return;
+
+        let batchCounter = 0;
+        let batchResetTimer = 0;
+        diaryFloatObserver = new IntersectionObserver(
+            (entries) => {
+                let anyEntered = false;
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    anyEntered = true;
+                    const delay = Math.min(batchCounter * 45, 135);
+                    batchCounter++;
+                    entry.target.style.setProperty("--diary-float-delay", `${delay}ms`);
+                    entry.target.classList.add("diary-absorbed");
+                    diaryFloatObserver?.unobserve(entry.target);
+                });
+                if (anyEntered) {
+                    clearTimeout(batchResetTimer);
+                    batchResetTimer = setTimeout(() => {
+                        batchCounter = 0;
+                    }, 120);
+                }
+            },
+            { rootMargin: "0px 0px -24px 0px", threshold: 0.01 }
+        );
+
+        targets.forEach((sheet) => {
+            sheet.classList.add("diary-sheet-float");
+            diaryFloatObserver.observe(sheet);
+        });
+    }
+
+    function playDiaryFolioIntro() {
+        cleanupDiaryIntro();
+        if (isMotionReduced() || viewMode !== "full" || searchQuery.trim() || activeStamp) {
+            setupDiaryFloatReveal(0);
+            return;
+        }
+
+        const allSheets = Array.from(feedEl.querySelectorAll(".diary-sheet"));
+        if (allSheets.length < 2) {
+            setupDiaryFloatReveal(0);
+            return;
+        }
+
+        const stackCount = Math.min(FOLIO_STACK_SLOTS.length, allSheets.length);
+        const stackSheets = allSheets.slice(0, stackCount);
+        const isMobile = (window.innerWidth || 800) <= 640;
+        const currentRun = ++diaryIntroRunId;
+
+        const baseRect = stackSheets[0].getBoundingClientRect();
+        const groupsInIntro = new Set();
+
+        stackSheets.forEach((sheet, index) => {
+            const slot = FOLIO_STACK_SLOTS[index] || { x: 0, y: 0, rot: 0, scale: 0.96, z: 10 };
+            const rect = sheet.getBoundingClientRect();
+            const offsetX = isMobile ? slot.x * 0.55 : slot.x;
+            const offsetY = isMobile ? slot.y * 0.8 : slot.y;
+            const rot = isMobile ? slot.rot * 0.72 : slot.rot;
+            const dy = baseRect.top - rect.top + offsetY;
+
+            sheet.style.setProperty("--d-stack-x", `${offsetX.toFixed(1)}px`);
+            sheet.style.setProperty("--d-stack-y", `${dy.toFixed(1)}px`);
+            sheet.style.setProperty("--d-stack-rot", `${rot.toFixed(2)}deg`);
+            sheet.style.setProperty("--d-stack-scale", String(slot.scale));
+            sheet.style.setProperty("--d-stack-z", String(slot.z));
+            sheet.style.setProperty("--d-pile-delay", `${index * 22}ms`);
+            sheet.style.setProperty("--d-spread-delay", `${index * 55}ms`);
+            sheet.classList.add("diary-intro-sheet");
+
+            const group = sheet.closest(".diary-month-group");
+            if (group) groupsInIntro.add(group);
+        });
+
+        groupsInIntro.forEach((group) => group.classList.add("diary-intro-group"));
+
+        // 首屏以下纸页在抽展结束后走常规滚动阻尼吸附，抽展前先避免抢镜
+        setupDiaryFloatReveal(stackCount);
+        const remainingSheets = allSheets.slice(stackCount, stackCount + 3);
+        remainingSheets.forEach((sheet) => sheet.classList.add("diary-intro-after"));
+
+        if (asideEl && !isMobile) {
+            asideEl.classList.add("diary-aside-primed");
+        }
+
+        feedEl.dataset.diaryIntro = "primed";
+        void feedEl.offsetWidth;
+
+        diaryIntroRafId = requestAnimationFrame(() => {
+            diaryIntroRafId = 0;
+            if (currentRun !== diaryIntroRunId || !feedEl.isConnected) return;
+            feedEl.dataset.diaryIntro = "stacked";
+            if (asideEl && asideEl.classList.contains("diary-aside-primed")) {
+                asideEl.classList.add("diary-aside-revealed");
+            }
+
+            const holdTimer = setTimeout(() => {
+                if (currentRun !== diaryIntroRunId || !feedEl.isConnected) return;
+                feedEl.dataset.diaryIntro = "spreading";
+            }, 240);
+
+            const totalMs = 240 + (stackCount - 1) * 55 + 680;
+            const settleTimer = setTimeout(() => {
+                if (currentRun !== diaryIntroRunId || !feedEl.isConnected) return;
+                cleanupDiaryIntro();
+            }, totalMs);
+
+            diaryIntroTimers.push(holdTimer, settleTimer);
+        });
     }
 
     function escapeHtml(str) {
@@ -7378,7 +7555,9 @@ if (document.readyState === "loading") {
         `;
     }
 
-    function renderFeed(noticeText = "") {
+    function renderFeed(noticeText = "", { intro = false, floatFromIndex = null } = {}) {
+        cleanupDiaryIntro();
+        disconnectDiaryFloatObserver();
         const filtered = getFilteredEntries();
         const isFiltering = Boolean(searchQuery.trim() || activeStamp);
         feedEl.classList.toggle("is-compact", viewMode === "compact");
@@ -7422,7 +7601,16 @@ if (document.readyState === "loading") {
                 ? `<button type="button" class="diary-load-more" id="diaryLoadMoreBtn">加载更早手账（还有 ${remainingEntries} 篇）</button>`
                 : "";
 
+        if (intro && !isMotionReduced() && !isFiltering && viewMode === "full") {
+            feedEl.dataset.diaryIntro = "pending";
+        }
         feedEl.innerHTML = html + loadMoreHtml;
+
+        if (intro) {
+            playDiaryFolioIntro();
+        } else if (typeof floatFromIndex === "number") {
+            setupDiaryFloatReveal(floatFromIndex);
+        }
     }
 
     function shiftMonth(monthKey, delta) {
@@ -7585,6 +7773,7 @@ if (document.readyState === "loading") {
     }
 
     function scrollToDate(dateStr, { highlight = true, updateUrl = false } = {}) {
+        cleanupDiaryIntro();
         if (!entriesByDate.has(dateStr)) {
             updateFilterStatus(allEntries.length, `未找到 ${dateStr} 的手账记录，已为你展示最新内容`);
             return false;
@@ -7597,6 +7786,13 @@ if (document.readyState === "loading") {
 
         const card = document.getElementById(`diary-${dateStr}`);
         if (!card) return false;
+
+        // 跳转定位时让目标卡片及其相邻纸页立刻显现，不因未进入观察区而半透明
+        const allSheets = Array.from(feedEl.querySelectorAll(".diary-sheet"));
+        const cardIndex = allSheets.indexOf(card);
+        if (cardIndex >= 0) {
+            absorbVisibleSheets(allSheets.slice(Math.max(0, cardIndex - 1), cardIndex + 3));
+        }
 
         if (viewMode === "compact") {
             card.classList.add("is-expanded");
@@ -7616,12 +7812,14 @@ if (document.readyState === "loading") {
     }
 
     function scrollToMonth(monthKey) {
+        cleanupDiaryIntro();
         if (searchQuery.trim() || activeStamp) {
             resetFilters({ syncUrl: false });
         }
         ensureMonthRendered(monthKey);
         const section = document.getElementById(`month-${monthKey}`);
         if (!section) return;
+        absorbVisibleSheets(Array.from(section.querySelectorAll(".diary-sheet")).slice(0, 3));
         const firstEntry = monthsMeta[monthIndexMap.get(monthKey)]?.items?.[0];
         manualCalendarBrowse = false;
         if (firstEntry) syncActiveIndicators(firstEntry.date, { syncCalendarMonth: true });
@@ -7629,8 +7827,14 @@ if (document.readyState === "loading") {
     }
 
     function setViewMode(mode) {
+        cleanupDiaryIntro();
+        disconnectDiaryFloatObserver();
         viewMode = mode === "compact" ? "compact" : "full";
         feedEl.classList.toggle("is-compact", viewMode === "compact");
+        feedEl.querySelectorAll(".diary-sheet-float").forEach((el) => {
+            el.classList.remove("diary-sheet-float", "diary-absorbed");
+            el.style.removeProperty("--diary-float-delay");
+        });
         if (viewMode === "full") {
             feedEl.querySelectorAll(".diary-sheet.is-expanded").forEach((el) => el.classList.remove("is-expanded"));
         }
@@ -7806,8 +8010,9 @@ if (document.readyState === "loading") {
 
         const loadMoreBtn = e.target.closest("#diaryLoadMoreBtn");
         if (loadMoreBtn) {
+            const prevCount = feedEl.querySelectorAll(".diary-sheet").length;
             visibleMonthsLimit += INITIAL_MONTH_BATCH;
-            renderFeed();
+            renderFeed("", { intro: false, floatFromIndex: prevCount });
             return;
         }
 
@@ -7880,6 +8085,35 @@ if (document.readyState === "loading") {
     });
 
     window.addEventListener("scroll", handleScrollSpy, { passive: true });
+    window.addEventListener("resize", () => {
+        const nextWidth = window.innerWidth || 1024;
+        if (Math.abs(nextWidth - lastResizeWidth) >= 24) {
+            lastResizeWidth = nextWidth;
+            cleanupDiaryIntro();
+        }
+    });
+
+    if (motionQuery && typeof motionQuery.addEventListener === "function") {
+        motionQuery.addEventListener("change", (event) => {
+            if (event.matches) {
+                cleanupDiaryIntro();
+                disconnectDiaryFloatObserver();
+            }
+        });
+    }
+
+    window.addEventListener("pageshow", (event) => {
+        if (
+            event.persisted &&
+            allEntries.length > 1 &&
+            viewMode === "full" &&
+            !searchQuery.trim() &&
+            !activeStamp &&
+            (window.scrollY || 0) < 40
+        ) {
+            renderFeed("", { intro: true });
+        }
+    });
 
     async function bootstrap() {
         try {
@@ -7915,7 +8149,9 @@ if (document.readyState === "loading") {
 
         renderCalendars();
         renderMonthNavs();
-        renderFeed();
+
+        const shouldPlayIntro = !initialQuery && !initialDate;
+        renderFeed("", { intro: shouldPlayIntro, floatFromIndex: shouldPlayIntro ? null : 0 });
 
         if (initialDate) {
             requestAnimationFrame(() => scrollToDate(initialDate, { highlight: true, updateUrl: false }));
