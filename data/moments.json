@@ -1,5 +1,16 @@
 [
   {
+    "issueNumber": 168,
+    "issueUpdatedAt": "2026-12-18T02:20:59Z",
+    "date": "2026/12/18 10:20",
+    "text": "现在每次要做一件事情，我都是先把思路和 AI 说一下，说我大致要做什么，让它详细设计一下方案\n然后看完它的方案，一般都是没问题，按照这个实现吧\n实现完之后，我一般都是瘫坐在椅子上\n\n在半年前，我还是每次都能给方案和实现出来的效果挑挑毛病，指导它去优化",
+    "location": "",
+    "name": "mfcheer",
+    "avatar": "https://avatars.githubusercontent.com/u/12843752?v=4",
+    "labels": [],
+    "images": []
+  },
+  {
     "issueNumber": 167,
     "issueUpdatedAt": "2026-12-17T06:33:57Z",
     "date": "2026/12/17 14:33",
