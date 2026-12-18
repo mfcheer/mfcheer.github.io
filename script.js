@@ -7188,6 +7188,7 @@ if (document.readyState === "loading") {
     let manualCalendarBrowse = false;
     let toastTimer = null;
     let scrollRaf = 0;
+    let suppressScrollSpyUntil = 0;
     let diaryIntroRunId = 0;
     let diaryIntroTimers = [];
     let diaryIntroRafId = 0;
@@ -7718,6 +7719,21 @@ if (document.readyState === "loading") {
         }
     }
 
+    function centerActiveMobileMonthPill() {
+        if (!mobileMonthsEl || mobileMonthsEl.hidden || mobileMonthsEl.offsetParent === null) return;
+        const activePill = mobileMonthsEl.querySelector(".diary-month-pill.is-active");
+        if (!activePill) return;
+        const targetLeft = Math.max(
+            0,
+            activePill.offsetLeft - (mobileMonthsEl.clientWidth - activePill.offsetWidth) / 2
+        );
+        if (typeof mobileMonthsEl.scrollTo === "function") {
+            mobileMonthsEl.scrollTo({ left: targetLeft, behavior: isMotionReduced() ? "auto" : "smooth" });
+        } else {
+            mobileMonthsEl.scrollLeft = targetLeft;
+        }
+    }
+
     function syncActiveIndicators(nextDate, { syncCalendarMonth = true } = {}) {
         if (!nextDate) return;
         const monthChanged = activeDate.slice(0, 7) !== nextDate.slice(0, 7);
@@ -7734,10 +7750,7 @@ if (document.readyState === "loading") {
 
         if (monthChanged) {
             renderMonthNavs();
-            const activePill = mobileMonthsEl?.querySelector(".diary-month-pill.is-active");
-            if (activePill && typeof activePill.scrollIntoView === "function") {
-                activePill.scrollIntoView({ behavior: isMotionReduced() ? "auto" : "smooth", inline: "nearest", block: "nearest" });
-            }
+            centerActiveMobileMonthPill();
         }
     }
 
@@ -7799,6 +7812,7 @@ if (document.readyState === "loading") {
         }
 
         manualCalendarBrowse = false;
+        suppressScrollSpyUntil = isMotionReduced() ? 0 : Date.now() + 900;
         syncActiveIndicators(dateStr, { syncCalendarMonth: true });
         if (updateUrl) updateUrlParams({ date: dateStr });
 
@@ -7822,6 +7836,7 @@ if (document.readyState === "loading") {
         absorbVisibleSheets(Array.from(section.querySelectorAll(".diary-sheet")).slice(0, 3));
         const firstEntry = monthsMeta[monthIndexMap.get(monthKey)]?.items?.[0];
         manualCalendarBrowse = false;
+        suppressScrollSpyUntil = isMotionReduced() ? 0 : Date.now() + 900;
         if (firstEntry) syncActiveIndicators(firstEntry.date, { syncCalendarMonth: true });
         section.scrollIntoView({ behavior: isMotionReduced() ? "auto" : "smooth", block: "start" });
     }
@@ -7917,6 +7932,7 @@ if (document.readyState === "loading") {
     }
 
     function handleScrollSpy() {
+        if (Date.now() < suppressScrollSpyUntil) return;
         if (scrollRaf) return;
         scrollRaf = requestAnimationFrame(() => {
             scrollRaf = 0;
@@ -8085,6 +8101,11 @@ if (document.readyState === "loading") {
     });
 
     window.addEventListener("scroll", handleScrollSpy, { passive: true });
+    const releaseScrollSpyLock = () => {
+        suppressScrollSpyUntil = 0;
+    };
+    window.addEventListener("wheel", releaseScrollSpyLock, { passive: true });
+    window.addEventListener("touchstart", releaseScrollSpyLock, { passive: true });
     window.addEventListener("resize", () => {
         const nextWidth = window.innerWidth || 1024;
         if (Math.abs(nextWidth - lastResizeWidth) >= 24) {

@@ -320,4 +320,6 @@ test('手记页首屏「叠本抽展」FLIP 入场、骨架纸页与滚动阻尼
   assert.ok(archiveSection.includes('cleanupDiaryIntro'), '必须在结束/筛选/切视图/跳转时清理临时入场状态');
   assert.ok(archiveSection.includes('setupDiaryFloatReveal'), '必须包含首屏以下滚动阻尼吸附观察器');
   assert.ok(archiveSection.includes('event.persisted'), '必须支持 bfcache 返回时重播首屏叠本抽展');
+  assert.ok(!archiveSection.includes('activePill.scrollIntoView'), '禁止对移动端月份胶囊调用 scrollIntoView，避免连带将整页滚回顶部');
+  assert.ok(archiveSection.includes('mobileMonthsEl.scrollTo') && archiveSection.includes('suppressScrollSpyUntil'), '横向月份定位必须仅滚动横向容器，并在程序化滚动期间抑制 ScrollSpy 抢占');
 });
