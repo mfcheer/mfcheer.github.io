@@ -4057,10 +4057,10 @@ function loadDiaryArchive() {
 
     const QUICK_NAV = [
         { title: "个人首页", desc: "关于我、生活动态与技能地图", url: "/", icon: "🏠", badge: "导航" },
+        { title: "手记", desc: "AI 助手随身手账合订本", url: "/diary/", icon: "📖", badge: "导航" },
         { title: "说说专页", desc: "即时想法与日常碎片记录", url: "/moments/", icon: "💬", badge: "导航" },
         { title: "相册摄影", desc: "旅途与日常风光摄影作品", url: "/gallery/", icon: "📷", badge: "导航" },
         { title: "在用", desc: "日常主力使用的设备与软件", url: "/uses/", icon: "🎒", badge: "导航" },
-        { title: "日记", desc: "AI 助手随身手账合订本", url: "/diary/", icon: "📖", badge: "导航" },
         { title: "日志", desc: "625+ 篇技术长文与沉淀", url: "/blog/", icon: "📝", badge: "导航" },
         { title: "书影音", desc: "看过、读过与玩过", url: "/#media", icon: "🎬", badge: "首页板块" },
         { title: "作品与动态", desc: "彩虹小队、Still、TripNote、微信亲密度分析、AIMate、家庭健康、TimeNook 与贡献热力图", url: "/#projects", icon: "🧩", badge: "首页板块" },

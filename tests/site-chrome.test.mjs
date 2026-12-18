@@ -38,23 +38,23 @@ test('共享联系区覆盖现有及新增列表页，保留详情页边界，�
     assert.deepEqual(syncSiteChrome(root), []);
 });
 
-test('全站导航栏行为一致：首页与各子页面展示五个独立专页入口（含日记）', () => {
+test('全站导航栏行为一致：首页与各子页面展示五个独立专页入口（含手记）', () => {
     const navJson = JSON.parse(fs.readFileSync(new URL('../data/nav.json', import.meta.url), 'utf8'));
-    assert.deepEqual(navJson.items.map(i => i.label), ['说说', '相册', '在用', '日记', '日志']);
+    assert.deepEqual(navJson.items.map(i => i.label), ['手记', '说说', '相册', '在用', '日志']);
     const momentsItem = navJson.items.find(i => i.label === '说说');
     assert.equal(momentsItem.home, '/moments/', '首页说说导航必须指向 /moments/');
     assert.equal(momentsItem.sub, '/moments/', '子页面说说导航必须指向 /moments/');
-    const diaryItem = navJson.items.find(i => i.label === '日记');
-    assert.equal(diaryItem.home, '/diary/', '首页日记导航必须指向 /diary/');
-    assert.equal(diaryItem.sub, '/diary/', '子页面日记导航必须指向 /diary/');
+    const diaryItem = navJson.items.find(i => i.label === '手记');
+    assert.equal(diaryItem.home, '/diary/', '首页手记导航必须指向 /diary/');
+    assert.equal(diaryItem.sub, '/diary/', '子页面手记导航必须指向 /diary/');
 
     for (const file of ['../index.html', '../moments/index.html', '../gallery/index.html', '../uses/index.html', '../diary/index.html', '../templates/blog-list.html', '../templates/post.html']) {
         const html = fs.readFileSync(new URL(file, import.meta.url), 'utf8');
         const nav = html.match(/<ul class="nav-links">[\s\S]*?<\/ul>/)?.[0] || '';
+        assert.match(nav, /<a href="\/diary\/"[^>]*>手记<\/a>/, `${file} 导航必须包含 /diary/ 并命名为手记`);
         assert.match(nav, /<a href="\/moments\/"[^>]*>说说<\/a>/, `${file} 导航必须包含 /moments/`);
-        assert.match(nav, /<a href="\/diary\/"[^>]*>日记<\/a>/, `${file} 导航必须包含 /diary/`);
         assert.match(nav, /<a href="\/blog\/"[^>]*>日志<\/a>/, `${file} 导航必须将 /blog/ 标为日志`);
-        assert.ok(nav.indexOf('/diary/') < nav.indexOf('/blog/'), `${file} 导航中「日记」必须位于「日志」之前`);
+        assert.ok(nav.indexOf('/diary/') < nav.indexOf('/moments/'), `${file} 导航中「手记」必须位于「说说」之前`);
         assert.doesNotMatch(nav, /#media|#projects|书影音|作品/, `${file} 顶部导航不再包含首页板块锚点`);
         const themeBtn = html.match(/<button[^>]*id="themeToggle"[\s\S]*?<\/button>/)?.[0] || '';
         assert.match(themeBtn, /class="theme-icon theme-icon-sun"/, `${file} 主题切换按钮必须包含太阳 SVG`);
@@ -76,7 +76,7 @@ test('全站导航栏行为一致：首页与各子页面展示五个独立专�
     const momentsHtml = fs.readFileSync(new URL('../moments/index.html', import.meta.url), 'utf8');
     assert.match(momentsHtml, /<a href="\/moments\/" aria-current="page">说说<\/a>/, '说说专页导航必须高亮当前页');
     const diaryHtml = fs.readFileSync(new URL('../diary/index.html', import.meta.url), 'utf8');
-    assert.match(diaryHtml, /<a href="\/diary\/" aria-current="page">日记<\/a>/, '日记专页导航必须高亮当前页');
+    assert.match(diaryHtml, /<a href="\/diary\/" aria-current="page">手记<\/a>/, '手记专页导航必须高亮当前页');
 });
 
 test('「在用」紧随书影音，首页按 3 行网格上限展示（PC/平板 15 项、手机 9 项），专页按设备和软件完整展示', async (t) => {

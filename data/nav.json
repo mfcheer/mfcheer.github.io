@@ -2,6 +2,11 @@
   "_comment": "全站导航「单一配置源」。修改后运行 node scripts/build-nav.mjs 同步到所有页面，若博客模板变化需再跑 node scripts/build-posts.mjs 重新生成博客页，并按 README 缓存规则 bump sw.js 的 CACHE_VERSION。",
   "items": [
     {
+      "label": "手记",
+      "home": "/diary/",
+      "sub": "/diary/"
+    },
+    {
       "label": "说说",
       "home": "/moments/",
       "sub": "/moments/"
@@ -15,11 +20,6 @@
       "label": "在用",
       "home": "/uses/",
       "sub": "/uses/"
-    },
-    {
-      "label": "日记",
-      "home": "/diary/",
-      "sub": "/diary/"
     },
     {
       "label": "日志",
