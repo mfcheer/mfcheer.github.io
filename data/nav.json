@@ -17,6 +17,11 @@
       "sub": "/uses/"
     },
     {
+      "label": "日记",
+      "home": "/diary/",
+      "sub": "/diary/"
+    },
+    {
       "label": "日志",
       "home": "/blog/",
       "sub": "/blog/"

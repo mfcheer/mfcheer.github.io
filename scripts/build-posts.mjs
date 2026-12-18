@@ -493,6 +493,7 @@ const sitemapUrls = [
     { loc: `${SITE}/moments/`, lastmod: today, priority: '0.9' },
     { loc: `${SITE}/gallery/`, lastmod: today, priority: '0.8' },
     { loc: `${SITE}/uses/`, lastmod: today, priority: '0.8' },
+    { loc: `${SITE}/diary/`, lastmod: today, priority: '0.8' },
     ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: p.atomDate.slice(0, 10), priority: '0.8' }))
 ];
 fs.writeFileSync(

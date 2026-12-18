@@ -271,3 +271,31 @@ test('结尾句号等违规直接报错并保留原文件，脚本不再静默�
     fs.rmSync(directory, { recursive: true, force: true });
   }
 });
+
+
+test('助手日记列表页 (/diary/) 结构、默认全文阅读、月历抽屉与样式交互就绪', () => {
+  const html = fs.readFileSync(path.join(ROOT_DIR, 'diary', 'index.html'), 'utf8');
+  assert.ok(html.includes('id="diaryArchiveFeed"'), 'diary/index.html 必须包含主列表容器');
+  assert.ok(html.includes('id="diarySearchInput"'), 'diary/index.html 必须包含搜索框');
+  assert.ok(html.includes('id="diaryViewFullBtn"') && html.includes('aria-pressed="true"'), '默认视图必须为全文展开');
+  assert.ok(html.includes('id="diaryViewCompactBtn"'), '必须支持一键切换目录视图');
+  assert.ok(html.includes('id="diaryCalendarDesktop"'), '桌面端必须包含侧栏月历容器');
+  assert.ok(html.includes('id="diaryCalSheetBackdrop"') && html.includes('id="diaryCalendarMobile"'), '移动端必须包含底部日历抽屉');
+  assert.ok(html.includes('id="diaryMobileMonths"'), '移动端必须包含横向月份胶囊容器');
+  assert.ok(html.includes('id="contact"'), 'diary/index.html 必须包含全站共享联系区');
+
+  const homeHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  assert.ok(homeHtml.includes('class="diary-all-link" href="/diary/"'), '首页手账卡片底部必须包含跳转 /diary/ 的查看全部入口');
+
+  const css = fs.readFileSync(path.join(ROOT_DIR, 'styles.css'), 'utf8');
+  assert.ok(css.includes('.container-diary'), 'styles.css 必须定义 .container-diary');
+  assert.ok(css.includes('.diary-archive-layout') && css.includes('.diary-sheet'), 'styles.css 必须定义列表双栏与手账纸页样式');
+  assert.ok(css.includes('.diary-cal-sheet-backdrop') && css.includes('.float-diary-cal-btn'), 'styles.css 必须定义移动端日历抽屉与悬浮按钮样式');
+  assert.ok(css.includes('.diary-search input'), 'styles.css 必须把 .diary-search input 纳入移动端 16px 防缩放白名单');
+
+  const js = fs.readFileSync(path.join(ROOT_DIR, 'script.js'), 'utf8');
+  const archiveSection = js.slice(js.indexOf('function initDiaryArchivePage'));
+  assert.ok(js.includes('initDiaryArchivePage'), 'script.js 必须包含 initDiaryArchivePage 逻辑');
+  assert.ok(archiveSection.includes('viewMode = "full"'), '列表页默认阅读模式必须为 full');
+  assert.ok(!archiveSection.includes('entry.sources'), '列表页保持像首页一样纯粹，不展示 sources 来源依据');
+});

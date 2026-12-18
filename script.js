@@ -4060,6 +4060,7 @@ function loadDiaryArchive() {
         { title: "说说专页", desc: "即时想法与日常碎片记录", url: "/moments/", icon: "💬", badge: "导航" },
         { title: "相册摄影", desc: "旅途与日常风光摄影作品", url: "/gallery/", icon: "📷", badge: "导航" },
         { title: "在用", desc: "日常主力使用的设备与软件", url: "/uses/", icon: "🎒", badge: "导航" },
+        { title: "日记", desc: "AI 助手随身手账合订本", url: "/diary/", icon: "📖", badge: "导航" },
         { title: "日志", desc: "625+ 篇技术长文与沉淀", url: "/blog/", icon: "📝", badge: "导航" },
         { title: "书影音", desc: "看过、读过与玩过", url: "/#media", icon: "🎬", badge: "首页板块" },
         { title: "作品与动态", desc: "彩虹小队、Still、TripNote、微信亲密度分析、AIMate、家庭健康、TimeNook 与贡献热力图", url: "/#projects", icon: "🧩", badge: "首页板块" },
@@ -4263,6 +4264,12 @@ function loadDiaryArchive() {
         if (item.action === "toggle-theme") {
             const next = currentTheme === "dark" ? "light" : "dark";
             switchTheme(next);
+        } else if (item.date && document.getElementById("diaryArchiveFeed")) {
+            const targetUrl = `/diary/?date=${encodeURIComponent(item.date)}`;
+            if (window.location.pathname + window.location.search !== targetUrl) {
+                window.history.pushState(null, "", targetUrl);
+            }
+            document.dispatchEvent(new CustomEvent("open-diary-archive", { detail: { date: item.date } }));
         } else if (item.date && document.getElementById("diary")) {
             if (window.location.pathname + window.location.search + window.location.hash !== item.url) {
                 window.history.pushState(null, "", item.url);
@@ -7132,4 +7139,788 @@ if (document.readyState === "loading") {
     } else {
         playUsesShowcaseIntro();
     }
+})();
+
+
+// ============================================================
+// DIARY ARCHIVE PAGE (/diary/ 助手日记列表页)
+// ============================================================
+(function initDiaryArchivePage() {
+    const feedEl = document.getElementById("diaryArchiveFeed");
+    if (!feedEl) return;
+
+    const countEl = document.getElementById("diaryArchiveCount");
+    const searchInput = document.getElementById("diarySearchInput");
+    const searchClearBtn = document.getElementById("diarySearchClear");
+    const filterStatusEl = document.getElementById("diaryFilterStatus");
+    const mobileMonthsEl = document.getElementById("diaryMobileMonths");
+    const desktopCalEl = document.getElementById("diaryCalendarDesktop");
+    const desktopMonthsEl = document.getElementById("diaryMonthsDesktop");
+    const viewFullBtn = document.getElementById("diaryViewFullBtn");
+    const viewCompactBtn = document.getElementById("diaryViewCompactBtn");
+    const calTriggerBtn = document.getElementById("diaryCalTriggerBtn");
+    const floatCalBtn = document.getElementById("floatDiaryCalBtn");
+    const calSheetBackdrop = document.getElementById("diaryCalSheetBackdrop");
+    const calSheetCloseBtn = document.getElementById("diaryCalSheetClose");
+    const mobileCalEl = document.getElementById("diaryCalendarMobile");
+    const toastEl = document.getElementById("diaryToast");
+
+    const INITIAL_MONTH_BATCH = 3;
+    const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"];
+
+    let allEntries = [];
+    let entriesByDate = new Map();
+    let monthsMeta = [];
+    let monthIndexMap = new Map();
+    let visibleMonthsLimit = INITIAL_MONTH_BATCH;
+    let viewMode = "full";
+    let searchQuery = "";
+    let activeStamp = "";
+    let activeDate = "";
+    let calendarMonth = "";
+    let manualCalendarBrowse = false;
+    let toastTimer = null;
+    let scrollRaf = 0;
+
+    function isMotionReduced() {
+        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function parseStamps(rawFootnote) {
+        if (!rawFootnote) return [];
+        if (Array.isArray(rawFootnote)) {
+            return rawFootnote.map((item) => String(item).trim()).filter(Boolean);
+        }
+        return String(rawFootnote)
+            .split(/\s*·\s*/)
+            .map((item) => item.trim())
+            .filter(Boolean);
+    }
+
+    function getBeijingTodayStr() {
+        try {
+            const parts = new Intl.DateTimeFormat("zh-CN", {
+                timeZone: "Asia/Shanghai",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit"
+            }).formatToParts(new Date());
+            const y = parts.find((p) => p.type === "year")?.value;
+            const m = parts.find((p) => p.type === "month")?.value;
+            const d = parts.find((p) => p.type === "day")?.value;
+            return `${y}-${m}-${d}`;
+        } catch {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        }
+    }
+
+    function getRelativeBadge(dateStr) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return "";
+        const [ty, tm, td] = dateStr.split("-").map(Number);
+        const [cy, cm, cd] = getBeijingTodayStr().split("-").map(Number);
+        const diff = Math.round((Date.UTC(cy, cm - 1, cd) - Date.UTC(ty, tm - 1, td)) / 86400000);
+        if (diff === 0) return "今天";
+        if (diff === 1) return "昨天";
+        if (diff === 2) return "前天";
+        return "";
+    }
+
+    function formatMonthLabel(monthKey) {
+        const [year, month] = monthKey.split("-");
+        return `${year} 年 ${parseInt(month, 10)} 月`;
+    }
+
+    function formatMonthShort(monthKey) {
+        return monthKey.replace("-", ".");
+    }
+
+    function highlightText(text, query) {
+        const raw = String(text ?? "");
+        const trimmed = query.trim();
+        if (!trimmed) return escapeHtml(raw);
+        const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`(${escaped})`, "gi");
+        return raw
+            .split(regex)
+            .map((part) =>
+                part.toLowerCase() === trimmed.toLowerCase()
+                    ? `<mark class="search-highlight">${escapeHtml(part)}</mark>`
+                    : escapeHtml(part)
+            )
+            .join("");
+    }
+
+    function showToast(message) {
+        if (!toastEl) return;
+        clearTimeout(toastTimer);
+        toastEl.textContent = message;
+        toastEl.hidden = false;
+        requestAnimationFrame(() => toastEl.classList.add("is-visible"));
+        toastTimer = setTimeout(() => {
+            toastEl.classList.remove("is-visible");
+            toastTimer = setTimeout(() => {
+                toastEl.hidden = true;
+            }, 220);
+        }, 2000);
+    }
+
+    function computeMonths(entries) {
+        const map = new Map();
+        for (const entry of entries) {
+            const key = entry.date.slice(0, 7);
+            if (!map.has(key)) map.set(key, []);
+            map.get(key).push(entry);
+        }
+        return Array.from(map.entries()).map(([key, items]) => ({
+            key,
+            label: formatMonthLabel(key),
+            short: formatMonthShort(key),
+            count: items.length,
+            items
+        }));
+    }
+
+    function matchesQuery(entry, query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return true;
+        const normalizedDotDate = entry.date.replace(/-/g, ".");
+        const monthDayMatch = q.match(/^(\d{1,2})\s*[月./-]\s*(\d{1,2})\s*日?$/);
+        const dateSuffix = monthDayMatch
+            ? `-${monthDayMatch[1].padStart(2, "0")}-${monthDayMatch[2].padStart(2, "0")}`
+            : "";
+        if (entry.date.includes(q) || normalizedDotDate.includes(q) || (dateSuffix && entry.date.endsWith(dateSuffix))) {
+            return true;
+        }
+        if ((entry.punchline || "").toLowerCase().includes(q)) return true;
+        if ((entry.content || "").toLowerCase().includes(q)) return true;
+        const stamps = parseStamps(entry.footnote);
+        return stamps.some((tag) => tag.toLowerCase().includes(q));
+    }
+
+    function getFilteredEntries() {
+        const q = searchQuery.trim();
+        return allEntries.filter((entry) => {
+            if (activeStamp) {
+                const stamps = parseStamps(entry.footnote);
+                if (!stamps.includes(activeStamp)) return false;
+            }
+            if (q && !matchesQuery(entry, q)) return false;
+            return true;
+        });
+    }
+
+    function updateFilterStatus(matchedCount, noticeText) {
+        if (!filterStatusEl) return;
+        const hasFilter = Boolean(searchQuery.trim() || activeStamp);
+        if (!hasFilter && !noticeText) {
+            filterStatusEl.hidden = true;
+            filterStatusEl.innerHTML = "";
+            return;
+        }
+
+        if (noticeText && !hasFilter) {
+            filterStatusEl.hidden = false;
+            filterStatusEl.innerHTML = `<span>${escapeHtml(noticeText)}</span><button type="button" class="diary-filter-reset" data-action="dismiss-notice">知道了</button>`;
+            return;
+        }
+
+        const parts = [];
+        if (activeStamp) parts.push(`印章「${activeStamp}」`);
+        if (searchQuery.trim()) parts.push(`关键词「${searchQuery.trim()}」`);
+        filterStatusEl.hidden = false;
+        filterStatusEl.innerHTML = `<span>正在筛选 ${escapeHtml(parts.join(" + "))} · 共 ${matchedCount} 篇</span><button type="button" class="diary-filter-reset" data-action="reset-filter">清除筛选</button>`;
+    }
+
+    function renderSheetHtml(entry, query) {
+        const stamps = parseStamps(entry.footnote);
+        const rel = getRelativeBadge(entry.date);
+        const dateDisplay = `${entry.date.replace(/-/g, ".")}${entry.dayOfWeek ? ` · ${entry.dayOfWeek}` : ""}`;
+        const stampsHtml = stamps
+            .map((tag) => {
+                const isActive = activeStamp === tag;
+                return `<button type="button" class="diary-stamp diary-stamp-btn${isActive ? " is-active" : ""}" data-stamp="${escapeHtml(tag)}" aria-pressed="${isActive}">${highlightText(tag, query)}</button>`;
+            })
+            .join("");
+
+        return `
+            <article class="diary-sheet" id="diary-${escapeHtml(entry.date)}" data-date="${escapeHtml(entry.date)}" data-month="${escapeHtml(entry.date.slice(0, 7))}">
+                <div class="diary-sheet-spine" aria-hidden="true"></div>
+                <header class="diary-sheet-head">
+                    <div class="diary-sheet-date-group">
+                        <time class="diary-sheet-date" datetime="${escapeHtml(entry.date)}">${escapeHtml(dateDisplay)}</time>
+                        ${rel ? `<span class="diary-sheet-rel">${escapeHtml(rel)}</span>` : ""}
+                    </div>
+                    <div class="diary-sheet-head-actions">
+                        <button type="button" class="diary-sheet-copy-btn" data-copy-date="${escapeHtml(entry.date)}" title="复制这篇日记链接" aria-label="复制 ${escapeHtml(entry.date)} 日记链接">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        </button>
+                        <span class="diary-sheet-chevron" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                        </span>
+                    </div>
+                </header>
+                <div class="diary-punchline-wrap">
+                    <p class="diary-punchline">${highlightText(entry.punchline || "", query)}</p>
+                </div>
+                <p class="diary-content">${highlightText(entry.content || "", query)}</p>
+                ${stampsHtml ? `<footer class="diary-sheet-foot"><div class="diary-footnote">${stampsHtml}</div></footer>` : ""}
+            </article>
+        `;
+    }
+
+    function renderFeed(noticeText = "") {
+        const filtered = getFilteredEntries();
+        const isFiltering = Boolean(searchQuery.trim() || activeStamp);
+        feedEl.classList.toggle("is-compact", viewMode === "compact");
+        updateFilterStatus(filtered.length, noticeText);
+
+        if (!filtered.length) {
+            feedEl.innerHTML = `
+                <div class="diary-archive-empty">
+                    <p class="diary-archive-empty-title">没有翻到符合条件的手账</p>
+                    <p>换个关键词，或者清空筛选看看全部记录</p>
+                    <button type="button" class="diary-archive-empty-btn" data-action="reset-filter">查看全部日记</button>
+                </div>
+            `;
+            return;
+        }
+
+        const groups = computeMonths(filtered);
+        const groupsToShow = isFiltering ? groups : groups.slice(0, visibleMonthsLimit);
+        const remainingMonths = isFiltering ? 0 : Math.max(0, groups.length - groupsToShow.length);
+        const remainingEntries = isFiltering
+            ? 0
+            : groups.slice(visibleMonthsLimit).reduce((sum, g) => sum + g.count, 0);
+
+        const q = searchQuery.trim();
+        const html = groupsToShow
+            .map(
+                (group) => `
+                <section class="diary-month-group" id="month-${escapeHtml(group.key)}" data-month="${escapeHtml(group.key)}">
+                    <div class="diary-month-heading">
+                        <span>${escapeHtml(group.label)}</span>
+                        <span class="diary-month-heading-count">${group.count} 篇</span>
+                    </div>
+                    ${group.items.map((entry) => renderSheetHtml(entry, q)).join("")}
+                </section>
+            `
+            )
+            .join("");
+
+        const loadMoreHtml =
+            remainingMonths > 0
+                ? `<button type="button" class="diary-load-more" id="diaryLoadMoreBtn">加载更早手账（还有 ${remainingEntries} 篇）</button>`
+                : "";
+
+        feedEl.innerHTML = html + loadMoreHtml;
+    }
+
+    function shiftMonth(monthKey, delta) {
+        const [y, m] = monthKey.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1 + delta, 1));
+        return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function buildCalendarMarkup(monthKey) {
+        if (!monthKey || !monthsMeta.length) return "";
+        const earliestMonth = monthsMeta[monthsMeta.length - 1].key;
+        const latestMonth = monthsMeta[0].key;
+        const canPrev = monthKey > earliestMonth;
+        const canNext = monthKey < latestMonth;
+
+        const [year, month] = monthKey.split("-").map(Number);
+        const firstDay = new Date(Date.UTC(year, month - 1, 1));
+        const startOffset = (firstDay.getUTCDay() + 6) % 7; // 周一为 0
+        const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+
+        const cells = [];
+        for (let i = 0; i < startOffset; i++) {
+            cells.push(`<span class="diary-cal-cell is-empty" aria-hidden="true"></span>`);
+        }
+
+        let monthEntryCount = 0;
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dateStr = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+            const entry = entriesByDate.get(dateStr);
+            if (entry) {
+                monthEntryCount++;
+                const isActive = activeDate === dateStr;
+                const title = `${dateStr.replace(/-/g, ".")} · ${entry.punchline || "助手日记"}`;
+                cells.push(
+                    `<button type="button" class="diary-cal-cell has-entry${isActive ? " is-active" : ""}" data-cal-date="${dateStr}" title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}" aria-current="${isActive ? "date" : "false"}">${day}</button>`
+                );
+            } else {
+                cells.push(`<span class="diary-cal-cell is-disabled" aria-hidden="true">${day}</span>`);
+            }
+        }
+
+        return `
+            <div class="diary-cal-header">
+                <button type="button" class="diary-cal-nav-btn" data-cal-shift="-1" aria-label="上个月" ${canPrev ? "" : "disabled"}>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span class="diary-cal-month-label">${escapeHtml(formatMonthLabel(monthKey))}</span>
+                <button type="button" class="diary-cal-nav-btn" data-cal-shift="1" aria-label="下个月" ${canNext ? "" : "disabled"}>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="diary-cal-weekdays" aria-hidden="true">${WEEKDAYS.map((w) => `<span>${w}</span>`).join("")}</div>
+            <div class="diary-cal-grid">${cells.join("")}</div>
+            <div class="diary-cal-footer">
+                <span>本月 ${monthEntryCount} 篇</span>
+                <button type="button" class="diary-cal-latest-btn" data-cal-latest="true">回到最新</button>
+            </div>
+        `;
+    }
+
+    function renderCalendars() {
+        const markup = buildCalendarMarkup(calendarMonth);
+        if (desktopCalEl) desktopCalEl.innerHTML = markup;
+        if (mobileCalEl) mobileCalEl.innerHTML = markup;
+    }
+
+    function renderMonthNavs() {
+        const currentMonth = activeDate ? activeDate.slice(0, 7) : monthsMeta[0]?.key || "";
+        if (desktopMonthsEl) {
+            desktopMonthsEl.innerHTML = `
+                <div class="diary-months-title">月份归档</div>
+                <ul class="diary-months-list">
+                    ${monthsMeta
+                        .map(
+                            (m) => `
+                        <li>
+                            <button type="button" class="diary-months-item-btn${m.key === currentMonth ? " is-active" : ""}" data-jump-month="${escapeHtml(m.key)}">
+                                <span>${escapeHtml(m.label)}</span>
+                                <span class="diary-months-item-count">${m.count}</span>
+                            </button>
+                        </li>
+                    `
+                        )
+                        .join("")}
+                </ul>
+            `;
+        }
+
+        if (mobileMonthsEl) {
+            if (monthsMeta.length > 0) {
+                mobileMonthsEl.hidden = false;
+                mobileMonthsEl.innerHTML = monthsMeta
+                    .map(
+                        (m) => `
+                    <button type="button" class="diary-month-pill${m.key === currentMonth ? " is-active" : ""}" data-jump-month="${escapeHtml(m.key)}">
+                        <span>${escapeHtml(m.short)}</span>
+                        <span class="diary-month-pill-count">${m.count}</span>
+                    </button>
+                `
+                    )
+                    .join("");
+            } else {
+                mobileMonthsEl.hidden = true;
+            }
+        }
+    }
+
+    function syncActiveIndicators(nextDate, { syncCalendarMonth = true } = {}) {
+        if (!nextDate) return;
+        const monthChanged = activeDate.slice(0, 7) !== nextDate.slice(0, 7);
+        const dateChanged = activeDate !== nextDate;
+        activeDate = nextDate;
+
+        const targetMonth = nextDate.slice(0, 7);
+        if (syncCalendarMonth && !manualCalendarBrowse && calendarMonth !== targetMonth) {
+            calendarMonth = targetMonth;
+            renderCalendars();
+        } else if (dateChanged) {
+            renderCalendars();
+        }
+
+        if (monthChanged) {
+            renderMonthNavs();
+            const activePill = mobileMonthsEl?.querySelector(".diary-month-pill.is-active");
+            if (activePill && typeof activePill.scrollIntoView === "function") {
+                activePill.scrollIntoView({ behavior: isMotionReduced() ? "auto" : "smooth", inline: "nearest", block: "nearest" });
+            }
+        }
+    }
+
+    function resetFilters({ syncUrl = true } = {}) {
+        searchQuery = "";
+        activeStamp = "";
+        if (searchInput) searchInput.value = "";
+        if (searchClearBtn) searchClearBtn.hidden = true;
+        if (syncUrl) updateUrlParams({ q: null });
+        renderFeed();
+    }
+
+    function updateUrlParams(patch) {
+        try {
+            const url = new URL(window.location.href);
+            for (const [key, value] of Object.entries(patch)) {
+                if (value === null || value === undefined || value === "") {
+                    url.searchParams.delete(key);
+                } else {
+                    url.searchParams.set(key, value);
+                }
+            }
+            window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+        } catch {}
+    }
+
+    function ensureMonthRendered(monthKey) {
+        const idx = monthIndexMap.get(monthKey);
+        if (typeof idx === "number" && idx + 1 > visibleMonthsLimit) {
+            visibleMonthsLimit = idx + 1;
+            renderFeed();
+        }
+    }
+
+    function scrollToDate(dateStr, { highlight = true, updateUrl = false } = {}) {
+        if (!entriesByDate.has(dateStr)) {
+            updateFilterStatus(allEntries.length, `未找到 ${dateStr} 的手账记录，已为你展示最新内容`);
+            return false;
+        }
+        // 如果当前处于筛选状态且目标不在可见列表，则自动清筛选以确保必达
+        if ((searchQuery.trim() || activeStamp) && !document.getElementById(`diary-${dateStr}`)) {
+            resetFilters({ syncUrl: false });
+        }
+        ensureMonthRendered(dateStr.slice(0, 7));
+
+        const card = document.getElementById(`diary-${dateStr}`);
+        if (!card) return false;
+
+        if (viewMode === "compact") {
+            card.classList.add("is-expanded");
+        }
+
+        manualCalendarBrowse = false;
+        syncActiveIndicators(dateStr, { syncCalendarMonth: true });
+        if (updateUrl) updateUrlParams({ date: dateStr });
+
+        card.scrollIntoView({ behavior: isMotionReduced() ? "auto" : "smooth", block: "start" });
+        if (highlight) {
+            card.classList.remove("is-target");
+            void card.offsetWidth;
+            card.classList.add("is-target");
+        }
+        return true;
+    }
+
+    function scrollToMonth(monthKey) {
+        if (searchQuery.trim() || activeStamp) {
+            resetFilters({ syncUrl: false });
+        }
+        ensureMonthRendered(monthKey);
+        const section = document.getElementById(`month-${monthKey}`);
+        if (!section) return;
+        const firstEntry = monthsMeta[monthIndexMap.get(monthKey)]?.items?.[0];
+        manualCalendarBrowse = false;
+        if (firstEntry) syncActiveIndicators(firstEntry.date, { syncCalendarMonth: true });
+        section.scrollIntoView({ behavior: isMotionReduced() ? "auto" : "smooth", block: "start" });
+    }
+
+    function setViewMode(mode) {
+        viewMode = mode === "compact" ? "compact" : "full";
+        feedEl.classList.toggle("is-compact", viewMode === "compact");
+        if (viewMode === "full") {
+            feedEl.querySelectorAll(".diary-sheet.is-expanded").forEach((el) => el.classList.remove("is-expanded"));
+        }
+        if (viewFullBtn) {
+            viewFullBtn.classList.toggle("is-active", viewMode === "full");
+            viewFullBtn.setAttribute("aria-pressed", String(viewMode === "full"));
+        }
+        if (viewCompactBtn) {
+            viewCompactBtn.classList.toggle("is-active", viewMode === "compact");
+            viewCompactBtn.setAttribute("aria-pressed", String(viewMode === "compact"));
+        }
+    }
+
+    function openCalSheet() {
+        if (!calSheetBackdrop) return;
+        calSheetBackdrop.hidden = false;
+        requestAnimationFrame(() => calSheetBackdrop.classList.add("is-open"));
+        document.body.style.overflow = "hidden";
+        calTriggerBtn?.setAttribute("aria-expanded", "true");
+        floatCalBtn?.setAttribute("aria-expanded", "true");
+    }
+
+    function closeCalSheet() {
+        if (!calSheetBackdrop || calSheetBackdrop.hidden) return;
+        calSheetBackdrop.classList.remove("is-open");
+        document.body.style.overflow = "";
+        calTriggerBtn?.setAttribute("aria-expanded", "false");
+        floatCalBtn?.setAttribute("aria-expanded", "false");
+        setTimeout(() => {
+            if (!calSheetBackdrop.classList.contains("is-open")) {
+                calSheetBackdrop.hidden = true;
+            }
+        }, isMotionReduced() ? 0 : 220);
+    }
+
+    async function copyDiaryLink(dateStr) {
+        const shareUrl = `${window.location.origin}/diary/?date=${encodeURIComponent(dateStr)}`;
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(shareUrl);
+            } else {
+                const ta = document.createElement("textarea");
+                ta.value = shareUrl;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                ta.remove();
+            }
+            showToast(`已复制 ${dateStr.replace(/-/g, ".")} 日记链接`);
+        } catch {
+            showToast("复制失败，请手动复制地址栏链接");
+        }
+    }
+
+    function handleCalendarClick(e) {
+        const shiftBtn = e.target.closest("[data-cal-shift]");
+        if (shiftBtn && !shiftBtn.disabled) {
+            const delta = parseInt(shiftBtn.dataset.calShift, 10);
+            calendarMonth = shiftMonth(calendarMonth, delta);
+            manualCalendarBrowse = true;
+            renderCalendars();
+            return;
+        }
+
+        const latestBtn = e.target.closest("[data-cal-latest]");
+        if (latestBtn && allEntries[0]) {
+            closeCalSheet();
+            scrollToDate(allEntries[0].date, { highlight: true, updateUrl: false });
+            return;
+        }
+
+        const dateBtn = e.target.closest("[data-cal-date]");
+        if (dateBtn) {
+            const targetDate = dateBtn.dataset.calDate;
+            closeCalSheet();
+            scrollToDate(targetDate, { highlight: true, updateUrl: true });
+        }
+    }
+
+    function handleScrollSpy() {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+            scrollRaf = 0;
+            const sheets = feedEl.querySelectorAll(".diary-sheet");
+            if (!sheets.length) return;
+            const anchorY = window.innerWidth <= 640 ? 150 : 140;
+            let bestSheet = sheets[0];
+            for (const sheet of sheets) {
+                const rect = sheet.getBoundingClientRect();
+                if (rect.top <= anchorY) {
+                    bestSheet = sheet;
+                } else {
+                    break;
+                }
+            }
+            const date = bestSheet?.dataset.date;
+            if (date && date !== activeDate) {
+                manualCalendarBrowse = false;
+                syncActiveIndicators(date, { syncCalendarMonth: true });
+            }
+        });
+    }
+
+    function stepCard(direction) {
+        const sheets = Array.from(feedEl.querySelectorAll(".diary-sheet"));
+        if (!sheets.length) return;
+        const currentIdx = Math.max(
+            0,
+            sheets.findIndex((el) => el.dataset.date === activeDate)
+        );
+        const nextIdx = Math.min(sheets.length - 1, Math.max(0, currentIdx + direction));
+        const targetDate = sheets[nextIdx]?.dataset.date;
+        if (targetDate) scrollToDate(targetDate, { highlight: true, updateUrl: false });
+    }
+
+    // 绑定交互事件
+    viewFullBtn?.addEventListener("click", () => setViewMode("full"));
+    viewCompactBtn?.addEventListener("click", () => setViewMode("compact"));
+    calTriggerBtn?.addEventListener("click", openCalSheet);
+    floatCalBtn?.addEventListener("click", openCalSheet);
+    calSheetCloseBtn?.addEventListener("click", closeCalSheet);
+    calSheetBackdrop?.addEventListener("click", (e) => {
+        if (e.target === calSheetBackdrop) closeCalSheet();
+    });
+
+    desktopCalEl?.addEventListener("click", handleCalendarClick);
+    mobileCalEl?.addEventListener("click", handleCalendarClick);
+
+    const handleMonthNavClick = (e) => {
+        const btn = e.target.closest("[data-jump-month]");
+        if (!btn) return;
+        scrollToMonth(btn.dataset.jumpMonth);
+    };
+    desktopMonthsEl?.addEventListener("click", handleMonthNavClick);
+    mobileMonthsEl?.addEventListener("click", handleMonthNavClick);
+
+    searchInput?.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        if (searchClearBtn) searchClearBtn.hidden = !searchQuery.trim();
+        updateUrlParams({ q: searchQuery.trim() || null, date: null });
+        renderFeed();
+    });
+
+    searchClearBtn?.addEventListener("click", () => {
+        searchQuery = "";
+        if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+        }
+        searchClearBtn.hidden = true;
+        updateUrlParams({ q: null });
+        renderFeed();
+    });
+
+    filterStatusEl?.addEventListener("click", (e) => {
+        const actionBtn = e.target.closest("[data-action]");
+        if (!actionBtn) return;
+        if (actionBtn.dataset.action === "reset-filter") {
+            resetFilters();
+        } else if (actionBtn.dataset.action === "dismiss-notice") {
+            filterStatusEl.hidden = true;
+        }
+    });
+
+    feedEl.addEventListener("click", (e) => {
+        const resetBtn = e.target.closest('[data-action="reset-filter"]');
+        if (resetBtn) {
+            resetFilters();
+            return;
+        }
+
+        const loadMoreBtn = e.target.closest("#diaryLoadMoreBtn");
+        if (loadMoreBtn) {
+            visibleMonthsLimit += INITIAL_MONTH_BATCH;
+            renderFeed();
+            return;
+        }
+
+        const copyBtn = e.target.closest("[data-copy-date]");
+        if (copyBtn) {
+            e.stopPropagation();
+            copyDiaryLink(copyBtn.dataset.copyDate);
+            return;
+        }
+
+        const stampBtn = e.target.closest("[data-stamp]");
+        if (stampBtn) {
+            e.stopPropagation();
+            const clickedStamp = stampBtn.dataset.stamp;
+            activeStamp = activeStamp === clickedStamp ? "" : clickedStamp;
+            renderFeed();
+            return;
+        }
+
+        if (viewMode === "compact") {
+            const sheet = e.target.closest(".diary-sheet");
+            if (!sheet) return;
+            const selection = window.getSelection?.();
+            if (selection && !selection.isCollapsed) return;
+            if (!sheet.classList.contains("is-expanded") || e.target.closest(".diary-sheet-head")) {
+                sheet.classList.toggle("is-expanded");
+            }
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        const paletteOpen = document.getElementById("cmdPalette")?.classList.contains("is-open");
+        if (paletteOpen) return;
+
+        const target = e.target;
+        const inField = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+
+        if (e.key === "Escape") {
+            if (calSheetBackdrop && !calSheetBackdrop.hidden) {
+                e.preventDefault();
+                closeCalSheet();
+                return;
+            }
+            if (searchQuery.trim() || activeStamp) {
+                e.preventDefault();
+                resetFilters();
+                searchInput?.blur();
+            }
+            return;
+        }
+
+        if (inField || e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === "/" && searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+            searchInput.select();
+        } else if (e.key === "j" || e.key === "J") {
+            e.preventDefault();
+            stepCard(1);
+        } else if (e.key === "k" || e.key === "K") {
+            e.preventDefault();
+            stepCard(-1);
+        }
+    });
+
+    document.addEventListener("open-diary-archive", (e) => {
+        const targetDate = e.detail?.date;
+        if (targetDate) scrollToDate(targetDate, { highlight: true, updateUrl: false });
+    });
+
+    window.addEventListener("scroll", handleScrollSpy, { passive: true });
+
+    async function bootstrap() {
+        try {
+            allEntries = await loadDiaryArchive();
+        } catch {
+            feedEl.innerHTML = `
+                <div class="diary-archive-empty">
+                    <p class="diary-archive-empty-title">手账加载失败</p>
+                    <p>请检查网络后刷新重试</p>
+                </div>
+            `;
+            return;
+        }
+
+        entriesByDate = new Map(allEntries.map((entry) => [entry.date, entry]));
+        monthsMeta = computeMonths(allEntries);
+        monthIndexMap = new Map(monthsMeta.map((m, idx) => [m.key, idx]));
+
+        if (countEl) countEl.textContent = `共 ${allEntries.length} 篇`;
+
+        activeDate = allEntries[0]?.date || "";
+        calendarMonth = monthsMeta[0]?.key || "";
+
+        const params = new URLSearchParams(window.location.search);
+        const initialQuery = params.get("q") || "";
+        const initialDate = params.get("date") || (window.location.hash.match(/^#(?:diary-)?(\d{4}-\d{2}-\d{2})$/)?.[1] || "");
+
+        if (initialQuery && searchInput) {
+            searchQuery = initialQuery;
+            searchInput.value = initialQuery;
+            if (searchClearBtn) searchClearBtn.hidden = false;
+        }
+
+        renderCalendars();
+        renderMonthNavs();
+        renderFeed();
+
+        if (initialDate) {
+            requestAnimationFrame(() => scrollToDate(initialDate, { highlight: true, updateUrl: false }));
+        }
+    }
+
+    bootstrap();
 })();
