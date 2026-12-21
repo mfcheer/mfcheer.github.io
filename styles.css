@@ -1141,7 +1141,7 @@ html[data-theme="dark"] .projects-nav-btn:hover:not(:disabled) {
 }
 
 .project-card:not(.project-card--private) {
-    grid-row: 1;
+    grid-row: 2;
 }
 
 @media (hover: hover) {
@@ -1182,7 +1182,7 @@ html[data-theme="dark"] .projects-nav-btn:hover:not(:disabled) {
 .project-card--private {
     border-style: dashed;
     cursor: default;
-    grid-row: 2;
+    grid-row: 1;
 }
 
 .project-header {
@@ -2511,8 +2511,7 @@ html[data-theme="dark"] .media-stars {
         border-radius: 14px;
     }
 
-    .project-card:nth-child(3),
-    .project-card:last-child {
+    .project-card--private:last-of-type {
         scroll-snap-align: end;
     }
 

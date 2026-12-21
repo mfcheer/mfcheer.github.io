@@ -263,11 +263,11 @@ if (document.getElementById('beijingTime')) {
     const countEl = document.querySelector('#projects .moment-count');
     if (countEl) countEl.textContent = `${cards.length} 个项目`;
 
-    // 移动端为双行横滑（上排公开、下排暂未开源），按列生成页面锚点
+    // 移动端为双行横滑（上排暂未开源、下排公开），按列生成页面锚点
     const publicCards = cards.filter((c) => !c.classList.contains('project-card--private'));
     const privateCards = cards.filter((c) => c.classList.contains('project-card--private'));
     const colCount = Math.max(publicCards.length, privateCards.length) || cards.length;
-    const columnAnchors = Array.from({ length: colCount }, (_, i) => publicCards[i] || privateCards[i]).filter(Boolean);
+    const columnAnchors = Array.from({ length: colCount }, (_, i) => privateCards[i] || publicCards[i]).filter(Boolean);
 
     // 移动端指示点：按列数精确同步（多删少补）
     if (pagination) {
@@ -4063,7 +4063,7 @@ function loadDiaryArchive() {
         { title: "在用", desc: "日常主力使用的设备与软件", url: "/uses/", icon: "🎒", badge: "导航" },
         { title: "日志", desc: "625+ 篇技术长文与沉淀", url: "/blog/", icon: "📝", badge: "导航" },
         { title: "书影音", desc: "看过、读过与玩过", url: "/#media", icon: "🎬", badge: "首页板块" },
-        { title: "作品与动态", desc: "彩虹小队、Still、TripNote、微信亲密度分析、AIMate、家庭健康、TimeNook 与贡献热力图", url: "/#projects", icon: "🧩", badge: "首页板块" },
+        { title: "作品与动态", desc: "微信亲密度分析、AIMate、家庭健康、TimeNook、PayNote、彩虹小队、Still、TripNote 与贡献热力图", url: "/#projects", icon: "🧩", badge: "首页板块" },
         // { title: "留言板", desc: "欢迎交流与留言", url: "/#guestbook", icon: "💌", badge: "导航" }, // 暂隐藏入口，相关代码保留
         {
             title: "切换主题模式",

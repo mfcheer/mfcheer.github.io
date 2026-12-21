@@ -273,11 +273,11 @@ test("移动端导航栏 brand 标志字号适配（主次层级分明且垂直�
     assert.ok(css.includes("line-height: 28px"), "移动端 brand 必须与右侧 28px 操作按钮垂直居中平齐");
     assert.doesNotMatch(css, /@media \(max-width: 400px\) \{[\s\S]*?\.brand\s*\{\s*font-size:\s*13\.5px/, "窄屏不得将 brand 再次压缩为 13.5px 导致与导航小字混淆");
 });
-test("移动端作品卡片双行横向吸附滑块（上公开下私有）与 4 页指示点就绪", () => {
+test("移动端作品卡片双行横向吸附滑块（上私有下公开）与 5 页指示点就绪", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert.ok(html.includes('class="projects-pagination"'), "HTML 必须包含作品移动端分页指示容器");
     assert.ok(html.includes('class="project-dot active"'), "默认第一页指示点激活");
-    assert.equal((html.match(/class="project-dot\b/g) || []).length, 4, "7 个项目双行排布对应 4 页指示点");
+    assert.equal((html.match(/class="project-dot\b/g) || []).length, 5, "8 个项目（上 5 私有下 3 公开）双行排布对应 5 页指示点");
 
     const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
     assert.ok(css.includes(".projects-pagination {\n    display: none;\n}"), "桌面端必须隐藏分页指示点");
@@ -306,8 +306,8 @@ test("PC 端作品区为双行双列横滑，每屏展示 4 个作品，贡献�
     const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
     assert.ok(css.includes(".projects-grid {\n    display: grid;\n    grid-template-columns: none;\n    grid-template-rows: repeat(2, 1fr);\n    grid-auto-flow: column dense;\n    grid-auto-columns: calc((100% - 14px) / 2);"), "PC 端作品网格采用双行双列横滑，每屏展示 2 列");
     assert.ok(css.includes("overflow-x: auto;\n    overflow-y: hidden;\n    scroll-snap-type: x mandatory;"), "PC 端作品网格必须支持横向吸附翻页");
-    assert.ok(css.includes(".project-card:not(.project-card--private) {\n    grid-row: 1;\n}"), "PC 端上排展示公开作品");
-    assert.ok(css.includes(".project-card--private {\n    border-style: dashed;\n    cursor: default;\n    grid-row: 2;\n}"), "PC 端下排展示暂未开源作品");
+    assert.ok(css.includes(".project-card:not(.project-card--private) {\n    grid-row: 2;\n}"), "PC 端下排展示公开作品");
+    assert.ok(css.includes(".project-card--private {\n    border-style: dashed;\n    cursor: default;\n    grid-row: 1;\n}"), "PC 端上排展示暂未开源作品");
     assert.ok(css.includes(".projects-nav.is-visible {\n    display: inline-flex;\n}"), "可横向滚动时翻页微按钮激活显示");
     assert.ok(css.includes(".projects-nav {\n        display: none !important;\n    }"), "移动端强制隐藏 PC 微按钮避免与手势冲突");
     assert.ok(css.includes("@media (hover: hover) {\n    .project-card:hover {\n        transform: translateY(-3px);"), "卡片 hover 上浮纳入 hover:hover 守卫");
@@ -317,15 +317,15 @@ test("PC 端作品区为双行双列横滑，每屏展示 4 个作品，贡献�
     assert.ok(js.includes("projectsPrevBtn") && js.includes("projectsNextBtn"), "JS 必须绑定翻页微按钮");
     assert.ok(js.includes("updateActiveDot"), "移动端指示点联动逻辑保留");
 
-    // 3 个公开作品在前，4 个本地自用作品在后（轻虚线 + 暂未开源徽标，无仓库外链）
+    // 5 个本地自用作品在前（第一行，轻虚线 + 暂未开源徽标，无仓库外链），3 个公开作品在后（第二行）
     const projectCards = html.match(/<(?:a|article) class="project-card\b[\s\S]*?<\/(?:a|article)>/g) || [];
-    assert.equal(projectCards.length, 7, "首页作品区应展示 7 个项目");
-    assert.ok(projectCards.slice(0, 3).every(c => c.startsWith('<a class="project-card"')), "前 3 张应为公开外链作品");
-    assert.ok(projectCards.slice(3).every(c => c.startsWith('<article class="project-card project-card--private">')), "后 4 张应为本地自用纯展示作品");
-    assert.ok(projectCards.slice(3).every(c => !c.includes('href=') && c.includes('暂未开源')), "私有作品不暴露仓库链接且标注「暂未开源」");
-    assert.ok(html.includes('微信亲密度分析') && html.includes('AIMate') && html.includes('家庭健康') && html.includes('TimeNook'), "包含 4 个自用作品");
+    assert.equal(projectCards.length, 8, "首页作品区应展示 8 个项目");
+    assert.ok(projectCards.slice(0, 5).every(c => c.startsWith('<article class="project-card project-card--private">')), "前 5 张应为本地自用纯展示作品");
+    assert.ok(projectCards.slice(0, 5).every(c => !c.includes('href=') && c.includes('暂未开源')), "私有作品不暴露仓库链接且标注「暂未开源」");
+    assert.ok(projectCards.slice(5).every(c => c.startsWith('<a class="project-card"')), "后 3 张应为公开外链作品");
+    assert.ok(html.includes('微信亲密度分析') && html.includes('AIMate') && html.includes('家庭健康') && html.includes('TimeNook') && html.includes('PayNote'), "包含 5 个自用作品");
     assert.match(css, /\.project-card--private\s*\{[\s\S]*?border-style:\s*dashed;/, "私有自用卡片采用轻虚线边框区分");
-    for (const icon of ['assets/projects/wechat-intimacy.png', 'assets/projects/aimate.png', 'assets/projects/health-manager.png', 'assets/projects/timenook.png']) {
+    for (const icon of ['assets/projects/wechat-intimacy.png', 'assets/projects/aimate.png', 'assets/projects/health-manager.png', 'assets/projects/timenook.png', 'assets/projects/paynote.png']) {
         assert.ok(fs.existsSync(path.join(ROOT, icon)), `${icon} 必须存在`);
     }
 });

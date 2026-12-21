@@ -72,7 +72,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="alternate" type="application/atom+xml" title="mfcheer 的日志" href="/atom.xml">
     <script>(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var c=t==='dark'?'#0e0e11':'#f5f5f7';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m,i){if(i===0){m.removeAttribute('media');m.setAttribute('content',c);}else m.remove();});}}catch(e){}})();</script>
-    <link rel="stylesheet" href="styles.css?v=9d42865892">
+    <link rel="stylesheet" href="styles.css?v=85a864c644">
 </head>
 <body>
     <div id="homeLauncherOverlay" class="home-launcher-overlay" style="display:none;" aria-hidden="true">
@@ -444,7 +444,7 @@
                 <div class="activity-head">
                     <div class="head-title-wrap">
                         <h2>作品与动态</h2>
-                        <span class="moment-count">7 个项目</span>
+                        <span class="moment-count">8 个项目</span>
                     </div>
                     <div class="activity-head-actions">
                         <div class="projects-nav" id="projectsNav" aria-label="作品翻页导航">
@@ -468,60 +468,6 @@
                     </a>
                 </div>
                 <div class="projects-grid">
-                    <a class="project-card" href="https://mfcheer.github.io/camGame/" target="_blank" rel="noreferrer">
-                        <div class="project-header">
-                            <img class="project-icon" src="assets/projects/camgame.png" alt="彩虹小队 亲子体感解救小动物" width="44" height="44" loading="lazy">
-                            <div class="project-title-wrap">
-                                <div class="project-name">
-                                    <span>彩虹小队</span>
-                                    <span class="project-arrow" aria-hidden="true">↗</span>
-                                </div>
-                                <div class="project-tagline">亲子体感交互游戏</div>
-                            </div>
-                        </div>
-                        <p class="project-desc">伸出食指戳破彩虹泡泡，解救六位动物朋友。支持单人和亲子合作，纯前端视觉手势识别与 3D 体感互动。</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Web Game</span>
-                            <span class="project-tag">Three.js</span>
-                            <span class="project-tag">MediaPipe</span>
-                        </div>
-                    </a>
-                    <a class="project-card" href="https://mfcheer.github.io/luma/" target="_blank" rel="noreferrer">
-                        <div class="project-header">
-                            <img class="project-icon" src="assets/projects/still.png" alt="Still 电视桌面" width="44" height="44" loading="lazy">
-                            <div class="project-title-wrap">
-                                <div class="project-name">
-                                    <span>Still</span>
-                                    <span class="project-arrow" aria-hidden="true">↗</span>
-                                </div>
-                                <div class="project-tagline">Android 电视桌面</div>
-                            </div>
-                        </div>
-                        <p class="project-desc">简洁无广告的 Android 电视桌面。应用自动聚合、自由排序，浅深双主题，给大屏一点留白。</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Android</span>
-                            <span class="project-tag">TV Launcher</span>
-                            <span class="project-tag">Minimalist</span>
-                        </div>
-                    </a>
-                    <a class="project-card" href="https://mfcheer.github.io/TripNote/" target="_blank" rel="noreferrer">
-                        <div class="project-header">
-                            <img class="project-icon" src="assets/projects/tripnote.png" alt="TripNote 旅行规划台" width="44" height="44" loading="lazy">
-                            <div class="project-title-wrap">
-                                <div class="project-name">
-                                    <span>TripNote</span>
-                                    <span class="project-arrow" aria-hidden="true">↗</span>
-                                </div>
-                                <div class="project-tagline">旅行规划台</div>
-                            </div>
-                        </div>
-                        <p class="project-desc">清晰规划每一天的旅行安排，聚焦时间线行程与目的地清单，轻量极简，支持离线与 PWA。</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Web App</span>
-                            <span class="project-tag">PWA</span>
-                            <span class="project-tag">Travel</span>
-                        </div>
-                    </a>
                     <article class="project-card project-card--private">
                         <div class="project-header">
                             <img class="project-icon" src="assets/projects/wechat-intimacy.png" alt="微信亲密度分析" width="44" height="44" loading="lazy">
@@ -606,12 +552,88 @@
                             <span class="project-tag">EventKit</span>
                         </div>
                     </article>
+                    <article class="project-card project-card--private">
+                        <div class="project-header">
+                            <img class="project-icon" src="assets/projects/paynote.png" alt="PayNote 周期付费与订阅记账" width="44" height="44" loading="lazy">
+                            <div class="project-title-wrap">
+                                <div class="project-name-row">
+                                    <div class="project-name"><span>PayNote</span></div>
+                                    <span class="project-private-badge" aria-label="暂未开源">
+                                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                        <span>暂未开源</span>
+                                    </span>
+                                </div>
+                                <div class="project-tagline">周期付费与订阅记账</div>
+                            </div>
+                        </div>
+                        <p class="project-desc">极简本地优先的周期付费记账工具，汇总年度与月度预计支出、12 个月趋势及 10×10 分类点阵图，支持多币种与备份导出。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Local-first</span>
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">周期记账</span>
+                        </div>
+                    </article>
+                    <a class="project-card" href="https://mfcheer.github.io/camGame/" target="_blank" rel="noreferrer">
+                        <div class="project-header">
+                            <img class="project-icon" src="assets/projects/camgame.png" alt="彩虹小队 亲子体感解救小动物" width="44" height="44" loading="lazy">
+                            <div class="project-title-wrap">
+                                <div class="project-name">
+                                    <span>彩虹小队</span>
+                                    <span class="project-arrow" aria-hidden="true">↗</span>
+                                </div>
+                                <div class="project-tagline">亲子体感交互游戏</div>
+                            </div>
+                        </div>
+                        <p class="project-desc">伸出食指戳破彩虹泡泡，解救六位动物朋友。支持单人和亲子合作，纯前端视觉手势识别与 3D 体感互动。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Web Game</span>
+                            <span class="project-tag">Three.js</span>
+                            <span class="project-tag">MediaPipe</span>
+                        </div>
+                    </a>
+                    <a class="project-card" href="https://mfcheer.github.io/luma/" target="_blank" rel="noreferrer">
+                        <div class="project-header">
+                            <img class="project-icon" src="assets/projects/still.png" alt="Still 电视桌面" width="44" height="44" loading="lazy">
+                            <div class="project-title-wrap">
+                                <div class="project-name">
+                                    <span>Still</span>
+                                    <span class="project-arrow" aria-hidden="true">↗</span>
+                                </div>
+                                <div class="project-tagline">Android 电视桌面</div>
+                            </div>
+                        </div>
+                        <p class="project-desc">简洁无广告的 Android 电视桌面。应用自动聚合、自由排序，浅深双主题，给大屏一点留白。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Android</span>
+                            <span class="project-tag">TV Launcher</span>
+                            <span class="project-tag">Minimalist</span>
+                        </div>
+                    </a>
+                    <a class="project-card" href="https://mfcheer.github.io/TripNote/" target="_blank" rel="noreferrer">
+                        <div class="project-header">
+                            <img class="project-icon" src="assets/projects/tripnote.png" alt="TripNote 旅行规划台" width="44" height="44" loading="lazy">
+                            <div class="project-title-wrap">
+                                <div class="project-name">
+                                    <span>TripNote</span>
+                                    <span class="project-arrow" aria-hidden="true">↗</span>
+                                </div>
+                                <div class="project-tagline">旅行规划台</div>
+                            </div>
+                        </div>
+                        <p class="project-desc">清晰规划每一天的旅行安排，聚焦时间线行程与目的地清单，轻量极简，支持离线与 PWA。</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Web App</span>
+                            <span class="project-tag">PWA</span>
+                            <span class="project-tag">Travel</span>
+                        </div>
+                    </a>
                 </div>
                 <div class="projects-pagination" id="projectsPagination" aria-hidden="true">
                     <span class="project-dot active" data-index="0" role="button" aria-label="第 1 页"></span>
                     <span class="project-dot" data-index="1" role="button" aria-label="第 2 页"></span>
                     <span class="project-dot" data-index="2" role="button" aria-label="第 3 页"></span>
                     <span class="project-dot" data-index="3" role="button" aria-label="第 4 页"></span>
+                    <span class="project-dot" data-index="4" role="button" aria-label="第 5 页"></span>
                 </div>
             </section>
 
@@ -676,6 +698,6 @@
         </footer>
     </div>
 
-    <script defer src="script.js?v=da3ff9f7d6"></script>
+    <script defer src="script.js?v=a7da8d7753"></script>
 </body>
 </html>
