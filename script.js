@@ -120,6 +120,14 @@ function switchTheme(nextTheme, options) {
 let currentTheme = getPreferredTheme();
 applyTheme(currentTheme);
 
+if (typeof initHomeLauncher === 'function') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHomeLauncher, { once: true });
+    } else {
+        initHomeLauncher();
+    }
+}
+
 if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
         const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
@@ -136,20 +144,24 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e)
 });
 
 // Live Beijing Time updater
+let beijingTimeFormatter = null;
 function updateBeijingTime() {
     const timeEl = document.getElementById('beijingTime');
     if (!timeEl) return;
+    if (document.documentElement.dataset.homeLaunching === '1' && timeEl.textContent !== '--:--:--') {
+        return;
+    }
     try {
-        const now = new Date();
-        const options = {
-            timeZone: 'Asia/Shanghai',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: false
-        };
-        const formatter = new Intl.DateTimeFormat('zh-CN', options);
-        timeEl.textContent = formatter.format(now);
+        if (!beijingTimeFormatter) {
+            beijingTimeFormatter = new Intl.DateTimeFormat('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+        }
+        timeEl.textContent = beijingTimeFormatter.format(new Date());
     } catch (e) {
         const now = new Date();
         timeEl.textContent = now.toTimeString().substring(0, 8);
@@ -6689,18 +6701,20 @@ function loadDiaryArchive() {
 
 function initHomeLauncher() {
     const overlay = document.getElementById("homeLauncherOverlay");
-    if (!overlay || overlay.style.display === "none") return;
+    if (!overlay || overlay.style.display === "none" || overlay.dataset?.launcherStarted === "1") return;
+    if (overlay.dataset) overlay.dataset.launcherStarted = "1";
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const canvas = document.getElementById("homeLauncherCanvas");
-    const ctx = canvas?.getContext("2d");
+    const ctx = canvas?.getContext("2d", { alpha: true }) || canvas?.getContext("2d");
     if (!ctx || motion.matches || document.hidden) {
         overlay.remove();
         return;
     }
 
+    const rootEl = document.documentElement;
     const content = overlay.querySelector(".home-launcher-content");
-    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const dark = rootEl.getAttribute("data-theme") === "dark";
     const lightPalette = [
         "192, 114, 6",
         "214, 82, 18",
@@ -6719,8 +6733,50 @@ function initHomeLauncher() {
     const driftX = 0.92;
     const driftY = 0.39;
     const playMs = 2700;
-    let width, height, contentWidth, contentHeight, particles, meteors, frame, timer;
-    const started = performance.now();
+    const exitMs = 300;
+    const spriteSize = 24;
+    const spriteRadius = 8;
+    const spriteScale = spriteSize / spriteRadius;
+    const twoPi = Math.PI * 2;
+    let width = 0;
+    let height = 0;
+    let wrapW = 12;
+    let wrapH = 12;
+    let contentWidth = 0;
+    let contentHeight = 0;
+    let particles = [];
+    let meteors = [];
+    let frame = 0;
+    let timer = 0;
+    let exitTimer = 0;
+    let started = null;
+    let exiting = false;
+    let exitStarted = 0;
+    let cleaned = false;
+
+    function createParticleSprites(palette) {
+        if (typeof document.createElement !== "function") return null;
+        const center = spriteSize / 2;
+        const outerRadius = spriteRadius + 2.2;
+        return palette.map((rgb) => {
+            const off = document.createElement("canvas");
+            off.width = spriteSize;
+            off.height = spriteSize;
+            const offCtx = off.getContext && off.getContext("2d");
+            if (!offCtx) return null;
+            const grad = offCtx.createRadialGradient(center, center, 0, center, center, outerRadius);
+            grad.addColorStop(0, `rgba(${rgb}, 1)`);
+            grad.addColorStop(0.72, `rgba(${rgb}, 0.96)`);
+            grad.addColorStop(1, `rgba(${rgb}, 0)`);
+            offCtx.fillStyle = grad;
+            offCtx.beginPath();
+            offCtx.arc(center, center, outerRadius, 0, twoPi);
+            offCtx.fill();
+            return off;
+        });
+    }
+
+    const particleSprites = createParticleSprites(particlePalette);
 
     function createMeteors() {
         const portrait = height > width;
@@ -6737,6 +6793,9 @@ function initHomeLauncher() {
         const tailScale = portrait ? 0.68 : 1;
         return cells.map((cell, index) => {
             const angle = 0.32 + Math.random() * 0.16;
+            const rgb = meteorPalette[index % meteorPalette.length];
+            const tailRgb = meteorPalette[(index + 1) % meteorPalette.length];
+            const size = 0.9 + Math.random() * 0.6;
             return {
                 x: (cell % columns + 0.3 + Math.random() * 0.4) * width / columns,
                 y: (Math.floor(cell / columns) + 0.3 + Math.random() * 0.4) * height / rows,
@@ -6746,20 +6805,34 @@ function initHomeLauncher() {
                 dy: Math.sin(angle),
                 speed: (portrait ? 0.17 : 0.24) + Math.random() * 0.08,
                 tail: (74 + Math.random() * 50) * tailScale,
-                size: 0.9 + Math.random() * 0.6,
-                rgb: meteorPalette[index % meteorPalette.length],
-                tailRgb: meteorPalette[(index + 1) % meteorPalette.length]
+                size,
+                haloWidth: size * 3.8,
+                coreWidth: size * (dark ? 1.5 : 1.45),
+                headRadius: size * (dark ? 1 : 1.08),
+                haloStop0: `rgba(${rgb}, 0)`,
+                haloStop1: `rgba(${rgb}, 0.25)`,
+                haloStop2: `rgba(${rgb}, 0.35)`,
+                coreStop0: `rgba(${dark ? rgb : tailRgb}, 0)`,
+                coreStop1: dark ? `rgba(${rgb}, 0.72)` : `rgba(${tailRgb}, 0.38)`,
+                coreStop2: dark ? `rgba(${rgb}, 1)` : `rgba(${rgb}, 0.95)`,
+                coreStop3: `rgba(${darkMeteorCore}, 1)`,
+                headFill: `rgb(${dark ? darkMeteorCore : rgb})`
             };
         });
     }
 
     function resize() {
         const bounds = overlay.getBoundingClientRect();
-        width = Math.max(1, bounds.width);
-        height = Math.max(1, bounds.height);
-        contentWidth = content.offsetWidth;
-        contentHeight = content.offsetHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const nextWidth = Math.max(1, bounds.width);
+        const nextHeight = Math.max(1, bounds.height);
+        if (nextWidth === width && nextHeight === height) return;
+        width = nextWidth;
+        height = nextHeight;
+        wrapW = width + 12;
+        wrapH = height + 12;
+        contentWidth = content ? content.offsetWidth : 0;
+        contentHeight = content ? content.offsetHeight : 0;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -6769,117 +6842,166 @@ function initHomeLauncher() {
         const count = Math.round(Math.min(mobile ? 240 : 420, Math.max(mobile ? 180 : 280, area)) * 0.8);
         particles = Array.from({ length: count }, (_, index) => {
             const depth = Math.random() < 0.3 ? 0 : Math.random() < 0.72 ? 1 : 2;
+            const paletteIndex = index % particlePalette.length;
+            const size = [0.6, 1.15, 1.84][depth] + Math.random() * [0.4, 0.575, 0.805][depth];
+            const rawAlpha = 0.29 + depth * 0.16 + Math.random() * 0.16;
+            const velocity = 0.032 + depth * 0.027 + Math.random() * 0.024;
+            const drawSize = size * spriteScale;
             return {
-                depth,
-                x: Math.random() * (width + 12),
-                y: Math.random() * (height + 12),
-                size: [0.6, 1.15, 1.84][depth] + Math.random() * [0.4, 0.575, 0.805][depth],
-                alpha: 0.29 + depth * 0.16 + Math.random() * 0.16,
-                rgb: particlePalette[index % particlePalette.length],
-                velocity: 0.025 + depth * 0.026 + Math.random() * 0.024
+                paletteIndex,
+                sprite: particleSprites ? particleSprites[paletteIndex] : null,
+                fallbackFill: `rgb(${particlePalette[paletteIndex]})`,
+                x: Math.random() * wrapW,
+                y: Math.random() * wrapH,
+                size,
+                drawSize,
+                drawHalf: drawSize * 0.5,
+                baseAlpha: dark ? rawAlpha * 0.66 : Math.min(0.75, (rawAlpha + 0.08) * 0.92),
+                vx: velocity * driftX,
+                vy: velocity * driftY
             };
         });
+        // Group particles by sprite texture to minimize GPU texture switching per frame.
+        particles.sort((a, b) => a.paletteIndex - b.paletteIndex);
         meteors = createMeteors();
     }
 
     function drawMeteors(elapsed) {
-        for (const meteor of meteors) {
+        const halfW = width * 0.5;
+        const halfH = height * 0.5;
+        const contentHalfW = contentWidth * 0.5;
+        const contentHalfH = contentHeight * 0.5 + 20;
+        const themeAlpha = dark ? 0.92 : 0.9;
+        ctx.lineCap = "round";
+
+        for (let i = 0; i < meteors.length; i += 1) {
+            const meteor = meteors[i];
             const age = elapsed - meteor.start;
             if (age <= 0 || age >= meteor.duration) continue;
 
             const progress = age / meteor.duration;
-            const travel = (age - meteor.duration / 2) * meteor.speed;
+            const travel = (age - meteor.duration * 0.5) * meteor.speed;
             const x = meteor.x + travel * meteor.dx;
             const y = meteor.y + travel * meteor.dy;
             const tail = Math.min(meteor.tail, age * meteor.speed);
             const endX = x - meteor.dx * tail;
             const endY = y - meteor.dy * tail;
             const titleDistance = Math.hypot(
-                ((x + endX) / 2 - width / 2) / (contentWidth / 2 + tail / 2),
-                ((y + endY) / 2 - height / 2) / (contentHeight / 2 + 20)
+                ((x + endX) * 0.5 - halfW) / (contentHalfW + tail * 0.5),
+                ((y + endY) * 0.5 - halfH) / contentHalfH
             );
             const centerFade = 0.35 + 0.65 * Math.min(1, Math.max(0, titleDistance - 0.4));
-            const alpha = Math.sin(progress * Math.PI) * centerFade * (dark ? 0.92 : 0.9);
+            const alpha = Math.sin(progress * Math.PI) * centerFade * themeAlpha;
+            if (alpha <= 0.005) continue;
+
+            ctx.globalAlpha = alpha;
             if (dark) {
                 const halo = ctx.createLinearGradient(endX, endY, x, y);
-                halo.addColorStop(0, `rgba(${meteor.rgb}, 0)`);
-                halo.addColorStop(0.7, `rgba(${meteor.rgb}, ${alpha * 0.25})`);
-                halo.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.35})`);
+                halo.addColorStop(0, meteor.haloStop0);
+                halo.addColorStop(0.7, meteor.haloStop1);
+                halo.addColorStop(1, meteor.haloStop2);
+
                 const gradient = ctx.createLinearGradient(endX, endY, x, y);
-                gradient.addColorStop(0, `rgba(${meteor.rgb}, 0)`);
-                gradient.addColorStop(0.6, `rgba(${meteor.rgb}, ${alpha * 0.72})`);
-                gradient.addColorStop(0.87, `rgba(${meteor.rgb}, ${alpha})`);
-                gradient.addColorStop(1, `rgba(${darkMeteorCore}, ${alpha})`);
+                gradient.addColorStop(0, meteor.coreStop0);
+                gradient.addColorStop(0.6, meteor.coreStop1);
+                gradient.addColorStop(0.87, meteor.coreStop2);
+                gradient.addColorStop(1, meteor.coreStop3);
+
                 ctx.beginPath();
                 ctx.moveTo(endX, endY);
                 ctx.lineTo(x, y);
-                ctx.lineCap = "round";
                 ctx.strokeStyle = halo;
-                ctx.lineWidth = meteor.size * 3.8;
+                ctx.lineWidth = meteor.haloWidth;
                 ctx.stroke();
                 ctx.strokeStyle = gradient;
-                ctx.lineWidth = meteor.size * 1.5;
+                ctx.lineWidth = meteor.coreWidth;
                 ctx.stroke();
-
-                ctx.beginPath();
-                ctx.arc(x, y, meteor.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${darkMeteorCore}, ${alpha})`;
-                ctx.fill();
             } else {
                 const gradient = ctx.createLinearGradient(endX, endY, x, y);
-                gradient.addColorStop(0, `rgba(${meteor.tailRgb}, 0)`);
-                gradient.addColorStop(0.45, `rgba(${meteor.tailRgb}, ${alpha * 0.38})`);
-                gradient.addColorStop(1, `rgba(${meteor.rgb}, ${alpha * 0.95})`);
+                gradient.addColorStop(0, meteor.coreStop0);
+                gradient.addColorStop(0.45, meteor.coreStop1);
+                gradient.addColorStop(1, meteor.coreStop2);
+
                 ctx.beginPath();
                 ctx.moveTo(endX, endY);
                 ctx.lineTo(x, y);
-                ctx.lineCap = "round";
                 ctx.strokeStyle = gradient;
-                ctx.lineWidth = meteor.size * 1.45;
+                ctx.lineWidth = meteor.coreWidth;
                 ctx.stroke();
-
-                ctx.beginPath();
-                ctx.arc(x, y, meteor.size * 1.08, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${meteor.rgb}, ${alpha})`;
-                ctx.fill();
             }
-        }
-    }
 
-    function animate(now) {
-        const elapsed = Math.max(0, now - started);
-        if (elapsed >= playMs) return dismiss();
-        ctx.clearRect(0, 0, width, height);
-        const fade = Math.min(1, elapsed / 170);
-        for (const particle of particles) {
-            const travel = elapsed * particle.velocity;
-            const x = (particle.x + travel * driftX) % (width + 12) - 6;
-            const y = (particle.y + travel * driftY) % (height + 12) - 6;
-            const alpha = dark
-                ? particle.alpha * fade * 0.66
-                : Math.min(0.75, (particle.alpha + 0.08) * fade * 0.92);
             ctx.beginPath();
-            ctx.arc(x, y, particle.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${particle.rgb}, ${alpha})`;
+            ctx.arc(x, y, meteor.headRadius, 0, twoPi);
+            ctx.fillStyle = meteor.headFill;
             ctx.fill();
         }
-        drawMeteors(elapsed);
-        frame = requestAnimationFrame(animate);
+        ctx.globalAlpha = 1;
     }
 
-    function dismiss(immediate = false) {
+    function cleanup() {
+        if (cleaned) return;
+        cleaned = true;
         cancelAnimationFrame(frame);
         clearTimeout(timer);
+        clearTimeout(exitTimer);
+        delete rootEl.dataset.homeLaunching;
         window.removeEventListener("resize", resize);
         window.removeEventListener("keydown", skipOnEscape);
         window.removeEventListener("pagehide", unload);
         document.removeEventListener("visibilitychange", skipWhenHidden);
         motion.removeEventListener("change", skipWhenReduced);
+        overlay.remove();
+    }
+
+    function startExit(now) {
+        if (exiting || cleaned) return;
+        exiting = true;
+        exitStarted = typeof now === "number" ? now : performance.now();
+        clearTimeout(timer);
+        delete rootEl.dataset.homeLaunching;
+        if (typeof updateBeijingTime === "function") updateBeijingTime();
+        overlay.classList.add("launch-exit");
+        exitTimer = setTimeout(cleanup, exitMs + 80);
+    }
+
+    function animate(now) {
+        if (cleaned) return;
+        if (started === null) started = now;
+        const elapsed = Math.max(0, now - started);
+        if (!exiting && elapsed >= playMs) {
+            startExit(now);
+        }
+        if (exiting && now - exitStarted >= exitMs) {
+            cleanup();
+            return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        const fade = Math.min(1, elapsed / 170);
+        for (let i = 0; i < particles.length; i += 1) {
+            const p = particles[i];
+            const x = (p.x + elapsed * p.vx) % wrapW - 6;
+            const y = (p.y + elapsed * p.vy) % wrapH - 6;
+            ctx.globalAlpha = p.baseAlpha * fade;
+            if (p.sprite) {
+                ctx.drawImage(p.sprite, x - p.drawHalf, y - p.drawHalf, p.drawSize, p.drawSize);
+            } else {
+                ctx.fillStyle = p.fallbackFill;
+                ctx.beginPath();
+                ctx.arc(x, y, p.size, 0, twoPi);
+                ctx.fill();
+            }
+        }
+        ctx.globalAlpha = 1;
+        drawMeteors(elapsed);
+        frame = requestAnimationFrame(animate);
+    }
+
+    function dismiss(immediate = false) {
         if (immediate) {
-            overlay.remove();
+            cleanup();
         } else {
-            overlay.classList.add("launch-exit");
-            setTimeout(() => overlay.remove(), 300);
+            startExit();
         }
     }
 
@@ -6899,6 +7021,7 @@ function initHomeLauncher() {
         dismiss(true);
     }
 
+    rootEl.dataset.homeLaunching = "1";
     window.addEventListener("resize", resize);
     window.addEventListener("keydown", skipOnEscape);
     window.addEventListener("pagehide", unload);
@@ -6907,13 +7030,7 @@ function initHomeLauncher() {
     overlay.addEventListener("click", () => dismiss(true), { once: true });
     resize();
     frame = requestAnimationFrame(animate);
-    timer = setTimeout(dismiss, playMs);
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initHomeLauncher);
-} else {
-    initHomeLauncher();
+    timer = setTimeout(() => dismiss(false), playMs + 120);
 }
 
 // ============================================================

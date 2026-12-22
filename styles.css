@@ -7875,16 +7875,24 @@ button {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    contain: layout paint style;
+    isolation: isolate;
+    will-change: opacity;
+    transform: translateZ(0);
     background:
         radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 56%),
         radial-gradient(circle at 18% 20%, rgba(255, 214, 186, 0.14) 0%, transparent 50%),
         radial-gradient(circle at 82% 78%, rgba(176, 196, 255, 0.12) 0%, transparent 52%),
         linear-gradient(155deg, #fbfbfd 0%, #f7f7fb 52%, #fbf9f7 100%);
     color: #1d1d1f;
-    transition: opacity 300ms ease-out;
+    transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
     user-select: none;
     -webkit-user-select: none;
     touch-action: none;
+}
+
+[data-home-launching="1"] .pulse-dot {
+    animation-play-state: paused;
 }
 
 [data-theme="dark"] .home-launcher-overlay {
@@ -7904,6 +7912,8 @@ button {
     height: 100%;
     pointer-events: none;
     z-index: 1;
+    will-change: transform;
+    transform: translateZ(0);
 }
 
 .home-launcher-content {
