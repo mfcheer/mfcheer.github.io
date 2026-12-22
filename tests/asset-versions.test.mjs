@@ -140,3 +140,12 @@ test('仓库内所有页面对同一资源使用同一个版本，且与 sw.js �
         assert.ok(sw.includes(`${asset}?v=${value}`), `sw.js 的 ${asset} 预缓存版本与页面不一致`);
     }
 });
+
+test('CI 回写构建产物时包含所有受管页面与 Service Worker', () => {
+    const workflow = fs.readFileSync(path.join(ROOT, '.github/workflows/site.yml'), 'utf8');
+    const gitAddLine = workflow.split('\n').find((line) => line.includes('git add .build-state.json'));
+    assert.ok(gitAddLine, 'site.yml 必须包含产物回写的 git add 命令');
+    for (const target of ['index.html', 'diary/index.html', 'moments/index.html', 'gallery/index.html', 'uses/index.html', 'sw.js']) {
+        assert.ok(gitAddLine.includes(target), `site.yml 回写 git add 缺少 ${target}`);
+    }
+});
