@@ -329,6 +329,11 @@ test("巴萨近期赛程将 ESPN 英文队名映射为中文简称，冷门队�
     assert.equal(format("Paris Saint-Germain"), "巴黎");
     assert.equal(format("Bayern Munich"), "拜仁");
     assert.equal(format("Unknown Small Club"), "Unknown Small Club");
+
+    const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+    assert.ok(css.includes("grid-template-columns: minmax(68px, 1fr) minmax(0, 148px) max-content minmax(0, 148px) minmax(68px, 1fr);"), "PC 端赛程中间对阵控宽居中，避免主客两队被拉得过开");
+    assert.ok(css.includes(".bm-team.is-home {\n    justify-content: flex-start;\n}") && css.includes(".bm-team.is-away {\n    justify-content: flex-end;\n}"), "主队 [徽] 队名 左对齐，客队 队名 [徽] 右对齐");
+    assert.ok(js.includes("s.append(img, name);") && js.includes("s.append(name, img);"), "队徽紧跟各自队名不拆散");
 });
 
 test("首页个人卡片隐藏工作经历，转由全局指令面板 (Cmd+K) 彩蛋/关键词检索展示", () => {

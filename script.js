@@ -1992,7 +1992,7 @@ async function loadBarcaSchedule() {
 
             const makeTeam = (t, isHomeCell) => {
                 const s = document.createElement('span');
-                s.className = 'bm-team' + (t.id === BARCA_ESPN_ID ? ' is-barca' : '') + (isHomeCell ? ' is-home' : '');
+                s.className = 'bm-team' + (t.id === BARCA_ESPN_ID ? ' is-barca' : '') + (isHomeCell ? ' is-home' : ' is-away');
                 const img = document.createElement('img');
                 img.className = 'bm-logo';
                 img.loading = 'lazy';
@@ -2003,11 +2003,11 @@ async function loadBarcaSchedule() {
                 name.className = 'bm-name';
                 name.textContent = formatBarcaTeamName(t.name);
                 if (t.name) name.title = t.name;
-                // 主队 cell：队名在外、徽章贴 vs；客队 cell：徽章贴 vs、队名在外（vs 居中对称）
+                // 主队 cell：[徽] 队名 左对齐；客队 cell：队名 [徽] 右对齐（徽章外侧齐平、vs 居中）
                 if (isHomeCell) {
-                    s.append(name, img);
-                } else {
                     s.append(img, name);
+                } else {
+                    s.append(name, img);
                 }
                 return s;
             };
