@@ -130,8 +130,15 @@
                     </div>
                 </div>
 
-                <aside class="diary-archive-aside" id="diaryArchiveAside" aria-label="手账日历与月份归档">
-                    <div class="diary-aside-sticky">
+                <aside class="diary-archive-aside" id="diaryArchiveAside" aria-label="手账随行索引、日历与月份归档">
+                    <div class="diary-aside-sticky" id="diaryAsideSticky">
+                        <div class="glass diary-reading-card" id="diaryReadingCard" aria-live="polite">
+                            <div class="diary-reading-skeleton" aria-hidden="true">
+                                <span class="diary-skel-bar diary-skel-reading-top"></span>
+                                <span class="diary-skel-bar diary-skel-reading-title"></span>
+                                <span class="diary-skel-bar diary-skel-reading-bar"></span>
+                            </div>
+                        </div>
                         <div class="glass diary-calendar-card" id="diaryCalendarDesktop">
                             <div class="diary-cal-skeleton" aria-hidden="true">
                                 <span class="diary-skel-bar diary-skel-cal-head"></span>
@@ -139,6 +146,11 @@
                             </div>
                         </div>
                         <nav class="glass diary-months-card" id="diaryMonthsDesktop" aria-label="月份归档"></nav>
+                        <div class="diary-aside-hints" aria-hidden="true">
+                            <span><kbd>j</kbd><kbd>k</kbd> 翻篇</span>
+                            <span><kbd>/</kbd> 搜索</span>
+                            <span><kbd>Esc</kbd> 清空</span>
+                        </div>
                     </div>
                 </aside>
             </div>

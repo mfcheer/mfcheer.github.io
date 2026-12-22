@@ -323,3 +323,26 @@ test('手记页首屏「叠本抽展」FLIP 入场、骨架纸页与滚动阻尼
   assert.ok(!archiveSection.includes('activePill.scrollIntoView'), '禁止对移动端月份胶囊调用 scrollIntoView，避免连带将整页滚回顶部');
   assert.ok(archiveSection.includes('mobileMonthsEl.scrollTo') && archiveSection.includes('suppressScrollSpyUntil'), '横向月份定位必须仅滚动横向容器，并在程序化滚动期间抑制 ScrollSpy 抢占');
 });
+
+test('手记页右侧随行索引栏粘性轨道、正在翻阅状态卡、随机翻篇与日历悬停预览就绪', () => {
+  const html = fs.readFileSync(path.join(ROOT_DIR, 'diary', 'index.html'), 'utf8');
+  assert.ok(html.includes('id="diaryAsideSticky"'), 'diary/index.html 必须包含右侧粘性容器');
+  assert.ok(html.includes('id="diaryReadingCard"'), 'diary/index.html 必须包含「正在翻阅」随行状态卡');
+  assert.ok(html.includes('class="diary-aside-hints"'), 'diary/index.html 必须包含键盘快捷键轻提示');
+
+  const css = fs.readFileSync(path.join(ROOT_DIR, 'styles.css'), 'utf8');
+  const htmlBodyStart = css.indexOf('html,\nbody {');
+  const htmlBodyRule = css.slice(htmlBodyStart, css.indexOf('}', htmlBodyStart) + 1);
+  assert.ok(htmlBodyRule.includes('overflow-x: clip'), 'html, body 必须使用 overflow-x: clip 避免破坏全站 position: sticky');
+  const layoutStart = css.indexOf('.diary-archive-layout {');
+  const layoutRule = css.slice(layoutStart, css.indexOf('}', layoutStart) + 1);
+  assert.ok(layoutRule.includes('align-items: stretch'), '.diary-archive-layout 必须保持 stretch 拉伸右侧滑轨高度');
+  assert.ok(css.includes('.diary-reading-card') && css.includes('.diary-reading-fill'), 'styles.css 必须定义随行状态卡与进度条样式');
+  assert.ok(css.includes('.diary-cal-footer-status'), 'styles.css 必须定义日历底部预览省略样式');
+
+  const js = fs.readFileSync(path.join(ROOT_DIR, 'script.js'), 'utf8');
+  const archiveSection = js.slice(js.indexOf('function initDiaryArchivePage'));
+  assert.ok(archiveSection.includes('renderReadingCard'), 'script.js 必须包含 renderReadingCard 随行状态同步逻辑');
+  assert.ok(archiveSection.includes('openRandomDiary'), 'script.js 必须包含 openRandomDiary 随机翻篇逻辑');
+  assert.ok(archiveSection.includes('bindCalendarPreview'), 'script.js 必须包含 bindCalendarPreview 日历悬停预览逻辑');
+});

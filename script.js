@@ -7518,6 +7518,7 @@ function initHomeLauncher() {
     const mobileMonthsEl = document.getElementById("diaryMobileMonths");
     const desktopCalEl = document.getElementById("diaryCalendarDesktop");
     const desktopMonthsEl = document.getElementById("diaryMonthsDesktop");
+    const readingCardEl = document.getElementById("diaryReadingCard");
     const viewFullBtn = document.getElementById("diaryViewFullBtn");
     const viewCompactBtn = document.getElementById("diaryViewCompactBtn");
     const calTriggerBtn = document.getElementById("diaryCalTriggerBtn");
@@ -7918,6 +7919,77 @@ function initHomeLauncher() {
         `;
     }
 
+    function renderReadingCard(filteredEntries = null) {
+        if (!readingCardEl) return;
+        if (!allEntries.length) {
+            readingCardEl.hidden = true;
+            return;
+        }
+        readingCardEl.hidden = false;
+
+        const filtered = Array.isArray(filteredEntries) ? filteredEntries : getFilteredEntries();
+        const isFiltering = Boolean(searchQuery.trim() || activeStamp);
+        const kickerText = isFiltering ? "筛选结果" : "正在翻阅";
+
+        if (!filtered.length) {
+            readingCardEl.innerHTML = `
+                <div class="diary-reading-top">
+                    <span class="diary-reading-kicker">${kickerText}</span>
+                    <span class="diary-reading-pos">0 篇</span>
+                </div>
+                <div class="diary-reading-date">没有匹配的手账</div>
+                <p class="diary-reading-title">换个关键词或清除印章筛选</p>
+                <div class="diary-reading-track" aria-hidden="true"><span class="diary-reading-fill" style="width: 0%"></span></div>
+                <div class="diary-reading-actions">
+                    <button type="button" class="diary-reading-rand-btn" data-action="reset-filter">清除筛选</button>
+                    <div class="diary-reading-switch" role="group" aria-label="切换阅读模式">
+                        <button type="button" class="diary-reading-switch-btn${viewMode === "full" ? " is-active" : ""}" data-side-view="full" aria-pressed="${viewMode === "full"}">全文</button>
+                        <button type="button" class="diary-reading-switch-btn${viewMode === "compact" ? " is-active" : ""}" data-side-view="compact" aria-pressed="${viewMode === "compact"}">目录</button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        let currentIdx = filtered.findIndex((entry) => entry.date === activeDate);
+        if (currentIdx < 0) currentIdx = 0;
+        const currentEntry = filtered[currentIdx];
+        const rel = getRelativeBadge(currentEntry.date);
+        const dateText = `${currentEntry.date.replace(/-/g, ".")}${currentEntry.dayOfWeek ? ` · ${currentEntry.dayOfWeek}` : ""}${rel ? ` · ${rel}` : ""}`;
+        const pct = (((currentIdx + 1) / filtered.length) * 100).toFixed(1);
+
+        readingCardEl.innerHTML = `
+            <div class="diary-reading-top">
+                <span class="diary-reading-kicker">${kickerText}</span>
+                <span class="diary-reading-pos">第 ${currentIdx + 1} / ${filtered.length} 篇</span>
+            </div>
+            <div class="diary-reading-date">${escapeHtml(dateText)}</div>
+            <p class="diary-reading-title" title="${escapeHtml(currentEntry.punchline || "助手日记")}">${escapeHtml(currentEntry.punchline || "助手日记")}</p>
+            <div class="diary-reading-track" aria-hidden="true"><span class="diary-reading-fill" style="width: ${pct}%"></span></div>
+            <div class="diary-reading-actions">
+                <button type="button" class="diary-reading-rand-btn" data-action="random-entry" ${filtered.length <= 1 ? "disabled" : ""} title="随机翻阅一篇手账">
+                    <svg viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+                    <span>随机翻一篇</span>
+                </button>
+                <div class="diary-reading-switch" role="group" aria-label="切换阅读模式">
+                    <button type="button" class="diary-reading-switch-btn${viewMode === "full" ? " is-active" : ""}" data-side-view="full" aria-pressed="${viewMode === "full"}">全文</button>
+                    <button type="button" class="diary-reading-switch-btn${viewMode === "compact" ? " is-active" : ""}" data-side-view="compact" aria-pressed="${viewMode === "compact"}">目录</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function openRandomDiary() {
+        const filtered = getFilteredEntries();
+        const pool = filtered.length ? filtered : allEntries;
+        if (!pool.length) return;
+        const candidates = pool.length > 1 ? pool.filter((entry) => entry.date !== activeDate) : pool;
+        const picked = candidates[Math.floor(Math.random() * candidates.length)];
+        if (picked) {
+            scrollToDate(picked.date, { highlight: true, updateUrl: false });
+        }
+    }
+
     function renderFeed(noticeText = "", { intro = false, floatFromIndex = null } = {}) {
         cleanupDiaryIntro();
         disconnectDiaryFloatObserver();
@@ -7934,8 +8006,19 @@ function initHomeLauncher() {
                     <button type="button" class="diary-archive-empty-btn" data-action="reset-filter">查看全部日记</button>
                 </div>
             `;
+            renderReadingCard(filtered);
             return;
         }
+
+        if (!filtered.some((entry) => entry.date === activeDate)) {
+            activeDate = filtered[0].date;
+            if (!manualCalendarBrowse) {
+                calendarMonth = activeDate.slice(0, 7);
+            }
+            renderCalendars();
+            renderMonthNavs();
+        }
+        renderReadingCard(filtered);
 
         const groups = computeMonths(filtered);
         const groupsToShow = isFiltering ? groups : groups.slice(0, visibleMonthsLimit);
@@ -8028,7 +8111,7 @@ function initHomeLauncher() {
             <div class="diary-cal-weekdays" aria-hidden="true">${WEEKDAYS.map((w) => `<span>${w}</span>`).join("")}</div>
             <div class="diary-cal-grid">${cells.join("")}</div>
             <div class="diary-cal-footer">
-                <span>本月 ${monthEntryCount} 篇</span>
+                <span class="diary-cal-footer-status" data-default-label="本月 ${monthEntryCount} 篇">本月 ${monthEntryCount} 篇</span>
                 <button type="button" class="diary-cal-latest-btn" data-cal-latest="true">回到最新</button>
             </div>
         `;
@@ -8113,6 +8196,10 @@ function initHomeLauncher() {
         if (monthChanged) {
             renderMonthNavs();
             centerActiveMobileMonthPill();
+        }
+
+        if (dateChanged) {
+            renderReadingCard();
         }
     }
 
@@ -8223,6 +8310,11 @@ function initHomeLauncher() {
             viewCompactBtn.classList.toggle("is-active", viewMode === "compact");
             viewCompactBtn.setAttribute("aria-pressed", String(viewMode === "compact"));
         }
+        readingCardEl?.querySelectorAll("[data-side-view]").forEach((btn) => {
+            const active = btn.dataset.sideView === viewMode;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", String(active));
+        });
     }
 
     function openCalSheet() {
@@ -8340,8 +8432,62 @@ function initHomeLauncher() {
         if (e.target === calSheetBackdrop) closeCalSheet();
     });
 
+    function bindCalendarPreview(calEl) {
+        if (!calEl) return;
+        const setPreview = (dateBtn) => {
+            const statusEl = calEl.querySelector(".diary-cal-footer-status");
+            if (!statusEl) return;
+            const dateStr = dateBtn?.dataset.calDate;
+            const entry = dateStr ? entriesByDate.get(dateStr) : null;
+            if (!entry) {
+                statusEl.textContent = statusEl.dataset.defaultLabel || "";
+                statusEl.classList.remove("is-preview");
+                return;
+            }
+            statusEl.textContent = `${dateStr.slice(5).replace("-", ".")} · ${entry.punchline || "助手日记"}`;
+            statusEl.classList.add("is-preview");
+        };
+        const resetPreview = () => setPreview(null);
+
+        calEl.addEventListener("mouseover", (e) => {
+            const dateBtn = e.target.closest("[data-cal-date]");
+            if (dateBtn) setPreview(dateBtn);
+        });
+        calEl.addEventListener("mouseout", (e) => {
+            const fromBtn = e.target.closest("[data-cal-date]");
+            if (!fromBtn) return;
+            const nextBtn = e.relatedTarget?.closest?.("[data-cal-date]");
+            if (!nextBtn || !calEl.contains(nextBtn)) resetPreview();
+        });
+        calEl.addEventListener("focusin", (e) => {
+            const dateBtn = e.target.closest("[data-cal-date]");
+            if (dateBtn) setPreview(dateBtn);
+        });
+        calEl.addEventListener("focusout", (e) => {
+            const nextBtn = e.relatedTarget?.closest?.("[data-cal-date]");
+            if (!nextBtn || !calEl.contains(nextBtn)) resetPreview();
+        });
+    }
+
     desktopCalEl?.addEventListener("click", handleCalendarClick);
     mobileCalEl?.addEventListener("click", handleCalendarClick);
+    bindCalendarPreview(desktopCalEl);
+    bindCalendarPreview(mobileCalEl);
+
+    readingCardEl?.addEventListener("click", (e) => {
+        const viewBtn = e.target.closest("[data-side-view]");
+        if (viewBtn) {
+            setViewMode(viewBtn.dataset.sideView);
+            return;
+        }
+        const actionBtn = e.target.closest("[data-action]");
+        if (!actionBtn) return;
+        if (actionBtn.dataset.action === "random-entry") {
+            openRandomDiary();
+        } else if (actionBtn.dataset.action === "reset-filter") {
+            resetFilters();
+        }
+    });
 
     const handleMonthNavClick = (e) => {
         const btn = e.target.closest("[data-jump-month]");
@@ -8502,6 +8648,7 @@ function initHomeLauncher() {
         try {
             allEntries = await loadDiaryArchive();
         } catch {
+            if (readingCardEl) readingCardEl.hidden = true;
             feedEl.innerHTML = `
                 <div class="diary-archive-empty">
                     <p class="diary-archive-empty-title">手账加载失败</p>
