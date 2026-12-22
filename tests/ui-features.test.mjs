@@ -273,61 +273,62 @@ test("移动端导航栏 brand 标志字号适配（主次层级分明且垂直�
     assert.ok(css.includes("line-height: 28px"), "移动端 brand 必须与右侧 28px 操作按钮垂直居中平齐");
     assert.doesNotMatch(css, /@media \(max-width: 400px\) \{[\s\S]*?\.brand\s*\{\s*font-size:\s*13\.5px/, "窄屏不得将 brand 再次压缩为 13.5px 导致与导航小字混淆");
 });
-test("移动端作品卡片双行横向吸附滑块（上私有下公开）与 5 页指示点就绪", () => {
+test("作品区采用单轨无缝慢飘陈列带（桌面悬停聚光、手机 260px 慢飘+手滑、无翻页按钮与指示点）", () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-    assert.ok(html.includes('class="projects-pagination"'), "HTML 必须包含作品移动端分页指示容器");
-    assert.ok(html.includes('class="project-dot active"'), "默认第一页指示点激活");
-    assert.equal((html.match(/class="project-dot\b/g) || []).length, 5, "8 个项目（上 5 私有下 3 公开）双行排布对应 5 页指示点");
-
-    const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
-    assert.ok(css.includes(".projects-pagination {\n    display: none;\n}"), "桌面端必须隐藏分页指示点");
-    assert.ok(css.includes("grid-template-rows: repeat(2, 1fr);"), "移动端作品网格采用双行排布");
-    assert.ok(css.includes("grid-auto-flow: column dense;"), "移动端作品网格必须使用 column dense 防止第二行前两列留空");
-    assert.ok(css.includes("grid-auto-columns: calc(100% - 44px);"), "移动端每屏展示一张完整卡片与右侧探头");
-    assert.ok(css.includes("scroll-snap-type: x mandatory;"), "移动端作品网格必须启用横向物理吸附");
-    assert.ok(css.includes("-webkit-overflow-scrolling: touch;"), "移动端必须开启平滑弹性滚动");
-    assert.ok(css.includes("scroll-snap-align: start;"), "作品卡片必须设置 snap 吸附起点");
-    assert.ok(css.includes(".project-dot.active {\n        width: 16px;"), "激活的指示点呈现现代长胶囊微动效");
-
-    const js = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
-    assert.ok(js.includes("initProjectsSlider"), "JS 必须包含作品滑块与指示点联动初始化逻辑");
-    assert.ok(js.includes("columnAnchors"), "JS 必须按双行列锚点计算移动端分页指示点");
-    assert.ok(js.includes("updateActiveDot"), "JS 必须具备基于视口几何计算的动态指示点同步机制");
-});
-
-test("PC 端作品区为双行双列横滑，每屏展示 4 个作品，贡献图整块可点跳转 GitHub", () => {
-    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-    assert.ok(html.includes('id="projectsNav"'), "HTML 必须包含作品翻页导航容器");
-    assert.ok(html.includes('id="projectsPrevBtn"'), "HTML 必须包含上一页作品微按钮");
-    assert.ok(html.includes('id="projectsNextBtn"'), "HTML 必须包含下一页作品微按钮");
-    assert.ok(!html.includes("project-card--main") && !html.includes("project-cover"), "主副分层橱窗已回滚，多卡等宽");
+    assert.ok(html.includes('class="projects-marquee"'), "HTML 必须包含单轨陈列带边缘羽化容器 projects-marquee");
+    assert.ok(!html.includes('id="projectsNav"') && !html.includes('id="projectsPrevBtn"') && !html.includes('id="projectsNextBtn"'), "单轨陈列带不显示 PC 端翻页微按钮");
+    assert.ok(!html.includes('class="projects-pagination"') && !html.includes('class="project-dot'), "单轨陈列带不显示移动端分页圆点");
+    assert.ok(!html.includes("project-card--main") && !html.includes("project-cover"), "保持多卡等宽统一结构");
     assert.ok(html.includes('<a class="gh-chart-container" id="ghChart" href="https://github.com/mfcheer"'), "贡献图容器必须是跳转 GitHub 个人页的链接");
 
-    const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
-    assert.ok(css.includes(".projects-grid {\n    display: grid;\n    grid-template-columns: none;\n    grid-template-rows: repeat(2, 1fr);\n    grid-auto-flow: column dense;\n    grid-auto-columns: calc((100% - 14px) / 2);"), "PC 端作品网格采用双行双列横滑，每屏展示 2 列");
-    assert.ok(css.includes("overflow-x: auto;\n    overflow-y: hidden;\n    scroll-snap-type: x mandatory;"), "PC 端作品网格必须支持横向吸附翻页");
-    assert.ok(css.includes(".project-card:not(.project-card--private) {\n    grid-row: 2;\n}"), "PC 端下排展示公开作品");
-    assert.ok(css.includes(".project-card--private {\n    border-style: dashed;\n    cursor: default;\n    grid-row: 1;\n}"), "PC 端上排展示暂未开源作品");
-    assert.ok(css.includes(".projects-nav.is-visible {\n    display: inline-flex;\n}"), "可横向滚动时翻页微按钮激活显示");
-    assert.ok(css.includes(".projects-nav {\n        display: none !important;\n    }"), "移动端强制隐藏 PC 微按钮避免与手势冲突");
-    assert.ok(css.includes("@media (hover: hover) {\n    .project-card:hover {\n        transform: translateY(-3px);"), "卡片 hover 上浮纳入 hover:hover 守卫");
-    assert.ok(css.includes(".gh-chart-container:hover {\n        transform: translateY(-2px);\n        filter: brightness(1.05);"), "贡献图 hover 微亮上浮");
-
-    const js = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
-    assert.ok(js.includes("projectsPrevBtn") && js.includes("projectsNextBtn"), "JS 必须绑定翻页微按钮");
-    assert.ok(js.includes("updateActiveDot"), "移动端指示点联动逻辑保留");
-
-    // 5 个本地自用作品在前（第一行，轻虚线 + 暂未开源徽标，无仓库外链），3 个公开作品在后（第二行）
+    // 8 个项目穿插排布（5 私有 + 3 公开穿插，私有项目无外链且标注暂未开源）
     const projectCards = html.match(/<(?:a|article) class="project-card\b[\s\S]*?<\/(?:a|article)>/g) || [];
     assert.equal(projectCards.length, 8, "首页作品区应展示 8 个项目");
-    assert.ok(projectCards.slice(0, 5).every(c => c.startsWith('<article class="project-card project-card--private">')), "前 5 张应为本地自用纯展示作品");
-    assert.ok(projectCards.slice(0, 5).every(c => !c.includes('href=') && c.includes('暂未开源')), "私有作品不暴露仓库链接且标注「暂未开源」");
-    assert.ok(projectCards.slice(5).every(c => c.startsWith('<a class="project-card"')), "后 3 张应为公开外链作品");
-    assert.ok(html.includes('微信亲密度分析') && html.includes('AIMate') && html.includes('家庭健康') && html.includes('TimeNook') && html.includes('PayNote'), "包含 5 个自用作品");
-    assert.match(css, /\.project-card--private\s*\{[\s\S]*?border-style:\s*dashed;/, "私有自用卡片采用轻虚线边框区分");
+    const privateCards = projectCards.filter((c) => c.startsWith('<article class="project-card project-card--private">'));
+    const publicCards = projectCards.filter((c) => c.startsWith('<a class="project-card"'));
+    assert.equal(privateCards.length, 5, "包含 5 个暂未开源自研项目");
+    assert.equal(publicCards.length, 3, "包含 3 个公开可体验项目");
+    assert.ok(privateCards.every((c) => !c.includes('href=') && c.includes('暂未开源')), "私有作品不暴露仓库链接且标注「暂未开源」");
+    assert.ok(projectCards[1].includes('彩虹小队') && projectCards[3].includes('Still') && projectCards[5].includes('TripNote'), "3 个公开作品穿插排布在前中段，首屏即可见可体验作品");
+    assert.ok(html.includes('微信亲密度分析') && html.includes('AIMate') && html.includes('家庭健康') && html.includes('TimeNook') && html.includes('PayNote'), "包含全部 5 个自用作品");
     for (const icon of ['assets/projects/wechat-intimacy.png', 'assets/projects/aimate.png', 'assets/projects/health-manager.png', 'assets/projects/timenook.png', 'assets/projects/paynote.png']) {
         assert.ok(fs.existsSync(path.join(ROOT, icon)), `${icon} 必须存在`);
     }
+
+    const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+    assert.ok(css.includes(".projects-marquee {") && css.includes("mask-image: linear-gradient(to right, transparent 0%, #000 36px"), "桌面端陈列带具备左右边缘透明羽化遮罩");
+    assert.ok(css.includes(".projects-grid {\n    display: flex;\n    flex-wrap: nowrap;"), "作品轨道采用单行 flex 布局");
+    assert.ok(css.includes("flex: 0 0 286px;"), "桌面端单卡定宽 286px");
+    assert.ok(css.includes("flex: 0 0 260px;"), "手机端单卡定宽 260px（完整展示一张并露出下一张边角）");
+    assert.ok(css.includes(".projects-grid:has(.project-card:hover) .project-card:not(:hover)"), "桌面端悬停某张卡时其余卡片轻退聚光");
+    assert.ok(css.includes("background-image: var(--project-aura, none);"), "卡片具备图标自取色氛围光晕层");
+    assert.doesNotMatch(css, /\.project-card--private\s*\{[\s\S]*?border-style:\s*dashed;/, "私有卡片已统一为实线柔底，不再使用虚线框");
+    assert.ok(css.includes(".gh-chart-container:hover {\n        transform: translateY(-2px);\n        filter: brightness(1.05);"), "贡献图 hover 微亮上浮");
+
+    const js = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
+    assert.ok(js.includes("initProjectsMarquee"), "JS 必须包含单轨陈列带慢飘与手滑初始化逻辑");
+    assert.ok(js.includes("--project-aura"), "JS 必须从项目图标自动绑定氛围光晕变量");
+    assert.ok(js.includes("touchstart") && js.includes("pauseBriefly(1800)"), "手机端支持随时手滑接管并在停稳后柔和恢复慢飘");
+    assert.ok(js.includes("IntersectionObserver"), "滚出可视区时自动暂停 rAF 省电");
+});
+
+test("巴萨近期赛程将 ESPN 英文队名映射为中文简称，冷门队名回退原文", () => {
+    const js = fs.readFileSync(path.join(ROOT, "script.js"), "utf8");
+    const mapMatch = js.match(/const BARCA_TEAM_ZH_MAP = \{[\s\S]*?\n\};/);
+    const fnMatch = js.match(/function formatBarcaTeamName\(rawName\) \{[\s\S]*?\n\}/);
+    assert.ok(mapMatch && fnMatch, "script.js 必须包含 BARCA_TEAM_ZH_MAP 与 formatBarcaTeamName");
+    assert.ok(js.includes("name.textContent = formatBarcaTeamName(t.name);"), "赛程渲染必须调用 formatBarcaTeamName");
+
+    const format = new Function(`${mapMatch[0]}\n${fnMatch[0]}\nreturn formatBarcaTeamName;`)();
+    assert.equal(format("Barcelona"), "巴萨");
+    assert.equal(format("FC Barcelona"), "巴萨");
+    assert.equal(format("Real Madrid"), "皇马");
+    assert.equal(format("Atlético Madrid"), "马竞");
+    assert.equal(format("Athletic Club"), "毕巴");
+    assert.equal(format("Villarreal"), "黄潜");
+    assert.equal(format("Paris Saint-Germain"), "巴黎");
+    assert.equal(format("Bayern Munich"), "拜仁");
+    assert.equal(format("Unknown Small Club"), "Unknown Small Club");
 });
 
 test("首页个人卡片隐藏工作经历，转由全局指令面板 (Cmd+K) 彩蛋/关键词检索展示", () => {

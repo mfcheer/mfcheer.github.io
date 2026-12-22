@@ -258,118 +258,224 @@ if (document.getElementById('beijingTime')) {
 })();
 
 // ============================================================
-// PROJECTS SLIDER (作品双行横向滑块、移动端列指示点与 PC 端翻页微控)
+// PROJECTS MARQUEE (单轨慢飘陈列带 · 桌面悬停聚光 + 手机默认慢飘/随时手滑)
 // ============================================================
-(function initProjectsSlider() {
+(function initProjectsMarquee() {
     const grid = document.querySelector('.projects-grid');
-    const pagination = document.getElementById('projectsPagination');
-    const nav = document.getElementById('projectsNav');
-    const prevBtn = document.getElementById('projectsPrevBtn');
-    const nextBtn = document.getElementById('projectsNextBtn');
     if (!grid) return;
 
-    const cards = Array.from(grid.querySelectorAll('.project-card'));
-    if (!cards.length) return;
+    const origCards = Array.from(grid.querySelectorAll('.project-card:not([data-clone="true"])'));
+    if (!origCards.length) return;
 
-    // 动态同步项目计数（如：7 个项目）
+    // 动态同步项目计数（仅统计原始卡片，不含无缝循环克隆项）
     const countEl = document.querySelector('#projects .moment-count');
-    if (countEl) countEl.textContent = `${cards.length} 个项目`;
+    if (countEl) countEl.textContent = `${origCards.length} 个项目`;
 
-    // 移动端为双行横滑（上排暂未开源、下排公开），按列生成页面锚点
-    const publicCards = cards.filter((c) => !c.classList.contains('project-card--private'));
-    const privateCards = cards.filter((c) => c.classList.contains('project-card--private'));
-    const colCount = Math.max(publicCards.length, privateCards.length) || cards.length;
-    const columnAnchors = Array.from({ length: colCount }, (_, i) => privateCards[i] || publicCards[i]).filter(Boolean);
-
-    // 移动端指示点：按列数精确同步（多删少补）
-    if (pagination) {
-        while (pagination.children.length > columnAnchors.length) {
-            pagination.lastElementChild.remove();
-        }
-        for (let i = pagination.children.length; i < columnAnchors.length; i++) {
-            const dot = document.createElement('span');
-            dot.className = 'project-dot';
-            dot.setAttribute('data-index', String(i));
-            dot.setAttribute('role', 'button');
-            dot.setAttribute('aria-label', `第 ${i + 1} 页`);
-            pagination.appendChild(dot);
-        }
-        const dots = pagination.querySelectorAll('.project-dot');
-        dots.forEach((dot) => {
-            dot.addEventListener('click', (e) => {
-                e.preventDefault();
-                const idx = parseInt(dot.getAttribute('data-index') || '0', 10);
-                const anchor = columnAnchors[idx];
-                if (anchor) {
-                    const targetLeft = anchor.offsetLeft - grid.offsetLeft;
-                    grid.scrollTo({ left: targetLeft, behavior: 'smooth' });
-                }
-            });
-        });
-    }
-
-    let scrollRaf = null;
-    const updateActiveDot = () => {
-        const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
-
-        // PC/移动端均为双行横滑；仅存在横向溢出时显示翻页微控
-        if (nav) {
-            nav.classList.toggle('is-visible', maxScroll > 4);
-        }
-
-        // 1. 同步移动端列指示点
-        if (pagination) {
-            const dots = pagination.querySelectorAll('.project-dot');
-            if (dots.length && columnAnchors.length) {
-                const scrollCenter = grid.scrollLeft + grid.clientWidth / 2;
-                let closestIdx = 0;
-                let minDistance = Infinity;
-                columnAnchors.forEach((card, idx) => {
-                    const cardCenter = card.offsetLeft - grid.offsetLeft + card.offsetWidth / 2;
-                    const dist = Math.abs(scrollCenter - cardCenter);
-                    if (dist < minDistance) {
-                        minDistance = dist;
-                        closestIdx = idx;
-                    }
-                });
-                dots.forEach((dot, idx) => {
-                    dot.classList.toggle('active', idx === closestIdx);
-                });
-            }
-        }
-
-        // 2. 更新左右微箭头禁用态
-        if (prevBtn && nextBtn) {
-            prevBtn.disabled = grid.scrollLeft <= 4;
-            nextBtn.disabled = grid.scrollLeft >= maxScroll - 4;
+    // 从每个作品的 App 图标自动提取氛围光晕背景（零配置自取色）
+    const bindAura = (card) => {
+        const icon = card.querySelector('.project-icon');
+        const src = icon && icon.getAttribute('src');
+        if (src) {
+            card.style.setProperty('--project-aura', `url("${src.replace(/"/g, '\\"')}")`);
         }
     };
+    origCards.forEach(bindAura);
 
-    // 绑定左右微箭头翻页事件
-    if (prevBtn) {
-        prevBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const step = grid.clientWidth;
-            grid.scrollBy({ left: -step, behavior: 'smooth' });
-        });
-    }
-    if (nextBtn) {
-        nextBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const step = grid.clientWidth;
-            grid.scrollBy({ left: step, behavior: 'smooth' });
-        });
+    if (origCards.length < 2) return;
+
+    const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    let reducedMotion = !!(motionQuery && motionQuery.matches);
+    let clones = [];
+    let loopWidth = 0;
+
+    function measureLoopWidth() {
+        if (!clones.length) {
+            loopWidth = 0;
+            return;
+        }
+        const delta = clones[0].offsetLeft - origCards[0].offsetLeft;
+        loopWidth = delta > 0 ? delta : grid.scrollWidth / 2;
     }
 
-    grid.addEventListener('scroll', () => {
-        if (scrollRaf) cancelAnimationFrame(scrollRaf);
-        scrollRaf = requestAnimationFrame(updateActiveDot);
+    function ensureClones() {
+        if (clones.length || reducedMotion) return;
+        const fragment = document.createDocumentFragment();
+        clones = origCards.map((card) => {
+            const clone = card.cloneNode(true);
+            clone.dataset.clone = 'true';
+            clone.setAttribute('aria-hidden', 'true');
+            if (clone.tagName === 'A' || clone.hasAttribute('tabindex')) {
+                clone.tabIndex = -1;
+            }
+            clone.querySelectorAll('a, button').forEach((el) => {
+                el.tabIndex = -1;
+            });
+            fragment.appendChild(clone);
+            return clone;
+        });
+        grid.appendChild(fragment);
+        measureLoopWidth();
+    }
+
+    function removeClones() {
+        clones.forEach((el) => el.remove());
+        clones = [];
+        loopWidth = 0;
+    }
+
+    let rafId = 0;
+    let lastTime = 0;
+    let virtualScroll = grid.scrollLeft || 0;
+    let lastAppliedScroll = virtualScroll;
+    let inView = true;
+    let isHovered = false;
+    let isFocused = false;
+    let isTouching = false;
+    let resumeAt = 0;
+
+    function isAutoScrolling(now) {
+        return !reducedMotion && inView && !document.hidden && !isHovered && !isFocused && !isTouching && now >= resumeAt && loopWidth > 0;
+    }
+
+    function stopLoop() {
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+        }
+        lastTime = 0;
+    }
+
+    function tick(now) {
+        rafId = 0;
+        if (reducedMotion || !inView || document.hidden) {
+            lastTime = 0;
+            return;
+        }
+        if (lastTime === 0) lastTime = now;
+        const dt = Math.min(Math.max(0, now - lastTime), 50) / 1000;
+        lastTime = now;
+
+        if (isAutoScrolling(now)) {
+            const speed = window.innerWidth <= 600 ? 22 : 30;
+            virtualScroll += speed * dt;
+            if (virtualScroll >= loopWidth) {
+                virtualScroll -= loopWidth;
+            }
+            grid.scrollLeft = virtualScroll;
+            lastAppliedScroll = grid.scrollLeft;
+        } else {
+            virtualScroll = grid.scrollLeft;
+            lastAppliedScroll = virtualScroll;
+        }
+
+        rafId = requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+        if (rafId || reducedMotion || !inView || document.hidden) return;
+        ensureClones();
+        if (loopWidth <= 0) measureLoopWidth();
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+    }
+
+    function pauseBriefly(ms = 1800) {
+        resumeAt = Math.max(resumeAt, performance.now() + ms);
+    }
+
+    // 桌面端：鼠标悬停或键盘聚焦平滑暂停，离开立即恢复
+    grid.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') isHovered = true;
+    });
+    grid.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'touch') isHovered = false;
+    });
+    grid.addEventListener('focusin', () => {
+        isFocused = true;
+    });
+    grid.addEventListener('focusout', (e) => {
+        if (!grid.contains(e.relatedTarget)) isFocused = false;
+    });
+
+    // 移动端与触控板：随时接管原生手滑，停稳 1.8s 后柔和恢复慢飘
+    grid.addEventListener('touchstart', () => {
+        isTouching = true;
+        virtualScroll = grid.scrollLeft;
+    }, { passive: true });
+    grid.addEventListener('touchend', () => {
+        isTouching = false;
+        pauseBriefly(1800);
+    }, { passive: true });
+    grid.addEventListener('touchcancel', () => {
+        isTouching = false;
+        pauseBriefly(1800);
+    }, { passive: true });
+    grid.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+            pauseBriefly(1600);
+        }
     }, { passive: true });
 
-    window.addEventListener('resize', updateActiveDot, { passive: true });
+    grid.addEventListener('scroll', () => {
+        const current = grid.scrollLeft;
+        const isUserScroll = isTouching || Math.abs(current - lastAppliedScroll) > 2;
+        if (isUserScroll) {
+            virtualScroll = current;
+            lastAppliedScroll = current;
+            pauseBriefly(1800);
+            // 桌面滚轮/触控板越界双向回绕（避免触摸中打断 iOS 惯性）
+            if (!isTouching && loopWidth > 0) {
+                if (current >= loopWidth) {
+                    virtualScroll = current - loopWidth;
+                    grid.scrollLeft = virtualScroll;
+                    lastAppliedScroll = grid.scrollLeft;
+                } else if (current <= 0 && !isAutoScrolling(performance.now())) {
+                    // 仅在主动向左倒滑撞边时保留起点，不做突兀跳变
+                }
+            }
+        }
+    }, { passive: true });
 
-    // 初始化一次控制器状态
-    updateActiveDot();
+    window.addEventListener('resize', () => {
+        if (clones.length) measureLoopWidth();
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopLoop();
+        } else {
+            startLoop();
+        }
+    });
+
+    if (motionQuery && typeof motionQuery.addEventListener === 'function') {
+        motionQuery.addEventListener('change', (e) => {
+            reducedMotion = e.matches;
+            if (reducedMotion) {
+                stopLoop();
+                removeClones();
+            } else {
+                startLoop();
+            }
+        });
+    }
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            if (inView) {
+                startLoop();
+            } else {
+                stopLoop();
+            }
+        }, { rootMargin: '80px 0px' });
+        observer.observe(grid);
+    }
+
+    if (!reducedMotion) {
+        ensureClones();
+        startLoop();
+    }
 })();
 
 // 媒体封面加载状态：支持平滑微光骨架屏过渡
@@ -1706,6 +1812,137 @@ function bindZoomableImage(img) {
 // 巴萨近期赛程（ESPN 公开接口，免 Key、CORS 开放、非官方）：在「关于」卡底部渲染近 3 场；
 // 失败/无数据时整块隐藏。队徽用 ESPN CDN（以球队数字 ID 拼接，缩写路径已实测 404）。
 const BARCA_ESPN_ID = '83';
+const BARCA_TEAM_ZH_MAP = {
+    // 巴萨及西甲 / 西班牙球队
+    'barcelona': '巴萨',
+    'fc barcelona': '巴萨',
+    'real madrid': '皇马',
+    'atletico madrid': '马竞',
+    'atletico de madrid': '马竞',
+    'athletic club': '毕巴',
+    'athletic bilbao': '毕巴',
+    'villarreal': '黄潜',
+    'villarreal cf': '黄潜',
+    'real sociedad': '皇家社会',
+    'real betis': '贝蒂斯',
+    'sevilla': '塞维利亚',
+    'sevilla fc': '塞维利亚',
+    'valencia': '瓦伦西亚',
+    'valencia cf': '瓦伦西亚',
+    'girona': '赫罗纳',
+    'girona fc': '赫罗纳',
+    'celta vigo': '塞尔塔',
+    'rc celta': '塞尔塔',
+    'osasuna': '奥萨苏纳',
+    'ca osasuna': '奥萨苏纳',
+    'getafe': '赫塔费',
+    'getafe cf': '赫塔费',
+    'rayo vallecano': '巴列卡诺',
+    'mallorca': '马略卡',
+    'rcd mallorca': '马略卡',
+    'espanyol': '西班牙人',
+    'rcd espanyol': '西班牙人',
+    'alaves': '阿拉维斯',
+    'deportivo alaves': '阿拉维斯',
+    'las palmas': '拉斯帕尔马斯',
+    'ud las palmas': '拉斯帕尔马斯',
+    'leganes': '莱加内斯',
+    'cd leganes': '莱加内斯',
+    'real valladolid': '巴拉多利德',
+    'valladolid': '巴拉多利德',
+    'elche': '埃尔切',
+    'elche cf': '埃尔切',
+    'levante': '莱万特',
+    'levante ud': '莱万特',
+    'real oviedo': '奥维耶多',
+    'oviedo': '奥维耶多',
+    'cadiz': '加的斯',
+    'granada': '格拉纳达',
+    'almeria': '阿尔梅里亚',
+    'racing santander': '桑坦德竞技',
+    'sporting gijon': '希洪竞技',
+    'real zaragoza': '萨拉戈萨',
+    'deportivo la coruna': '拉科',
+    'eibar': '埃瓦尔',
+    'tenerife': '特内里费',
+    'mirandes': '米兰德斯',
+    // 欧冠 / 欧洲主流球队
+    'bayern munich': '拜仁',
+    'fc bayern munich': '拜仁',
+    'borussia dortmund': '多特',
+    'bayer leverkusen': '勒沃库森',
+    'rb leipzig': '莱比锡',
+    'vfb stuttgart': '斯图加特',
+    'eintracht frankfurt': '法兰克福',
+    'paris saint-germain': '巴黎',
+    'paris saint germain': '巴黎',
+    'psg': '巴黎',
+    'as monaco': '摩纳哥',
+    'monaco': '摩纳哥',
+    'marseille': '马赛',
+    'olympique marseille': '马赛',
+    'lille': '里尔',
+    'losc lille': '里尔',
+    'lyon': '里昂',
+    'olympique lyonnais': '里昂',
+    'brest': '布雷斯特',
+    'stade brestois': '布雷斯特',
+    'manchester city': '曼城',
+    'arsenal': '阿森纳',
+    'liverpool': '利物浦',
+    'chelsea': '切尔西',
+    'manchester united': '曼联',
+    'tottenham hotspur': '热刺',
+    'aston villa': '维拉',
+    'newcastle united': '纽卡',
+    'internazionale': '国米',
+    'inter milan': '国米',
+    'inter': '国米',
+    'ac milan': 'AC米兰',
+    'juventus': '尤文',
+    'napoli': '那不勒斯',
+    'atalanta': '亚特兰大',
+    'as roma': '罗马',
+    'roma': '罗马',
+    'lazio': '拉齐奥',
+    'bologna': '博洛尼亚',
+    'benfica': '本菲卡',
+    'sl benfica': '本菲卡',
+    'sporting cp': '葡体',
+    'sporting lisbon': '葡体',
+    'fc porto': '波尔图',
+    'porto': '波尔图',
+    'ajax': '阿贾克斯',
+    'psv eindhoven': '埃因霍温',
+    'psv': '埃因霍温',
+    'feyenoord': '费耶诺德',
+    'club brugge': '布鲁日',
+    'celtic': '凯尔特人',
+    'galatasaray': '加拉塔萨雷',
+    'shakhtar donetsk': '矿工',
+    'red star belgrade': '贝尔格莱德红星',
+    'crvena zvezda': '贝尔格莱德红星',
+    'young boys': '年轻人',
+    'dinamo zagreb': '萨格勒布迪纳摩',
+    'slavia prague': '布拉格斯拉维亚',
+    'sparta prague': '布拉格斯巴达',
+    'salzburg': '萨尔茨堡',
+    'red bull salzburg': '萨尔茨堡',
+    'olympiacos': '奥林匹亚科斯',
+    'copenhagen': '哥本哈根',
+    'fc copenhagen': '哥本哈根'
+};
+
+function formatBarcaTeamName(rawName) {
+    if (!rawName) return '';
+    const text = String(rawName).trim();
+    const key = text
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+    return BARCA_TEAM_ZH_MAP[key] || text;
+}
 
 async function loadBarcaSchedule() {
     const wrap = document.getElementById('barcaSchedule');
@@ -1764,7 +2001,8 @@ async function loadBarcaSchedule() {
                 img.addEventListener('error', () => img.remove());
                 const name = document.createElement('span');
                 name.className = 'bm-name';
-                name.textContent = t.name;
+                name.textContent = formatBarcaTeamName(t.name);
+                if (t.name) name.title = t.name;
                 // 主队 cell：队名在外、徽章贴 vs；客队 cell：徽章贴 vs、队名在外（vs 居中对称）
                 if (isHomeCell) {
                     s.append(name, img);
