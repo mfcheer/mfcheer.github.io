@@ -171,8 +171,7 @@ body {
    TOPBAR
    ============================================================ */
 .topbar {
-    position: sticky;
-    top: 14px;
+    position: relative;
     z-index: 100;
     display: flex;
     justify-content: space-between;
@@ -6172,9 +6171,8 @@ a.post-tag:hover {
    GALLERY YEAR TIMELINE (相册年份时间轴快速定位)
    ============================================================ */
 .gallery-year-nav {
-    position: sticky;
-    top: 72px;
-    z-index: 80;
+    position: relative;
+    z-index: 20;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -8326,18 +8324,15 @@ button {
     cursor: pointer;
 }
 
-/* 月份分组与吸顶月份标尺 */
+/* 月份分组与月份标尺 */
 .diary-month-group {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    scroll-margin-top: 86px;
+    scroll-margin-top: 20px;
 }
 
 .diary-month-heading {
-    position: sticky;
-    top: 70px;
-    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -8368,7 +8363,7 @@ button {
     background: #ffffff;
     border: 1px solid var(--line);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-    scroll-margin-top: 120px;
+    scroll-margin-top: 20px;
     transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
 }
 
@@ -8590,11 +8585,11 @@ button {
 
 .diary-aside-sticky {
     position: sticky;
-    top: 76px;
+    top: 20px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    max-height: calc(100vh - 92px);
+    max-height: calc(100vh - 40px);
     overflow-y: auto;
     scrollbar-width: none;
     padding-bottom: 4px;
@@ -9229,7 +9224,6 @@ html[data-theme="dark"] .diary-toast {
     }
 
     .diary-month-heading {
-        top: 70px;
         padding: 6px 12px;
         font-size: 12.5px;
     }
@@ -9237,7 +9231,7 @@ html[data-theme="dark"] .diary-toast {
     .diary-sheet {
         padding: 16px 15px 14px 20px;
         border-radius: 14px;
-        scroll-margin-top: 122px;
+        scroll-margin-top: 16px;
     }
 
     .diary-sheet-spine {
@@ -9259,17 +9253,6 @@ html[data-theme="dark"] .diary-toast {
         bottom: calc(66px + env(safe-area-inset-bottom, 0px));
         width: 38px;
         height: 38px;
-    }
-}
-
-/* ≤600px 时 topbar 折为两行（总底边约 93px），月份吸顶标尺与跳转补偿顺延让位 */
-@media (max-width: 600px) {
-    .diary-month-heading {
-        top: 100px;
-    }
-
-    .diary-sheet {
-        scroll-margin-top: 144px;
     }
 }
 
