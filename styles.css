@@ -605,14 +605,11 @@ html[data-theme="dark"] .fcb-crest {
 }
 
 /* 巴萨赛程卡（独立 section，ESPN 接口注入，失败整块隐藏）
-   布局：外层 grid 定 5 列（日期/主队/vs/客队/主客徽），每行 subgrid 继承同一列模板。
-   PC 端左右轨道等宽伸缩、中间主客列定宽（148px）居中不拉散；主队 [徽]队名 左对齐、
-   客队 队名[徽] 右对齐 → 两侧队徽竖向笔直对齐，vs 精确落在水平中心 */
+   布局：每场分为两行 —— 上行「日期时间 + 主/客徽」、下行「主队 [徽] vs [徽] 客队」
+   正中轴对称，消除单行窄列造成的中部空洞与偏移 */
 .barca-schedule {
-    display: grid;
-    grid-template-columns: minmax(68px, 1fr) minmax(0, 148px) max-content minmax(0, 148px) minmax(68px, 1fr);
-    align-items: center;
-    column-gap: 10px;
+    display: flex;
+    flex-direction: column;
 }
 
 .barca-src {
@@ -624,12 +621,15 @@ html[data-theme="dark"] .fcb-crest {
 }
 
 .barca-match {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    align-items: center;
-    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
     border-bottom: 1px solid var(--line);
+}
+
+.barca-match:first-child {
+    padding-top: 2px;
 }
 
 .barca-match:last-child {
@@ -637,43 +637,57 @@ html[data-theme="dark"] .fcb-crest {
     padding-bottom: 2px;
 }
 
+.bm-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
 .bm-date {
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
 }
 
 .bm-day {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--text);
     white-space: nowrap;
 }
 
 .bm-sub {
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--muted);
     white-space: nowrap;
+}
+
+.bm-fixture {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
 }
 
 .bm-team {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 13px;
+    gap: 7px;
+    font-size: 14px;
     color: var(--text);
     min-width: 0;
     overflow: hidden;
 }
 
-/* 主队 [徽] 队名 整体左对齐，客队 队名 [徽] 整体右对齐 */
+/* 主队紧贴中轴右对齐，客队紧贴中轴左对齐，vs 稳居卡片正中 */
 .bm-team.is-home {
-    justify-content: flex-start;
+    justify-content: flex-end;
 }
 
 .bm-team.is-away {
-    justify-content: flex-end;
+    justify-content: flex-start;
 }
 
 .bm-team.is-barca {
@@ -681,8 +695,8 @@ html[data-theme="dark"] .fcb-crest {
 }
 
 .bm-logo {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -694,9 +708,10 @@ html[data-theme="dark"] .fcb-crest {
 }
 
 .bm-vs {
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--muted);
     justify-self: center;
+    letter-spacing: 0.02em;
 }
 
 .bm-venue {
@@ -706,29 +721,12 @@ html[data-theme="dark"] .fcb-crest {
     border-radius: 999px;
     padding: 2px 9px;
     white-space: nowrap;
-    justify-self: end;
+    flex-shrink: 0;
 }
 
 .bm-venue.is-home {
     color: var(--accent);
     border-color: var(--accent);
-}
-
-/* 不支持 subgrid 的老浏览器：退化为每行 flex，vs 不对齐但可正常显示 */
-@supports not (grid-template-columns: subgrid) {
-    .barca-schedule {
-        display: block;
-    }
-
-    .barca-match {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .bm-vs {
-        margin: 0 2px;
-    }
 }
 
 .meta-item-fcb:focus-visible {
@@ -2430,19 +2428,23 @@ html[data-theme="dark"] .media-stars {
         padding: 14px 16px;
     }
 
-    /* 赛程区：窄屏压缩列宽与字号，超长队名省略号 */
-    .barca-schedule {
-        grid-template-columns: 56px minmax(0, 1fr) max-content minmax(0, 1fr) 56px;
-        column-gap: 8px;
+    /* 赛程区：两行结构在窄屏下舒展居中 */
+    .barca-match {
+        gap: 7px;
+        padding: 11px 0;
+    }
+
+    .bm-fixture {
+        column-gap: 10px;
     }
 
     .bm-team {
-        font-size: 12.5px;
+        font-size: 13.5px;
     }
 
     .bm-logo {
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
     }
 
     .profile-header {

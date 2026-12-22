@@ -331,9 +331,10 @@ test("巴萨近期赛程将 ESPN 英文队名映射为中文简称，冷门队�
     assert.equal(format("Unknown Small Club"), "Unknown Small Club");
 
     const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
-    assert.ok(css.includes("grid-template-columns: minmax(68px, 1fr) minmax(0, 148px) max-content minmax(0, 148px) minmax(68px, 1fr);"), "PC 端赛程中间对阵控宽居中，避免主客两队被拉得过开");
-    assert.ok(css.includes(".bm-team.is-home {\n    justify-content: flex-start;\n}") && css.includes(".bm-team.is-away {\n    justify-content: flex-end;\n}"), "主队 [徽] 队名 左对齐，客队 队名 [徽] 右对齐");
-    assert.ok(js.includes("s.append(img, name);") && js.includes("s.append(name, img);"), "队徽紧跟各自队名不拆散");
+    assert.ok(css.includes(".bm-meta {") && css.includes(".bm-fixture {"), "赛程采用两行记分牌结构（上行元信息、下行居中对阵）");
+    assert.ok(css.includes("grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);"), "对阵行使用三列对称网格，vs 严格居中");
+    assert.ok(css.includes(".bm-team.is-home {\n    justify-content: flex-end;\n}") && css.includes(".bm-team.is-away {\n    justify-content: flex-start;\n}"), "主客两队对称贴向中轴 vs");
+    assert.ok(js.includes("s.append(name, img);") && js.includes("s.append(img, name);"), "主队队名在外徽章贴 vs，客队徽章贴 vs 队名在外");
 });
 
 test("首页个人卡片隐藏工作经历，转由全局指令面板 (Cmd+K) 彩蛋/关键词检索展示", () => {

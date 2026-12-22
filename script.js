@@ -1978,6 +1978,9 @@ async function loadBarcaSchedule() {
             const row = document.createElement('div');
             row.className = 'barca-match';
 
+            const meta = document.createElement('div');
+            meta.className = 'bm-meta';
+
             const dateCol = document.createElement('div');
             dateCol.className = 'bm-date';
             const day = document.createElement('span');
@@ -1989,6 +1992,11 @@ async function loadBarcaSchedule() {
             const mm = String(d.getMinutes()).padStart(2, '0');
             sub.textContent = `周${'日一二三四五六'[d.getDay()]} ${hh}:${mm}`;
             dateCol.append(day, sub);
+
+            const venue = document.createElement('span');
+            venue.className = 'bm-venue' + (m.isHome ? ' is-home' : '');
+            venue.textContent = m.isHome ? '主场' : '客场';
+            meta.append(dateCol, venue);
 
             const makeTeam = (t, isHomeCell) => {
                 const s = document.createElement('span');
@@ -2003,11 +2011,11 @@ async function loadBarcaSchedule() {
                 name.className = 'bm-name';
                 name.textContent = formatBarcaTeamName(t.name);
                 if (t.name) name.title = t.name;
-                // 主队 cell：[徽] 队名 左对齐；客队 cell：队名 [徽] 右对齐（徽章外侧齐平、vs 居中）
+                // 主队：队名在外、徽章紧贴 vs；客队：徽章紧贴 vs、队名在外（中轴对称）
                 if (isHomeCell) {
-                    s.append(img, name);
-                } else {
                     s.append(name, img);
+                } else {
+                    s.append(img, name);
                 }
                 return s;
             };
@@ -2018,12 +2026,11 @@ async function loadBarcaSchedule() {
                 return vs;
             };
 
-            const venue = document.createElement('span');
-            venue.className = 'bm-venue' + (m.isHome ? ' is-home' : '');
-            venue.textContent = m.isHome ? '主场' : '客场';
+            const fixture = document.createElement('div');
+            fixture.className = 'bm-fixture';
+            fixture.append(makeTeam(m.teams[0], true), makeVs(), makeTeam(m.teams[1], false));
 
-            // 每行 5 个 cell：日期 | 主队 | vs | 客队 | 主客徽（配合 CSS subgrid 实现 vs 竖向对齐与徽章对称）
-            row.append(dateCol, makeTeam(m.teams[0], true), makeVs(), makeTeam(m.teams[1], false), venue);
+            row.append(meta, fixture);
             wrap.append(row);
         });
         wrap.hidden = false;
