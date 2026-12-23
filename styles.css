@@ -2380,14 +2380,13 @@ html[data-theme="dark"] .media-stars {
    ============================================================ */
 @media (max-width: 600px) {
     .container {
-        padding: 12px 14px 40px;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 40px;
         width: 100%;
         max-width: 100%;
     }
 
     .topbar {
         padding: 8px 14px;
-        top: calc(8px + env(safe-area-inset-top, 0px));
     }
 
     .brand {

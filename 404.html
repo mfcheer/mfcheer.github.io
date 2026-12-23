@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>404 · mfcheer</title>
     <meta name="robots" content="noindex">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0e11">
+    <script>(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var c=t==='dark'?'#0e0e11':'#f5f5f7';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m,i){if(i===0){m.removeAttribute('media');m.setAttribute('content',c);}else m.remove();});}}catch(e){}})();</script>
     <style>
         :root {
             --bg: #f5f5f7;
@@ -16,8 +19,18 @@
             --crest: #a50044; /* 巴萨红 */
         }
 
+        [data-theme="dark"] {
+            --bg: #0e0e11;
+            --text: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --muted: #6e6e73;
+            --card: rgba(28, 28, 32, 0.82);
+            --line: rgba(255, 255, 255, 0.1);
+            --crest: #edbb00; /* 巴萨黄，深色下更清晰 */
+        }
+
         @media (prefers-color-scheme: dark) {
-            :root {
+            :root:not([data-theme="light"]) {
                 --bg: #0e0e11;
                 --text: #f5f5f7;
                 --text-secondary: #a1a1a6;

@@ -72,6 +72,12 @@ test('全站导航栏行为一致：首页与各子页面展示五个独立专�
     const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
     assert.match(css, /\.nav-links\s+a\[aria-current="page"\]/, 'styles.css 必须包含顶栏当前页高亮样式');
     assert.match(css, /a:focus-visible,\s*button:focus-visible\s*\{\s*outline:\s*2px\s+solid\s+var\(--accent\);\s*outline-offset:\s*3px;\s*\}/, '全局焦点样式应使用 var(--accent) 且不强行改写按钮圆角');
+    assert.doesNotMatch(css, /\.topbar\s*\{[^}]*(?:^|[;\s])top\s*:/m, '非吸顶顶栏不应残留 top 偏移');
+
+    const notFoundHtml = fs.readFileSync(new URL('../404.html', import.meta.url), 'utf8');
+    assert.match(notFoundHtml, /localStorage\.getItem\('theme'\)/, '404.html 必须同步用户手动切换的主题');
+    assert.match(notFoundHtml, /\[data-theme="dark"\]/, '404.html 必须支持 data-theme="dark" 样式变量');
+    assert.match(notFoundHtml, /:root:not\(\[data-theme="light"\]\)/, '404.html 系统深色媒体查询不应覆盖手动浅色主题');
 
     const momentsHtml = fs.readFileSync(new URL('../moments/index.html', import.meta.url), 'utf8');
     assert.match(momentsHtml, /<a href="\/moments\/" aria-current="page">说说<\/a>/, '说说专页导航必须高亮当前页');
