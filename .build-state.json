@@ -2,13 +2,13 @@
   "version": 1,
   "inputs": {
     "blog": "2f09b4ce24521f0487cd4afbbb298835af91587ab9d0bb68f6ed0511ce0cf853",
-    "moments": "55396d3bd898ba66eadf5bda0737b01c960dd0acb4250c85fa34a5ac62e01f7b",
+    "moments": "d2aa9f42d4d1b5d1a7a674592ec4a8a5c33dd8c51c20cad28b640be40fb0aea7",
     "gallery": "7ff9ce2f37d7defff2d69feb5de26d8a9f7e6f558fdd57aa99937c890d4b95d8"
   },
   "outputs": {
     "blog": "d0ce0ae89555803b56240c322714f9dffe4dde3923c78ae8ecf2ffb00366b75e",
-    "moments": "20e3724c2169a20a9ae0359a6f89d953e7d201cc2e7e7e68c6da32bc9bb2fff5",
+    "moments": "109b94de9bc396b9000002c9bf353711ac46e8c15e3dcba8bed71cfa44d0754b",
     "gallery": "a68da24a119633931f1400b753da5e3de924fa2196f7f35b9eb3c58f797c6a89"
   },
-  "site": "efdacbca8accf3d8752d749e26bcc3c2251068945b0b784436caa57a705450ba"
+  "site": "42ca96a0d8de9f390c9004ed01a4db43d86807b53cab6c5154b91aa3b6268708"
 }
