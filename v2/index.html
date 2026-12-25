@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mfcheer · 数字书桌 (v2)</title>
+    <meta name="description" content="mfcheer 的个人主页 v2：持续记录生活与思考，每天由 AI 写一页随身手账。" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/atom+xml" title="mfcheer Atom Feed" href="/atom.xml" />
+    <script>(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="./v2.css" />
+</head>
+<body>
+    <div class="v2-shell">
+        <header class="v2-topbar">
+            <div class="v2-brand-group">
+                <a class="v2-brand" href="/v2/">mfcheer</a>
+                <span class="v2-version-pill" title="方案 A · 数字书桌实验版">v2</span>
+            </div>
+            <nav class="v2-nav" aria-label="主导航">
+                <a href="/diary/">手记</a>
+                <a href="/moments/">说说</a>
+                <a href="/gallery/">相册</a>
+                <a href="/uses/">在用</a>
+                <a href="/blog/">日志</a>
+                <span class="v2-nav-sep" aria-hidden="true"></span>
+                <a class="v2-compare-link" href="/" title="返回当前线上主页对比">原版首页</a>
+                <button class="v2-theme-btn" id="v2ThemeBtn" type="button" aria-label="切换深浅主题" title="切换深浅主题">
+                    <span class="v2-theme-icon" id="v2ThemeIcon" aria-hidden="true">◐</span>
+                </button>
+            </nav>
+        </header>
+
+        <main class="v2-main">
+            <!-- 首屏：轻量个人抬头 + 全页唯一实体主角（助手日记手账） -->
+            <section class="v2-hero" aria-label="简介与今日助手日记">
+                <div class="v2-intro">
+                    <img class="v2-avatar" src="/avatar.jpg" alt="mfcheer 头像" width="52" height="52" />
+                    <div class="v2-intro-body">
+                        <div class="v2-intro-head">
+                            <h1>mfcheer</h1>
+                            <span class="v2-live-status" id="v2LiveStatus">
+                                <span class="v2-live-dot" aria-hidden="true"></span>
+                                <span id="v2LiveText">加载最新动态中…</span>
+                            </span>
+                        </div>
+                        <p class="v2-bio">记录生活、思考与 AI 折腾。每天 22:00，站里的 AI 会翻完当天动态，替我写一页手账。</p>
+                    </div>
+                </div>
+
+                <article class="v2-diary-book" id="v2DiaryBook" aria-label="AI 助手日记">
+                    <div class="v2-diary-spine" aria-hidden="true"></div>
+                    <div class="v2-diary-header">
+                        <div class="v2-diary-date-wrap">
+                            <span class="v2-diary-date" id="v2DiaryDate">载入中…</span>
+                            <span class="v2-diary-rel" id="v2DiaryRel"></span>
+                        </div>
+                        <div class="v2-diary-controls">
+                            <span class="v2-diary-badge">AI 助手手账</span>
+                            <div class="v2-diary-pager" role="group" aria-label="翻阅日记">
+                                <button type="button" class="v2-page-btn" id="v2DiaryPrev" aria-label="更早一篇" title="更早一篇（←）">←</button>
+                                <span class="v2-page-pos" id="v2DiaryPos">- / -</span>
+                                <button type="button" class="v2-page-btn" id="v2DiaryNext" aria-label="更新一篇" title="更新一篇（→）">→</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="v2-diary-stage" id="v2DiaryStage">
+                        <h2 class="v2-diary-punchline" id="v2DiaryPunchline">正在翻开手账…</h2>
+                        <div class="v2-diary-content" id="v2DiaryContent"></div>
+                    </div>
+
+                    <footer class="v2-diary-foot">
+                        <div class="v2-diary-stamps" id="v2DiaryFootnote"></div>
+                        <a class="v2-inline-link" href="/diary/" id="v2DiaryAllLink">全部手记 →</a>
+                    </footer>
+                </article>
+            </section>
+
+            <!-- 第二区：最近说说（去边框极简时间线） -->
+            <section class="v2-section" aria-labelledby="v2MomentsTitle">
+                <div class="v2-section-head">
+                    <h2 class="v2-section-title" id="v2MomentsTitle">最近说说</h2>
+                    <a class="v2-section-more" href="/moments/" id="v2MomentsMore">全部说说 →</a>
+                </div>
+                <div class="v2-moments-list" id="v2MomentsList">
+                    <p class="v2-loading">正在读取最新说说…</p>
+                </div>
+            </section>
+
+            <!-- 第三区：生活切片（相册 + 书影音 双列轻量带） -->
+            <section class="v2-section" aria-label="相册与书影音切片">
+                <div class="v2-slice-grid">
+                    <div class="v2-slice-col">
+                        <div class="v2-section-head">
+                            <h2 class="v2-section-title">相册切片</h2>
+                            <a class="v2-section-more" href="/gallery/" id="v2GalleryMore">全部照片 →</a>
+                        </div>
+                        <div class="v2-gallery-grid" id="v2GalleryGrid"></div>
+                    </div>
+
+                    <div class="v2-slice-col">
+                        <div class="v2-section-head">
+                            <h2 class="v2-section-title">最近书影音</h2>
+                            <a class="v2-section-more" href="/#media">豆瓣同步 →</a>
+                        </div>
+                        <div class="v2-media-row" id="v2MediaRow"></div>
+                        <p class="v2-slice-note" id="v2MediaNote">按豆瓣公开记录自动同步，点击封面可直达条目。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 第四区：个人底色（低频存量收拢为极简索引行） -->
+            <section class="v2-section" aria-labelledby="v2ArchiveTitle">
+                <div class="v2-section-head">
+                    <h2 class="v2-section-title" id="v2ArchiveTitle">归档与底色</h2>
+                </div>
+                <div class="v2-index-list">
+                    <a class="v2-index-row" href="/blog/">
+                        <span class="v2-index-key">日志归档</span>
+                        <span class="v2-index-val" id="v2BlogSummary">技术与生活随笔 →</span>
+                    </a>
+                    <a class="v2-index-row" href="/uses/">
+                        <span class="v2-index-key">在用清单</span>
+                        <span class="v2-index-val" id="v2UsesSummary">常用软硬件设备 →</span>
+                    </a>
+                    <a class="v2-index-row" href="/#projects">
+                        <span class="v2-index-key">作品集</span>
+                        <span class="v2-index-val">CamGame · Still · TripNote 等个人项目 →</span>
+                    </a>
+                    <div class="v2-index-row v2-index-row-static">
+                        <span class="v2-index-key">联系与订阅</span>
+                        <span class="v2-index-links">
+                            <a href="https://github.com/mfcheer" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="/atom.xml">RSS</a>
+                            <a href="/#contact">联系方式</a>
+                            <a href="/">原版首页</a>
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="v2-footer">
+            <span>mfcheer · 数字书桌 v2 实验页</span>
+            <span>左右方向键或滑动可翻阅手账</span>
+        </footer>
+    </div>
+
+    <!-- 轻量图片灯箱 -->
+    <div class="v2-lightbox" id="v2Lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+        <button type="button" class="v2-lightbox-close" id="v2LightboxClose" aria-label="关闭预览">×</button>
+        <img class="v2-lightbox-img" id="v2LightboxImg" alt="" />
+        <p class="v2-lightbox-caption" id="v2LightboxCaption"></p>
+    </div>
+
+    <script src="./v2.js" defer></script>
+</body>
+</html>
