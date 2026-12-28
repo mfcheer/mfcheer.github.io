@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         **发布方法**：先把标题改成相册名（如 `2026.10 川西`），然后把照片直接拖进下方输入框，
-        可以一次拖任意多张。提交后约 1 分钟内照片会自动压缩并出现在 [相册页](https://mfcheer.github.io/gallery/)。
+        可以一次拖任意多张。提交后约 1 分钟内照片会自动压缩并出现在 [相册页](https://mfcheer.top/gallery/)。
         删除或关闭本 Issue 即可下架这批照片。
   - type: textarea
     id: photos

@@ -32,6 +32,7 @@ const GALLERY_FILE = path.join(ROOT, 'data', 'gallery.json');
 const GALLERY_ASSETS_DIR = path.join(ROOT, 'assets', 'gallery');
 
 const REPO = 'mfcheer/mfcheer.github.io';
+const SITE_HOSTS = new Set(['mfcheer.top', 'mfcheer.github.io']);
 const OWNER_LOGIN = 'mfcheer';
 const LABEL = 'gallery';
 const API_URL = `https://api.github.com/repos/${REPO}/issues?state=open&per_page=100&sort=created&direction=desc&labels=${LABEL}`;
@@ -95,7 +96,7 @@ async function readLocalOrDownload(src) {
     let localPath = null;
     try {
         const u = new URL(src);
-        if (u.hostname === 'mfcheer.github.io' && /^\/assets\//i.test(u.pathname)) {
+        if (SITE_HOSTS.has(u.hostname) && /^\/assets\//i.test(u.pathname)) {
             localPath = decodeURIComponent(u.pathname).slice(1);
         }
     } catch { /* 非 URL 字符串 */ }
@@ -305,7 +306,7 @@ async function main() {
             // 保留站内上传的原始配图文件，防止清理逻辑误删原图导致 Issue 图片 404 与重新构建丢失
             try {
                 const u = new URL(img.src);
-                if (u.hostname === 'mfcheer.github.io' && /^\/assets\/gallery\//i.test(u.pathname)) {
+                if (SITE_HOSTS.has(u.hostname) && /^\/assets\/gallery\//i.test(u.pathname)) {
                     keptSources.add(path.basename(decodeURIComponent(u.pathname)));
                 }
             } catch {

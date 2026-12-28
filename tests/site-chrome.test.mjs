@@ -66,8 +66,8 @@ test('全站导航栏行为一致：首页与各子页面展示五个独立专�
     }
 
     const sitemap = fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
-    assert.match(sitemap, /https:\/\/mfcheer\.github\.io\/gallery\//, 'sitemap.xml 必须包含 /gallery/ 一级页面');
-    assert.match(sitemap, /https:\/\/mfcheer\.github\.io\/diary\//, 'sitemap.xml 必须包含 /diary/ 一级页面');
+    assert.match(sitemap, /https:\/\/mfcheer\.top\/gallery\//, 'sitemap.xml 必须包含 /gallery/ 一级页面');
+    assert.match(sitemap, /https:\/\/mfcheer\.top\/diary\//, 'sitemap.xml 必须包含 /diary/ 一级页面');
 
     const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
     assert.match(css, /\.nav-links\s+a\[aria-current="page"\]/, 'styles.css 必须包含顶栏当前页高亮样式');

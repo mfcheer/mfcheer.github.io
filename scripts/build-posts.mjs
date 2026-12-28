@@ -27,7 +27,7 @@ const ROOT = path.resolve(__dirname, '..');
 syncSiteChrome(ROOT);
 // 版本号先算出来，保证同一轮里源页面、SW 与文章页引用的是同一个值。
 syncAssetVersions(ROOT);
-const SITE = 'https://mfcheer.github.io';
+const SITE = 'https://mfcheer.top';
 const POSTS_DIR = path.join(ROOT, '_posts');
 const TPL_DIR = path.join(ROOT, 'templates');
 

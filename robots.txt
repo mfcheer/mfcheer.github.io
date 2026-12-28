@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mfcheer.github.io/sitemap.xml
+Sitemap: https://mfcheer.top/sitemap.xml

@@ -49,7 +49,7 @@ Hexo 式写作体验：`_posts/` 里写 Markdown，push 后统一流程（`.gith
   - **默认 OAuth 配置**：
     - **GitHub OAuth App**：`mfcheer-moments`
     - **Client ID**：`Ov23liE0fZ4oEnXsPCjR`
-    - **Authorization callback URL**：`https://mfcheer.github.io/`
+    - **Authorization callback URL**：`https://mfcheer.top/`
     - **Cloudflare Worker 代理服务地址**：`https://mfcheer-moments.mfcheer-meng.workers.dev/`
     - **Worker 脚本源码**：[`scripts/oauth-gatekeeper-worker.js`](scripts/oauth-gatekeeper-worker.js)
   - **Cloudflare Worker 部署与配置方法**：

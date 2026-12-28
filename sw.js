@@ -1,5 +1,5 @@
 /**
- * Service Worker for mfcheer.github.io
+ * Service Worker for mfcheer.top
  * 
  * 缓存策略：
  * 1. 同源核心资源（HTML/CSS/JS/本地图片/JSON）：Stale-While-Revalidate，0ms 极速呈现，后台静默拉取更新。

@@ -3,7 +3,7 @@
 > 个人主页框架（部署于 GitHub Pages），基于 Apple 极简风格设计的纯静态单页站点。
 >
 > - 仓库地址：<https://github.com/mfcheer/mfcheer.github.io>
-> - 线上地址：<https://mfcheer.github.io>
+> - 线上地址：<https://mfcheer.top>
 > - 主分支：`main`
 > - 文档生成日期：2026-11-03
 
@@ -405,7 +405,7 @@ http://localhost:8000/support/   # 支持页
 git add .
 git commit -m "feat: 变更说明"
 git push origin main
-# 数十秒后生效：https://mfcheer.github.io
+# 数十秒后生效：https://mfcheer.top
 ```
 
 无构建步骤、无环境变量、无密钥。
