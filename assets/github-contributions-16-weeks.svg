@@ -21,6 +21,7 @@
 <text x="51" y="11">Oct</text>
 <text x="111" y="11">Nov</text>
 <text x="159" y="11">Dec</text>
+<text x="196" y="11">Jan</text>
 <rect class="level-1" data-score="1" data-date="2026-09-13" x="27" y="20" width="10" height="10" rx="2"/>
 <rect class="level-1" data-score="1" data-date="2026-09-14" x="27" y="32" width="10" height="10" rx="2"/>
 <rect class="level-1" data-score="1" data-date="2026-09-15" x="27" y="44" width="10" height="10" rx="2"/>
@@ -131,4 +132,5 @@
 <rect class="level-1" data-score="1" data-date="2026-12-29" x="207" y="44" width="10" height="10" rx="2"/>
 <rect class="level-1" data-score="1" data-date="2026-12-30" x="207" y="56" width="10" height="10" rx="2"/>
 <rect class="level-1" data-score="1" data-date="2026-12-31" x="207" y="68" width="10" height="10" rx="2"/>
+<rect class="level-0" data-score="0" data-date="2027-01-01" x="207" y="80" width="10" height="10" rx="2"/>
 </svg>
